@@ -1,0 +1,723 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% U+2212 (minus sign) reaches the bibliography through biber when a title
+% carries a Unicode superscript minus; pdflatex has no default mapping for it.
+\DeclareUnicodeCharacter{2212}{-}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{longtable,booktabs,array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{afterpage}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\usepackage{graphicx}
+\usepackage{xcolor}\definecolor{linkred}{rgb}{0.78,0.08,0.12}
+\usepackage[margin=3cm]{geometry}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{src/bibliography.bib}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=linkred,citecolor=blue}
+\graphicspath{{images/}}
+
+\newcommand{\pendiente}[1]{\textbf{[To be completed: #1]}}
+\newcommand{\Fun}{\mathbb{F}_1}
+% The page-1 dates never come from the wall clock: `Last modified` is printed
+% from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
+% from the same content epoch that stamps the PDF (scripts/utils/git.ts).
+% Running `latexmk` by hand (not `pnpm run build`) fails on the missing
+% definition on purpose.
+\input{build/builddate}
+
+\title[How Can a Wormhole Be Really Represented?]{How Can a Wormhole Be Really Represented?\\
+Presentation of a research program on toy models\\
+in quantum gravity from a perspective\\
+leaning toward critical realism}
+\thanks{Zenodo All Versions DOI: \href{https://doi.org/10.5281/zenodo.24948556}{10.5281/zenodo.24948556}}
+% amsart prints the \address/\email blocks from \enddoc@text, i.e. at the end
+% of the document; the byline follows the manuscript's own order (González
+% García, García Ordóñez, González García, Dressler Pérez), the institutional
+% address is declared with each author that carries it, and the correspondence
+% address is the only one the manuscript itself declares.
+\author[J. A. González García et al.]{Jorge Armando González García}
+\address{TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research \& Development Division,
+Naucalpan de Juárez, State of Mexico, Mexico}
+\email{jorge@ttamayo.com}
+\author[]{Luz María García Ordóñez}
+\address{TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research \& Development Division,
+Naucalpan de Juárez, State of Mexico, Mexico}
+\email{luz@ttamayo.com}
+\author[]{Víctor Manuel González García}
+\address{TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research \& Development Division,
+Naucalpan de Juárez, State of Mexico, Mexico}
+\email{victor@ttamayo.com}
+\author[]{Itzel Marion Dressler Pérez}
+\address{Independent researcher}
+\email{itzel@omega-pcf.com}
+\renewcommand{\datename}{\textbf{Received:}}
+% The page-1 date line carries the release version between the selfcite
+% markers: `pnpm run selfcitations` writes the clean `vX.Y.Z` of package.json
+% between them, `pnpm run build` swaps in `vX.Y.Z-dev@<sha>` for the render and
+% restores the source bytes, and `pnpm run validate` fails when the committed
+% token and package.json differ.
+% selfcite:begin id="version"
+\date{December 4, 2026; \textbf{Last modified:} \builddate; \textbf{Version:} \texttt{v0.4.0}}
+% selfcite:end id="version"
+
+\begin{document}
+
+\begin{abstract}
+\noindent This article presents a research program of ten works that treats the problem of vacuum selection, in its various forms within the AdS/CFT correspondence---among them, the lack of an individual boundary theory in low dimensions---as a problem of representation rather than of selection. The program grew out of an investigation into the relationship between cosmology, cosmogony, and art. That investigation brought to light resources that quantum gravity shares with art and design: the toy model as a prototype, holographic encoding as a representation of the third dimension on the plane, and the use of geometries such as the hyperbolic and the conformal to transform a representation without losing its information. However, an analysis of the literature, published separately, shows that quantum gravity seldom discusses its tools of representation, or their possibilities and limitations. We call that absence a metaphysical, epistemological, and representational bias. The program responds with a critical realist methodology combined with tools from design thinking and the digital humanities, as well as the Lean proof assistant, in order to formulate a method and a methodology with which a series of prototypes was developed to attack the problem articulated above. If the toy model is to the theoretical physicist what the laboratory is to the empirical physicist, would it not be worth modeling the processes by which prototypes are built inside that laboratory?
+\end{abstract}
+
+\keywords{AdS/CFT; vacuum selection; wormhole; representation; prototypes; toy models; exploration and exploitation; critical realism; scientific illustration; $\Fun$}
+
+\maketitle
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+Mathematical language has developed together with cosmology and cosmogony. For millennia, the most pressing problem of cosmology was that of time: predicting the cycles of the sky and fixing them in such a way that others could read them, which also meant developing a language. At Stonehenge, some five thousand years ago, a circle of 56 holes, about 87~m in diameter, was laid out that could have been constructed with pegs and ropes alone, starting from the circle and the square, with an error close to 0.05\,\% \cite{johnsonpimpinelli2008}. In that construction, to measure is not to assign numbers but to transfer and compare lengths with a rope: geometric proportion does the work. Johnson and Pimpinelli conjecture that the rules of Greek geometry, straightedge and compass, derive from that surveying practice, and they read the layout as a cosmogonic act: founding an enclosure repeated the creation of the cosmos \cite{johnsonpimpinelli2008}. Centuries later, the axis of the monument was aligned with sunrise at the summer solstice and sunset at the winter solstice \cite{mackie2012}. China, India, Egypt, and Mesopotamia developed their own metrology very early \cite{fanton2019}. Measuring the cycles of the heavenly bodies in this way led to one and the same problem: dividing the circle, and with it the year, into equal parts. The sarsen circle at Stonehenge had 30 stones, and Darvill reads it as a 30-day month which, repeated 12 times and with 5 days added, gives a year of 365 days \cite{darvill2022}; Magli and Belmonte reject that reading \cite{maglibelmonte2023}. The Egyptian civil calendar did have that form: 12 months of 30 days and 5 epagomenal days \cite{quack2018}. In China, the 10 heavenly stems and the 12 earthly branches were combined into a cycle of 60, with which days were already being recorded on the oracle bones of the Shang dynasty \cite{boltz2019}.
+
+Aristotle defines time as the number of motion with respect to the before and after, and takes the uniform circular motion of the heavens as its measure \cite[IV.11, 219b1--2; IV.14, 223b12--20]{aristotelesfisica}: time, which is continuous, becomes countable through the celestial cycles, which is what a calendar does. Eudoxus of Cnidus, to whom the theory of proportions of Book~V of the \emph{Elements} is attributed, also built the first geometric model of the planetary motions, that of the homocentric spheres \cite{yavetz1998}. Greek astronomy, from Hipparchus to Ptolemy, moreover divided the circle into 360 degrees and subdivided degrees and hours with the sexagesimal arithmetic of Babylon, from which come the minutes and seconds with which we still measure angle and time.
+
+The relationship between astronomy and the question of which discrete objects fit canonically within which continuum, and of how the continuum organizes them through its symmetry, was particularly relevant to Roman architecture. Vitruvius writes with direct knowledge of the Hellenistic geometric tradition. In \emph{De architectura} (c.~30~BC) he lists what the architect must master: letters, drawing, geometry, history, philosophy, music, medicine, law, and astronomy, with the laws of the heavens \cite[I.1.3]{vitruvio}. He gives the reason for each. Geometry teaches the use of the rule and the compass, with which buildings are laid out; arithmetic computes costs and explains the ratios of the measurements \cite[I.1.4]{vitruvio}; music provides the canonical and mathematical theory of proportions \cite[I.1.8]{vitruvio}; and through astronomy one knows the cardinal points, the equinox, the solstice, and the course of the stars, without which, he says, the construction of clocks cannot be understood \cite[I.1.10]{vitruvio}. The module, the common measure by which one and the same magnitude is carried through an entire building, belongs to that same body of knowledge.
+
+The division passed into the Latin tradition with Boethius. In \emph{De institutione arithmetica}, following Nicomachus of Gerasa, Boethius divides quantity into multitude, which is discrete, and magnitude, which is continuous, and subdivides each. Multitude in itself (\emph{multitudo per se}) is the object of arithmetic; multitude in relation to another (\emph{multitudo ad aliquid}), that is, the ratios between numbers, is the object of music; immobile magnitude (\emph{magnitudo immobilis}), that of geometry; and magnitude in motion (\emph{magnitudo mobilis}), that of astronomy \cite{boecio}. Under the name \emph{quadrivium}, those four disciplines formed the mathematical part of the liberal arts throughout the Middle Ages. Read retrospectively, they anticipate the domains into which modern mathematics divided quantity: arithmetic, the natural numbers and the integers; music, insofar as it studies ratios between numbers, the rationals; geometry, the continuous magnitude that the reals came to represent; and astronomy, magnitude in motion, which is the object of the infinitesimal calculus and, through periodic motion, of the rotation $e^{i\theta}$ with which Euler writes turning in the complex plane \cite[ch.~VIII, §138]{euler1748}.
+
+Newton lets us see how, during the Enlightenment, the ancient geometric language still carries great weight, as is evident in his theory of color, where the relationship between geometry, music, and astronomy has a prominent place \cite{newton1672,newton1704}. From that tradition arises the calculus, which Newton invents in order to calculate the motion of the planets. All of these, and many others, are cosmological and cosmogonic problems that have driven the development of mathematics: what is measured and the language in which it is measured have accompanied one another, without what is measured being merely physical or merely mathematical. Their development is a back-and-forth. They are, in essence, many faces of one and the same problem: that of cosmology and cosmogony. It is, literally, the problem of clocks and rulers: how to measure time and how to measure space.
+
+In the nineteenth century those domains were formalized as mathematical universes with precise boundaries, and set theory gave them a common language \cite{ferreiros2007}. Dedekind constructed the reals from the rationals \cite{ferreiros2007}, and Cantor created set theory, in which those universes are compared by size: the rationals are countable, the reals are not \cite{ferreiros2007}. Thus mathematical logic developed, now detached from nature: pure mathematics. In physics, however, mathematics remained tied to nature, and the ancient relationship between magnitude and number reappeared at its center. In 1900, Planck found that the energy of radiation is exchanged in discrete quantities, proportional to the frequency: the continuous was once again being counted. In 1905, Einstein built relativity with clocks and rulers, and ten years later gravity became the geometry of a continuous spacetime. Quantum physics is discrete in its quanta; relativity is continuous in its geometry.
+
+That same relationship, that of how the discrete fits within the continuous, is tied to one of the greatest problems of the contemporary world: how the two theories, relativity and quantum physics, are connected. Einstein related energy to mass, $E=mc^2$. Together with Planck's relation, $E=h\nu$, the two relations assign a frequency to every mass, as if each particle were a clock. A \emph{quantum clock} is a physical system that measures time (or serves as a time reference) by exploiting quantum properties---such as oscillation between discrete energy levels, superposition, or entanglement---instead of mechanical gears or pendulums \cite{ludlow2015}. In the words of Sir Roger Penrose: if we have mass, we have clocks. Those two equations, the most important of twentieth-century physics, tell us that energy and mass are equivalent, just as energy and frequency are equivalent. Put together, mass and frequency are equivalent: an absolutely basic physical principle \cite[p.~82]{penrose2020}. If you have a massive particle, that particle is a clock, with a very precise frequency. If you have mass, you have beautiful clocks. If you do not have mass, you do not have rulers, and without rulers we have no scale \cite[01:16:34--01:17:43]{penroselexfridman2020}.
+
+Within the contemporary cosmological and cosmogonic paradigm, high-energy physics seeks to connect those frequencies, those clocks, from the Planck scale to the particles, within the paradigm set by the axioms of quantum physics. In string theory, the fundamental object is one-dimensional: a string whose length lies near that scale, whose vibrational modes give the particles, each with its frequency, and whose motion traces out a Riemann surface \cite{polyakov1981,dhokerphong1988}. In holography, moreover, the information of the bulk is encoded on a surface, the boundary. However, no common principle has been found that generates this structure without fixing the theory by hand or by the anthropic principle: this is the problem of vacuum selection. The AdS/CFT correspondence today seeks that same measure, and it is usually interpreted from the standpoint of the multiverse and the many worlds.
+
+The discipline approaches the question from the string multiverse. The landscape of string theory vacua \cite{susskind2003,douglas2003} turns the problem into a question about which vacuum describes our universe. Bousso and Susskind identified that multiverse with the many worlds of the Everett interpretation \cite{boussosusskind2012}. The problem thus has several faces; the best known are found in black holes, in vacuum selection, and in particles: in third quantization, the baby universes that branch off through wormholes are themselves particles \cite{giddingsstrominger1989}.
+
+In the case of black holes, the GUE average of Saad, Shenker, and Stanford appears. In low dimensions, holography has no individual operator. Jackiw--Teitelboim gravity in two dimensions is recovered only as an average over an ensemble of boundary theories, a matrix integral \cite{saad2019}. That ensemble is of Gaussian unitary type (GUE). What is missing is a Hermitian operator with a ground state from which the spectrum and the states follow. In the model of Marolf and Maxfield, the geometry of the black hole is also the one in which baby universes are described: the spacetime wormholes that compute its entropy tie the baby universes to an ensemble of theories, and each value of their parameters is a superselection sector that is a single theory \cite{marolfmaxfield2020}. In cosmology, those same parameters fix the constants of nature, among them the cosmological constant, and play the role of a vacuum of the landscape \cite{giddingsstrominger1989}; in holography, they label the boundary theories over which the average is taken. The faces of the black hole and of vacuum selection thus ask one and the same question: which value of the parameters.
+
+As we have seen so far, cosmology and cosmogony have forced mathematical language to advance, and have in turn advanced as that language developed: from the circle laid out with ropes and its division into equal parts to the measurement of time, proportions, the calculus, and the geometry of spacetime, the two have been intimately bound together. Noticing that bond leads to a question.
+
+What if the open problems of the AdS/CFT correspondence were problems of representation rather than of vacuum selection? Maldacena conjectured that M-theory or string theory on various anti-de Sitter spaces is dual to various conformal field theories \cite{maldacena1998}. The conjecture is the meeting point of two readings, the holographic one and that of M-theory, and Maldacena saw in it a possible definition of M-theory. In the same work he left the boundary conditions of AdS undetermined, as a problem for the future \cite{maldacena1998}. In the case of AdS$_2$, the horizon of the extremal Reissner--Nordström black hole, Maldacena observed that the limit does not yield a conformal theory in $1+1$ dimensions but a quantum mechanical system, and he related the difficulties of that case to the large entropy of the ground state. Understanding it, he wrote, could lead to a non-perturbative definition of M-theory or string theory with four non-compact dimensions \cite[§5.2]{maldacena1998}.
+
+In the spirit of Maldacena, who saw in his conjecture the meeting of holography with M-theory, the program reads that question as a problem of representation rather than of selection: it seeks a single object, the missing operator, instead of a choice among values \cite{cw6}.
+
+To explore possible solutions, the discipline builds toy models: prototypes that describe universes different from ours. Anti-de Sitter space is one of them, with a negative cosmological constant, whereas that of the observed universe is positive. However, how those toy models operate is seldom discussed: of the 247 journal articles on string theory or quantum gravity that name one, some 178 build or use it, and only about 5 treat it as an object of study (Section~\ref{sec:sesgo}) \cite{art2}.
+
+The absence is striking because that discussion is well developed, albeit outside physics. It suffices to set two definitions side by side. In the philosophy of science, a toy model is an extremely simple and highly idealized model that nevertheless represents a target system \cite{reutlinger2018}. In design, a prototype is a manifestation of a design idea that filters some of its qualities in order to explore a space of possibilities \cite{lim2008}. The two describe the same thing: a deliberately incomplete representation that serves to gain knowledge. Physics builds its prototypes, but it does not study, in its own right, the representational capacity of the tools it uses to build them. Even in the philosophy of science, as Luczak observes, toy models have received little attention, despite their importance, their distinctive nature, and their widespread presence \cite[p.~1]{luczak2017}. The design of prototypes, their possibilities of representation, and their mechanisms have been methodized in the humanities, but those mechanisms are not applied to physics. Between the two lies the territory that this program sets out to explore from a critical realist perspective.
+
+The problem of quantum gravity might then be not ontological, one of vacuum selection, but epistemological: our mathematical knowledge would still be unable to represent the vacuum consistently. It would fall within the same kind of problems that have, in essence, been those of cosmogony and cosmology: a problem of understanding the relationship between magnitude and form, between the discrete and the continuous, like the one we have seen advance over time; the understanding of moduli space itself, which we call, borrowing Barthes's term, the zero degree of mathematical language \cite{barthes1953}.
+
+However, exploring this hypothesis would require physics to do something it does not normally do: to focus on the mathematical language it uses and on its epistemic and metaphysical aspect. Physics has traditionally focused on the physical: it comes from studying the physical, not mathematics. But if the problem were the one we diagnose here, it would lie precisely in an aspect different from the usual one, which is found on the side of mathematics and, within it, in experimental mathematics: in creating language, and not only using it, which brings it closer to art.
+
+This article presents the research program that starts from that absence. Section~\ref{sec:antecedentes} sets out the originating investigation. Section~\ref{sec:sesgo} defines the bias that was found. Section~\ref{sec:desde} sets out the methodology, the standpoint from which the research is conducted, and Section~\ref{sec:problema}, how the problem is interpreted. Section~\ref{sec:metodo} sets out the method by which that methodology is applied to the problem. Section~\ref{sec:programa} summarizes each work of the program, and Section~\ref{sec:resultado} presents the result. The discussion (Section~\ref{sec:discusion}) situates the program in the tradition of scientific illustration, and Section~\ref{sec:conclusiones} presents the conclusions.
+
+% =====================================================================
+\section{Background: the originating investigation}\label{sec:antecedentes}
+% =====================================================================
+
+\subsection{How the investigation began}
+
+Roy Bhaskar, the founder of critical realism, the paradigm of this research project, observed that part of the problem of the microphysics of his time was that our imagination does not accept it or find an adequate pictorial representation for it, even though we have reasons to believe it true \cite[pp.~154--155]{bhaskar2008}. The question, then: how can a wormhole be really represented? ``Real'' is meant here in its ontological sense: scientific realism is committed to the mind-independent existence of the world investigated by the sciences, observable or not \cite{chakravartty2017}; in critical realist terms, the intransitive dimension, which theories, models and tools, the transitive dimension, seek to represent \cite{bhaskar2008}.
+
+The program began as a research project on the relationship between cosmogony, cosmology, and art, from prehistory to the contemporary world. In the course of that research we became aware of multiple historical relationships between figurative painting, mathematics, and geometry, which would eventually lead to mathematical classification up to equivalence and to the dualities of quantum gravity. Roger Bacon systematized Alhazen's optics in his \emph{Perspectiva} and defended its use in the service of the Catholic Church. From that tradition, which Ghiberti transcribed for artists around 1450, arose the Renaissance pursuit of a naturalistic painting: the faithful representation of reality. That pursuit took up a Roman principle of classification up to equivalence: the \emph{modulus} of Vitruvius: an origin, a radius, an angle and a magnitude, operating together as the common measure from which all the proportions of a building are derived. The perspective of Brunelleschi and Alberti formalized that module in painting: Alberti measures the base of the picture with the module and draws from each division a straight line toward a single vanishing point.
+
+The same module followed another path, that of the measurement of time, which led to clockmaking. Since the time of Vitruvius, architecture had been linked to gnomonics and the measurement of time \cite[Book~IX]{vitruvio}. As stated in the Introduction, in later periods, for example in the Middle Ages, geometry, arithmetic, music, and astronomy continued to be taught together. This union extended as far as clockmaking. The biography usually given of Jean-Robert Argand, the originator of the complex plane, supposes that he was born in Geneva and was a bookkeeper in Paris. However, Hoüel and Schubring revisited that biography with new sources: they consider it doubtful and provide indications that Argand was a clockmaker and not a bookseller, that he was perhaps not Swiss, and that he may have been born several years after 1768 \cite{mactutorargand,schubring2001,fraser2003}. His writings, moreover, show him as probably an expert technician in the clockmaking industry \cite{mactutorargand}. It is very likely that he took his synthesis from that trade: in 1806 he represented the complex number as a radius turning about an origin, and in 1814 he called its magnitude the \emph{module}. There the module joins algebra. From that union, through Riemann's \emph{Moduln}, algebraic geometry develops with its moduli spaces: the world that quantum gravity inhabits today \cite{art4}, which attempts to unite quantum physics with general relativity, the classical theory of gravity. In string theory, one of its main approaches, the string traces out a Riemann surface in its motion, and its amplitudes are computed by integrating over the moduli space of those surfaces \cite{polyakov1981,dhokerphong1988}. Riemann's moduli thus reappear at the center of physics.
+
+Quantum gravity, which seeks to connect quantum physics with relativity, also works with such a vector. In quantum mechanics, a state is a vector of a Hilbert space whose phase turns with frequency $E/h$. As the Introduction recalled, quantum gravity tries to join Planck's relation, by which all matter is frequency, with Einstein's $E=mc^2$. In the holographic reading, that vector turns to quantize a plane onto which what is called holographic duality can be projected \cite{maldacena1998}: a one-dimensional vector that quantizes a two-dimensional boundary, on which the information of a three-dimensional volume is encoded \cite{cw6,art9}.
+
+The module is, in this sense, the history of a one-dimensional vector, from the ancient calendars to contemporary mathematics and physics. Following the genealogy of the module took us from Roman architecture to string physics \cite{art4}. On arriving there we found that quantum gravity, besides moduli spaces, works with resources that art and design also use. In essence: clocks, rulers, and tools for representing the third dimension on the plane.
+
+Strikingly, the two academic traditions are so little aware of each other: it is not that they are unrelated, but that they keep the relationship at a distance. We artists know nothing of the module beyond the Vitruvian module, and we do not know modern moduli spaces, except, if at all, through the work of Escher and, to a lesser extent, of \emph{op art}. Physicists, for their part, are not taught the history of the module before Riemann. In the mathematical and physical literature, moduli spaces are presented starting from Riemann, and what came before is hardly mentioned \cite{art4}.
+
+Even so, physics uses prototypes and toy models, dualities, and the projection of the third dimension onto the plane, but it does not speak of representation or of epistemology. Much less does it speak of the mechanisms employed by disciplines such as painting, design, and architecture to manage their innovation processes and improve the chances of success of their developments. Yet, as we will see, it was those disciplines that initiated and developed the methods for projecting higher dimensions onto the two-dimensional plane to realistically represent reality, as well as, among others, the methods for creating prototypes that physics uses today.
+
+\subsection{A contrast between quantum gravity and art}
+
+Here we make a contrast in which we briefly set out certain points in common that we found, one for each of these resources, and we say why each is discussed. Each of these resources has, in each tradition, a theory of its own.
+
+\begin{enumerate}[nosep]
+  \item the toy model, which functions as a prototype;
+  \item holographic duality, which encodes a volume on a surface: in essence, similar to the projection of higher dimensions onto the plane that figurative painting and architecture solved with the vanishing point;
+  \item hyperbolic and conformal geometries, which in art appear in Escher's \emph{Circle Limit} series \cite{coxeter1979} and in the work of the \emph{op art} artists.
+\end{enumerate}
+
+\subsubsection{Toy models and sketches}
+
+The very term \emph{design} is tied to prototyping. It comes from the Italian \emph{disegno}, from the Latin \emph{designare}, which in the Renaissance meant both drawing and design: the trace of the work and the idea that guides it. In the workshop, \emph{disegno} was the preliminary phase of the painting: the successive sketches with which the minimal elements of the drawing were fixed before painting. Vasari called it the ``father of our three arts, architecture, sculpture, and painting'' \cite{vasari1568}, and the academy he helped found in Florence in 1563 bore its name: Accademia delle Arti del Disegno. From its origin, the term names both the process of prototyping and its expected result. In design research, the prototype is defined as any representation of a design idea, whatever the medium \cite{wensveen2014}. Houde and Hill distinguished three dimensions of the questions a prototype explores: the role of the product, its look and feel, and its implementation \cite{houde1997}. Lim, Stolterman, and Tenenberg proposed an anatomy of prototypes with two dimensions: they are filters that traverse a design space and manifestations that make ideas concrete and externalize them. They also stress their generative, and not merely evaluative, role: the incompleteness of the prototype is what gives it its strength, because it focuses attention on certain aspects of the idea and leaves others out \cite{lim2008}.
+
+In the philosophy of science, Reutlinger, Hangleiter, and Hartmann characterize toy models by three features---they are extremely simple, they are highly idealized, and they nevertheless represent a target system---and distinguish autonomous ones, which yield an understanding of how something could possibly be, from those embedded in a theory, which yield an understanding of how it actually is. Their simplicity is what makes it possible to retain epistemic access to the model \cite{reutlinger2018}. The two literatures describe the same object, an incomplete representation that serves to explore and to know.
+
+Theoretical physics uses toy models; however, the subject is not addressed much, at least not as much as it would be in design or in the arts. We artists focus a great deal on our sketches, on the process of artistic creation, and historically sketches have had many levels of precision: from very simple, very loose sketches, far from what one wants to represent, to very precise ones. Theoretical physics uses models, but it does not necessarily speak of levels of precision in representation, nor of what a greater or lesser level of representation would be.
+
+\subsubsection{Representation of higher dimensions onto the plane}
+
+There is a long history of the representation of the third dimension on the plane, beyond the tools that AdS/CFT uses, such as the Hopf fibration \cite{anninos2009} and hyperbolic geometry \cite{swingle2012,happy2015}. Algebra has a conflict with the third dimension that forces it to use certain tools and not others: there is no real division algebra of dimension three \cite{frobenius1878}, and, on the topological side, no Hopf fibration outside dimensions 1, 2, 4 and 8 \cite{adams1960}.
+
+In the arts and design there are other ways of representing the third dimension on the plane. Vitruvius also defined the three drawings by which a building is represented: the ground plan (\emph{ichnographia}), the elevation of the front (\emph{orthographia}), and \emph{scaenographia}, which shows the front and a receding side, with all its lines answering to a centre \cite[I.2.2]{vitruvio}. Furthermore, classification up to equivalence and, therefore, the dualities of physics have their most distant antecedent in the Vitruvian module, which, as we saw, served to carry one and the same magnitude through an entire building. The module is, at the same time, the vanishing point: Brunelleschi and Alberti took it up and reinterpreted it as the principle by which the Renaissance projected the third dimension onto the plane \cite{art4}. Later, that same perspective developed in other directions. Desargues, who had written on the practice of perspective, turned it into geometry: in the \emph{Brouillon project} of 1639 he studied conics by projection and introduced the points at infinity, where parallels meet \cite{desargues1639}; Poncelet refounded it in 1822 as projective geometry \cite{poncelet1822}. Monge systematized in descriptive geometry the representation of three-dimensional objects by projections onto planes \cite{monge1799}, and in 1822 Farish codified isometric perspective, which preserves measurements along the three axes and dispenses with the vanishing point \cite{farish1822}. Contemporary dualities, such as the holographic one, which also uses isometry, are very distant versions of that classification up to equivalence; nevertheless, analyzed etymologically and operationally, as responses to needs of measurement and precision, they share a common origin with it. Architecture, painting and design have a large repertoire of such tools that holography has not tried or explored. Other fields have: in chemistry, crystallography uses many of them with scientific precision. Even so, not all of these tools have been formalized.
+
+\subsubsection{Anamorphosis, hyperbolic and conformal geometries}
+
+Finally, geometry---not only hyperbolic and conformal, but Euclidean as well---holds an equally deep relationship between art and physics. Western figurative painting developed by reducing what is seen to simple geometric figures: first the circle, the square, and the triangle, and later the cone, the cylinder, and the sphere. Those figures came from the teaching of the liberal arts, long before the Renaissance constituted the fine arts. At the beginning of the sixth century, when Greek arithmetic and geometry were only just being carried over into the Latin world, Boethius gave the name \emph{quadrivium} to the four mathematical disciplines: arithmetic, music, geometry, and astronomy \cite{boecio}. Together with the \emph{trivium} of grammar, rhetoric, and dialectic, that order organized teaching throughout the Middle Ages.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{anamorfosis_cabezas_vector.pdf}
+\caption{Grid anamorphosis. The heads drawn on a regular grid (figures XXXVI and XXXVIII) are transferred, cell by cell, to a grid deformed in perspective (XXXVII and XXXIX). The image becomes unrecognizable, but it retains its information and is recovered when viewed from the appropriate vantage point. Plate from Mario Bettini, \emph{Apiaria universae philosophiae mathematicae} \cite{bettini1642}; image taken from \cite{antiquus2026}.}\label{fig:anamorfosis}
+\end{figure}
+
+Baroque painting, for its part, developed techniques of deformation that anticipate, without mathematical formalization, hyperbolic projections onto the plane. In catoptric anamorphoses, a painted image looks like an abstract blot until it is reflected in a polished cylindrical or conical mirror: the reflection restores the form. Niceron systematized those constructions in \emph{La perspective curieuse} \cite{niceron1638}, and Baltrušaitis reconstructed their history \cite{baltrusaitis1955}. Alongside them, Baroque perspective multiplied vanishing points and optical games in order to pack more information into a scene and transform it without that information being lost. Deforming an image in such a way that its information is preserved and can be recovered is, in essence, what holographic encoding does.
+
+In holography, the bulk is encoded on the boundary as a quantum error-correcting code: the information of an interior region can be recovered from different regions of the boundary, even if part of the boundary is lost, because another part is preserved \cite{adh2015}. Category theory provides a precise language for that distinction. A forgetful functor discards structure: it takes, for example, a group to the set of its elements and forgets the operation. A faithful functor does not conflate distinct transformations: if two transformations differ at the source, they still differ in the image. One and the same functor can be both at once, forgetting structure while preserving the distinctions between transformations \cite{maclane1971}. Read in those terms, anamorphosis and holographic encoding do the same thing: they forget the visible form and preserve the information that allows it to be recovered. The geometry that organizes that encoding is hyperbolic. The entanglement entropy of a boundary region is computed from the area of the minimal surface that encloses it within the bulk \cite{ryu2006}, and the tensor networks that model the code are hyperbolic tessellations of the plane, like those of Escher \cite{swingle2012,happy2015}. In the $p$-adic versions, the bulk is discretized into a tree and the boundary is described with the algebraic geometry of curves over $p$-adic fields \cite{gubser2017,heydeman2016}.
+
+\subsection{What the contrast asks of physics}
+
+The point is not that physics should talk about art; in critical realist terms, the point is that, with method and methodology, it should reassess the transitive dimension of its discipline, its toy models and tools in themselves, and not only with respect to the ontology it represents with them \cite{bhaskar2008}.
+
+In particular, we consider that some of its most significant problems, such as vacuum selection, might lie hidden behind conflicts of representation, and of the tools it uses to represent the physics it seeks to represent, rather than in the physics itself, which is where the solution to its problems has generally been sought.
+
+% =====================================================================
+
+\section{The finding: a bias}\label{sec:sesgo}
+
+\subsection{The law of the instrument in quantum gravity}
+% =====================================================================
+
+Using a tool without examining it has a name. Kaplan called it the law of the instrument: if a child is given a hammer, he will find that everything he touches needs hammering; in the same way, the scientist tends to formulate problems in such a way that their solution requires precisely the techniques he or she has mastered \cite[p.~28]{kaplan1964}. Maslow summed it up in the syndrome of the man with a hammer \cite[pp.~15--16]{maslow1966}. The law does not say that the tool is bad, but that it decides, unnoticed, which problem is posed and which one can be solved. Those who do not examine their toolbox cannot tell a problem with no solution from a problem with no solution using those tools.
+
+In critical realism, knowledge is understood as a produced means of production, and science as a social activity that transforms prior knowledge with the tools at its disposal \cite[p.~17]{bhaskar2008}. In those terms, quantum gravity examines its products---the models, checked against what they purport to represent---but it scarcely examines its production process: how prototypes are built, with which languages, and by which criteria. It is like a factory that evaluates every car that comes off the line but does not study the line itself, as if improving the process had nothing to do with improving the product. Innovation management distinguishes precisely between product innovation and process innovation \cite{abernathy1978}. To review the transitive dimension is to review that line: not in order to change the real, which does not depend on it, but to bring what the line produces closer to the real.
+
+Mathematical physics has traditionally worked within the mathematics built on set theory, and those tools have been extended in isolated cases. Benioff used Cohen's forcing to study the mathematical carriers of quantum mechanics \cite{benioff1976}; Takeuti constructed a quantum set theory \cite{takeuti1981}; and Döring and Isham proposed representing physical theories in toposes other than that of sets \cite{doringisham2008}. In quantum gravity the case is a particular one, because some of its most representative theories are precisely about equivalences between theories: AdS/CFT \cite{maldacena1998} or Kapustin and Witten's reading of the Langlands program \cite{kapustinwitten2007}. The terms exist and the activity is practiced; however, the discipline hardly approaches the methods by which mathematics relates entire theories to one another, such as Caramello's ``bridges,'' which relate them through the topos that classifies them \cite{caramello2017}. In our OpenAlex investigation of journal articles on quantum gravity, category theory and toposes appear in about 32, and the methods that relate entire theories---forcing, toposes, Morita equivalence, and homological mirror symmetry---in 17 \cite{art2}.
+
+\subsection{Disciplines that examine their tools}
+
+In the humanities and the social sciences, by contrast, epistemology and representation are discussed systematically. Bhaskar's critical realism, as applied to the social sciences, for example, takes up the form of the Kantian question---what are the conditions of possibility of knowledge---but inverts its answer: those conditions lie not in the subject but in the structure of the world. It thus directs the question to the relationship between our episteme and ontology: it asks what the world must be like for science to be possible. To answer, it distinguishes the intransitive dimension of science, the real objects that exist independently of our knowing them, from its transitive dimension, the theories, models, and tools with which we represent them. To conflate the two, to reduce what is to what we know of it, is the epistemic fallacy, which, for Bhaskar, Kant himself commits \cite{bhaskar2008}. Critical realism turns that distinction into a methodology: examining a discipline's tools of representation in relation to what they purport to represent.
+
+In the arts and design, one of the best-known examples of a classification of epistemes is Foucault's. In \emph{The Archaeology of Knowledge} he defines the episteme as the set of relations that, in a given period, unite the discursive practices that give rise to epistemological figures and to sciences \cite[p.~191]{foucault1969}, and he calls a discursive formation the system of dispersion in which a regularity can be defined among statements, objects, concepts, and thematic choices \cite{foucault1969}. The program takes up that regularity and treats it as a demi-regularity in Lawson's sense \cite{lawson1997}: a starting point for seeking the mechanism that Foucault leaves unexplained (Section~\ref{sec:metodo}). Earlier, in \emph{The Order of Things}, he had distinguished three epistemes in Western culture: that of the Renaissance, organized by resemblance; the Classical, by representation and order; and the modern \cite{foucault1966}. The book opens with an analysis of Velázquez's \emph{Las Meninas}, which Foucault reads as the representation of Classical representation \cite{foucault1966}; art history received that analysis as a break with documentary, iconographic, and stylistic methods \cite{gresle2006}. He returned to painting in \emph{This Is Not a Pipe}, starting from a letter of 1966 in which Magritte, after reading \emph{The Order of Things}, wrote to him that things do not have resemblances but similitudes, and that only thought resembles \cite{foucault1973}. With that distinction, Foucault defines resemblance as the relation that has a model: an original that orders and ranks the increasingly less faithful copies that can be made of it. Similitude, by contrast, unfolds in series with neither beginning nor end, which can be followed in one direction or the other and obey no hierarchy. Resemblance serves representation; similitude serves repetition \cite[p.~44]{foucault1973}. In architecture, Hirst argued that Foucault's relevance lies in breaking down the barrier between buildings as objects and the discourse spoken about them \cite{hirst1993}, and Fontana-Giusti shows that his archaeological and genealogical approaches transformed the history and theory of architecture \cite{fontanagiusti2013}. In design research, Najar proposes replacing the notion of the design problem with the problematization of the discourses that run through a project \cite{najar2022}. Critical realism has a kindred notion: Bhaskar describes scientific work as governed by the problematic of its science, the structured field within which meaningful questions can be formulated \cite[p.~194]{bhaskar2008}. Read from the standpoint of critical realism, the order that Foucault describes belongs to the transitive dimension: it fixes what can be said, not what exists.
+
+The study of the processes, methods, and methodologies of design, popularly known as \emph{design thinking}, is in essence devoted to working with different kinds of prototypes. Its practitioners rely to a large extent on prototypes to share and iterate their design ideas \cite[p.~110]{gabrysiak2012}, and building and testing them is the common feature of its various areas of application \cite[p.~xv]{brenner2016}. Vial maintains that Brunelleschi invented the architectural project in Florence around 1420, by separating the time of design from the time of construction. That project was, quoting Boutinet, ``a methodology of disegno'': representing the work in perspective before building it \cite[p.~141]{vial2017}. Vial sets it in parallel with modern science: Brunelleschi applies the rational method to design as Bacon, Galileo, and Descartes apply it to knowledge, and he quotes Kant: ``Reason only perceives that which it produces after its own design'' \cite[p.~141]{vial2017}. Its unit of work is thus a deliberately incomplete representation, made to be evaluated \cite{lim2008}; Gabrysiak and colleagues count even formal models among those representations \cite[p.~111]{gabrysiak2012}. The core of this practice, the alternation between exploring diverse possibilities and exploiting the most promising ones, comes from the theory of organizational learning \cite{march1991}. Its principles have been measured empirically. Liu and colleagues analyzed the careers of 2,128 artists, 4,337 film directors, and 20,040 scientists: in all three domains, the onset of the periods of greatest impact is associated with a sequence of exploration followed by exploitation, and neither of the two phases alone is associated with them \cite{liu2021}. The tools exist and are systematized; quantum gravity, by contrast, has a gap in the exploration of mathematical languages and their combinatorics from the standpoint of the theory of representation and of innovation management.
+
+For Vial, the double diamond models only that rational division of labor \cite[p.~140]{vial2017}. Design also has its own way of knowing. Thompson Klein takes up Cross's distinction between a \emph{design science}, based on formal protocols, and \emph{designerly ways of knowing}, with an epistemology of their own \cite[p.~58]{thompsonklein2017}; see also \cite{cross1982}. Lindberg and colleagues analyze \emph{design thinking} itself as an object of language games, in Wittgenstein's sense: what determines meaning is not the words but the rules of the context in which they are used \cite[p.~231]{lindberg2012}. Like the discursive formation, the language game defines a body of knowledge by the rules that govern its statements. Thompson Klein describes architectural practice as a ``relational knowledge situated in particular contexts,'' which moreover bridges the gap between critical theory and projective design \cite[p.~57]{thompsonklein2017}. This fits Hirst's thesis of breaking down the barrier between the building and the discourse about it. In Haraway's sense, situated knowledge is partial and located, and its objectivity depends on making explicit where it is produced from \cite{haraway1988}. Vial adds that design originates in architecture \cite[p.~139]{vial2017}. Situating is relevant for tackling ill-defined problems. Several design authors start from \emph{wicked problems} \cite{rittelwebber1973,buchanan1992}, taken up by Abrell \cite[p.~27]{abrell2016} and by Muratovski \cite[p.~10]{muratovski2017}: problems that cannot be defined before one works on them, which is Najar's premise \cite{najar2022}.
+
+\subsection{Objects that cannot be given in experience}
+
+Historically, physics has concerned itself with ontology, with the real, and a good part of its representations have empirical evidence. However, quantum gravity also works with objects that are metaphysical in the Kantian sense. The toy models already discussed are prototypes, that is, techniques of representation. The mathematics of other universes, for example without a cosmological constant, describes universes to which there is no direct a posteriori access, only a priori: universes for imagining universes. Some of its objects are, moreover, totalities that cannot be verified even in principle: the totality of possible universes, that of spacetime, that of the scales from the micro to the macro, including those below the Planck scale. Kant called such totalities ideas of reason: reason produces them by itself and they cannot be given in experience. Their legitimate use is regulative, as a guide to inquiry; their constitutive use, as if they were known objects, produces illusion \cite{kant1783}. Bhaskar describes science as a three-step dialectic---identifying a regularity, inventing a plausible explanation, and checking the reality of what it postulates---and notes that the neo-Kantian tradition stops at the second \cite{bhaskar2008}. Quantum gravity does not stop there by choice but by necessity: it works for long periods in the second step, to which Bhaskar grants legitimacy but not method. Vacuum selection consists in hoping that one of those universes is ours; read in this way, it treats as an object a totality whose legitimate use is regulative. Bhaskar does not, however, eliminate the a priori: he grants that philosophy establishes synthetic a priori truths, though only in a conditional sense, because it always reasons about a historical practice \cite{bhaskar2008}. What he does not develop are rules for that a priori. Kant did seek them: the \emph{Prolegomena} ask what conditions a future metaphysics must meet in order to come forward as a science \cite{kant1783}. We take up that question, and not the idealist answer, because what is addressed here requires it: quantum gravity works with representations whose rigor cannot wait for empirical verification. As in \emph{The Law of the Instrument in Theoretical Physics}, the theory of knowledge has a pure dimension---the rules of thought and the limits that are proved from them---and an applied one---the epistemology of scientific practice. Kantian critique belongs to the former; Bhaskar's critical realism, to the latter, and the program operates as a hinge between the two \cite{art2}. It is thus a metaphysical \emph{wicked problem}: a problem that cannot be defined before one works on it and whose objects cannot be given in experience a priori because they can only be verified a posteriori.
+
+\subsection{Toy models: practiced, not named}
+
+There are many articles that build toy models, but few that discuss how to build them. Of the 247 journal articles on string theory or quantum gravity that name a toy model, some 178 build or use one, and about 5 treat it as an object: how it is built, what it represents, or what epistemic status it has \cite{art2}. Reutlinger, Hangleiter, and Hartmann point out that, although they are found in every discipline, toy models are a topic surprisingly neglected by the philosophy of science, and that not even their epistemic goal is settled \cite{reutlinger2018}. The discussion reproduces the pair of resemblance and similitude. On one side, in the entry ``Models in Science'' of the \emph{Stanford Encyclopedia of Philosophy}, the most influential reference on the subject, Frigg and Hartmann---who ask whether toy models should be regarded as representations \cite[§1]{frigghartmann}---understand scientific models as representations of a target system, but distinguish a kind that has no representational function: probing models, which serve to test new theoretical tools that are later used to build models that do represent, such as the $\varphi^4$ model in the study of renormalization \cite[§4.2]{frigghartmann}. In the 2012 version of the same entry, those models were also called toy models \cite[§4.2]{frigghartmann2012}. Luczak defines the toy model as a model that does not aim to represent, and attributes to it functions such as learning to use formal techniques or testing the compatibility of concepts \cite[p.~2]{luczak2017}. On the other side, Reutlinger and colleagues hold that the toy model represents a target system, with the distinction already seen between autonomous and embedded models, and attribute to it a heuristic function: it guides the construction of less idealized models \cite{reutlinger2018}. Nguyen shows that it can represent accurately, trading precision for generality \cite{nguyen2020}. Bhaskar gives the criterion for passing from one side to the other: inventing models is easy, and a theory is a model with existential commitment, whose entities and mechanisms are taken as real and must be tested not only for their plausibility but for their truth \cite{bhaskar2008}. Although Bhaskar does not deal with toy models, his thought can give them a foundation: an underdeveloped theory needs a protective belt, the facts may be poorly established, and there may be an interfering cause, so that not every negative test is a refutation \cite{bhaskar2008}.
+
+We do not know why the discipline hardly discusses how these tools are built; in the article on the bias we proposed a line of research to understand the cause \cite{art2}. Whatever the cause, from the perspective we put forward here it is a highly relevant topic for the field.
+
+The problem, then, is not that those tools are lacking. The entire theory rests on them: AdS/CFT is a toy model and holography is a projection, and some of its central results have come out of that use. They are used and they bear fruit, but they are not named. The watchword that Mermin attributed to the Copenhagen school, ``shut up and calculate'' \cite{mermin1989}, seems to have extended to representation and to prototyping: they are practiced, but they are not spoken of. If Magritte had painted AdS/CFT, the caption would read: ``This is not a prototype.'' The relationship between physics and representation resembles that of those couples who have children together but do not greet each other in the street.
+
+% =====================================================================
+\section{Methodology: the standpoint of the research}\label{sec:desde}
+% =====================================================================
+
+The research starts from art and design. However, carrying it over to the study of the episteme of physics required methodizing it. In order to study verifiably the representational possibilities of contemporary mathematics with respect to the needs of quantum gravity, the methodology articulates two frameworks: an epistemological one, which defines what is studied and with what status, and a design one, which defines how proposals are generated and evaluated.
+
+The epistemological framework is critical realism. Bhaskar's distinction between the intransitive and the transitive dimension, set out in Section~\ref{sec:sesgo}, defines the object of study \cite{bhaskar2008}. The mathematics of physics, as a language of representation, is treated as part of the transitive dimension, and is not identified with what it represents. Not all of it is transitive in the same sense: as in \emph{The Law of the Instrument in Theoretical Physics}, we distinguish what the discipline names---formalisms, notations, the choice of a language---from the structures whose truth is established by proof, which belong to the intransitive dimension \cite{art2}.\footnote{What a proof implies, and in what sense its necessity is or is not transitive, is addressed in a later work. Archer argues, against the strong programme in the sociology of knowledge, that mathematical necessity is not socially determined \cite{archer1988}.} To study that dimension in its history, the methodology adopts Foucault's genealogy, which reconstructs the network of relations that sustains a body of knowledge and transforms it \cite{foucault1975}. The articulation between the two relies on Al-Amoudi, who shows that Foucault's genealogical work rests on a metatheory compatible with critical realism \cite{alamoudi2007}.
+
+The design framework comes from the methodologies of the digital humanities and of innovation management, which are applied both in the production of work and in research. In exploration, the digital humanities provide the research tools: bibliographic corpora with reproducible queries \cite{art2} and typed knowledge graphs \cite{art3}. The combination of the two traditions has precedents: the digital humanities have been defined as a generative enterprise in which design occupies a central place \cite{burdick2012}, and digital humanities research methodologies based on \emph{design thinking} \cite{rajan2018} and on research through design \cite{krautli2016} have been proposed. \emph{Design thinking} organizes work as an iterative process of problem definition, ideation, prototyping, and testing \cite{brown2008}; agile methodologies, such as Scrum, structure development in short iterations with a verifiable result at the end of each one \cite{agile2001,scrum2020}. Their common principle is, as we saw, the alternation between exploring diverse possibilities and exploiting the most promising ones \cite{march1991}. Bhaskar arrives at a similar distinction from critical realism: scientific activity divides into phases---not chronological periods---of discovery or change and of application, and both are necessary \cite{bhaskar2008}. Abduction builds a bridge between the two traditions. For Meinel and Leifer, abduction is needed to produce a discovery \cite[p.~4]{meinelleifer2012}. Dolata and Schwabe call it the first and most important step of scientific research, and note that \emph{design thinking} turns it into a partly traceable creative search \cite[p.~77]{dolata2016}. Shamiyeh illustrates the sequence of abduction, deduction, and induction with the case of Kepler \cite[p.~206]{shamiyeh2016}, and Thompson Klein links Peirce's abduction to serendipity \cite[p.~64]{thompsonklein2017}. Among those who have brought these methodologies into academic training, the University of St.~Gallen developed, together with the engineering department at Stanford, a macro-process of seven steps, each tied to a type of prototype \cite[pp.~10--11]{brennerabrell2016}.
+
+Each framework has its own record; both are developed in \emph{Genealogy and Graph Ontology} and in its technical specification \cite{art3,art3b}. In research, the record is an ontology and a knowledge graph. The ontology is a type system: it fixes which relations may be asserted between concepts, in which periods, and with which kinds of evidence. The graph records what was asserted within that system, with each relation attested in a specific passage of a source and with its backing. Because the period is part of the type, anachronism becomes a detectable error. What is not attested is not taken to be nonexistent: it is recorded as an abstention and becomes a research agenda. In design, hypotheses are produced from the same graph, in collaboration between researchers and artificial intelligence, and a record is kept of who proposed each one. The generators of the graph---predicted absences, reactivations of nodes abandoned for lack of an instrument, derivable but undeclared relations, among others---indicate where to look and feed a list of experiments, each with its refutation condition. The ratio between exploitation and exploration is set as an explicit policy. Discarded prototypes are not all kept: the cycle is synthesized in the formal proof in Lean, which is the record on the design side.
+
+The articulation of the two frameworks determines what counts as a result. To describe it we use the term \emph{situated}. We take it from Haraway, for whom all knowledge is partial and located, and its objectivity depends on making explicit where it is produced from \cite{haraway1988}. Here we give it an operational sense: a hypothesis or a representation is situated when it is known where it is located on two planes. The first is what the discipline discusses and what it leaves out, which exploration establishes. The second is the network of attested relations in which it is inscribed, which genealogy establishes. Genealogy thus produces situated hypotheses: documented relations that indicate which elements could work together. The design framework turns those hypotheses into prototypes. A prototype is accepted only if it is formally proved, and it is discarded if it fails; exploration, by itself, proves nothing. The experience from which the research is conducted, that of art and design, falls precisely in the territory that, according to the data, theoretical physics does not explore \cite{art2}.
+
+% =====================================================================
+\section{The problem}\label{sec:problema}
+% =====================================================================
+
+The project to which we applied this methodology was framed as follows: a toy model that gives AdS/CFT the ability to do something it does not do. Black holes, wormholes, and baby universes are described with the same apparatus, a throat, so that to ask how a wormhole can be represented is to ask how a throat can be represented. The program addresses a throat in which the de~Sitter observer is placed \cite{witten2001,clpw2023,art9}. The task is a peculiar one: the real, as defined in Section~\ref{sec:antecedentes}, is independent of the mind, and yet here the observer is part of what must be represented. As Witten notes, in a full theory of quantum gravity the observer cannot be introduced from outside but must be described by the theory \cite{witten2024}; the observer is then not a mind but a physical system that carries a clock, and to understand it we may need to understand what it is to observe, as distinct from what it is to know. Specifically, the model had to provide one object instead of a choice: neither a vacuum of the landscape, nor a value of the parameters of the baby universes, nor an average over boundary theories with the statistics of the Gaussian unitary ensemble (GUE), which concerns the black hole; a Hermitian operator for a single state that meets the criteria an observer in de~Sitter imposes \cite{witten2001,clpw2023,art9}.
+
+From the standpoint of the theory of representation, the problem is formulated simply: how can a one-dimensional vector emerge\footnote{We use \emph{emerge} in the sense of quantum gravity, in which spacetime and its structures are recovered, in a certain regime, from non-spatiotemporal degrees of freedom \cite{crowther2014,huggettwuthrich}. We do not use it in the technical sense of ontological emergence in critical realism.} that maintains relations of self-consistency across dimensions, without falling into the problem of vacuum selection? How can the ensemble of infinitely many theories be avoided?
+
+% =====================================================================
+\section{Method}\label{sec:metodo}
+% =====================================================================
+
+Since the problem cannot be defined before one works on it, the method does not impose a single sequence: it consists of six components that each prototype combines and declares in its own way.
+\begin{enumerate}
+  \item \textbf{Short cycle.} The short cycle is also known as the double diamond \cite{designcouncil2007}. The one we use here has five phases: discover, divergent; define, convergent; develop, divergent; deliver, convergent; and the fifth step, pivot or persist. To diverge is to explore possibilities and to converge is to exploit the most promising ones \cite{march1991}, so that each diamond explores and exploits. For Vial, the essential language of design is modeling, and the double diamond is precisely an attempt to model the division between divergence and convergence \cite[pp.~140, 144]{vial2017}. The fifth step is the elimination of alternatives and the identification of the mechanism \cite{archer1998}, and it is at the same time the first step of the next short cycle. If a candidate withstands elimination, it is identified and one persists; if all of them fall, one pivots. In both cases, the next cycle begins there: the identified mechanism becomes a new phenomenon to be explained \cite{archer1998}. Each prototype goes through at least one short cycle and applies it in its own way: what is explored, what is exploited, and by which criterion each convergence is closed depend on the prototype, and each prototype declares it. The short cycle delivers an evaluated prototype.
+  \item \textbf{Long cycle.} The long cycle arises from a reinterpretation of the Hegelian dialectic, in the formula of thesis, antithesis, and synthesis by which it is usually summarized, although Hegel did not formulate it in those terms \cite{mueller1958}. The long cycle repeats on a larger scale the same alternation between divergence and convergence. We follow the seven-step macro-process of Brenner, Uebernickel, and Abrell, described in Section~\ref{sec:desde}: design space exploration; critical function prototype, equivalent to the thesis; \emph{dark horse}, equivalent to the antithesis, because in it the boundary conditions are deliberately set aside; \emph{funky}, equivalent to the synthesis, because it closes the divergent phase and merges the best ideas of the previous prototypes; functional prototype; and \emph{X-is-finished} prototype, in which one part of the system is finished \cite[pp.~11--13]{brennerabrell2016}. We omit the seventh step, the final prototype, because the program remains open. On its use in Stanford's ME310 course, see \cite{domingo2020,bushnell2013}. Each of these prototypes is produced with a short cycle and, in turn, occupies a specific position within the long cycle. What each short cycle proves or discards redefines the exploration of the next one. At the end of the long cycle it is decided whether to pivot or persevere \cite{ries2011}.
+  \item \textbf{Methodological framework of critical realism.} Each phase follows the steps of critical realist explanation: description, retroduction, elimination of alternatives, and identification of the mechanism \cite{archer1998}. Following Danermark and Fletcher, the selection of demi-regularities and abduction are distinguished between description and retroduction \cite{danermark2002,fletcher2017}. The resulting five steps link up with those of \emph{design thinking} \cite{brown2008}: description and the selection of demi-regularities correspond to problem definition; abduction, to ideation; retroduction, to prototyping, because the prototype is the proposed mechanism; and elimination, to testing, which decides whether it holds. Identification corresponds to the turn of the short cycle: the identified mechanism becomes a new phenomenon to be explained \cite{archer1998}.
+  \item \textbf{Genealogy.} Genealogy serves to identify demi-regularities and to analyze abductions. It identifies discursive formations, in Foucault's sense, and their layers of time, in Koselleck's sense. It establishes, through historical research, which elements have something in common and which could work together \cite{art4}.
+  \item \textbf{Scaffold and anchor.} Edelman and colleagues distinguish two classes of media in design teams: scaffolds, which do not purport to be the exclusive or definitive form of an idea and favor radical breaks, and anchors, which have logical status and favor optimization \cite[pp.~45--47]{edelman2012}. In the method, the toy model functions as a scaffold while one explores and abduces; the anchor fixes what holds. The anchor has levels: attestation in the ontology and the typed knowledge graph, which record the attested relations between formations and layers \cite{art3,art3b}; mathematical proofs, verified with proof assistants such as Lean, and numerical verification in Python; and testing against data. The two moments are kept separate, because in a formal specification there are no intermediate or pending terms \cite[p.~121]{gabrysiak2012}.
+  \item \textbf{Parallel prototyping.} Progress is not linear. Sometimes a single prototype is worked on and versions of it are made; at other times, several are developed at once and one goes back and forth between them. Dow and colleagues found that those who create and receive critique on several prototypes at once obtain better results and more divergent ideas than those who iterate a single one serially, and that serial work favors fixation on a single option \cite[pp.~127, 144]{dow2012}. Their study was conducted with novices and in short sessions, so here it serves as support, not as proof. Currano, Steinert, and Leifer observe, moreover, that the reflective loops of design recur at several scales, like fractals \cite[p.~91]{currano2012}.
+\end{enumerate}
+
+\afterpage{\clearpage
+\begin{figure}[H]
+\centering
+{\hyphenpenalty=10000\exhyphenpenalty=10000\renewcommand\small{\fontsize{9}{11}\selectfont}\renewcommand\footnotesize{\fontsize{8}{9.5}\selectfont}\renewcommand\scriptsize{\fontsize{7}{8}\selectfont}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily,
+  cell/.style={text width=2.75cm,align=center,font=\sffamily\footnotesize,inner sep=2pt},
+  row/.style={text width=2.6cm,align=right,font=\sffamily\footnotesize\bfseries,inner sep=2pt}]
+% geometry: each half 3cm, diamonds from x=0 to x=12
+\def\h{1.5}
+\colorlet{div}{blue!10}
+\colorlet{con}{orange!15}
+% halves
+\fill[div] (0,0) -- (3,\h) -- (3,-\h) -- cycle;
+\fill[con] (3,\h) -- (6,0) -- (3,-\h) -- cycle;
+\fill[div] (6,0) -- (9,\h) -- (9,-\h) -- cycle;
+\fill[con] (9,\h) -- (12,0) -- (9,-\h) -- cycle;
+\draw[thick] (0,0) -- (3,\h) -- (6,0) -- (3,-\h) -- cycle;
+\draw[thick] (6,0) -- (9,\h) -- (12,0) -- (9,-\h) -- cycle;
+\draw[gray,dashed] (3,\h) -- (3,-\h) (9,\h) -- (9,-\h);
+\node[font=\sffamily\small\bfseries] at (1.9,0) {Discover};
+\node[font=\sffamily\small\bfseries] at (4.1,0) {Define};
+\node[font=\sffamily\small\bfseries] at (7.9,0) {Develop};
+\node[font=\sffamily\small\bfseries] at (10.1,0) {Deliver};
+% modes
+\foreach \x/\m in {1.5/{diverge: explore},4.5/{converge: exploit},7.5/{diverge: explore},10.5/{converge: exploit}}
+  \node[font=\sffamily\scriptsize\itshape,gray!70!black] at (\x,\h+0.25) {\m};
+% fifth step: loop back
+\draw[-{Stealth[length=3mm]},thick,gray!60!black] (12.45,0.15) .. controls (14.6,4.2) and (-2.6,4.2) .. (-0.45,0.15) node[pos=0.5,above,font=\sffamily\footnotesize\bfseries,text=black]{Fifth step: elimination and identification};
+% output arrow
+\draw[-{Stealth[length=3mm]},thick] (12,0) -- (12.9,0) node[right,align=left,font=\sffamily\scriptsize]{evaluated\\prototype};
+% row labels and cells
+\def\yA{-2.25}\def\yB{-3.35}\def\yC{-4.75}
+\foreach \y in {-1.85,-2.75,-3.95,-5.6} \draw[gray!50] (-2.9,\y) -- (12,\y);
+\node[row] at (-1.55,\yA) {Design thinking};
+\node[row] at (-1.55,\yB) {Critical realism};
+\node[row] at (-1.55,\yC) {Toy model};
+\foreach \x/\t in {1.5/Research into needs,4.5/Problem definition,7.5/Ideation,10.5/Prototyping and testing}
+  \node[cell] at (\x,\yA) {\t};
+\foreach \x/\t in {1.5/Description,4.5/Selection of demi-regularities,7.5/Abduction,10.5/Retroduction}
+  \node[cell] at (\x,\yB) {\textbf{\t}};
+\foreach \x/\t in {1.5/{Gather data and theories, with incomplete information},4.5/Identify regularities,7.5/{Build the toy model that explains them},10.5/{Seek the causes that cannot be fully seen or measured}}
+  \node[cell] at (\x,\yC) {\t};
+\foreach \x in {3,6,9} \draw[gray!30] (\x,-1.85) -- (\x,-5.6);
+\end{tikzpicture}}}
+\caption{Short cycle. Each half of the double diamond \cite{designcouncil2007}, with the corresponding step of \emph{design thinking} \cite{brown2008}, of critical realism \cite{archer1998,danermark2002,fletcher2017}, and of the construction of toy models. The return loop is the fifth step, the elimination of alternatives and the identification of the mechanism \cite{archer1998}, which is at the same time the first step of the next short cycle \cite{designcouncil2019}.}\label{fig:corto}
+\end{figure}
+
+\vspace{1em}
+\begin{figure}[H]
+\centering
+{\hyphenpenalty=10000\exhyphenpenalty=10000\renewcommand\small{\fontsize{9}{11}\selectfont}\renewcommand\footnotesize{\fontsize{8}{9.5}\selectfont}\renewcommand\scriptsize{\fontsize{7}{8}\selectfont}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\sffamily,
+  nm/.style={text width=2.3cm,align=center,font=\sffamily\footnotesize\bfseries,inner sep=1pt},
+  desc/.style={text width=2.3cm,align=center,font=\sffamily\scriptsize,inner sep=1pt},
+  dial/.style={text width=2.3cm,align=center,font=\sffamily\footnotesize\itshape,inner sep=1pt}]
+\colorlet{div}{blue!10}
+\colorlet{con}{orange!15}
+% macro envelope: diverge over phases 1-3, converge over 4-6 (column width 2.5cm, centers 1.25..13.75)
+\fill[div] (-0.6,0) -- (7.5,1.85) -- (7.5,-1.85) -- cycle;
+\fill[con] (7.5,1.85) -- (15.6,0) -- (7.5,-1.85) -- cycle;
+\draw[thick] (-0.6,0) -- (7.5,1.85) -- (15.6,0) -- (7.5,-1.85) -- cycle;
+\draw[gray,dashed] (7.5,1.85) -- (7.5,-1.85);
+\node[font=\sffamily\footnotesize\itshape,gray!70!black] at (3.75,2.1) {diverge: exploration};
+\node[font=\sffamily\footnotesize\itshape,gray!70!black] at (11.25,2.1) {converge: exploitation};
+% micro double diamonds (short cycles) at each phase
+\foreach \i in {1,...,6} {
+  \pgfmathsetmacro\cx{2.5*\i-1.25}
+  \begin{scope}[shift={(\cx,0)},scale=0.18]
+    \draw[fill=white,thick] (-4,0) -- (-2,1.6) -- (0,0) -- (-2,-1.6) -- cycle;
+    \draw[fill=white,thick] (0,0) -- (2,1.6) -- (4,0) -- (2,-1.6) -- cycle;
+  \end{scope}
+  \ifnum\i<6 \draw[-{Stealth[length=2mm]}] (\cx+0.78,0) -- (\cx+1.72,0); \fi
+}
+% names
+\foreach \i/\t in {1/{Design space exploration},2/{Critical function prototype},3/{\emph{Dark horse}},4/{\emph{Funky} prototype},5/{Functional prototype},6/{\emph{X-is-finished}}}
+  \node[nm,anchor=north] at (2.5*\i-1.25,-2.25) {\t};
+% descriptions
+\foreach \i/\t in {1/{Delimits the problem: what is discussed, what is missing, what data exist},2/{Tests the function on which everything else depends},3/{Explores a risky alternative, often one previously discarded},4/{Roughly integrates the best of the previous ones},5/{Technically complete system},6/{Brings a critical component to its final form}}
+  \node[desc,anchor=north] at (2.5*\i-1.25,-3.15) {\t};
+\foreach \x in {2.5,5,7.5,10,12.5} \draw[gray!30] (\x,-2.25) -- (\x,-5.0);
+% dialectic row
+\draw[gray!50] (0,-5.0) -- (15,-5.0);
+\node[dial] (T) at (3.75,-5.4) {Thesis};
+\node[dial] (A) at (6.25,-5.4) {Antithesis};
+\node[dial] (S) at (8.75,-5.4) {Synthesis};
+\node[desc] (D) at (12.5,-5.4) {the synthesis is developed and put to the test};
+\draw[-{Stealth[length=2mm]}] (T) -- (A);
+\draw[-{Stealth[length=2mm]}] (A) -- (S);
+\draw[-{Stealth[length=2mm]}] (S) -- (D.west);
+% pivot or persevere
+\node[draw,thick,rounded corners=3pt,fill=gray!10,align=center,font=\sffamily\footnotesize\bfseries,inner sep=3pt] (P) at (12.5,-6.45) {Pivot or persevere?};
+\draw[-{Stealth[length=2mm]}] (D.south) -- (P.north);
+\draw[-{Stealth[length=2.5mm]},thick,gray!70!black,rounded corners=8pt]
+  (P.west) -- node[below,align=center,font=\sffamily\scriptsize,text=black]{it is proved or argued, or discarded; what remains redefines the\\exploration of the next long cycle: the synthesis is the new thesis} (1.25,-6.45) -- (1.25,-5.15);
+% rework arrows
+\draw[-{Stealth[length=2mm]},dashed,gray!60!black] (8.75,-0.4) to[bend left=12] node[below,align=center,inner sep=1pt,font=\sffamily\scriptsize,text=gray!60!black]{earlier prototypes are\\revisited and reworked} (3.75,-0.4);
+\end{tikzpicture}}}
+\caption{Long cycle. The sequence of prototypes of Brenner, Uebernickel, and Abrell, without the final prototype \cite[pp.~11--13]{brennerabrell2016}; each double diamond is a short cycle. Below, its dialectical reading and, at the end, the decision to pivot or persevere \cite{ries2011}.}\label{fig:largo}
+\end{figure}
+
+\clearpage}
+
+The five steps of critical realist research are applied in all six components: description, the selection of demi-regularities, abduction, retroduction, and elimination and identification. Description starts from the concrete: it describes the event or situation, often complex, that is to be studied, using everyday concepts and the interpretations of those who take part in it \cite[p.~109]{danermark2002}. Demi-regularities are the patterns characteristic of open systems, which are subject to changing contexts: not absolute regularities, but patterns that hold most of the time or under certain conditions \cite{lawson1997}. Abduction redescribes the observed pattern through existing theories, which function as creative mediators and make it possible to see it from a new angle. Retroduction asks what the world must be like for that pattern to exist and seeks the unobservable generative mechanisms that make it possible; Bhaskar constructed that question from the practice of the natural sciences \cite{bhaskar2008}. Elimination discards, among the candidate mechanisms, those that do not withstand testing. It is necessary because in open systems one and the same effect can arise from different sets of conditions, so that, given the effect, a single cause cannot be inferred \cite[p.~72]{bhaskar2008}; that is why retroduction can yield several candidates. Without elimination, the explanation remains at the level of the plausible. What withstands testing is identified as a mechanism, and that identification opens the next question \cite{archer1998}.
+
+The five steps are present in every phase of the long cycle; what changes is their weight. Exploration and genealogy center on description and on the selection of demi-regularities. Exploration describes what the discipline discusses and what it leaves out \cite{art2}; genealogy describes the history of the concepts that sustain it and, being a historical investigation in its own right, also finds new demi-regularities in its sources \cite{art4}. The critical function, \emph{dark horse}, and \emph{funky} prototypes are the abductions: they attempt to explain what description and the demi-regularities left in view, using design methodology to expose blind spots that might not have been considered previously. The functional prototype and the \emph{X-is-finished} prototype, which come after the \emph{funky} one, are the most retroductive: they move toward theory and seek the generative mechanisms that produce those patterns.
+
+Theoretical physics already proceeds in a similar way. It gathers data and theories, works with incomplete information, and reconstructs the picture: it identifies regularities, builds a toy model that explains them and, starting from it, seeks the deep causes of what cannot be fully seen or measured. We chose this form in order to systematize that part of its process. In this program, the proposed mechanism takes the form of a prototype, which is either proved or discarded. What \emph{design thinking} adds is that the sequence is not traversed only once. Each short cycle goes through the five steps, and what it proves or discards becomes material for the next exploration. The long cycle thus turns it into a continuous rather than a static process, which, through iterative cycles, brings the transitive dimension---the theories, the models, and the tools---closer to the intransitive dimension it purports to represent. As we showed in \emph{The Law of the Instrument in Theoretical Physics}, critical realist methodology has already been applied to quantum mechanics \cite{mason2015}; however, we found no applications to string theory or to quantum gravity \cite{art2}.
+
+The prototypes are situated representations, in the sense defined in Section~\ref{sec:desde}. First, exploration and genealogy situate them; then they are generated combinatorially and discarded with code and proof assistants. Producing many prototypes in this way and correcting them on the fly, like sketches, is the path that Graham described when he compared programmers to painters \cite{graham2004}, with a turn taken from the academic humanities, without which the result would have little chance of holding in the sciences. The general strategy is to explore methodically and verifiably the mechanism that the dominant practice already uses but keeps silent about.
+
+This strategy must answer an objection from critical realism itself. Lawson attributes the failure of mainstream economics to formalistic methods applied to a world that does not conform to them, and to the assumptions that are added in order to make the mathematics tractable and close the system, rather than to understand its mechanisms \cite{lawson1997}. In the terms of Section~\ref{sec:sesgo}, the objection denounces similitude presented as resemblance: models that refer only to other models, presented as if they had an original in the world. The method answers with its own structure. It treats toy models as abstractions that isolate a mechanism, in Sayer's sense, and not as idealizations meant to force closure \cite{sayer1981}. In the long cycle, the abductive prototypes---critical function, \emph{dark horse}, and \emph{funky}---are scaffolds: they explore without yet purporting to represent a target system. The retroductive ones---the functional prototype and the \emph{X-is-finished} prototype---acquire existential commitment, in Bhaskar's sense, and are subjected to testing against data \cite{bhaskar2008}. The anchor fixes what each step sustains, and each prototype declares which step it is at, so that none passes from similitude to resemblance without testing. What testing refutes is not hidden: at the end of each cycle it is decided whether to pivot or persevere. The method thus shares Lawson's diagnosis: the bias it measures is that of a formalization that is used without being examined as a partial representation. Since the problem cannot be defined before one works on it, not everything can be tested immediately; the method does not replace testing, but orders it in time.
+
+The method starts by recognizing that it is situated in a condition of extreme indeterminacy. In string theory, flux compactifications admit a number of vacua that estimates place on the order of $10^{500}$ \cite{boussopolchinski2000,ashokdouglas2004,schellekens2013}, and in low dimensions holography recovers gravity only as an average over an ensemble of theories \cite{saad2019}. Design knows an analogous, though less extreme, situation: Dorst calls the openness of design problems underdetermination, because a description in terms of needs and requirements never suffices to fix a form \cite{dorst2003}. Critical realism knows it as the plurality of causes: one and the same effect can arise from different sets of conditions, so that, given the effect, a single cause cannot be inferred \cite[p.~72]{bhaskar2008}.
+
+Design closes that openness in a way that is worth making precise. Dorst and Cross observed that the problem and the solution co-evolve until a key concept builds a bridge between the two \cite{dorstcross2001}, and Bryan Lawson, that the design solution is an integrated response to a multidimensional problem, in which one and the same element often solves more than one part of the problem at once \cite[ch.~5]{lawsonB2005}. This is what Freud called overdetermination, in Collier's reading: not that a phenomenon has more than one cause, but that it fulfills at once several functions that would otherwise require separate expenditures \cite[pp.~272--273]{collier1998}. Theoretical physics knows the same mechanism as the overdetermination of constraints. In 1968 Veneziano found an amplitude that satisfied both crossing symmetry and Regge behavior \cite{veneziano1968}, and string theory was later formulated starting from it. In the conformal \emph{bootstrap}, imposing crossing symmetry and unitarity together reduces the space of solutions to isolated regions, which shrink as conditions are added \cite{polandrychkovvichi2019}. Overdetermination does not isolate a structure by removing factors, as abstraction does, but by imposing them all at once. Within representation, it inverts the plurality of causes: if the conditions fix a single solution, then from what is required one can infer what the solution must be.
+
+That is the criterion by which the method converges: passing from indeterminacy to a unique determination, under declared conditions. It requires two things. The constraints must be independent; if some follow from others, the overdetermination is only apparent. And the uniqueness holds relative to the assumptions that are imposed, not absolutely. When the constraints admit no common solution, the result is an exclusion, and at the end of the cycle it is decided whether to pivot. Alexander warned of the same risk in design: when every requirement affects all the others, the solution becomes almost unattainable \cite{alexander1964}. Nor does unique determination make real what it fixes. For Harré and Madden, the conceptual necessity of causal statements corresponds to a natural necessity, but the latter is discovered a posteriori \cite{harremadden1998}. In Bhaskar's terms, the prototype remains a model; what uniqueness gives it is the condition for passing to the third step: acquiring existential commitment and submitting to experimental testing \cite{bhaskar2008}. This overdetermination occurs in representation, in the transitive dimension; the plurality of causes occurs between real mechanisms, in the intransitive one.
+
+% =====================================================================
+\section{The program}\label{sec:programa}
+% =====================================================================
+
+Table~\ref{tab:programa} lists the ten works of the program. Their order follows the levels with which Bhaskar describes the internal structure of a science: a general conceptual scheme, the research program it engenders, the models this produces, and the theories---models with existential commitment---subjected to empirical testing. Critical science can call any of those levels into question, including the general scheme \cite{bhaskar2008}. Works 2 to 4 examine the conceptual scheme of the discipline; works 5 to 7 are models; work 8 is a theory in that sense: it integrates the models and commits itself to the existence of what they postulate; work 9 subjects it to empirical testing, and work 10 records the whole. Thus the long cycle joins the design sequence with those levels: the critical function, \emph{dark horse}, and \emph{funky} prototypes build the models; the functional prototype integrates them into a theory, and the \emph{X-is-finished} prototype subjects it to empirical testing.
+
+\begin{longtable}{>{\raggedright}p{0.06\textwidth}>{\raggedright}p{0.42\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}}
+\caption{Works of the program}\label{tab:programa}\\
+\toprule
+No. & Work & Role \\
+\midrule
+\endhead
+1 & How Can a Wormhole Be Really Represented? & Presentation \\
+2 & \emph{The Law of the Instrument in Theoretical Physics} & Investigation of the exploration space \\
+3 & \emph{Genealogy and Graph Ontology} & Method and methodology \\
+4 & \emph{Res et Verba} & Investigation of the exploration space \\
+5 & \emph{Simultaneous identities of the golden ratio and Euler's identity} & Critical function \\
+6 & \emph{The Hilbert--Pólya Operator and the Primitive Structure of the Complex Plane} & \emph{Dark horse} \\
+7 & \emph{Odd Zeta Values from Pentagonal $\Fun$-Descent} & \emph{Funky} \\
+8 & \emph{The Crystalline Worldsheet} & Functional prototype \\
+9 & \emph{One object instead of a choice of vacuum to put the observer in de~Sitter space} & \emph{X-is-finished} \\
+10 & \emph{Ledger} & Graph of the whole project \\
+\bottomrule
+\end{longtable}
+
+\paragraph{1. How Can a Wormhole Be Really Represented?} This article is the statement of the program. It presents concisely its origin, the problem, the result, and where it stands.
+
+\paragraph{2. \emph{The Law of the Instrument in Theoretical Physics}.} It asks whether what limits theoretical physics might be the law of the instrument, that is, the representational capacity of its mathematics, and not vacuum selection, and whether the discipline discusses that possibility. Through an extensive and intensive analysis of the literature, it shows that it hardly does: of some 26,500 journal articles, about 880 deal with vacuum selection and about 17 with the status of mathematics as representation. The territory of relations between quantum gravity and mathematics exists, but it is hardly explored from physics \cite{art2}. Its queries and data are published so that the analysis can be reproduced.
+
+\paragraph{3. \emph{Genealogy and Graph Ontology}.} Two publications give the program its method (Section~\ref{sec:desde}). The methodological article asks whether contemporary theoretical physics can be given critical tools with which to examine its mathematical episteme, while maintaining scientific rigor. Its unit is the typed relation, attested in a passage of its source: every association, including those proposed by artificial intelligence, must have a passage that backs it. The second, \emph{Graph Ontology: Technical Specification}, develops the method: on the research side, the ontology, the graph, and abstention; on the design side, the hypothesis generators, the exploration and exploitation policy, and the step-by-step procedure for applying, reproducing, and updating it \cite{art3,art3b}.
+
+\paragraph{4. \emph{Res et Verba}.} It applies the method of work~3 to the territory that work~2 pointed to: the intersection between the dualities of theoretical physics and the classification up to equivalence of mathematics, from its origin \cite{art2}. The reconstruction revealed a kind of zero degree of figurative representation and of classification up to equivalence: the Vitruvian \emph{modulus}, a mechanism of representation with four elements---an origin, a radial magnitude, an angular direction, and an equivalence relation---which is an antecedent of the vanishing point and of moduli space, both in mechanism and in etymology, and also, as we saw in Section~\ref{sec:antecedentes}, of the one-dimensional vector of holography. Its knowledge graph has 563 nodes and close to 1,300 relations, each with its source; in it, one and the same line of transmission runs through seventeen contexts, from Greek philosophy to string physics. The exploitation of works 5 to 7 starts from there \cite{art4}.
+
+\paragraph{5. \emph{Simultaneous identities of the golden ratio and Euler's identity}.} This is the critical function prototype: it tests the function on which everything else depends. We were looking for an object that would allow the vanishing point to be translated between geometry, arithmetic, analysis, and the space of operators; the golden ratio $\varphi$ has those characteristics. Starting from Euler's identity, $e^{i\theta}=\cos\theta+i\sin\theta$, the work proves in Lean~4 that a single $\varphi$ satisfies twelve simultaneous identities in five structures. The central identity, $3\varphi^{\sigma(p)}=2^{p}$, with $\sigma(p)=p\lambda-\log_\varphi3$ and $\lambda=\log_\varphi2$, transcendental by Gelfond--Schneider, holds by construction; what is not definitional is that its factor, its base, and its slope are fixed by theorems external to it and turn out to be compatible. With the sign of the exponent reversed, it gives $\varphi^{-\log_\varphi 2}=\tfrac12$, the value at which work~6 anchors its operator \cite{art5}.
+
+\paragraph{6. \emph{The Hilbert--Pólya Operator and the Primitive Structure of the Complex Plane}.} This is the \emph{dark horse} of the program: the work situated in the most controversial and neglected zone of the research. From a ring inside a torus, the torus of the closed string, it derives an operator without touching the zeta function, its zeros, or the Euler product. The operator is $\tilde H_{\rm PCF}=\sum_n T^*(n)\,|\psi_n\rangle\langle\psi_n|$, with $T^*(n)$ real and counting function $N_{\rm PCF}(T)\sim\frac{T}{2\pi}\ln T$, the leading term of that of the zeros. Its eigenvalues approximate the smooth envelope of the heights of the zeros of zeta with a relative error below 1.7\,\% across twelve orders of magnitude. The real part $\tfrac12$ appears as a spectral constraint of the operator; its identification with the real part of the zeros rests on a declared hypothesis \cite{art6}.
+
+\paragraph{7. \emph{Odd Zeta Values from Pentagonal $\Fun$-Descent}.} This is the \emph{funky} prototype: it lies at the intersection between quantum gravity and mathematics. It takes the ring of the pentagon, $\mathbb{Z}[\varphi]$, the same one that work~6 places in the torus of the string, and gives it a $\Lambda$-ring structure in Borger's sense, that is, descent data to $\Fun$, read from Manin's perspective, with $p$-adic numbers and cyclotomic polynomials: the cyclotomic polynomials evaluated at $\varphi$ read off, at each prime, the order of the angle of $\varphi$, the reading that the $p$-adic route makes in the completion \cite{manin2004,manin2008,manin2013}. It proves that the golden tower carries the multiplicative half of that data and that the additive half exists at every prime other than~5,
+\begin{equation}\label{eq:frobenius}
+\mathrm{Frob}_p(a)\equiv a^{p}\pmod{p\,\mathbb{Z}[\varphi]},\quad p\neq5,\qquad L(1,\chi_5)=\frac{2\log\varphi}{\sqrt5},
+\end{equation}
+while at~5, the ramified prime, no Frobenius lift exists and the ring needs a $p$-adic prism of its own, of uniformizer $\sqrt5$. With it, the eight axioms of work~6 become theorems, and its bridge hypothesis is carried to its last link: a closure conjecture that would make exact the positions of the zeros that the structure already approximates \cite{art7}. Thus, by a purely mathematical route, the work follows a path analogous to the one that the $p$-adic versions of AdS/CFT follow from physics: from the torus to the ring, and from the ring to the $p$-adic \cite{gubser2017,heydeman2016}.
+
+\paragraph{8. \emph{The Crystalline Worldsheet}.} This is the functional prototype: it applies the $\Fun$ apparatus to string theory and to holography together. With the torus of works 6 and 7 it builds a cocone of strings and proposes that the AdS/CFT correspondence and the web of dualities of M-theory follow from a single microstate. Its thesis for de~Sitter space is that the obstruction lies not in the structure of de~Sitter, as a problem of vacuum selection, but in the representation: the observer does not select a vacuum; it accumulates information, and that accumulation yields the Einstein equations:
+\begin{equation}\label{eq:cw}
+\Omega(\tau)=\tfrac12e^{i\tau\log\varphi},\qquad \frac{1}{4G_N}=|\Omega|=\tfrac12,\qquad S(\sigma)=\pi\varphi^{\sigma},\qquad \delta Q=T\,\delta S .
+\end{equation}
+ The work realizes the three types of von Neumann algebras in a single object \cite{murrayvonneumann1936,clpw2023} and, on the positive Grassmannian, proposes the ground-state operator: a Hamiltonian with a spectral gap, the condition required by the Yang--Mills problem. It thus confronts the microstate with the criteria of that problem: a gauge group, derived from the triangle of eigenvalues, which is the root system of $\mathfrak{su}(3)$; the axioms, reconstructed from its own operators; and the mass gap (Section~\ref{ssec:limitaciones}) \cite{cw6}.
+
+\paragraph{9. \emph{One object instead of a choice of vacuum to put the observer in de~Sitter space}.} This is the \emph{X-is-finished} prototype: it subjects the theory of work~8 to empirical testing. Its object is the tower of levels of work~8 read as a warped extra dimension: the golden throat, $z(\sigma)=\varphi^{\sigma}$, whose Kaluza--Klein modes are its particles. It has the equations of the two-brane model of Randall and Sundrum \cite{rs1999}, but four independent conditions fix its spectrum with no free parameters, with the bottom at $\sigma=12$. The measured mass of the second of the two as yet unconfirmed candidates for Kaluza--Klein gravitons reported at the LHC \cite{lyr2026} places that bottom at $\sigma=11.953\pm0.026$, $1.8$ standard deviations from $12$, and the work predicts the next modes at 1028 and 1346~GeV. The cosmological constant gives the level of the de~Sitter observer, $583.79$, which is read off and not chosen, since the structure fixes $\Lambda S=6\pi$ at every level \cite{art9}.
+
+\paragraph{10. \emph{Ledger}.} It gathers the whole program into two graphs, with the method of work~3: the exploration graph, with the genealogy of works 2 and 4, and the exploitation graph, with each claim of works 5 to 9 and its status---proved in Lean, verified numerically, taken from the literature, or open. It also gathers the code of the articles \cite{art10}.
+
+The program is being published in such a way that it can be audited. Each article is organized in layers of attestation, sealed by a hash-chained provenance record \cite{art3}. The data, the code, and the texts are versioned in a GitHub repository, and each published version is deposited with a persistent identifier in Zenodo \cite{art5,art6,art7,cw6,art9}. Each figure and each mathematical result is accompanied by the code that generates or verifies it, so that what is seen in each article can be reconstructed from its origin.
+
+% =====================================================================
+\section{Result}\label{sec:resultado}
+% =====================================================================
+
+If we were to describe the result in very simple terms, it would be a torus with a string inside that creates a throat and functions as a clock which acts, in turn, as a vanishing point at infinity, that of isometric perspective, but which is projected onto the plane: it thus has two effective dimensions. Up to this point, it does not differ much from the torus used in holography or in string theory. Its main feature, however, is that it is not completely algebraic but mainly geometric, which allows it to avoid many of the problems that, in our view, have seriously limited holography and so many other fields of mathematics, or fields that use mathematics.
+
+No real division algebra of dimension three exists: Frobenius proved that the only finite-dimensional associative real division algebras are the reals, the complex numbers, and the quaternions, of dimensions 1, 2, and 4 \cite{frobenius1878}. That is why we use a geometric third dimension, which maintains relations of self-consistency thanks to Euler products and the zeta function. String theory already used that resource, though not in the same way: Freund and Witten showed that the Veneziano amplitude factorizes as an infinite product, over the primes, of $p$-adic string amplitudes \cite{freundwitten1987}. The program treats the string as an algebraic ring, in line with various proposals by Manin: the proposal that, at the fundamental level, the world is neither only real nor only $p$-adic, but adelic \cite{manin1989}, and that of the field with one element as a route to the Riemann hypothesis \cite{manin1995}. $p$-adic numbers have already been used in holography \cite{gubser2017,heydeman2016}; the program approaches them in a different way.
+
+The program connects that ring, in the sense of Borger and Manin \cite{borger2009,manin1995}, with $\pi$, $\varphi$, $\mathbb{R}$, $\mathbb{C}$, $\zeta$, and $\Gamma$ in order to relate it to the primes, not to prove the Riemann hypothesis but for their relationship to quantum gravity. Through that connection it parametrizes a worldsheet from inside a torus. The connection generates a bulk--boundary duality, between $\mathbb{C}$ and the isometric lattice already mentioned, using a one-dimensional vector, the state $\Omega$ of \eqref{eq:cw}, through an isometry $V$ with $V^{\dagger}V=1$. From that lattice it recovers the icosahedron, with which the bulk is completely reconstructed \cite{cw6}.
+
+\afterpage{\clearpage
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.73\textheight,keepaspectratio]{fig_background.pdf}
+\caption{One structure, seen at once. (a)~The torus $T^2=\mathbb{C}/M_{\rm PCF}\mathbb{Z}[i]$, with two cycles of equal length. (b)~The third direction: the ring $|z|=\tfrac12$ and the plane $z=\varphi y$. (c)~From the triangle of $\mathbb{Z}[\omega]$ to the square cell of $\mathbb{Z}[i]$. (d)~From the diagonal to the face of the cube; the cell of level $\sigma$ has side $M\varphi^{\sigma}$. (e)--(g)~Each dimension from the next one up, with one cut and one projection per step: the Fibonacci chain from $\mathbb{Z}[\varphi]$, $\mathbb{Z}[\omega]$ from $\mathbb{Z}^3$ along its diagonal, and the icosahedron. (h)--(i)~The rings of the throat: at each level, one ring tiled by the substitution $A\to AB$, $B\to A$, in the ratio $\varphi$. Every relation drawn is checked in the code that generates the figure \cite{art9}.}\label{fig:background}
+\end{figure}
+\clearpage
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth,trim=58bp 0 0 0,clip]{fig_levels_clock.pdf}
+\caption{Information, clock, and memory along the levels $\sigma=0,\dots,6$. From left to right: the clock $\tfrac12\cos\theta$, with $\theta=\varepsilon(\sigma)t$, over a common window, and its half-turn, $\varepsilon\tau=\pi$; the throat that opens, $z(\sigma)=\varphi^{\sigma}$, with the tile boundaries branching; the hexagon of area $S(\sigma)$ with the cells of $\mathbb{Z}[\omega]$; the period that closes, $\tau(\sigma)=M\varphi^{-\sigma}$, with the same boundaries; and a single cord on rings of radius proportional to $\tau(\sigma)$, which makes $\varphi^{\sigma}$ turns from $\sigma$ to $\sigma+1$. At every level, $z(\sigma)\,\tau(\sigma)=M_{\rm PCF}$ and $S(\sigma)=M_{\rm PCF}\,\varepsilon(\sigma)$. Every relation is checked in the code that generates the figure \cite{art9}.}\label{fig:niveles}
+\end{figure}}
+In essence, it is the same idea as the bulk--boundary duality. The holographic principle says that a three-dimensional bulk can be represented on a two-dimensional boundary with a one-dimensional vector; what remains open is how exactly that projection is made. Maldacena's conjecture makes it in one way, and the $p$-adic versions in another. We propose another way of representing that reflection of the volume on the boundary, one in which the information is not lost and is not statistical. It is formalized in Lean, and the correspondence is proposed from a single microstate, with no ensemble.
+
+In order to rid ourselves of the ensemble and of vacuum selection by the anthropic principle, we did not focus on vacuum selection but on what in this project we call vacuum representation: the representation of the hologram itself. The point, then, was not that the world is a hologram on a plane, but how exactly that hologram is and what it is encoding. What is that three-dimensional thing on the other side? What is matter, that object which reflects and stores, and how does it arise?
+
+Our answer is that the one-dimensional vector itself is generated by a kind of tensorial compression that comes from the geometry of spacetime. This single vector generates all the dimensions that emerge, as in string theory, but with a different kind of clock. As mass increases, its information increases. As its information increases, it gets compactified and thus increases in dimension: a fifth dimension over a hypercube that grows, a dimension of dimensions, which gains degrees of freedom, and therefore dimensionality, as it gains information \cite{cw6,art9}.
+
+The result meets the criteria, formulated with von Neumann algebras, that Witten and his collaborators require for holography in de~Sitter space \cite{witten2001,clpw2023,cw6}. It has not been peer-reviewed; however, it has been extensively verified, computationally against observable data and mathematically \cite{art9,art10}. It also proposes a Hamiltonian with a spectral gap, the condition required by the Yang--Mills problem, and it is compatible with U(1), SU(2), and SU(3), the gauge groups of the Standard Model, with which it could be connected \cite{cw6}. These results have not been peer-reviewed either, although they have been verified computationally.
+
+It is interesting that a possible solution should have been hidden in tools that quantum gravity already uses, such as the zeta function, and in already known relations between physics, the primes, and $\varphi$. In Julia's primon gas, the partition function is the Riemann zeta function \cite{julia1990}, and in black hole thermodynamics, one of Davies's phase transitions occurs at the inverse of the golden ratio \cite{goodong2015}.
+
+However, we had to do a great deal of research and a great deal of computational development to resolve certain blockages: problems of circularity, algebraic limits, and Hermitian operators, among others.
+
+Along the way we found very significant things: relations between $\varphi$ and the Mersenne numbers \cite{art5}, and between $\varphi$, $\pi$, and the values of zeta at the odd integers, a problem older than the Riemann zeta function \cite{art7}.
+
+In the research, the genealogy, and the documents mentioned earlier, we used principles of ancient music theory and aspects of color theory, as well as clocks and vanishing points; we could even say principles of calendars: $5\times4=20$ and $5\times12=60$, divisors of $360$, with $360/12=30$, and relations between the isometric, Eisenstein, and Gaussian lattices. They are very simple geometric principles from different periods, some of which come from the arts or from earlier, and which are, in the end, lines and points that can be connected with other lines and points (Sections~\ref{sec:antecedentes} and~\ref{sec:programa}). It works, in our reading, because that musical or color ring is $\mathbb{Q}$ and, as such, it is a vector and a wave function, one state $\tfrac12e^{i\theta}$ at every level whose phase advances by $\log\varphi$ \cite{art9}; through it $\varphi$ acts on the entropy, $S(\sigma)=\pi\varphi^{\sigma}$, on the information, and on gravity, which that information sources through $\delta Q=T\,\delta S$ \cite{cw6}.
+
+Nevertheless, to really work, the construction had to enter the language of $\Fun$. There $\varphi$ and $\pi$ are joined by the pentagon, $\varphi=2\cos(\pi/5)$, and the odd values of zeta are the terms where $\varphi$, through the character $\chi_5$, and $\pi$, through the pentagonal points, couple \cite{art7}. The descent gives $\mathbb{Z}[\varphi]$ a Frobenius at every prime except~5, where the ring needs a $p$-adic prism of its own, whose uniformizer is $\sqrt5$ \cite{art7}. The same $\sqrt5$ appears in light: a Fibonacci chain, a quasicrystal built from $\mathbb{Z}[\varphi]$ and realized in GaAs--AlAs superlattices \cite{merlin1985}, diffracts into Bragg peaks on $\mathbb{Z}[\varphi]/\sqrt5$, at positions that scale by $\varphi$ \cite{baakegrimm2019}. This geometry also describes the space of entropy, because the two behave alike: the state is a wave function, $\tfrac12e^{i\theta}$, whose phase advances by $\log\varphi$ \cite{art9}; each level carries the hexagon of area $S(\sigma)=\pi\varphi^{\sigma}$, tiled by $\mathbb{Z}[\omega]$, and the square cell of $\mathbb{Z}[i]$ (Figures~\ref{fig:background} and~\ref{fig:niveles}); and the self-dual Gaussian whose lattice sum keeps the torus finite in the ultraviolet \cite{cw6}, used as a window, gives the peak at $\varphi^{n}$ an amplitude that passes $\tfrac12$ at one bit, first at the level where gravity turns on \cite{art9}:
+\begin{equation}\label{eq:result}
+\mathbb{Z}[\varphi]/\sqrt5,\qquad A(\varphi^{n})=e^{-\pi\varphi^{-2n}}>\tfrac12\iff\pi\varphi^{-2n}<\log2,\qquad S(\sigma)=M_{\rm PCF}\,\varepsilon(\sigma).
+\end{equation}
+It closes with what we opened with: by the last relation in \eqref{eq:result}, the entropy is the mass scale times the frequency of the clock, the equivalence of mass and frequency that the equations of Planck and Einstein fix (Section~\ref{sec:intro}).
+
+The result is thus very beautiful: the symmetry of light parametrizes spacetime, using a vanishing point inside a torus that joins, in a specific way, the geometry of color---the geometry of the cube seen in isometric perspective as a hexagon---and the geometry of vision---the square lattice of perceptual position---with the geometry of the function $z(\sigma)=\varphi^{\sigma}$. In essence, the secret to the solution of our proposal was indeed hidden behind the law of the instrument, especially in the relationship between the GUE, Frobenius, type theory, and the $\Fun$ projects, which were already connected to the tools of quantum gravity mentioned above; and also behind color theory, music, architecture, and astronomy. Taking ideas from the distant past is no novelty in quantum gravity: the idea of many worlds has medieval antecedents, such as Grosseteste's, as narrated in \emph{Conceptual Challenges on the Road to the Multiverse} \cite{alonsoserrano2019}. Neither was the use of the zeta function outside the discipline \cite{hawking1977}. What wasn't used was the lore of the Riemann hypothesis, especially the relationship between $\pi$, $\varphi$, the primes, the cyclotomic polynomials, $\mathbb{Q}$, and $\mathbb{Q}_p$, and its counterpart as the diffraction of light and $p$-adic prisms. When light falls on a Fibonacci chain, such as the GaAs--AlAs superlattices of Merlin and colleagues \cite{merlin1985}, it is diffracted only in the directions whose wave number $k$ lies in $\mathbb{Z}[\varphi]/\sqrt5$, the trace dual of the ring; each bright spot has intensity $I(k)$, set by the conjugate $k^{\star}$, in which $\varphi$ is replaced by $\bar\varphi=1-\varphi$ \cite{baakegrimm2019}. On the arithmetic side, the $\sqrt5$ that divides the ring is the Gauss sum of $\chi_5$ over the fifth roots of unity, the roots of the cyclotomic polynomial $\Phi_5$, and it is the uniformizer of the prism at~5; the same character joins $\varphi$ to the primes through its $L$-function \cite{art7}:
+\begin{equation}\label{eq:difraccion}
+\begin{gathered}
+k=\frac{m+n\varphi}{\sqrt5}\in\tfrac{1}{\sqrt5}\,\mathbb{Z}[\varphi]=\mathbb{Z}[\varphi]^{\vee},\qquad I(k)=\left(\frac{\sin(\pi\varphi k^{\star})}{\pi\varphi k^{\star}}\right)^{2},\quad k^{\star}=\frac{m+n\bar\varphi}{-\sqrt5},\\
+\sqrt5=2\varphi-1=\tau(\chi_5)=\sum_{a=1}^{4}\chi_5(a)\,\zeta_5^{a},\quad \Phi_5(\zeta_5)=0,\qquad \bigl(\mathbb{Z}_5[[u]],\,(u^2-5)\bigr),\\
+L(1,\chi_5)=\prod_{p}\bigl(1-\chi_5(p)\,p^{-1}\bigr)^{-1}=\frac{2\log\varphi}{\sqrt5}.
+\end{gathered}
+\end{equation}
+The light and the arithmetic thus read the same $\sqrt5$: it places the spots of the diffracted light and it uniformizes the prism at~5. We checked the intensities against the light diffracted by a computed chain of 579 sites, with a maximum difference of $6\times10^{-4}$; multiplying $k$ by $\varphi$ sends spot to spot, and with the Gaussian window of \eqref{eq:result} that same orbit gives the bit. It can be seen thus as a kind of ultrametric space with $p$-adic numbers and valued fields. An ultrametric space is a metric space whose distance satisfies the strong triangle inequality, $d(x,z)\le\max\{d(x,y),d(y,z)\}$: every triangle is isosceles, every point of a disc is its center, and two discs meet only if one contains the other; $\mathbb{Q}_p$, with the $p$-adic distance, is the best-known example \cite{holly2001}. This space can be visualized as in Figure~\ref{fig:holly}.
+
+\begin{figure}[H]\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\footnotesize]
+\draw[dashed,gray] (1.8000000000000003,0.000)--(15.200000000000001,0.000);
+\node[right,gray] at (15.25,0.000) {7};
+\draw[dashed,gray] (1.8000000000000003,-0.550)--(15.200000000000001,-0.550);
+\node[left] at (1.7500000000000002,-0.550) {phylum};
+\node[right,gray] at (15.25,-0.550) {6};
+\draw[dashed,gray] (1.8000000000000003,-1.100)--(15.200000000000001,-1.100);
+\node[left] at (1.7500000000000002,-1.100) {subphylum};
+\node[right,gray] at (15.25,-1.100) {5};
+\draw[dashed,gray] (1.8000000000000003,-1.650)--(15.200000000000001,-1.650);
+\node[left] at (1.7500000000000002,-1.650) {class};
+\node[right,gray] at (15.25,-1.650) {4};
+\draw[dashed,gray] (1.8000000000000003,-2.200)--(15.200000000000001,-2.200);
+\node[left] at (1.7500000000000002,-2.200) {order};
+\node[right,gray] at (15.25,-2.200) {3};
+\draw[dashed,gray] (1.8000000000000003,-2.750)--(15.200000000000001,-2.750);
+\node[left] at (1.7500000000000002,-2.750) {family};
+\node[right,gray] at (15.25,-2.750) {2};
+\draw[dashed,gray] (1.8000000000000003,-3.300)--(15.200000000000001,-3.300);
+\node[left] at (1.7500000000000002,-3.300) {genus};
+\node[right,gray] at (15.25,-3.300) {1};
+\draw[dashed,gray] (1.8000000000000003,-3.850)--(15.200000000000001,-3.850);
+\node[left] at (1.7500000000000002,-3.850) {species};
+\node[right,gray] at (15.25,-3.850) {0};
+\node[right,gray] at (15.0,0.42) {distance};
+\draw[line width=0.4pt] (2.397,-3.300)--(2.200,-3.850);
+\draw[line width=0.4pt] (2.397,-3.300)--(2.397,-3.850);
+\draw[line width=0.4pt] (2.397,-3.300)--(2.594,-3.850);
+\draw[line width=0.4pt] (2.397,-2.750)--(2.397,-3.300);
+\draw[line width=0.4pt] (2.397,-2.200)--(2.397,-2.750);
+\draw[line width=0.4pt] (2.889,-3.300)--(2.791,-3.850);
+\draw[line width=0.4pt] (2.889,-3.300)--(2.988,-3.850);
+\draw[line width=0.4pt] (2.889,-2.750)--(2.889,-3.300);
+\draw[line width=0.4pt] (3.381,-3.300)--(3.184,-3.850);
+\draw[line width=0.4pt] (3.381,-3.300)--(3.381,-3.850);
+\draw[line width=0.4pt] (3.381,-3.300)--(3.578,-3.850);
+\draw[line width=0.4pt] (3.381,-2.750)--(3.381,-3.300);
+\draw[line width=0.4pt] (3.135,-2.200)--(2.889,-2.750);
+\draw[line width=0.4pt] (3.135,-2.200)--(3.381,-2.750);
+\draw[line width=0.4pt] (2.766,-1.650)--(2.397,-2.200);
+\draw[line width=0.4pt] (2.766,-1.650)--(3.135,-2.200);
+\draw[line width=0.4pt] (3.972,-3.300)--(3.775,-3.850);
+\draw[line width=0.4pt] (3.972,-3.300)--(3.972,-3.850);
+\draw[line width=0.4pt] (3.972,-3.300)--(4.169,-3.850);
+\draw[line width=0.4pt] (3.972,-2.750)--(3.972,-3.300);
+\draw[line width=0.4pt] (3.972,-2.200)--(3.972,-2.750);
+\draw[line width=0.4pt] (4.464,-3.300)--(4.366,-3.850);
+\draw[line width=0.4pt] (4.464,-3.300)--(4.562,-3.850);
+\draw[line width=0.4pt] (4.464,-2.750)--(4.464,-3.300);
+\draw[line width=0.4pt] (4.464,-2.200)--(4.464,-2.750);
+\draw[line width=0.4pt] (4.218,-1.650)--(3.972,-2.200);
+\draw[line width=0.4pt] (4.218,-1.650)--(4.464,-2.200);
+\draw[line width=0.4pt] (3.492,-1.100)--(2.766,-1.650);
+\draw[line width=0.4pt] (3.492,-1.100)--(4.218,-1.650);
+\draw[line width=0.4pt] (4.956,-3.300)--(4.759,-3.850);
+\draw[line width=0.4pt] (4.956,-3.300)--(4.956,-3.850);
+\draw[line width=0.4pt] (4.956,-3.300)--(5.153,-3.850);
+\draw[line width=0.4pt] (4.956,-2.750)--(4.956,-3.300);
+\draw[line width=0.4pt] (5.547,-3.300)--(5.350,-3.850);
+\draw[line width=0.4pt] (5.547,-3.300)--(5.547,-3.850);
+\draw[line width=0.4pt] (5.547,-3.300)--(5.744,-3.850);
+\draw[line width=0.4pt] (6.138,-3.300)--(5.941,-3.850);
+\draw[line width=0.4pt] (6.138,-3.300)--(6.138,-3.850);
+\draw[line width=0.4pt] (6.138,-3.300)--(6.334,-3.850);
+\draw[line width=0.4pt] (5.842,-2.750)--(5.547,-3.300);
+\draw[line width=0.4pt] (5.842,-2.750)--(6.138,-3.300);
+\draw[line width=0.4pt] (5.399,-2.200)--(4.956,-2.750);
+\draw[line width=0.4pt] (5.399,-2.200)--(5.842,-2.750);
+\draw[line width=0.4pt] (6.728,-3.300)--(6.531,-3.850);
+\draw[line width=0.4pt] (6.728,-3.300)--(6.728,-3.850);
+\draw[line width=0.4pt] (6.728,-3.300)--(6.925,-3.850);
+\draw[line width=0.4pt] (7.319,-3.300)--(7.122,-3.850);
+\draw[line width=0.4pt] (7.319,-3.300)--(7.319,-3.850);
+\draw[line width=0.4pt] (7.319,-3.300)--(7.516,-3.850);
+\draw[line width=0.4pt] (7.023,-2.750)--(6.728,-3.300);
+\draw[line width=0.4pt] (7.023,-2.750)--(7.319,-3.300);
+\draw[line width=0.4pt] (7.023,-2.200)--(7.023,-2.750);
+\draw[line width=0.4pt] (6.211,-1.650)--(5.399,-2.200);
+\draw[line width=0.4pt] (6.211,-1.650)--(7.023,-2.200);
+\draw[line width=0.4pt] (7.909,-3.300)--(7.713,-3.850);
+\draw[line width=0.4pt] (7.909,-3.300)--(7.909,-3.850);
+\draw[line width=0.4pt] (7.909,-3.300)--(8.106,-3.850);
+\draw[line width=0.4pt] (7.909,-2.750)--(7.909,-3.300);
+\draw[line width=0.4pt] (8.500,-3.300)--(8.303,-3.850);
+\draw[line width=0.4pt] (8.500,-3.300)--(8.500,-3.850);
+\draw[line width=0.4pt] (8.500,-3.300)--(8.697,-3.850);
+\draw[line width=0.4pt] (8.894,-3.300)--(8.894,-3.850);
+\draw[line width=0.4pt] (8.697,-2.750)--(8.500,-3.300);
+\draw[line width=0.4pt] (8.697,-2.750)--(8.894,-3.300);
+\draw[line width=0.4pt] (8.303,-2.200)--(7.909,-2.750);
+\draw[line width=0.4pt] (8.303,-2.200)--(8.697,-2.750);
+\draw[line width=0.4pt] (8.303,-1.650)--(8.303,-2.200);
+\draw[line width=0.4pt] (7.257,-1.100)--(6.211,-1.650);
+\draw[line width=0.4pt] (7.257,-1.100)--(8.303,-1.650);
+\draw[line width=0.4pt] (5.375,-0.550)--(3.492,-1.100);
+\draw[line width=0.4pt] (5.375,-0.550)--(7.257,-1.100);
+\draw[line width=0.4pt] (9.287,-3.300)--(9.091,-3.850);
+\draw[line width=0.4pt] (9.287,-3.300)--(9.287,-3.850);
+\draw[line width=0.4pt] (9.287,-3.300)--(9.484,-3.850);
+\draw[line width=0.4pt] (9.287,-2.750)--(9.287,-3.300);
+\draw[line width=0.4pt] (9.287,-2.200)--(9.287,-2.750);
+\draw[line width=0.4pt] (9.287,-1.650)--(9.287,-2.200);
+\draw[line width=0.4pt] (9.287,-1.100)--(9.287,-1.650);
+\draw[line width=0.4pt] (9.878,-3.300)--(9.681,-3.850);
+\draw[line width=0.4pt] (9.878,-3.300)--(9.878,-3.850);
+\draw[line width=0.4pt] (9.878,-3.300)--(10.075,-3.850);
+\draw[line width=0.4pt] (9.878,-2.750)--(9.878,-3.300);
+\draw[line width=0.4pt] (10.469,-3.300)--(10.272,-3.850);
+\draw[line width=0.4pt] (10.469,-3.300)--(10.469,-3.850);
+\draw[line width=0.4pt] (10.469,-3.300)--(10.666,-3.850);
+\draw[line width=0.4pt] (10.469,-2.750)--(10.469,-3.300);
+\draw[line width=0.4pt] (10.173,-2.200)--(9.878,-2.750);
+\draw[line width=0.4pt] (10.173,-2.200)--(10.469,-2.750);
+\draw[line width=0.4pt] (11.059,-3.300)--(10.863,-3.850);
+\draw[line width=0.4pt] (11.059,-3.300)--(11.059,-3.850);
+\draw[line width=0.4pt] (11.059,-3.300)--(11.256,-3.850);
+\draw[line width=0.4pt] (11.059,-2.750)--(11.059,-3.300);
+\draw[line width=0.4pt] (11.059,-2.200)--(11.059,-2.750);
+\draw[line width=0.4pt] (10.616,-1.650)--(10.173,-2.200);
+\draw[line width=0.4pt] (10.616,-1.650)--(11.059,-2.200);
+\draw[line width=0.4pt] (10.616,-1.100)--(10.616,-1.650);
+\draw[line width=0.4pt] (9.952,-0.550)--(9.287,-1.100);
+\draw[line width=0.4pt] (9.952,-0.550)--(10.616,-1.100);
+\draw[line width=0.4pt] (11.453,-3.300)--(11.453,-3.850);
+\draw[line width=0.4pt] (11.453,-2.750)--(11.453,-3.300);
+\draw[line width=0.4pt] (11.650,-3.300)--(11.650,-3.850);
+\draw[line width=0.4pt] (11.945,-3.300)--(11.847,-3.850);
+\draw[line width=0.4pt] (11.945,-3.300)--(12.044,-3.850);
+\draw[line width=0.4pt] (11.798,-2.750)--(11.650,-3.300);
+\draw[line width=0.4pt] (11.798,-2.750)--(11.945,-3.300);
+\draw[line width=0.4pt] (11.625,-2.200)--(11.453,-2.750);
+\draw[line width=0.4pt] (11.625,-2.200)--(11.798,-2.750);
+\draw[line width=0.4pt] (11.625,-1.650)--(11.625,-2.200);
+\draw[line width=0.4pt] (11.625,-1.100)--(11.625,-1.650);
+\draw[line width=0.4pt] (12.241,-3.300)--(12.241,-3.850);
+\draw[line width=0.4pt] (12.241,-2.750)--(12.241,-3.300);
+\draw[line width=0.4pt] (12.241,-2.200)--(12.241,-2.750);
+\draw[line width=0.4pt] (12.536,-3.300)--(12.438,-3.850);
+\draw[line width=0.4pt] (12.536,-3.300)--(12.634,-3.850);
+\draw[line width=0.4pt] (12.536,-2.750)--(12.536,-3.300);
+\draw[line width=0.4pt] (13.028,-3.300)--(12.831,-3.850);
+\draw[line width=0.4pt] (13.028,-3.300)--(13.028,-3.850);
+\draw[line width=0.4pt] (13.028,-3.300)--(13.225,-3.850);
+\draw[line width=0.4pt] (13.028,-2.750)--(13.028,-3.300);
+\draw[line width=0.4pt] (12.782,-2.200)--(12.536,-2.750);
+\draw[line width=0.4pt] (12.782,-2.200)--(13.028,-2.750);
+\draw[line width=0.4pt] (12.511,-1.650)--(12.241,-2.200);
+\draw[line width=0.4pt] (12.511,-1.650)--(12.782,-2.200);
+\draw[line width=0.4pt] (13.619,-3.300)--(13.422,-3.850);
+\draw[line width=0.4pt] (13.619,-3.300)--(13.619,-3.850);
+\draw[line width=0.4pt] (13.619,-3.300)--(13.816,-3.850);
+\draw[line width=0.4pt] (13.619,-2.750)--(13.619,-3.300);
+\draw[line width=0.4pt] (14.111,-3.300)--(14.012,-3.850);
+\draw[line width=0.4pt] (14.111,-3.300)--(14.209,-3.850);
+\draw[line width=0.4pt] (14.111,-2.750)--(14.111,-3.300);
+\draw[line width=0.4pt] (13.865,-2.200)--(13.619,-2.750);
+\draw[line width=0.4pt] (13.865,-2.200)--(14.111,-2.750);
+\draw[line width=0.4pt] (14.603,-3.300)--(14.406,-3.850);
+\draw[line width=0.4pt] (14.603,-3.300)--(14.603,-3.850);
+\draw[line width=0.4pt] (14.603,-3.300)--(14.800,-3.850);
+\draw[line width=0.4pt] (14.603,-2.750)--(14.603,-3.300);
+\draw[line width=0.4pt] (14.603,-2.200)--(14.603,-2.750);
+\draw[line width=0.4pt] (14.234,-1.650)--(13.865,-2.200);
+\draw[line width=0.4pt] (14.234,-1.650)--(14.603,-2.200);
+\draw[line width=0.4pt] (13.373,-1.100)--(12.511,-1.650);
+\draw[line width=0.4pt] (13.373,-1.100)--(14.234,-1.650);
+\draw[line width=0.4pt] (12.499,-0.550)--(11.625,-1.100);
+\draw[line width=0.4pt] (12.499,-0.550)--(13.373,-1.100);
+\draw[line width=0.4pt] (9.275,0.000)--(5.375,-0.550);
+\draw[line width=0.4pt] (9.275,0.000)--(9.952,-0.550);
+\draw[line width=0.4pt] (9.275,0.000)--(12.499,-0.550);
+\end{tikzpicture}}
+\caption{An ultrametric space drawn as a tree: the classification of species. The distance between two species is the height to which one must climb to go from one to the other, $0$ for the same species, $1$ if they share the genus, $2$ the family, and so on, and it satisfies the strong triangle inequality. The tree of $\mathbb{Q}_p$ is drawn in the same way, with one level for each power of $p$. Redrawn after Holly \cite[Fig.~1]{holly2001}.}\label{fig:holly}
+\end{figure}
+
+
+Holly notes that, in an ultrametric space, the usual pictures of the line and the plane lose their utility; $p$-adic distances are traditionally interpreted as having no relation to distances on the line, and she proposes instead the picture of a tree, in which the distance between two points is the height to which one must climb to go from one to the other \cite{holly2001}. That tree is the bulk of $p$-adic holography, whose boundary is $\mathbb{Q}_p$ (Section~\ref{sec:antecedentes}) \cite{gubser2017,heydeman2016}. Since that development already exists, it should be possible to bring holography very easily into our development, which gives this relation between $\mathbb{Q}$ and $\mathbb{Q}_p$ through $\varphi$, joining them as radius and angle. On the line, $\varphi$ is a point of the circle read on its diameter, $\varphi=2\cos(\pi/5)=\zeta_{10}+\zeta_{10}^{-1}$, a root of unity of the cyclotomic polynomial $\Phi_{10}$ projected onto the line, and its powers are the levels $\varphi^{n}$, distances that grow along it. At each prime $p\neq5$, $\varphi$ splits in its polar form into an angular part $\omega_p$, a root of unity whose order is the clock of $\varphi$ modulo $p$, and a principal unit $u_p$, its radial part \cite{art7,art9}. Because $\varphi$ is a unit, its $p$-adic distance to the origin is $1$ at every prime, and its two real readings, $\varphi^{n}$ and its mirror $|\bar\varphi|^{n}=\varphi^{-n}$, cancel, so that the product over all places is one:
+\begin{equation}\label{eq:adelic}
+\varphi=2\cos\tfrac{\pi}{5}=\zeta_{10}+\zeta_{10}^{-1},\qquad \varphi=\omega_p\,u_p\ \ (p\neq5),\qquad \varphi^{n}\cdot\varphi^{-n}\cdot\prod_{p}\bigl|\varphi^{n}\bigr|_{p}=1.
+\end{equation}
+At 5 the prime ramifies: the uniformizer $\sqrt5$ of the prism has valuation $\tfrac12$, so the tree at 5 has a level between every two powers of 5. What the line reads as distance, the tree reads as angle, and the same unit ties the two readings, thus allowing the one-dimensional vector to retain all the information of the boundary that codifies the three-dimensional object. How these two worlds connect, $\mathbb{Q}$ through the cyclotomic polynomials and $\mathbb{Q}_p$ through the $p$-adic numbers, can be analyzed in greater depth in our two incomplete proposals: the one for the Hilbert--Pólya operator, which uses $\varphi$ to generate a spectrum whose envelope approximates that of the heights of the zeros of zeta with a relative error below 1.7\,\% \cite{art6}, and the one for descent to $\Fun$, the program that seeks to carry over to the Riemann hypothesis Weil's proof for curves over finite fields \cite{weil1948,art7}.
+
+The invariants of this $\mathbb{Q}$ and $\mathbb{Q}_p$ relationship, together with the 12 of work~9, are what keep the relation of scales, fusing them as a fifth dimension, as already explained (Section~\ref{sec:programa}). The levels $\varphi^{n}$ of that dimension are points of the lattice of $\mathbb{Z}[\varphi]$ in the plane, of covolume $\sqrt5$, the lattice whose dual places the spots of the diffracted light, so that multiplying by $\varphi$ moves from level to level as it moves from spot to spot. The 12 is $-1/\zeta(-1)$, the half-turn of the clock of $\varphi$, and the bottom of the throat is identified with it by axiom (F4): $\sigma_{\rm IR}=12$. From it follow the masses of the Kaluza--Klein modes, $m_k=j_{1,k}\,M\,\varphi^{12}$, with $j_{1,k}$ the zeros of the Bessel function $J_1$ and $M$ the mass scale \cite{art9}. It is what allows the masses of particles to be derived and contrasted, as work~9 does with the fifth dimension of Kaluza--Klein: the measured mass of the second candidate for a Kaluza--Klein graviton reported at the LHC places that bottom at $\sigma=11.953\pm0.026$, $1.8$ standard deviations from $12$ \cite{lyr2026,art9}. Read in our terms, the two numbers come from different primes: the 12 is the least common multiple of the orders 3 and 4 of the angular parts of $\varphi$ at 2 and 3, those of the hexagon and the square, the geometries of color and vision; at 5 the clock is 20 and $\varphi^{12}$ is not a half-turn, and 5 is the prime of the prism and of $\sqrt5$ \cite{art7,art9}.
+
+
+\subsection{Limitations}\label{ssec:limitaciones}
+
+First, of those throats (Section~\ref{sec:problema}), the program treats only one, that in which the de~Sitter observer is placed. The holography of black holes, where spacetime wormholes appear in the average over an ensemble of boundary theories (Section~\ref{sec:intro}), is not addressed \cite{art9}.
+
+Second, the relation between the mass scale and Newton's constant remains open. The framework has two dimensionful data, $M$ and $G$, and the relation between them is a single number, the one open item of work~8; fixing it would meet Witten's demand in the observed universe, and not only in the units of the framework \cite{witten2001,cw6,art9}. Reading the curvature $k$ of the two-brane model as the inverse of the curvature radius $\ell$ of the throat would fix that relation, but the couplings of the measured modes exclude the depth it implies \cite{art9}. Developing work~7, on descent to $\Fun$, may help to understand that relation, particularly now that a proof of the Riemann hypothesis formalized in Lean has been announced \cite{alpoge2026,leanfro2026}.
+
+Third, the ultraviolet end of the throat is not derived from the conditions on the spectrum: it is placed by the couplings of one candidate mode \cite{art9}.
+
+Fourth, and as a hypothesis, works 8 and 9 treat particle and geometry as one object \cite{cw6,art9}. If so, all the matter of a universe could be contained in a single particle, and there would be a limit to how much matter one particle can carry. In work~9 that limit is the saturation of the compression at $z=\tfrac12$, which is the Big Bang, and it enters as an axiom. The Big Bang would then be an intermediate point on the scale of the levels rather than its beginning; which particles accumulate before it, and how, is not treated \cite{art9}.
+
+Fifth, the Yang--Mills problem asks for a quantum Yang--Mills theory on $\mathbb{R}^4$, for any compact simple gauge group, that satisfies the axioms of Wightman and of Osterwalder and Schrader and has a mass gap \cite{jaffewitten2006}. Work~8 meets these requirements by its own route, for the gauge groups it derives \cite{cw6}. It remains to extend the result to every compact simple group and to check its argument for the continuum against the formulation of the problem; the spectrum of the quarks and their mixing also remain open \cite{cw6}.
+
+Sixth, the program required a great deal of computational development and innovation. Its results are proved, not merely computed, and the work was collaborative. But, as with the proof of the Riemann hypothesis formalized in Lean \cite{alpoge2026,leanfro2026}, the proof came first and the understanding comes after: much of what we developed is not yet understood, even by us, and it will need teams and people willing to study it.
+
+% =====================================================================
+\section{Discussion: where the program is situated}\label{sec:discusion}
+% =====================================================================
+
+The program is situated in the tradition of scientific illustration and, more generally, of representation in the sciences. That tradition has precedents in which the problem of representing accurately moved a science forward.
+
+As we saw in Section~\ref{sec:antecedentes}, the pursuit of a naturalistic painting arose from the optics that Roger Bacon systematized from Alhazen and that Ghiberti transcribed for artists. The treatises on optics and perspective sought precision in representation in order to learn from nature; out of that pursuit came \emph{disegno} and the perspective of Brunelleschi and Alberti \cite{art4}.
+
+In later periods, figurative representation and classification up to equivalence developed as instruments of the natural sciences. Natural history, geology, and crystallography used figurative pictorial representation to record and classify flora, fauna, minerals, and crystals \cite{rudwick1976,hauy1784}. That development had two sides: the geometric one, in the classification of forms, and that of color. The science of color had to learn to represent accurately, and from this arose later scientific systems, such as Munsell's \cite{munsell1905} and the colorimetric spaces of the CIE \cite{cie1931,cie1976}. In the twentieth century, that pursuit of representation also extended to data, with the development of methodologies for visualizing qualitative and quantitative data. Bertin systematized the visual variables with which qualitative, ordered, and quantitative data are represented \cite{bertin1967}; Tukey made the graph an instrument for exploring data before modeling them \cite{tukey1977}, and Tufte formulated principles for representing quantitative information accurately \cite{tufte1983}.
+
+Contemporary quantum gravity continues that tradition with its models of representation, among them toy models \cite{reutlinger2018}, even though it does not speak of them in terms of methods of representation, data visualization, or design. That is where this program is inscribed, both to propose a new toy model and to propose a methodology for producing future toy models.
+
+On the one hand, our proposal for the wormhole is, in essence, a new understanding of clocks and rulers: it unites in a new way Planck's relation between energy and frequency, $E=h\nu$, with Einstein's relation between energy and mass, $E=mc^2$, and with them spacetime in a quantum gravity language. On the other, a method and a methodology that seek to make scientifically auditable the steps that a contemporary painter or designer follows when creating prototypes. The first is the study of the episteme of one's discipline, like the painter who studies how painting has been done, who painted, how painting is done today, the genres, and the styles. Here that study is carried out with critical realism and with Foucault's genealogy \cite{foucault1975}, which in art and design is already used to analyze the episteme of a field\footnote{In art and visual culture, \cite{crary1990}; in design, \cite{najar2022}.}, joined to the tools of the digital humanities, such as the knowledge graph. The second is experimentation: combinatorial tests, made on the basis of that exploration, in collaboration between researchers and artificial intelligence. The third is validation, the equivalent of presenting the work to its target audience. Here it consists of verification by levels---proof in Lean, admissibility with respect to the conditions of the theory and, in the case of physics, testing against databases---which takes place before peer review and, at the pure levels, even before experimental verification. Then the cycle is repeated, again and again, as in a design space.
+
+The result is an auditable factory of prototypes. With it, the prototype we present here can continue to be explored and different ones can be developed. Strictly speaking, the prototype is the entire program, which has already gone through multiple short and long cycles. What this article shows is the most recent long cycle and what we are able to see from the point at which we find ourselves.
+
+Since, as we elaborated in the preceding sections, the paradigm of holography already rests on toy models, we consider that it would not be far-fetched to think that, if the method were perfected in collaboration with physicists and mathematicians, that systematization could serve not only the humanities, but also theoretical physics and other exact sciences.
+
+% =====================================================================
+\section{Conclusions: the mirror factory}\label{sec:conclusiones}
+% =====================================================================
+
+In his books \emph{Alice's Adventures in Wonderland} and \emph{Through the Looking-Glass} \cite{carroll1865,carroll1871}, Lewis Carroll alludes to the world of mathematics in combination with the world of art and literature: a world that, without being real in physical terms, being epistemology, is capable of describing the ontological with varying degrees of precision, despite the limitations that various mathematical languages have. Not all languages have the same limitations. The systematic exploration of those languages, as well as of the prototypes that can be built with them in order to better understand physical, ontological reality, is, from a critical realist perspective, a necessity for the sciences of our era and for every future science. Whether the methods developed in this project are adequate for that undertaking will be determined by the scientific community. However, if the toy model is to the theoretical physicist what the laboratory is to the empirical physicist, why not devote a little more time to updating the capabilities of that laboratory? If the law of the instrument is one of the problems that the sciences have to avoid, exploring the possibilities of their toolbox should be an imperative necessity.
+
+Particularly in problems such as the realistic representation of wormholes, and in other areas of science where it is impossible to obtain sufficient empirical data on which to base our representations, giving our imagination more and better tools may be the optimal path to finding solutions. As Einstein put it: ``Imagination is more important than knowledge. Knowledge is limited. Imagination encircles the world'' \cite[p.~117]{viereck1929}.
+
+% =====================================================================
+\section*{Acknowledgments}
+% =====================================================================
+
+When I was a child, I saw a television program that told how Galileo, as a student, sitting in a church, had discovered the measurement of time by means of the pendulum, using the swaying of a chandelier in the cathedral of Pisa \cite{viviani1654}. From then on I was filled with wonder at how the brain can be used, without the need for an external input, to understand the world. Before or after that, I no longer remember, one day, playing in my notebook, I made some calculations of how much weight, how much force, one of those fairground bumper cars would exert on impact. I showed them to my mother, proud, and she said to me: ``Where did you get the calculations from? What did you base them on?'' I did not know how to answer and I felt humiliated. Years later, at around the age of 12, I came across Kant and became obsessed with him, with his metaphysics, particularly with the a priori judgment and with bringing metaphysics to be a science in its own right. A little older, I came across theoretical physics and was captivated by it: by relativity, in particular, and by the block universe and its implications. And, without realizing it, I was influenced by the \emph{Many Worlds} view of the universe. As time went by I became obsessed with chance, luck, and probability, as well as with dimensional emergence, cosmology, cosmogony and cosmic evolution, becoming, existence, and I tried to represent it: drawings, paintings, sculptures. But how does one represent something immense and minuscule at the same time? Something local and something global at once. The past, the present, the future, and all their intermediate points. And make it sensible or, at the very least, intelligible. A \emph{wicked problem} of representation in itself. How does one portray you?
+
+\printbibliography
+
+
+\end{document}
