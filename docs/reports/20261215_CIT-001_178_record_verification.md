@@ -105,9 +105,11 @@ conversion wave's `chore(build)`.
   178 = 178.
 - **Coverage**: cited 178/178; 0 uncited, 0 invented.
 - **DOI equality**: bibitem-stated DOI == record DOI for every row that
-  states one, except `Mersenne2026` (bibitem: the version DOI of 29 Sep;
-  record: the concept DOI of 16 Sep — documented, and the siblings
-  already carry the concept) — and `Bhaskar1975`, whose bibitem states no
+  states one, except `Mersenne2026` (bibitem: the version DOI
+  `10.5281/zenodo.21731878` — the Zenodo record gives created and
+  publication_date 2026-08-01; record: the concept DOI
+  `10.5281/zenodo.21681394` behind that version, documented in the
+  record's note, and the siblings already carry the concept) — and `Bhaskar1975`, whose bibitem states no
   DOI at all (the record's was an enrichment, now removed).
 - **Unicode hygiene**: 0 LaTeX remnants in any field; the `\mathbb`
   block of `Mersenne2026` is a note, not a field; no null or empty
