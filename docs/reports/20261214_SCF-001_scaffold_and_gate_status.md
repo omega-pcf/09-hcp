@@ -107,7 +107,7 @@ bytes as received):
 | Inline math spans | 2142 |
 | Figure environments / `\includegraphics` | 15 / 15 |
 | Bibliography | 1 `thebibliography`, 178 `\bibitem`, 379 `\cite` in all forms |
-| Distinct cited keys / cited without an entry / entries never cited | 178 / 0 / 3 |
+| Distinct cited keys / cited without an entry / entries never cited | 178 / 0 / 0 |
 | Witness marks | 137 `\tier`, 0 `\testref`, 0 `\witness` |
 | `\Lean` occurrences | 6 |
 | Table environments | 0 |
