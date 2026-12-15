@@ -32,8 +32,147 @@
 \newcommand{\Om}{\Omega}
 \newcommand{\Mpcf}{M_{\mathrm{PCF}}}
 \newcommand{\F}{\mathbb{F}}
-\providecommand{\tier}[1]{{\footnotesize\textbf{[#1]}}}
-\newcommand{\Lean}[1]{{\small\ttfamily\spaceskip=.5em plus .6em minus .1em\def\_{\textunderscore\allowbreak}[#1]}}
+% ---------------------------------------------------------------------------
+% Witness system.  Colour by class; a mark with ids stays inline \witness[ids]{X}
+% and moves to a line of its own in list form, P[name1, name2], when the gates
+% of docs/witness-contract.md §6.10 hold: two ids or more at 35 characters or
+% more, the mark closing its sentence (r = 0), not closing a list item (i = 0),
+% and standing 75 words or more from the nearest witness block of its
+% blank-line paragraph (d >= 75).  Two heuristics sit between those gates in
+% the decision order - u, the shape of the run of marks a list already has, and
+% p, a mark at the close of its paragraph - both labelled in §6.10.
+% Every mark selects its own font with \normalfont..., so neither an enclosing
+% \itshape (amsthm's plain theorem style) nor an open \emph can leak into it.
+% ---------------------------------------------------------------------------
+\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- P: a derivation certificate of the module
+\definecolor{tierPs}{rgb}{0.70,0.45,0.05}  % ochre  -- written, not yet
+% verified against the corpus (docs/witness-contract.md §6.6): the star's
+% one denotation, intermediate layers only, zero stars at release
+\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- N: a statement verified numerically, the test named in the mark
+\definecolor{tierW}{rgb}{0.00,0.35,0.45}   % teal   -- witness item
+% Line breaking of an id list (contract §6.12 S8): comma-first, "_" only as
+% a fallback.  The break after ", " is the natural interword break (penalty
+% 0) and the break inside an identifier is DISCOURAGED (penalty 500), so a
+% list splits at its commas and only an identifier longer than the remaining
+% measure is split at all -- never \allowbreak (= penalty 0), which made the
+% mid-identifier break equally attractive and produced twenty_divisor_ /
+% lattice_splits in the PDF.  The trailing \relax is load-bearing: after a
+% <dimen> TeX scans the keywords `plus' and `minus' of \hskip, and an
+% identifier that begins -- right after the underscore -- with the letters
+% `minus' or `plus' would be eaten as that keyword ("Missing number ...
+% Illegal unit of measure").  \relax is not a letter, so both keyword scans
+% push it back and the id prints whole.
+\makeatletter
+\DeclareRobustCommand{\brk@us}{\textunderscore\penalty500\hskip0pt\relax}
+\ExplSyntaxOn
+\tl_new:N \l__tier_src_tl
+\tl_new:N \l__tier_us_tl   \tl_set:Nx \l__tier_us_tl  { \char_generate:nn { 95 } { 8  } }
+\tl_new:N \l__tier_usx_tl  \tl_set:Nx \l__tier_usx_tl { \char_generate:nn { 95 } { 11 } }
+\tl_new:N \l__tier_uso_tl  \tl_set:Nx \l__tier_uso_tl { \char_generate:nn { 95 } { 12 } }
+% \tierids{<arbitrary string>}: \_ and a raw _ (any category code) both
+% become the family's breakable typewriter underscore; every other token of
+% the argument passes through unchanged.  \tl_replace_all does not descend
+% into brace groups, so every wrapper applies the normalisation to its own
+% argument (docs/witness-contract.md §6.5).
+\cs_new_protected:Npn \tierids #1
+  {
+    \tl_set:Nn \l__tier_src_tl {#1}
+    \tl_replace_all:Nnn \l__tier_src_tl { \_ } { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_us_tl  { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_usx_tl { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_uso_tl { \brk@us }
+    \tl_use:N \l__tier_src_tl
+  }
+\ExplSyntaxOff
+\newcommand{\code}[1]{{\upshape\ttfamily\tierids{#1}}}
+% the test that checks a number, cited by its name in the reproduction suite;
+% the argument is written with \_ so a long name can break across lines, and
+% the suite requires every one of them to exist
+\newcommand{\testref}[1]{{\upshape\small\ttfamily\tierids{#1}}}
+\@namedef{markcol@P}{\color{tierP}}
+% internal/protected: draft-stage marker between builds; functional and rendering, but not used in the final/release text
+\@namedef{markcol@P*}{\color{tierPs}}
+\@namedef{markcol@N}{\color{tierN}}
+\@namedef{markcol@W}{\color{tierW}}
+\newcommand{\markcol}[1]{\expandafter\ifx\csname markcol@#1\endcsname\relax\else\csname markcol@#1\endcsname\fi}
+% THE MARK -- ONE name, placement-driven (contract §6.12 S7): the shape
+% follows the position of the call in the source, never the class.
+%   own paragraph (\ifvmode)  -> the block, flush right, \medskip above and
+%                               below, indent 0, no terminal punctuation
+%                               (S2-S5);
+%   mid-line in the source
+%   (\ifhmode)               -> the mark inside the sentence: no \par, no
+%                               indent, no space is eaten, the paragraph
+%                               does not break; a mark that closes a list
+%                               item stays there (gate i = 0, S3).
+% ONE argument order for both branches: \witness[ids]{X} — the ids first,
+% in the optional argument, the class second; a site with no ids stays
+% class-pure and prints [X], no id is invented for it (contract §6.1).
+%   the ids hold INTERNAL ids only -- a \testref, or the raw names of
+%   declarations (ours, or a sibling repository's set beside its \cite),
+%   which are written raw (no macro
+%   around them) and print in tt inside the mark's own brackets, several of
+%   them separated by ','.  An external source is never a key of the mark: it
+%   is a real \cite set next to the mark ([N]~\cite{key}, [P] in~\cite{key}),
+%   so a tag never prints a number in its bracket; a literal \cite token
+%   inside the optional argument raises \PackageError.
+%   the optional argument is read as an ARBITRARY STRING (contract §6.5):
+%   \_ and a raw _ both print as the breakable typewriter underscore and
+%   every other token passes through -- the macro does not judge the SHAPE
+%   of what it holds, because a character test rejects a valid internal id
+%   such as F1PaperTorus.chi5WeilOrbit and cannot recognise a citation key,
+%   whose characters are the characters of an identifier.  Whether the
+%   bracket holds a citation key is measured where the key set exists, by
+%   the suite against citation.csl.json.
+% Colour is ONE branch for the whole mark (S6), the letter and the ids in
+% the class colour; the sizes are the family rule 13/15 (CVR-001 TYP-4):
+% the letter in \footnotesize, the ids in \small tt, upright.
+\def\witness@inside#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[\tierids{#1}]}}
+% raw internal names: the bracket is set in tt, with breakable underscores
+\def\witness@names#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[{\upshape\small\ttfamily\tierids{#1}}]}}
+\newcommand{\witness}[2][]{%
+  \ifvmode
+    \par\medskip\noindent\hfill
+    \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+      \ifx\relax#1\relax
+        {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+      \else
+        {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+      \fi}%
+    \par\medskip
+  \else
+    \ifx\relax#1\relax
+      {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+    \else
+      \in@{\cite}{#1}\ifin@%
+        \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}%
+        {An external source is a \string\cite\space set next to the mark, never its key;}%
+      \else%
+        \in@{\testref}{#1}\ifin@
+          \witness@inside{#1}{#2}%
+        \else%
+          \witness@names{#1}{#2}%
+        \fi%
+      \fi
+    \fi
+  \fi}
+% witness label of the W list: W1[CLPW]
+\newcommand{\wtag}[2]{{\normalfont\footnotesize\bfseries\markcol{W}#1\mdseries{\small\ttfamily[#2]}}}
+% ---------------------------------------------------------------------------
+% THE BLOCK -- the own-line mark with the scope note that belongs to it
+% (contract §6.12 S10, the own-line multi-id form, with the note folded in).
+% Same box as the \ifvmode branch of \witness, and the note
+% (#3) is set inside it, in \small: a mark followed by a fragment that names
+% what its ids cover ("(i), (ii) from Mathlib", "on the counting law of the
+% corpus") was printing that fragment as a body paragraph indented under the
+% box.  An empty #3 renders exactly the plain block.
+\newcommand{\witnessblock}[3][]{\par\medskip\noindent\hfill
+  \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+    \normalfont\footnotesize\bfseries\markcol{#2}#2%
+    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
+    \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
+  \par\medskip}
+\makeatother
 % The page-1 dates never come from the wall clock: `Last modified` is printed
 % from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
 % from the same content epoch that stamps the PDF (scripts/utils/git.ts).
@@ -630,14 +769,14 @@ again. Subsection~\ref{ssec:m-celestial} gives the external methods: celestial h
 closest to the problem, with the momentum twistors, the anomalous dual conformal Ward identity and the positive
 geometries of planar amplitudes. Subsection~\ref{ssec:m-verification} states how every result is checked.
 
-\subsection{Units and tiers}\label{ssec:m-units}
+\subsection{Units and marks}\label{ssec:m-units}
 Throughout, $\hbar=c=k_B=1$ unless units are shown. Lengths and curvatures are read in the gravitational
-unit $\ell=\sqrt2\,\ell_P$, in which $G_N=\tfrac12$~\cite{ART9,LT}. Each claim carries one of four tiers:
-\tier{P} proved, in the article or in the cited source; \tier{N} checked numerically; \tier{L} taken from
-the literature, with its source; \tier{R} a reading, an identification of a mathematical object with a
-physical one. A statement imported from~\cite{CW6} or~\cite{ART9} and tagged \tier{P} is proved there and
-formalised in the Lean~4 development of that paper; the article uses that Lean code, not a new one, and
-names its declarations in brackets.
+unit $\ell=\sqrt2\,\ell_P$, in which $G_N=\tfrac12$~\cite{ART9,LT}. Each claim carries one of two marks:
+\witness{P} proved, in the article or in the cited source; \witness{N} checked numerically. Each mark
+carries, in the bracket after the letter, the identifiers of the tests and declarations that check the
+claim, \witness[\testref{T147}]{P}. A statement imported from~\cite{CW6} or~\cite{ART9} and tagged
+\witness{P} is proved there and formalised in the Lean~4 development of that paper; the article uses that
+Lean code, not a new one, and names its declarations in brackets.
 
 \subsection{The object: the microstate on the quantum torus}\label{ssec:m-object}
 The object of~\cite{CW6} comes from Manin's use of the noncommutative tori of M-theory to approach the
@@ -664,13 +803,13 @@ three registers of the object are the steps of one chain of dimensions~\cite{CW6
 \begin{equation}\label{eq:m-dimchain}
   \R_{d=1}\xrightarrow{\;i^{2}=-1\;}\C_{d=2}\xrightarrow{\;\golden^{2}=\golden+1\;}\mathbb E^{3}_{d=3}.
 \end{equation}
-\tier{P} in~\cite{CW6} \Lean{eps0\_Mpcf\_pi, faceInv\_apex, Omega\_eigenvalues, phi\_sq\_plus\_inv\_sq\_eq\_n,
-arity\_control\_three, phi\_sq}. Seen along its diagonal, the cube $\Z^{3}$ projects each axis to $e_k-\tfrac13(1,1,1)$, of
+\leavevmode\witness[eps0\_Mpcf\_pi, faceInv\_apex, Omega\_eigenvalues, phi\_sq\_plus\_inv\_sq\_eq\_n, arity\_control\_three, phi\_sq]{P} in~\cite{CW6}.
+Seen along its diagonal, the cube $\Z^{3}$ projects each axis to $e_k-\tfrac13(1,1,1)$, of
 squared length $\tfrac23$ and at $120^{\circ}$ from the other two, onto $\Z[\omega]$ up to the factor $\sqrt{2/3}$; the
 kernel of the projection is the diagonal, and $\{0,\dots,L-1\}^{3}$ casts $3L^{2}-3L+1$ shadows. The golden coupling
 $z=\golden y$ carries the triangle of $\Z[\omega]$ onto the square cell of $\Z[i]$, whose fixed point is
-$\tau=i$~\cite{ART9,CW6}. \tier{P} in~\cite{ART9} \Lean{cube\_diagonal\_kernel} and in~\cite{CW6}; that the turn from
-the diagonal to the face is that coupling is \tier{R}.
+$\tau=i$~\cite{ART9,CW6}. \witness[cube\_diagonal\_kernel]{P} in~\cite{ART9} and in~\cite{CW6}; that the turn from
+the diagonal to the face is that coupling is a reading.
 
 A point of the positive Grassmannian is a state. For a full-rank frame $C$ of a point of
 $\mathrm{Gr}_{\ge0}(k,n)$, the projector and the density matrix
@@ -680,8 +819,7 @@ $\mathrm{Gr}_{\ge0}(k,n)$, the projector and the density matrix
 satisfy $P^{2}=P$, $\operatorname{tr}P=k$, $\rho\succeq0$, $\operatorname{tr}\rho=1$, and depend only on the
 point, $P(gC)=P(C)$; the maximal minors of $C$ are non-negative. Geometry, degrees of freedom, state and
 fluid are four functions of one datum, and for $k=2$ the non-zero eigenvalues of $\rho$ are
-$\tfrac12=\lvert\Om\rvert$~\cite{CW6}. \tier{P} in~\cite{CW6} \Lean{projector\_idem, projector\_trace\_eq\_rank,
-rho\_is\_state, rho\_k2\_eq\_half\_projector, projector\_frame\_invariant, positroid\_from\_kp}.
+$\tfrac12=\lvert\Om\rvert$~\cite{CW6}. \witness[projector\_idem, projector\_trace\_eq\_rank, rho\_is\_state, rho\_k2\_eq\_half\_projector, projector\_frame\_invariant, positroid\_from\_kp]{P} in~\cite{CW6}.
 
 \begin{figure}[p]
 \centering
@@ -733,13 +871,9 @@ follows with $G_N=\tfrac12$; the flow $\sigma\mapsto\sigma+t$ is the modular flo
 The tower is therefore one spacetime with levels, not a family of vacua, and no vacuum is
 selected~\cite{CW6,ART9}; the twelve criteria W1--W12 that~\cite{ART9} collects from Witten~\cite{Wit01},
 Chandrasekaran, Longo, Penington and Witten~\cite{CLPW23} and Gibbons and Hawking~\cite{GH77} are met by
-the tower and its state at each level. \tier{P} for the identities, in~\cite{CW6} \Lean{eps0\_Mpcf\_pi,
-tower\_first\_law, energy\_per\_bit\_constant, S\_tower, towerHam\_isHermitian, towerHam\_bounded\_below,
-R\_AB\_einstein, Lambda5\_pcf, Tdual\_selfdual, wick\_squares\_flip\_sign, dS\_hubble\_from\_Lambda,
-worldline\_modulus\_is\_GN, modular\_generator\_is\_tower} and in~\cite{ART9} \Lean{level\_step\_is\_exchange\_shift,
-two\_tile\_entropy, lattice\_tower\_tau, cusp\_metric, ring\_ratio, pseudosphere\_unit\_speed, dual\_radius\_is\_loop, closed\_string\_invariance, hubble\_lambda, lambda\_times\_entropy,
-cardy\_is\_tower\_entropy, throat\_einstein\_space}; the Clausius relation and the reading of a level as a patch
-are \tier{R}. Figure~\ref{fig:background} shows the structure of the tower and the
+\witness[eps0\_Mpcf\_pi, tower\_first\_law, energy\_per\_bit\_constant, S\_tower, towerHam\_isHermitian, towerHam\_bounded\_below, R\_AB\_einstein, Lambda5\_pcf, Tdual\_selfdual, wick\_squares\_flip\_sign, dS\_hubble\_from\_Lambda, worldline\_modulus\_is\_GN, modular\_generator\_is\_tower]{P} for the identities, in~\cite{CW6}
+and \witness[level\_step\_is\_exchange\_shift, two\_tile\_entropy, lattice\_tower\_tau, cusp\_metric, ring\_ratio, pseudosphere\_unit\_speed, dual\_radius\_is\_loop, closed\_string\_invariance, hubble\_lambda, lambda\_times\_entropy, cardy\_is\_tower\_entropy, throat\_einstein\_space]{P} in~\cite{ART9}; the Clausius relation and the reading of a level as a patch
+are readings. Figure~\ref{fig:background} shows the structure of the tower and the
 throat at once.
 
 That no vacuum is selected has a classical geometric form, the porism of Poncelet~\cite{Poncelet1822}: a polygon
@@ -756,7 +890,7 @@ $\sigma$ have the frequency $\theta_\sigma=F_{\sigma+3}/F_{\sigma+4}$, a converg
 sides of it with $\lvert\theta_\sigma-\golden^{-1}\rvert=\golden^{-\sigma-4}/F_{\sigma+4}$, and the ring, read around, is
 the mechanical word of slope $\theta_\sigma$, the coding of the rotation by $\theta_\sigma$, which closes after its
 $F_{\sigma+4}$ tiles. Each ring is a closed polygon of Poncelet, and $\golden^{-1}$, the limit of the rings, is a
-polygon that never closes. \tier{P} (tests T308 and T309); \tier{L} for the conjugacy of Jacobi.
+polygon that never closes. \witness[\testref{T308}, \testref{T309}]{P}; the conjugacy of Jacobi is from the literature.
 
 The alternative separates what the approaches that the article joins hold fixed. Penrose's
 relations~\eqref{eq:palatial} have no representation by finite matrices, since the trace of a commutator vanishes
@@ -772,8 +906,8 @@ $F_{\sigma+4}$ tiles with $\Lambda(\sigma)>0$ and the finite entropy $S=6\pi/\La
 $\Lambda(\sigma)\to0$, does not close; and one step, a shift followed by a T-duality, carries each ring to the next, so
 that the levels are readings of one object and not vacua among which to choose. For the noncommutative tori of
 M-theory the same holds through Morita equivalence: compactifications on Morita-equivalent tori are physically
-equivalent~\cite{connes98,Schwarz1998}. \tier{P} for the representations (test T309); \tier{L} for the sources; the
-reading of the levels as one object is \tier{R}.
+equivalent~\cite{connes98,Schwarz1998}. \witness[\testref{T309}]{P} for the representations; the sources are those cited; the
+reading of the levels as one object.
 
 \subsection{The amplitude, $\zeta$ and the graviton}\label{ssec:m-amplitude}
 The string amplitude of the framework is Veneziano's~\cite{Veneziano},
@@ -792,9 +926,8 @@ boundary side of low-dimensional holography; \cite{CW6} starts from this coincid
 of the throat the transverse traceless perturbation obeys $\square h_{\mu\nu}=8\pi G_N T_{\mu\nu}$, coincides
 with the double copy, graviton $=$ Yang--Mills$^{2}$~\cite{BCJ}, and is the quantum of the entropy
 response: its rate is $S'(\sigma)=(\log\golden)S(\sigma)$ and its price per bit is the constant temperature
-$1/\Mpcf$~\cite{CW6}. \tier{P} in~\cite{CW6} \Lean{veneziano\_eq\_gamma\_ratio, regge\_tower\_is\_euler\_product,
-regge\_residue\_degree, entropy\_response\_hasDerivAt, entropy\_response\_per\_bit}, with the value of $\eta(i)$
-taken there from its classical evaluation; the double copy is \tier{L}.
+$1/\Mpcf$~\cite{CW6}. \witness[veneziano\_eq\_gamma\_ratio, regge\_tower\_is\_euler\_product, regge\_residue\_degree, entropy\_response\_hasDerivAt, entropy\_response\_per\_bit]{P} in~\cite{CW6}, with the value of $\eta(i)$
+taken there from its classical evaluation; the double copy is from the literature.
 
 \subsection{The arithmetic of $\golden$}\label{ssec:m-arith}
 From~\cite{F1} the article uses four statements. Every unit $u>0$ of $\Z[\golden]$ is $u=\golden^{k}$,
@@ -811,7 +944,7 @@ $\Phi_n(\golden)$~\cite{F1}. Finally, the Li map
 \end{equation}
 has order three and sends the line $\Re\rho=\tfrac12$ to the unit circle, on which every Li term is
 non-negative~\cite{F1}; written in the second form it is the reflection coefficient of the Smith chart,
-with impedance $z=2\rho-1$. \tier{P} in~\cite{F1}; the equality of the two forms is an identity.
+with impedance $z=2\rho-1$. \witness{P} in~\cite{F1}; the equality of the two forms is an identity.
 
 \subsection{The clock, the fall and the floor}\label{ssec:m-clock}
 From $E=mc^{2}$ and $E=h\nu$ every mass has a frequency, $\nu=mc^{2}/h$~\cite{dB25}, and every stable
@@ -842,8 +975,8 @@ which a record becomes objective is the modulus $\tfrac12$ of the microstate for
 consecutive levels, fragments $\golden^{-1}$ and $\golden^{-2}$ of the level that joins them, the larger holds the
 record at $\tau_D$ and the smaller after it. A difference of placements is a level if and only if
 $\Delta S\ge\pi/2$, and below that half cell the placement of a body becomes definite by a record in a larger
-system; the lifetime of a superposition is the period of one level~\cite{LT}. \tier{P} for the identities in~\cite{LT};
-the reading of the orbits and of the levels as patches is \tier{R}.
+system; the lifetime of a superposition is the period of one level~\cite{LT}. \witness{P} for the identities in~\cite{LT};
+the reading of the orbits and of the levels as patches.
 
 \subsection{Celestial holography}\label{ssec:m-celestial}
 The Background presents celestial holography (\S\ref{ssec:bg-celestial}) and where it meets twistor theory
@@ -879,7 +1012,7 @@ of its Hamiltonians is consistent by construction and is the one found by Taylor
 \end{equation}
 It contains a closed subalgebra of ten generators that generates $SO(1,4)$ or $SO(2,3)$, the group of
 de~Sitter or anti-de~Sitter space according to the sign of $\Lambda$~\cite{TaylorZhu2024}; on twistor
-space these are the quadratic Hamiltonians~\cite{BBHKMS2024}. \tier{L}.
+space these are the quadratic Hamiltonians~\cite{BBHKMS2024}.
 
 Planar amplitudes are also written in momentum twistors~\cite{Hodges2013}. The dual point $x_i$, with
 $p_i=x_i-x_{i-1}$, is the line through $Z_i$ and $Z_{i+1}$, and
@@ -899,10 +1032,10 @@ space of $n$ particles carries a positive geometry of dimension $n-3$, the assoc
 the channels in which the amplitude factorises~\cite{ABHY2018}. In the variables $u_{ij}$ of the chords of the
 $n$-gon, cross-ratios of the $n$ points of the line, the positive part of $\mathcal M_{0,n}$ is cut out by the
 $u$-equations, for five points $u_{13}+u_{24}u_{25}=1$ and its cyclic images, and when one $u$ tends to $0$ the
-$u$ of the chords that cross it tend to $1$~\cite{AHLT2019}. \tier{L}.
+$u$ of the chords that cross it tend to $1$~\cite{AHLT2019}.
 
 \subsection{Verification}\label{ssec:m-verification}
-Every statement of \S\ref{sec:results} tagged \tier{P} or \tier{N} is checked by a numbered test of the
+Every statement of \S\ref{sec:results} tagged \witness{P} or \witness{N} is checked by a numbered test of the
 reproduction script, which runs all of them in one pass and reports each as passed or failed. The
 statements of the Background that the Results use (the Riemann sphere and its M\"obius maps, the spinor and
 its null vector, the twistor, its form and the count of dimensions of $\PN$, the Hopf fibration of a Robinson
@@ -944,7 +1077,7 @@ Starting from $(n,w)=(1,0)$, the winding at the level $\sigma$ is the Fibonacci 
 \begin{equation}\label{eq:r1-winding}
   w(\sigma)=F_{\sigma},\qquad w(\sigma+1)=w(\sigma)+w(\sigma-1) .
 \end{equation}
-\tier{P} (test T147).
+\leavevmode\witness[\testref{T147}]{P}.
 \end{proposition}
 \begin{proof}
 $F^{\sigma}=\bigl(\begin{smallmatrix}F_{\sigma+1}&F_{\sigma}\\F_{\sigma}&F_{\sigma-1}\end{smallmatrix}\bigr)$ by
@@ -962,7 +1095,7 @@ A map of degree $d$ carries the level $n$ to the level $dn$: on the tower,
 \end{equation}
 which is the Frobenius lift $\Psi_d(n)=dn$ of~\cite{F1} (\S\ref{ssec:m-arith}). The degrees of the single
 string therefore act on the tower as the multiplicative monoid of the positive integers, the monoid that
-indexes a Dirichlet series. \tier{P} (test T148).
+indexes a Dirichlet series. \witness[\testref{T148}]{P}.
 \end{proposition}
 
 \begin{proposition}[The sum over degrees is the worldsheet partition and carries $\zeta$]\label{prop:covers}
@@ -977,7 +1110,7 @@ partition function $Z_{\mathrm{PCF}}(i)$ (\S\ref{ssec:m-amplitude}); and their D
 \begin{equation}\label{eq:r1-dirichlet}
   \sum_{d\ge1}\sigma_1(d)\,d^{-s}=\zeta(s)\,\zeta(s-1),
 \end{equation}
-which at $s=3$ is $\zeta(3)\,\pi^{2}/6$, an odd zeta value. \tier{P} (tests T149, T150).
+which at $s=3$ is $\zeta(3)\,\pi^{2}/6$, an odd zeta value. \witness[\testref{T149}, \testref{T150}]{P}.
 \end{proposition}
 \begin{proof}
 A sublattice of index $d$ has a unique Hermite basis $\bigl(\begin{smallmatrix}a&b\\0&d/a\end{smallmatrix}\bigr)$
@@ -1006,8 +1139,8 @@ space of dimension $n=d+1$;
 positive, and the Parke--Taylor factor $\langle12\rangle^{4}/\prod_a\langle a\,a{+}1\rangle$ is finite and of
 fixed sign.
 \end{enumerate}
-The rule $q=d+1$ is therefore the rank of the projector of the object. \tier{L} for the rule of~\cite{Witten2004};
-\tier{P} for (1)--(3) (tests T164, T165, T166).
+The rule $q=d+1$ is therefore the rank of the projector of the object. For the rule of~\cite{Witten2004};
+\witness[\testref{T164}, \testref{T165}, \testref{T166}]{P} for (1)--(3).
 \end{proposition}
 \begin{proof}
 (1) The minors of a Vandermonde matrix with increasing positive nodes are positive, and the rank of the
@@ -1020,7 +1153,7 @@ in $t$. (3) $\golden^{a}$ increases with $a$.
 Parity in the twistor string relates the integral over curves of degree $d$ to the integral over curves of
 degree $n-d-2$~\cite{RSV2004}. On the object it is the complement of the projector: $\mathbf1-P$ has rank
 $n-(d+1)=(n-d-2)+1$, $P(\mathbf1-P)=0$, and with alternating signs its frame is again totally positive.
-\tier{P} (test T198).
+\witness[\testref{T198}]{P}.
 \end{corollary}
 
 \begin{proposition}[The worldsheet currents and the self-dual radius]\label{prop:r1-currents}
@@ -1048,7 +1181,7 @@ $\mu_4\cap\mu_6=\{\pm1\}$.
 $\sigma_{\mathrm{sat}}=-1.440$, nor the level $\sigma_{\mathrm{obs}}=583.79$ of~\cite{LT} is an integer: the integers are the
 window tori of~\cite{ART9}, and the throat is continuous.
 \end{enumerate}
-\tier{P} (tests T58--T62, T68--T71, T95, T173).
+\leavevmode\witness[\testref{T58--T62}, \testref{T68--T71}, \testref{T95}, \testref{T173}]{P}.
 \end{proposition}
 
 \begin{proposition}[The adelic amplitude carries the zeros of $\zeta$]\label{prop:r1-adelic}
@@ -1058,8 +1191,7 @@ With $a+b+c=1$, the symmetrised four-point amplitude of the string satisfies
 \end{equation}
 so its poles and zeros are those of $\zeta$; the $p$-adic factor $(1-p^{x-1})/(1-p^{-x})$ has two Euler
 products, $\zeta(x)$ and $1/\zeta(1-x)$, the inverse of~\eqref{eq:r1-adelic}, which is the adelic product
-formula of Freund and Witten~\cite{FreundWitten1987}. \tier{P} (tests T93, T94); \tier{L} for the
-formula.
+formula of Freund and Witten~\cite{FreundWitten1987}. \witness[\testref{T93}, \testref{T94}]{P}; the formula is from the literature.
 \end{proposition}
 
 \noindent\emph{Physical reading.} In the twistor string the sum runs over holomorphic curves of every degree.
@@ -1067,14 +1199,14 @@ Here one closed string in the throat carries every degree, one per level~\eqref{
 act on the tower as the Frobenius lifts~\eqref{eq:r1-frobenius}, and their sum is the partition function of
 the worldsheet~\eqref{eq:r1-covers}. The string that fills the throat plays the part of the sum over
 curves, and with the rule $q=d+1$ the level fixes the helicity sector: the degree $F_\sigma$ of the
-level~$\sigma$ carries $F_\sigma+1$ negative-helicity gluons. \tier{R}.
+level~$\sigma$ carries $F_\sigma+1$ negative-helicity gluons. A reading.
 
 \subsection{Two dimensions: the celestial sphere, its soft sector and its algebra}\label{ssec:r2}
 
 The second register is two-dimensional: the sphere on which the levels are seen. This subsection takes the
 dictionary of celestial holography (\S\ref{ssec:m-celestial}) to the tower. The energy of a massless
 quantum is read as the rate of the clock of a level, $\omega=\varepsilon(\sigma)=\varepsilon_0\golden^{\sigma}$
-(\S\ref{ssec:m-tower}) \tier{R}; with it the level basis is the boost basis, the soft sector is a count by
+(\S\ref{ssec:m-tower}), a reading; with it the level basis is the boost basis, the soft sector is a count by
 levels, the operator product of the sphere is the additive law of the tower, and the algebra $w_{1+\infty}$
 contains the flow of the levels.
 
@@ -1096,7 +1228,7 @@ $\sigma\mapsto\sigma-\psi/\log\golden$, and the conformal weights are generated 
 with $\ell$ the helicity. The phase $e^{i\sigma\log\golden}$ that runs through the levels
 (\S\ref{ssec:m-tower}) is the Mellin mode $\lambda=1$, the primary of dimension $\Delta=1+i$ on the principal
 series; since $e^{\pi}$ is transcendental (Gelfond), $\log\golden/\pi$ is irrational and the phase never closes
-(no $p/q$ with $q<200$ lies within $10^{-6}$ of it). \tier{P} (tests T8, T11, T15, T16, T45).
+(no $p/q$ with $q<200$ lies within $10^{-6}$ of it). \witness[\testref{T8}, \testref{T11}, \testref{T15}, \testref{T16}, \testref{T45}]{P}.
 \end{proposition}
 
 \begin{proposition}[Three readings of one level]\label{prop:r2-readings}
@@ -1110,7 +1242,7 @@ of the patch $\varrho\propto\golden^{\sigma/2}$~\eqref{eq:m-radius}. A boost of 
 in the ratio $4:2:1$; the step $2\log\golden$ is the boost of the binary forms of~\cite{F1} and the Lyapunov
 exponent of $\mathrm{Cat}$. Under Hopf the torus $\lvert z_1/z_2\rvert=\golden^{2n}$, of trace $L_{2n}$, lies over the parallel of
 height $\tanh(2n\log\golden)$; the level $0$ is the Clifford torus, carried to the equator, and is the
-critical line of~\cite{F1}, where the trace is $2$. \tier{P} (tests T1--T5, T9, T16, T87, T88, T110).
+critical line of~\cite{F1}, where the trace is $2$. \witness[\testref{T1--T5}, \testref{T9}, \testref{T16}, \testref{T87}, \testref{T88}, \testref{T110}]{P}.
 \end{proposition}
 
 \begin{proposition}[The spectrum of the tower on the sphere]\label{prop:r2-spectrum}
@@ -1132,14 +1264,14 @@ whose row $j=1$ is $V_k=\omega_3^{k}/\sqrt3$, the normalised triangle $\tfrac12\
 Mellin transform on the cell, and $V$ is the primary of dimension $\Delta_1=1+2\pi i/(3\log\golden)$; the
 mode $j=0$ has $\Delta_0=1$. The cell has three levels because the arity is $3=\golden^{2}+\golden^{-2}$: the
 step of one level inside the cell has the eigenvalues $1,\omega_3,\omega_3^{2}$, the phases of the triangle,
-and $V$ is its eigenvector of eigenvalue $\omega_3^{-1}$. \tier{P} (tests T13, T234, T245, T246, T247).
+and $V$ is its eigenvector of eigenvalue $\omega_3^{-1}$. \witness[\testref{T13}, \testref{T234}, \testref{T245}, \testref{T246}, \testref{T247}]{P}.
 \end{proposition}
 
 \begin{proposition}[The shadow is the functional equation]\label{prop:r2-shadow}
 The shadow transform $\Delta\mapsto2-\Delta$ fixes the line $\Re\Delta=1$ of the principal series; with
 $s=\Delta/2$ it is $s\mapsto1-s$, the symmetry $\xi(s)=\xi(1-s)$ whose fixed line $\Re s=\tfrac12$ is the
-modulus $\lvert\Om\rvert$ of~\eqref{eq:m-modulus}. \tier{P} (test T38); that the conformal theory of the object
-is the one with this shadow symmetry is \tier{R}.
+modulus $\lvert\Om\rvert$ of~\eqref{eq:m-modulus}. \witness[\testref{T38}]{P}; that the conformal theory of the object
+is the one with this shadow symmetry is a reading.
 \end{proposition}
 
 \subsubsection*{The amplitude in the level basis}
@@ -1159,7 +1291,7 @@ $\beta=4,2,0$. The levels $n\ge1$ never fall on a Regge pole: $\golden^{2n}=L_{2
 $L_{2n}$ by $\golden^{-2n}$, since $\golden$ is a Pisot number, and $\sqrt{L_{2n}}/\golden^{n}-1<\golden^{-4n}$; in physical
 kinematics the sum over the tower converges without $i\epsilon$ for every $\beta$, its terms decaying as
 $2^{-L_{2n}}$, and the celestial transform of~\eqref{eq:m-veneziano} exists in a band with a shifted contour.
-\tier{P} (tests T41, T63--T67, T78--T80).
+\witness[\testref{T41}, \testref{T63--T67}, \testref{T78--T80}]{P}.
 \end{proposition}
 
 \subsubsection*{The soft sector, level by level}
@@ -1181,7 +1313,7 @@ For a body at rest that splits into two masses of $1\,M_\odot$ leaving at $\pm0.
 $10$\,kpc on a perpendicular axis, the linear memory of Braginsky and Thorne~\cite{BraginskyThorne1987} is
 $\Delta h_+=4Gm\gamma v^{2}/(c^{4}r)=1.9\times10^{-19}$, and in bits it is $\Delta E/T$ at the temperature
 $T=u/\Mpcf=68.18$\,keV of~\cite{LT}, with $u=4.626$\,MeV the unit of energy there.
-\tier{P} (tests T46--T49, T56, T235); that the floor of the tower is the physical infrared cut-off is \tier{R}.
+\witness[\testref{T46--T49}, \testref{T56}, \testref{T235}]{P}; that the floor of the tower is the physical infrared cut-off is a reading.
 \end{proposition}
 
 \begin{proposition}[Superrotations, supertranslations and Ward identities]\label{prop:r2-bms}
@@ -1198,8 +1330,8 @@ invariant, and on the amplitude of the object the double copy
 $\sin(\pi t)\,A(s,t)A(t,u)/\pi$~\cite{KLT1986} is symmetric in $s,t,u$ and equals
 $-\Gamma(-s)\Gamma(-t)\Gamma(-u)/[\Gamma(1+s)\Gamma(1+t)\Gamma(1+u)]$. The closed amplitude of the tower is the product of two open ones up to a constant, and the double copy
 of the two soft orders of the gluon gives the three of the graviton, $\Delta=1,0,-1$.
-\tier{P} (tests T51, T52, T55, T76, T77, T175, T176);
-\tier{L} for the soft theorems.
+\witness[\testref{T51}, \testref{T52}, \testref{T55}, \testref{T76}, \testref{T77}, \testref{T175}, \testref{T176}];
+the soft theorems are from the literature.
 \end{proposition}
 
 \subsubsection*{The operator product is the additive law}
@@ -1218,7 +1350,7 @@ $\sum_t t^{\Delta_1-2}(1-t)^{\Delta_2-2}$ over the two splits, entire in $\Delta
 measure $d\sigma=d\log t/\log\golden$, $t=\golden^{-k}$, the sum has poles at $\Delta_1=1,0,-1$ with exactly the
 residues of the beta function, and replicas at $\Delta_1=1+2\pi im/\log\golden$ on the principal series;
 with the tower cut at $\sigma_{\mathrm{sat}}$ it has none. The soft poles belong to the limit
-$\sigma\to-\infty$, the centre of the throat. \tier{P} (tests T151--T153, T167, T168).
+$\sigma\to-\infty$, the centre of the throat. \witness[\testref{T151--T153}, \testref{T167}, \testref{T168}]{P}.
 \end{proposition}
 
 \subsubsection*{The algebra $w_{1+\infty}$ contains the flow of the levels}
@@ -1233,8 +1365,7 @@ the algebra~\eqref{eq:m-w}, with powers of $\lambda$ as spectators (the loop ind
 quadratic Hamiltonians close $\mathfrak{sl}(2,\R)$, and the map $\mathrm{Cat}=F^{2}$, two steps of
 level~\eqref{eq:r1-step}, is the time-one flow of one of them: $\log\mathrm{Cat}$ is traceless with
 eigenvalues $\pm2\log\golden$, two levels of the tower. The flow of the tower lies in $w_{1+\infty}$, and the
-Hamiltonians of higher degree are its area-preserving non-linear deformations. \tier{P} (tests T53, T54,
-T260).
+Hamiltonians of higher degree are its area-preserving non-linear deformations. \witness[\testref{T53}, \testref{T54}, \testref{T260}]{P}.
 \end{proposition}
 
 \subsubsection*{The sphere of the levels}
@@ -1266,19 +1397,21 @@ rotation number $\golden^{-1}$ (\S\ref{ssec:m-tower}), which never closes and at
 $\golden^{-k}$, while the polygon of each convergent $\theta_\sigma$ closes after $F_{\sigma+4}$ sides from every
 starting point (test T308); the golden angle is
 $360^{\circ}/\golden^{2}=137.51^{\circ}$, and the modes of the rings $\sigma=0,\dots,5$, $\lfloor\pi\golden^{\sigma}\rfloor=3,5,8,13,21,34$, are Fibonacci
-numbers; at $\sigma=6$ the count is $56$. \tier{P} (tests T2, T17, T89--T92, T96, T97, T100, T106, T271, T278, T308).
+numbers; at $\sigma=6$ the count is $56$.
+
+\witness[\testref{T2}, \testref{T17}, \testref{T89--T92}, \testref{T96}, \testref{T97}, \testref{T100}, \testref{T106}, \testref{T271}, \testref{T278}, \testref{T308}]{P}
 \end{proposition}
 
 \noindent\emph{Physical reading.} On the celestial sphere the tower is a family of circles in the ratio
 $\golden^{2}$; a boost moves along it, the soft sector counts it, and the operator product follows its
 additive law. The memory of a process is a number of quanta per level, its energy is a number of bits at
 the temperature $1/\Mpcf$, and the infrared is cut where the area law stops holding the bits of a level.
-\tier{R}.
+A reading.
 
 \subsection{Light: diffraction, prisms and colour}\label{ssec:r3}
 
 The third register is the light that the levels diffract. The ring of a level, with its tiles
-(\S\ref{ssec:m-tower}), is read as a grating: each tile is a slit \tier{R}. With this reading the amplitude
+(\S\ref{ssec:m-tower}), is read as a grating: each tile is a slit, a reading. With this reading the amplitude
 of a ring is a product of cyclotomic factors, the same product evaluated at $\golden$ is the clock of the
 primes, the growth of information from level to level is a growth of diffraction, and the three generators
 of the modular group are three optical systems, of which the tower is the one that grows.
@@ -1299,7 +1432,7 @@ $(\Z_p[[q-1]],([p]_q))$ of Bhatt and Scholze~\cite{BhattScholze2022}. For $N=p^{
 the grating of $p^{k}$ slits is the product of the grating of $p$ slits repeated at the scales $p^{j-1}$, and
 each digit of the $p$-adic expansion adds $(p-1)p^{j-1}$ dark fringes. For five slits the dark fringes are
 at $q=\zeta_5^{k}$, $k=1,\dots,4$, where $q+q^{-1}$ takes the values $\golden^{-1}$ and $-\golden$, the roots of
-$t^{2}+t-1$; and $\golden=-(\zeta_5^{2}+\zeta_5^{3})$. \tier{P} (tests T19--T21, T111); \tier{L} for the prism.
+$t^{2}+t-1$; and $\golden=-(\zeta_5^{2}+\zeta_5^{3})$. \witness[\testref{T19--T21}, \testref{T111}]{P}; the prism is from the literature.
 \end{proposition}
 
 \begin{proposition}[The prism turns the boost into a rotation]\label{prop:r3-prism}
@@ -1316,7 +1449,7 @@ the depth grows by one with each digit, $v_p(\golden^{n_0p^{j}}-1)=v_p(\golden^{
 $\golden$ modulo $p^{k}$ is $n_0p^{k-1}$: the image of the levels $n\mapsto\golden^{n}$ is dense in
 $\mu_{n_0}\times\Z_p$, a finite clock times a $p$-adic tree, for every prime that is not a Wall--Sun--Sun~\cite{Wall1960,SunSun1992}
 prime, of which none is known. The single index $n\in\Z$ of the tower generates in this way the tree of
-every prime. \tier{P} (tests T26, T28, T98, T99; the density for $p\le31$, $k\le3$).
+every prime. \witness[\testref{T26}, \testref{T28}, \testref{T98}, \testref{T99}]{P} (the density for $p\le31$, $k\le3$).
 \end{proposition}
 
 \begin{proposition}[The $p$-adic figures]\label{prop:r3-padic}
@@ -1339,7 +1472,7 @@ towards $\infty$ exchanges the two branches of the binary digit, as the stabilis
 acts as $S_3$ on the three branches of the ternary one; at $5$ the fibre is ramified, the
 depth rising by one with each power of $5$ from the value $\tfrac12$.
 \end{enumerate}
-\tier{P} (tests T81--T86, T104, T108, T109, T272, T291, T292); the reading of the figures as fibres is \tier{R}.
+\leavevmode\witness[\testref{T81--T86}, \testref{T104}, \testref{T108}, \testref{T109}, \testref{T272}, \testref{T291}, \testref{T292}]{P}; the reading of the figures as fibres.
 \end{proposition}
 
 \subsubsection*{The ring as a grating: ancestors and saturation}
@@ -1365,14 +1498,14 @@ multiplication by $\golden$ carries the peak $(1,1)$ to the brighter peak $(1,2)
 same count is exact on the period-doubling chain: $I(2^{-r})=\tfrac{16}{9}\,4^{-r}$, the amplitude falling
 by $\lvert2\rvert_2=\tfrac12$ per level of the $2$-adic tree. The window of~\cite{ART9}, $e^{-\pi\golden^{-2n}}$, first exceeds
 $\tfrac12$ at $n=2$, and the theta function of $\Z[\golden]$ satisfies $\theta(t)=\theta^{\vee}(1/t)/(\sqrt5\,t)$ with $\theta^{\vee}$ that of
-the dual lattice. \tier{P} (tests T22, T23, T112--T114, T123, T132).
+the dual lattice. \witness[\testref{T22}, \testref{T23}, \testref{T112--T114}, \testref{T123}, \testref{T132}]{P}.
 \end{proposition}
 
 \noindent The rule that generates a ring from the one below is the same at every level, so each ring,
 illuminated, shows its ancestors as its brightest orders. The information added by a level does not add
 strong orders: it sharpens those already present and enters in fainter ones, whose intensity is fixed by
 the internal coordinate through~\eqref{eq:r3-sinc}. The geometry of the light saturates in this exact
-sense, finer and fainter orders at fixed total energy. \tier{R}.
+sense, finer and fainter orders at fixed total energy. A reading.
 
 \begin{proposition}[Talbot images and the golden distance]\label{prop:r3-talbot}
 Behind a grating of period $a$ lit at wavelength $\lambda$, at the distance $(p/q)\,z_T$, $z_T=a^{2}/\lambda$,
@@ -1387,8 +1520,8 @@ $F_n^{-1/2}$, the numbers of tiles of the rings. With the two radii of a level a
 $\lambda/a=\tau(\sigma)/z(\sigma)=\Mpcf\golden^{-2\sigma}$, the ratio is one at
 $\sigma_*=\log_\golden\sqrt{\Mpcf}=4.382$; above it the tower is paraxial, and since the post-paraxial blurring
 scales as $(\lambda/a)^{1/2}$~\cite{BerryKlein1996} the number of resolvable copies grows by $\golden$ per
-level. \tier{P} (tests T115, T133, T136, T137); \tier{L} for the Talbot effect; the identification of
-$\lambda/a$ is \tier{R}.
+level. \witness[\testref{T115}, \testref{T133}, \testref{T136}, \testref{T137}]{P}; the Talbot effect is from the literature; the identification of
+$\lambda/a$ is a reading.
 \end{proposition}
 
 \subsubsection*{The tower as an optical system}
@@ -1421,12 +1554,14 @@ per transverse dimension, a quarter turn. The Li map and $\rho\mapsto1-\rho$ gen
 $\{0,1,\infty\}$; $SL(2,\Z)=\Z_4*_{\Z_2}\Z_6$ acts on its Serre tree~\cite{Serre1980}, whose vertices are $i$, fixed by
 $S$ (the square face), and $e^{i\pi/3}$, fixed by $\ell$ (the hexagonal face); $\golden=[1;1,1,\dots]$ is the path
 that always alternates, and $\mathrm{Cat}$ translates it by $4\log\golden$, while the layers of pentagons
-of~\cite{ART9} grow by $\golden^{2}$. \tier{P} (tests T101--T103, T107, T116--T119, T122, T124--T126, T298).
+of~\cite{ART9} grow by $\golden^{2}$.
+
+\witness[\testref{T101--T103}, \testref{T107}, \testref{T116--T119}, \testref{T122}, \testref{T124--T126}, \testref{T298}]{P}
 \end{proposition}
 
 \noindent The square and the hexagonal systems are the stable ones, each with its mode; the golden one is
 the unstable resonator, the one that grows. The emergence of the levels is that instability, and the
-growth by $\golden^{2}$ measures that propagation and the Fourier transform do not commute. \tier{R}.
+growth by $\golden^{2}$ measures that propagation and the Fourier transform do not commute. A reading.
 
 \subsubsection*{A measured chain}
 
@@ -1446,7 +1581,7 @@ the experiment reads;
 $(1-\eta)A_q$ and its mean intensity $(1-\eta)^{2}\lvert A_q\rvert^{2}+\eta(2-\eta)/N$: the positions and the
 windings do not move.
 \end{enumerate}
-\tier{P} (tests T134, T135, T177, T204, T205). The positions and the windings are those
+\leavevmode\witness[\testref{T134}, \testref{T135}, \testref{T177}, \testref{T204}, \testref{T205}]{P}. The positions and the windings are those
 measured~\cite{Dareau2017}; the amplitudes of items~2 and~4 are stated here as predictions for the same
 arrangement.
 \end{proposition}
@@ -1459,7 +1594,7 @@ $u=q/\golden$,
 \begin{equation}\label{eq:r3-gue}
   I_0(q)=\frac{\sin^{2}(\pi q/\golden)}{(\pi q)^{2}}=\frac{1-R_2(q/\golden)}{\golden^{2}},
 \end{equation}
-both being the squared Fourier transform of one window, the projector's. \tier{P} (tests T226--T228).
+both being the squared Fourier transform of one window, the projector's. \witness[\testref{T226--T228}]{P}.
 
 \subsubsection*{Colour and polarisation}
 
@@ -1476,8 +1611,7 @@ level $n$ (Proposition~\ref{prop:r2-chart}) is the parallel
   S_1=\tanh(2n\log\golden) .
 \end{equation}
 The number of wavelengths that a level resolves as a grating is its resolving power, which grows by
-$\golden$ per level (Proposition~\ref{prop:r3-ring}). \tier{P} (tests T22, T25, T120); \tier{L} for the
-description of colour.
+$\golden$ per level (Proposition~\ref{prop:r3-ring}). \witness[\testref{T22}, \testref{T25}, \testref{T120}]{P}; the description of colour is from the literature.
 \end{proposition}
 
 \noindent\emph{Physical reading.} The low rings, of few tiles, are the roots of a tree and the high ones
@@ -1485,7 +1619,7 @@ its canopy. From one to the next the light gains fringes, resolution and orders,
 $\golden$, $\log_2\golden=0.694$ bits; together the levels fill the $p$-adic tree of each prime, which its first $n_0p^{k-1}$ levels resolve to
 depth $k$ (Proposition~\ref{prop:r3-prism}); and the state moves from the achromatic centre $\tfrac12$ towards the
 boundary of the sphere: the growth of information of the observer is a growth of diffraction and of
-colour. \tier{R}.
+colour. A reading.
 
 \subsection{Three and four dimensions: twistors and Hopf}\label{ssec:r4}
 
@@ -1509,7 +1643,7 @@ state
   P=C^{\dagger}(CC^{\dagger})^{-1}C,\qquad \rho=\frac P2,\qquad \operatorname{spec}\rho=\{0,0,\tfrac12,\tfrac12\},
 \end{equation}
 depend only on the plane. The point of spacetime and the state of~\eqref{eq:m-rho} at $k=2$ are one datum, and
-its non-zero eigenvalues are the modulus $\lvert\Om\rvert=\tfrac12$ of~\eqref{eq:m-modulus}. \tier{P} (test T12).
+its non-zero eigenvalues are the modulus $\lvert\Om\rvert=\tfrac12$ of~\eqref{eq:m-modulus}. \witness[\testref{T12}]{P}.
 \end{proposition}
 
 \begin{proposition}[A massive particle is two rays; its mass is their separation]\label{prop:r4-mass}
@@ -1528,8 +1662,7 @@ $t=-\sigma\log\golden$ the mass runs over $m_0\golden^{\sigma}$, the spectrum of
 \begin{equation}\label{eq:r4-dof}
   \Bigl\lvert\frac{m_0\lfloor\pi\golden^{\sigma}\rfloor}{m_0\golden^{\sigma}}-\pi\Bigr\rvert\le\golden^{-\sigma},
 \end{equation}
-and every unit of mass opens the same number $\pi/m_0$ of degrees of freedom. \tier{P} (tests T24, T29,
-T30); that the mass of a level is this dilation is \tier{R}.
+and every unit of mass opens the same number $\pi/m_0$ of degrees of freedom. \witness[\testref{T24}, \testref{T29}, \testref{T30}]{P}; that the mass of a level is this dilation is a reading.
 \end{proposition}
 
 \subsubsection*{The levels in twistor space}
@@ -1548,7 +1681,7 @@ odd in $n$: the levels $n>0$, $n=0$ and $n<0$ lie in $\PT^{+}$, $\PN$ and $\PT^{
 Galois conjugation $\golden^{n}\mapsto(-\golden^{-1})^{n}$ up to sign. The height~\eqref{eq:r4-height} is the
 Stokes parameter~\eqref{eq:r3-stokes} of the same level: the split of Sch\"ucking between positive and
 negative frequency (\S\ref{ssec:bg-twistors}) is, on the tower, the split between levels above and below
-the Clifford level. \tier{P} (tests T129, T192, T279).
+the Clifford level. \witness[\testref{T129}, \testref{T192}, \testref{T279}]{P}.
 \end{proposition}
 
 \begin{proposition}[The two faces of one point]\label{prop:r4-faces}
@@ -1562,8 +1695,7 @@ on the circles $\lvert\zeta\rvert=\golden^{\mp1}$, the half levels $n=\mp\tfrac1
 $S^{2}$. The same $1/\sqrt5$ is the cosine between any two of the six axes of the icosahedron, while
 $\Z^{3}$ seen along $(1,1,1)$ gives three axes at $120^{\circ}$, the triangle of~\eqref{eq:m-modulus}. The
 two-dimensional face of the object (the torus and its sphere) and its three- and four-dimensional face
-(the rays and $S^{3}$) are one point read in two registers. \tier{P} (tests T27, T37, T121); \tier{L} for
-the icosahedron.
+(the rays and $S^{3}$) are one point read in two registers. \witness[\testref{T27}, \testref{T37}, \testref{T121}]{P}; the icosahedron is from the literature.
 \end{proposition}
 
 \subsubsection*{The chain of dimensions is the Hopf tower}
@@ -1581,7 +1713,7 @@ with $J^{2}=-\mathbf1$, a quaternionic structure. Splitting $\C^{4}=\C^{3}\oplus
 $\pm2$ under the phase of the last factor: this is the fibre of $S^{5}\to\CP^{2}$, the sphere of~\cite{CW6}
 whose base has $\chi(\CP^{2})=3$, the arity of~\eqref{eq:m-modulus}. On the real form of signature $(4,2)$ each point
 $X$ gives $J=XH\bar{\cdot}$ with $J^{2}$ proportional to the identity, quaternionic ($J^{2}<0$) for one sign of $X^{2}$
-and real ($J^{2}>0$) for the other. \tier{P} (tests T128, T130, T138).
+and real ($J^{2}>0$) for the other. \witness[\testref{T128}, \testref{T130}, \testref{T138}]{P}.
 \end{proposition}
 
 \begin{proposition}[From paraxial to complete optics]\label{prop:r4-optics}
@@ -1589,8 +1721,7 @@ The ray-matrix optics of \S\ref{ssec:r3}, with one transverse dimension, is $\ma
 with two transverse dimensions it is $\mathfrak{sp}(4,\R)\cong\mathfrak{so}(3,2)$; and the full conformal group of
 four-dimensional spacetime, the group of twistor space, is $\mathfrak{su}(2,2)\cong\mathfrak{so}(4,2)$, the isometry
 algebra of the throat~\eqref{eq:m-throat}. The three have dimensions $3,10,15$ and $1,4,7$ compact
-directions. The step of the tower, an element of the first, acts through the chain on twistors. \tier{P}
-(test T131).
+directions. The step of the tower, an element of the first, acts through the chain on twistors. \witness[\testref{T131}]{P}.
 \end{proposition}
 
 \subsubsection*{More particles: the ladder}
@@ -1609,7 +1740,7 @@ $\mathcal N=4$ super Yang--Mills depend~\cite{Golden2014}. The rung $\mathrm{Gr}
 $\mathrm{Gr}(3,5)=A_2$, $\mathrm{Gr}(3,6)=D_4$, $\mathrm{Gr}(3,7)=E_6$, $\mathrm{Gr}(3,8)=E_8$, is therefore the kinematic space of
 seven particles. Constructed explicitly, with $E_6$ the centraliser of an $A_2$ in $E_8$, the rungs have
 $3,12,36,120$ positive roots, twice as many minimal vectors, and $\dim\mathfrak g=\text{minimal vectors}+\text{rank}
-=8,28,78,248$. \tier{P} (test T237); \tier{L} for the classification and the amplitudes.
+=8,28,78,248$. \witness[\testref{T237}]{P}; the classification and the amplitudes are from the literature.
 \end{proposition}
 
 \noindent\emph{Physical reading.} Penrose accumulates information by adding twistors: more particles, more
@@ -1617,7 +1748,7 @@ columns of the frame. On the tower one plane moves instead, by the dilation that
 its mass grows by $\golden$, its height in twistor space by~\eqref{eq:r4-height}, its number of modes with the
 mass, and the levels enter the arithmetic fibre of \S\ref{ssec:r3}, where at each prime they fill its tree,
 one digit more each time their number is multiplied by $p$. The holographic side is the face on the sphere, the twistor side the face on $S^{3}$; the growth of
-information of the observer moves the point from one to the other along the levels. \tier{R}.
+information of the observer moves the point from one to the other along the levels. A reading.
 
 \subsubsection*{The geometry of the degrees of freedom}
 
@@ -1636,7 +1767,7 @@ the additive law $\golden^{-1}+\golden^{-2}=1$ of the tower. With three of the f
 $\infty$, this point is the configuration $0,\golden^{-2},\golden^{-1},1,\infty$, whose two free points are the radii
 $z(-2)$ and $z(-1)$ of the tower~\eqref{eq:m-tower}.
 \end{enumerate}
-\tier{P} (tests T285, T286); \tier{L} for the associahedron and the $u$-equations.
+\leavevmode\witness[\testref{T285}, \testref{T286}]{P}; the associahedron and the $u$-equations are from the literature.
 \end{proposition}
 
 \noindent\emph{Physical reading.} Each $u_{ij}$ measures how far the kinematics is from the pole of the
@@ -1646,7 +1777,7 @@ points are radii of the tower. Its value $\golden^{-1}$ comes from the five-fold
 places the icosahedron of Klein on the half levels (Proposition~\ref{prop:r4-faces}). The dimension of the
 geometry of the degrees of freedom rises with the number of particles, from the segment of the Veneziano
 amplitude to the polyhedron $K_5$, whose facets are the coordinates of the six-particle amplitude, and not
-with the level. Figure~\ref{fig:dof} draws both. \tier{R}.
+with the level. Figure~\ref{fig:dof} draws both. A reading.
 
 \begin{figure}[t]
 \centering
@@ -1722,7 +1853,7 @@ $\Z+\Z\golden^{-1}$, the range of the trace of $A_{1/\golden}$~\cite{Rieffel1981
 \end{enumerate}
 The opens of the palace are the levels, each with the algebra of its ring; two consecutive levels are not
 joined by a map of spaces, since the number of tiles changes, but by an inclusion of algebras.
-\tier{P} (tests T7, T10, T18, T154, T155, T194, T195, T293); \tier{L} for the AF and Morita statements.
+\witness[\testref{T7}, \testref{T10}, \testref{T18}, \testref{T154}, \testref{T155}, \testref{T194}, \testref{T195}, \testref{T293}]{P}; the AF and Morita statements are from the literature.
 \end{proposition}
 
 \begin{proposition}[Helicity, a level and the two gluings]\label{prop:r5-gluing}
@@ -1743,8 +1874,7 @@ that of the googly), and both lie in the same algebra; $D_UD_V^{\pm1}D_U$ is the
 $D_UD_V$ has trace $3$ ($\mathrm{Cat}$) or $1$ (the element of order six).
 \end{enumerate}
 One turn of the tower is a left gluing composed with a right gluing; in the optics of
-Proposition~\ref{prop:r3-abcd} they are the lens and the propagation. \tier{P} (tests T190, T191, T196,
-T197).
+Proposition~\ref{prop:r3-abcd} they are the lens and the propagation. \witness[\testref{T190}, \testref{T191}, \testref{T196}, \testref{T197}]{P}.
 \end{proposition}
 
 \subsubsection*{Colour is kinematics}
@@ -1762,7 +1892,7 @@ gravity and Yang--Mills of Monteiro and O'Connell~\cite{MonteiroOConnell2011}; a
 $\theta\to\golden^{-1}$ it is its Moyal deformation, $A_{1/\golden}$ itself. The Fourier transform $S$ (the change
 of helicity), $T$ and $\mathrm{Cat}$ preserve $m\times n$ and act as automorphisms of~\eqref{eq:r5-sine} with the same
 structure constants. The algebra of the palace is, ring by ring, colour and kinematics at once.
-\tier{P} (tests T159--T161); \tier{L} for the kinematic algebra.
+\witness[\testref{T159--T161}]{P}; the kinematic algebra is from the literature.
 \end{proposition}
 
 \begin{proposition}[Both helicities of the graviton]\label{prop:r5-googly}
@@ -1788,8 +1918,8 @@ $h^{1}(\mathcal O(-2h-2))=2h+1$, and the other asks for the normal directions.
 $S'=(\log\golden)S$ with price $1/\Mpcf$ per bit, which does not depend on the helicity: the dynamics
 $\delta Q=T\delta S\Rightarrow$ Einstein is the same for $\pm2$.
 \end{enumerate}
-\tier{P} (tests T162, T163, T238, T248--T252); \tier{L} for the double copy and the cohomology; that the
-entropy response carries both helicities is \tier{R}.
+\leavevmode\witness[\testref{T162}, \testref{T163}, \testref{T238}, \testref{T248--T252}]{P}; the double copy and the cohomology are from the literature; that the
+entropy response carries both helicities is a reading.
 \end{proposition}
 
 \begin{proposition}[The Eisenstein face, the local gauge field and colour memory]\label{prop:r5-colour}
@@ -1818,8 +1948,8 @@ $b=(33/5,1,-3)$ of~\cite{CW6}, each inverse coupling changes per level by
 so that $\alpha_3^{-1}$ grows by $0.2298$ per level and the linear colour memory, proportional to $\alpha_3$,
 decreases as the level rises: asymptotic freedom read by levels.
 \end{enumerate}
-\tier{P} (tests T57, T72--T75, T172, T174, T203, T235, T236, T244); \tier{L} for Frenkel--Kac and the linear
-memory; that the Eisenstein face is the colour of the object is \tier{R}.
+\leavevmode\witness[\testref{T57}, \testref{T72--T75}, \testref{T172}, \testref{T174}, \testref{T203}, \testref{T235}, \testref{T236}, \testref{T244}]{P}; Frenkel--Kac and the linear memory are from the literature;
+that the Eisenstein face is the colour of the object is a reading.
 \end{proposition}
 
 \subsubsection*{The two positivities}
@@ -1839,7 +1969,7 @@ positivity, a unique vacuum with a gap and clustering, the conditions of Osterwa
 Schrader~\cite{OS1973} under which Euclidean correlations along one direction reconstruct a quantum theory,
 hold on the tower; Euclidean covariance in the other directions is not part of the statement.
 \end{enumerate}
-\tier{P} (tests T156--T158, T232, T233).
+\leavevmode\witness[\testref{T156--T158}, \testref{T232}, \testref{T233}]{P}.
 \end{proposition}
 
 \subsubsection*{Points and the metric}
@@ -1854,7 +1984,7 @@ $k=2$ points, $k=3$ dual twistors, and only for $k=2$ has $\rho=P/k$ the eigenva
 conjugation exchanging $Z$ and $\bar W$, one level by Proposition~\ref{prop:r5-gluing}, fixes $L_x$ exactly when
 $x$ is Hermitian, and $\det x$ is then the Minkowski norm. A point is a maximal commutative
 $\Upsilon$-invariant subalgebra with the modulus $\tfrac12$, its $Z$- and $W$-parts being $P$ and $\mathbf1-P$; Lorentzian
-reality is the fixed point of a level. \tier{P} (tests T206--T208).
+reality is the fixed point of a level. \witness[\testref{T206--T208}]{P}.
 \end{proposition}
 
 \begin{proposition}[Each level is an Einstein space]\label{prop:r5-metric}
@@ -1876,7 +2006,7 @@ is Einstein with $R_{AB}=-4g_{AB}$, and its conformal factor $e^{2A}=\golden^{-2
 infinity twistor fixes level by level. As an explicit nonlinear graviton, the Eguchi--Hanson
 metric~\cite{EguchiHanson1978} is Ricci-flat with anti-self-dual curvature, regular at $r=a$ only if its
 angle has period $2\pi$, so that at infinity it is $\R^{4}/\{\pm1\}$, the $-1$ of the spinor and the half-turn
-of the fibre. \tier{P} (tests T209--T214, T225); \tier{L} for Eguchi--Hanson. That every gluing of the
+of the fibre. \witness[\testref{T209--T214}, \testref{T225}]{P}; the Eguchi--Hanson metric is from the literature. That every gluing of the
 palace preserving $\Theta$ gives an Einstein metric, Penrose's proposal~\cite{Penrose2015,MarcolliPenrose2021},
 is not established by these statements: what is established is the metric of each level, its
 $\Lambda$, its points and its reality.
@@ -1887,7 +2017,7 @@ both live in the algebra $A_{1/\golden}$ of the rings: they pass into each other
 the left and the right gluings are two elements of the same algebra, one turn composes them and is not
 chiral, and the non-linear equation comes from the entropy response, which does not see the helicity.
 The colour of the ring is its kinematics, and the cell of non-commutativity of each level is proportional to its
-cosmological constant. \tier{R}.
+cosmological constant. A reading.
 
 \subsection{The common datum: the infinity twistor}\label{ssec:r6}
 
@@ -1921,7 +2051,7 @@ throat is
 \end{equation}
 the null vector $P(x)$ of the boundary point (the line $L_x$) plus the line at infinity $I$, weighted by $z$,
 and one level up, $z\mapsto\golden z$, is a boost of rapidity $\log\golden$ in the plane of the two lines.
-\tier{P} (tests T127, T223, T224, T253, T254).
+\witness[\testref{T127}, \testref{T223}, \testref{T224}, \testref{T253}, \testref{T254}]{P}.
 \end{proposition}
 
 \begin{proposition}[The fifth direction is the scale of $\det N$]\label{prop:r6-detN}
@@ -1936,8 +2066,7 @@ directions gives
 skew in $N$ and of degree $2$ in $\pi$, a section of $\mathcal O(2)=\det N$, in which only the block $a$ of
 $\omega$ enters: the form that in the nonlinear graviton fixes the scale of the metric, the conformal
 structure being given by $N$. The fifth direction of the throat is the scale of $\det N$, the piece that
-lies between the pairing $n\mapsto-n-2$ of the line and the googly $n\mapsto-n-4$ of $\PT$. \tier{P}
-(tests T255, T256).
+lies between the pairing $n\mapsto-n-2$ of the line and the googly $n\mapsto-n-4$ of $\PT$. \witness[\testref{T255}, \testref{T256}]{P}.
 \end{proposition}
 
 \subsubsection*{Area, radius and temperature}
@@ -1967,7 +2096,7 @@ the next $\rho_I$ and $\ell$ grow by $\sqrt\golden$ while $z$ grows by $\golden$
   \beta=\frac{2\pi}{H(\sigma)}=2\pi\ell=\pi\rho_I,\qquad 2\pi T=H=\frac2{\rho_I},
 \end{equation}
 is the circumference of the $S^{4}$ of the level, and the size of its instanton fixes the temperature of
-the observer in free fall, the floor~\eqref{eq:m-floor}. \tier{P} (tests T193, T257--T259, T277).
+the observer in free fall, the floor~\eqref{eq:m-floor}. \witness[\testref{T193}, \testref{T257--T259}, \testref{T277}]{P}.
 \end{proposition}
 
 Figure~\ref{fig:levels} sets the levels $n=1,\dots,4$ side by side in the four registers in which they have been
@@ -2014,8 +2143,8 @@ two consecutive levels carry isomorphic algebras with
 a change of radius and not of area; and as $n\to\infty$, $\Lambda(n)\to0$, the algebra is the
 $w_{1+\infty}$ of flat celestial holography, Proposition~\ref{prop:r2-w}. The datum that deforms it is the
 $\pi$ block of the infinity twistor, $\Lambda/6=2/\rho_I^{2}$, the coordinate of the fifth direction by
-Proposition~\ref{prop:r6-area}. \tier{P} (tests T260--T262, T264 on $18\,225$ pairs of Hamiltonians, T265);
-\tier{L} for the algebra of~\cite{TaylorZhu2024,BBHKMS2024}.
+Proposition~\ref{prop:r6-area}. \witness[\testref{T260--T262}, \testref{T264}, \testref{T265}]{P} (T264 on $18\,225$ pairs of Hamiltonians);
+the algebra is that of~\cite{TaylorZhu2024,BBHKMS2024}.
 \end{proposition}
 
 \begin{corollary}[One datum, three readings]\label{cor:r6-one}
@@ -2027,9 +2156,9 @@ The block $\Lambda(\sigma)/6=\golden^{-\sigma}$ of the infinity twistor of a lev
 \item $2/\rho_I^{2}$, the radial coordinate of the throat read as a radius (Propositions~\ref{prop:r6-detN}
 and~\ref{prop:r6-area}).
 \end{enumerate}
-\tier{P} for the three identities (test T273); that the classical bracket of $I_n$ is the Poisson limit of
+\leavevmode\witness[\testref{T273}]{P} for the three identities; that the classical bracket of $I_n$ is the Poisson limit of
 the palatial relations of the level, whose $\Lambda$ enters through the infinity
-twistor~\cite{Lukierski2021}, is \tier{R}.
+twistor~\cite{Lukierski2021}, is a reading.
 \end{corollary}
 \begin{proof}
 (1) and (3) are the statements of Propositions~\ref{prop:r6-bracket} and~\ref{prop:r6-area} at
@@ -2055,7 +2184,7 @@ once below: they are the same at every level and at $\Lambda=0$; the independent
 $m=4,5$, three for $m=6$ and six for $m=7$, the ranks of the types $A_3$ and $E_6$ of~\eqref{eq:r4-ladder};
 \item as the level rises, each distance tends monotonically to the flat distance of Hodges.
 \end{enumerate}
-\tier{P} (tests T281, T282, T283, T284); \tier{L} for~\eqref{eq:m-hodges}.
+\leavevmode\witness[\testref{T281}, \testref{T282}, \testref{T283}, \testref{T284}]{P}; the flat distance is that of~\eqref{eq:m-hodges}.
 \end{proposition}
 
 \begin{figure}[t]
@@ -2088,7 +2217,7 @@ The level does not change the scattering; it changes the radius of the sphere on
 read, the horizon of the level, which grows by $\sqrt\golden$ per level until the reading is that of flat
 celestial holography (Figure~\ref{fig:reading}). The infrared part is the one that
 Proposition~\ref{prop:r2-soft} counts level by level above a floor; whether that floor, read through $I_n$,
-makes the amplitude of a level finite is not shown here. \tier{R}.
+makes the amplitude of a level finite is not shown here. A reading.
 
 \subsection{Five dimensions: the throat, the fluid and the observer}\label{ssec:r7}
 
@@ -2109,7 +2238,7 @@ density $(\det h)^{-2}$ of the instanton, \eqref{eq:r6-h}, is $K_4$, the propaga
 instanton of the boundary is a point source in the throat. The modes of a throat of~\cite{ART9} are the
 zeros $j_{1,k}$ of $J_1$, with $j_{1,k}-\pi(k+\tfrac14)\to0$, the quarter turn of the Gouy phase of
 Proposition~\ref{prop:r3-abcd}, and the vacuum energy of that twisted sector is $-B_2(\tfrac14)/4=1/192$.
-\tier{P} (tests T105, T242); \tier{L} for the dictionary.
+\witness[\testref{T105}, \testref{T242}]{P}; the dictionary is from the literature.
 \end{proposition}
 
 \begin{proposition}[Translations, the flat limit and the boundary]\label{prop:r7-flat}
@@ -2127,7 +2256,7 @@ $\sigma_{\mathrm{obs}}=583.79$, $\varrho=1.62\times10^{26}$\,m.
 \item The torus of the boundary is the same at every level, $\tau=i$, and $\tau=i$ is the only point of the
 upper half plane fixed by $S:\tau\mapsto-1/\tau$: the boundary condition is fixed by the object, not chosen.
 \end{enumerate}
-\tier{P} (tests T6, T39, T40, T43, T44); \tier{R} for the reading of the boundary condition.
+\leavevmode\witness[\testref{T6}, \testref{T39}, \testref{T40}, \testref{T43}, \testref{T44}]{P}; the reading of the boundary condition.
 \end{proposition}
 
 \subsubsection*{Degrees of freedom and the fluid}
@@ -2161,9 +2290,9 @@ $\lvert\log\lfloor\pi\golden^{\sigma}\rfloor-\log\pi\golden^{\sigma}\rvert<1/(\p
 $1-H_2(\tfrac12+\delta)=(2/\ln2)\,\delta^{2}$ fixes $\beta=\ln2/8$; and the three eigenvalues $\tfrac12\omega^{k}$ are the
 three Dirac--K\"ahler degrees, of dimensions $1,2,1$.
 \end{enumerate}
-\tier{P} (tests T34, T35, T169--T171, T178, T231); \tier{L} for Kodama--Williams and the boson--fermion
-correspondence; that the soliton is the fluid of the level, and the correspondence of item~4 with the entropic gravity
-of~\cite{Bianconi2025}, are \tier{R}.
+\leavevmode\witness[\testref{T34}, \testref{T35}, \testref{T169--T171}, \testref{T178}, \testref{T231}]{P}; Kodama--Williams and the boson--fermion correspondence are from the literature;
+that the soliton is the fluid of the level, and the correspondence of item~4 with the entropic gravity
+of~\cite{Bianconi2025}, are readings.
 \end{proposition}
 
 \begin{proposition}[Tension, couplings and the rate of the horizon]\label{prop:r7-tension}
@@ -2180,14 +2309,14 @@ throat; the colour gap $\sqrt{\sigma_t}$ falls at the same rate as $H$.
 \item One generation of the Standard Model is free of anomalies ($\sum Y=\sum Y^{3}=0$, and the mixed
 $SU(3)^{2}U(1)$ and $SU(2)^{2}U(1)$ vanish), and $\operatorname{tr}T_3^{2}/\operatorname{tr}Q^{2}=3/8=\sin^{2}\theta_W$ at
 unification; on the tower the same fraction is the ratio of the modes of the levels $0$ and $2$,
-$\lfloor\pi\rfloor/\lfloor\pi\golden^{2}\rfloor=3/8$, an equality of two counts whose identification is \tier{R}.
+$\lfloor\pi\rfloor/\lfloor\pi\golden^{2}\rfloor=3/8$, an equality of two counts whose identification is a reading.
 \item The one-loop coefficients computed from the representations are $(41/10,-19/6,-7)$ for the
 Standard Model and $(33/5,1,-3)$ when each field has a partner of opposite statistics in the same
 representation and a second Higgs doublet is added; the difference $(5/2,25/6,4)$ is the sum of the
 table of partners of~\cite{CW6}, the bridges in their supersymmetric reading. These are the $b_i$ used
 in~\eqref{eq:r5-running}.
 \end{enumerate}
-\tier{P} (tests T239--T241); the identification of the partners with the bridges is \tier{R}
+\leavevmode\witness[\testref{T239--T241}]{P}; the identification of the partners with the bridges is a reading
 in~\cite{CW6}.
 \end{proposition}
 
@@ -2214,9 +2343,8 @@ the condensate grows by $\golden$ per level and the bits per unit of mass are $\
 $\alpha_3^{-1}$ grows by $0.2298$ per level~\eqref{eq:r5-running}; both grow towards the compression. At the
 self-dual point $q=q_m=\sqrt{2\pi}$ the electric and magnetic gaps coincide.
 \end{enumerate}
-\tier{P} (tests T267--T270); \tier{L} for the dual-superconductor mechanism ('t~Hooft and
-Mandelstam~\cite{tHooft1981,Mandelstam1976}); that the compression of the levels, the history of~\cite[axiom~(F10)]{ART9}, is the
-condensation that confines is \tier{R}. The level at which colour becomes active, $\sigma=5$
+\leavevmode\witness[\testref{T267--T270}]{P}; the dual-superconductor mechanism is that of 't~Hooft and Mandelstam~\cite{tHooft1981,Mandelstam1976}; that the compression of the levels, the history of~\cite[axiom~(F10)]{ART9}, is the
+condensation that confines is a reading. The level at which colour becomes active, $\sigma=5$
 in~\cite{CW6}, and the absolute scale of confinement are not derived here.
 \end{proposition}
 
@@ -2235,9 +2363,9 @@ $q=q_m=\sqrt{2\pi}$.
 Proposition~\ref{prop:degree-frobenius} multiplies it by $d$; along the single string, $w(\sigma)=F_\sigma$, the energies
 of consecutive levels add as the tiles do, $E_{F_{\sigma+1}}=E_{F_\sigma}+E_{F_{\sigma-1}}$.
 \end{enumerate}
-\tier{P} (test T290); that the tube of confined flux is a closed bridge of the tower is proved
+\leavevmode\witness[\testref{T290}]{P}; that the tube of confined flux is a closed bridge of the tower is proved
 in~\cite{CW6} (Theorem ``The confining spectrum is $\zeta$''), and that this closed bridge is the winding of the
-closed string of the ring is \tier{R}.
+closed string of the ring is a reading.
 \end{proposition}
 
 \noindent\emph{Physical reading.} The tension that confines is largest where the ring is smallest, at the
@@ -2245,7 +2373,7 @@ compressed end, and it falls by $\golden$ per level as the ring grows by $\golde
 costs the same energy. The confined flux is therefore counted by an integer, the degree of the winding, at
 every level, and the arithmetic of the degrees, the Frobenius lifts of~\cite{F1}, acts on it. The compression
 of the tower is where the string is tense and the ring is short; the emergence is where the same string, on
-a long ring, has many windings of low tension. \tier{R}.
+a long ring, has many windings of low tension. A reading.
 
 \subsubsection*{The state, the bridges and the observer}
 
@@ -2266,7 +2394,7 @@ $\tau(\sigma)=\pi/\varepsilon(\sigma)$ of two levels are in the ratio $\golden^{
 \item The state of modulus $\tfrac12$ on two parts is not a product, $p_1=\tfrac12>p_1^{2}$: the microstate is a
 state and not an ensemble. The argument of~\cite{AMPS13} needs one system maximally entangled with two others
 at once; the half of a single bridge is entangled with its complement only (item~1), so that argument is not
-posed for it, which is \tier{R}.
+posed for it, which is a reading.
 \item The $\tfrac12$ of the reduced state of item~1 is the threshold of the record of~\S\ref{ssec:m-clock}: the
 fragment of the half, $f=\tfrac12$, acquires the record exactly at the decoherence time. Of two consecutive levels,
 the fragment $\golden^{-1}=0.618$ holds it at $0.899\,\tau_D$ and the fragment $\golden^{-2}=0.382$ at $1.144\,\tau_D$: the
@@ -2274,7 +2402,7 @@ larger level fixes the smaller. The accumulation and the reduction are therefore
 scales: the bits of a level are accumulated at the temperature $1/\Mpcf$, and the same level is the period
 in which a superposition of two placements becomes definite~\cite{LT}.
 \end{enumerate}
-\tier{P} (tests T14, T31--T33, T42, T50, T275); that the global state is the bridge is \tier{R}; the reduction
+\leavevmode\witness[\testref{T14}, \testref{T31--T33}, \testref{T42}, \testref{T50}, \testref{T275}]{P}; that the global state is the bridge is a reading; the reduction
 as a relation of scale is that of~\cite{LT}.
 \end{proposition}
 
@@ -2302,7 +2430,7 @@ frame gives $\psi=\Lambda^{-1}\Psi$, a solution with the field: the cubic phase 
 positive, two vacua; no observer falls below the temperature of the patch, \eqref{eq:m-floor}; and the clock
 of the mass gives $S(\sigma)\tau(\sigma)=\pi\Mpcf$ at every level.
 \end{enumerate}
-\tier{P} (tests T179, T199--T202, T229, T230); \tier{R} for the register model as the outcome.
+\leavevmode\witness[\testref{T179}, \testref{T199--T202}, \testref{T229}, \testref{T230}]{P}; the register model as the outcome is a reading.
 \end{proposition}
 
 \noindent\emph{Physical reading.} The particle is one accumulator, half of a bridge whose other half is the
@@ -2314,7 +2442,7 @@ the bits and the density of the fluid grow by the same factor, the patterns of i
 particles multiply as the triangulations of a polygon of $\lfloor\pi\golden^{\sigma}\rfloor$ sides, and the Fock space
 of the level grows with it. Read towards the compression, the same levels hold fewer cells under a greater tension, down to one mode at the limit set by the Planck scale: the condensed end is the confined one, and the emergence of mass, modes and bits is, seen from there, the loosening of that tension. The observer is a level: free fall holds it at the temperature of its patch,
 acceleration lowers it, and the flat sphere of celestial holography is what is seen as the level rises
-without bound. \tier{R}.
+without bound. A reading.
 
 \section{Discussion}\label{sec:discussion}
 
@@ -2327,7 +2455,7 @@ of this section is to give the Results such images, so that what they prove can 
 from a field in which the same mathematics is already in use: crystallography, the waves of shallow water, the
 optics of gratings and of colour, the transmission line, the clocks of Penrose, and the strings and screens of
 quantum gravity and holography. Where the tool is shared, the image is an analogy carried by it and holds as
-far as the proposition on which it rests; where it is not, the image is a metaphor, marked \tier{R}.
+far as the proposition on which it rests; where it is not, the image is a metaphor, marked as a reading.
 
 The holographic celestial palace is one object that shows two faces, one to each of two programmes.
 Seen from quantum gravity and holography, it is a single string wound in a torus. The string reads it in one dimension: one closed string winds the
@@ -2374,7 +2502,7 @@ against our previous papers and state what remains open.
 phases and the triad $\tfrac12\omega^{k}$~\eqref{eq:m-modulus}; (5) its lattice $\Z[\omega]$; (6)--(9) the cube seen along
 its diagonal, the kernel of the projection, whose axes fall at $120^{\circ}$ with squared length $\tfrac23$ and whose
 $\{0,1,2\}^{3}$ casts $19$ shadows, all in $\Z[\omega]$ (\S\ref{ssec:m-object}); (10)--(12) the turn of the view from the
-diagonal to the face, the golden coupling $z=\golden y$ read as a turn, \tier{R}. Every statement drawn is checked
+diagonal to the face, the golden coupling $z=\golden y$ read as a turn, a reading. Every statement drawn is checked
 before the plate is drawn (test T301).}
 \label{fig:plate1}
 \end{figure}
@@ -2481,7 +2609,7 @@ and~\ref{prop:r3-padic}). In Scholze's image a diamond is known through the
 beams that enter and leave it~\cite{Scholze2014}. Here the stone is set on a ring, and the image extends that
 metaphor with a part that is not one: the ring with its tiles, the compression to one mode, the tension that
 doubles there, the energy of a winding counted by an integer and the tree of $\Z_3$ are statements of the
-Results; only the stone is a metaphor. \tier{R} for the image.
+Results; only the stone is a metaphor. A reading for the image.
 
 That limit of compression is the capacity $2\pi z^{2}$ of the four-dimensional area law, which holds the
 $\pi z$ bits of a ring only down to $z=\tfrac12$~\cite{ART9,LT} (Proposition~\ref{prop:r7-confinement}). Above that limit the information
@@ -2502,7 +2630,7 @@ condensate of bridges grows towards the emergence and the magnetic condensate to
 confined end and the emerged end are the two ends of one tower, and as the level rises the tension and the
 strong coupling fall together, asymptotic freedom read by levels (Propositions~\ref{prop:r7-fluid},
 \ref{prop:r7-confinement} and~\ref{prop:r5-colour}). The image is an analogy carried by the positive
-Grassmannian, \tier{R}; whether confinement occurs in the compression is left open in~\cite{ART9}. The same accumulation reduces the state. Its relation to the reduction is one of scale
+Grassmannian, a reading; whether confinement occurs in the compression is left open in~\cite{ART9}. The same accumulation reduces the state. Its relation to the reduction is one of scale
 between two quantum systems, in which the larger fixes the state of the smaller: the lifetime of a
 superposition of two placements is the period of one level, below half a cell the placement of a body
 becomes definite by a record in a larger system, and the threshold of that record is the $\tfrac12$ of the
@@ -2761,7 +2889,7 @@ zeros then appear in the amplitude of the string.
 Three of the $56$ requirements set by the two programmes and their joining have no construction here: the comparison with the
 chiral algebra of Costello and Paquette, a theorem of Kodaira type for the palatial gluing, and the statement
 that every gluing preserving $\Theta$ yields an Einstein metric (\S\ref{ssec:d-open}). The physical
-identifications are readings, marked \tier{R}. The contact with measurement is the diffraction of Fibonacci
+identifications are readings. The contact with measurement is the diffraction of Fibonacci
 chains: the positions of the peaks and their windings are those measured by Dareau et al.~\cite{Dareau2017},
 and the amplitudes are predictions for the same arrangement (Proposition~\ref{prop:r3-experiment}).
 
@@ -2782,10 +2910,9 @@ drawn at the prime $3$, where the three branches
 of each node are permuted by $S_3$. Three is also the arity of the eigenvalue triangle of the microstate,
 $\golden^{2}+\golden^{-2}=3$~\eqref{eq:m-modulus}, which the arithmetic of $\golden$ places at the prime $2$: there
 the star of each vertex of the tree has three edges and the angle of $\golden$ has order three
-(Proposition~\ref{prop:r3-padic}). The ring and the tree are exact; the stone and the beams are drawn.
-\tier{R} for the image. The image gathers the three lines of future work of the de~Sitter note
+(Proposition~\ref{prop:r3-padic}). The ring and the tree are exact; the stone and the beams are drawn. A reading for the image. The image gathers the three lines of future work of the de~Sitter note
 (\S\ref{ssec:d-prior}): the light is the first, the polytope cut in the stone the second, and the tree that
-leaves it the third. \tier{R}.
+leaves it the third. A reading.
 
 \section*{Acknowledgements}
 

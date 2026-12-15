@@ -10,14 +10,14 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 
 | form | count |
 |---|--:|
-| own-line `\witness[ids]{P}` | 0 |
+| own-line `\witness[ids]{P}` | 2 |
 | own-line `\witness[ids]{N}` | 0 |
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
-| inline `\witness[ids]{P}` | 0 |
+| inline `\witness[ids]{P}` | 62 |
 | inline `\witness[ids]{N}` | 0 |
-| inline `\witness{P}` (bare) | 0 |
-| inline `\witness{N}` (bare) | 0 |
+| inline `\witness{P}` (bare) | 5 |
+| inline `\witness{N}` (bare) | 2 |
 | `\witness[\testref{…}]{N}` marks | 0 |
 
 Ids carried by `N` marks: **0 ids over 0 distinct**.
@@ -32,8 +32,8 @@ Ids carried by `N` marks: **0 ids over 0 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 0 |
-| `\testref` | 0 |
-| `\witness` | 0 |
+| `\testref` | 192 |
+| `\witness` | 73 |
 | `\witnessblock` | 0 |
 
 ## Gates measured here
@@ -44,12 +44,28 @@ Ids carried by `N` marks: **0 ids over 0 distinct**.
 | stars (`\LeanStar` body uses) | **0** |
 | `Tier` column in a table | **0** |
 | `pending(D7)` markers | **0** |
-| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **0** |
+| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **13** |
 | open sites (`(open;`) | **0** |
+
+`\witness[…]` ids that are neither a `\testref`, a snake_case id nor a namespace-qualified declaration (13 occurrences, 12 distinct):
+
+- `eps0\_Mpcf\_pi` ×2
+- `Lambda5\_pcf` ×1
+- `Omega\_eigenvalues` ×1
+- `R\_AB\_einstein` ×1
+- `S\_tower` ×1
+- `Tdual\_selfdual` ×1
+- `dS\_hubble\_from\_Lambda` ×1
+- `entropy\_response\_hasDerivAt` ×1
+- `faceInv\_apex` ×1
+- `towerHam\_bounded\_below` ×1
+- `towerHam\_isHermitian` ×1
+- `worldline\_modulus\_is\_GN` ×1
 
 ## Per-file marks
 
 | file | `\witness` marks |
 |---|--:|
+| `main.tex` | 71 |
 
 Re-generate with `pnpm run witness:inventory`; a hand-edited figure is a defect.
