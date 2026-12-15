@@ -4652,29 +4652,6 @@
     "note": "The bibitem gives pages 101-155; the Crossref deposit for this DOI and the EuDML scan record both give 115-155, which the record follows."
   },
   {
-    "id": "deBroglie1925",
-    "type": "article-journal",
-    "title": "Recherches sur la théorie des quanta",
-    "author": [
-      {
-        "given": "Louis",
-        "family": "de Broglie"
-      }
-    ],
-    "container-title": "Annales de Physique",
-    "volume": "10",
-    "issue": "3",
-    "page": "22-128",
-    "issued": {
-      "date-parts": [
-        [
-          1925
-        ]
-      ]
-    },
-    "DOI": "10.1051/anphys/192510030022"
-  },
-  {
     "id": "FeynmanQED",
     "type": "book",
     "title": "QED: The Strange Theory of Light and Matter",
