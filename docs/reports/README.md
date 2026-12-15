@@ -99,11 +99,3 @@ evidence and the method.>
 
 | id | title | status | date | file |
 |---|---|---|---|---|
-| `SCF-001` | Scaffold of 07-rep-wh: donor, method, layout and gate status | applied | 2026-12-05 | [20261205_SCF-001_scaffold_and_gate_status.md](20261205_SCF-001_scaffold_and_gate_status.md) |
-| `CIT-001` | The 179 reference records of `citation.csl.json` and their per-row verification | applied | 2026-12-05 | [20261205_CIT-001_179_record_verification.md](20261205_CIT-001_179_record_verification.md) |
-| `RND-001` | Receipt of the complete provenance (`build_articulo_presentacion_v1_en.zip`) and of the figure assets | applied | 2026-12-05 | [20261205_RND-001_complete_provenance_and_figure_assets.md](20261205_RND-001_complete_provenance_and_figure_assets.md) |
-| `AUD-001` | The four-pass verification of the citation layer: missing DOIs, double-check of the changed records, citation-to-manuscript correspondence | applied | 2026-12-06 | [20261206_AUD-001_four_pass_verification_of_the_citation_layer.md](20261206_AUD-001_four_pass_verification_of_the_citation_layer.md) |
-| `DEC-001` | Decisions that belong to the principal author: the citation provenance of one quotation and two DOI conflicts | all three rows resolved 2026-12-06 | 2026-12-06 | [20261206_DEC-001_open_decisions.md](20261206_DEC-001_open_decisions.md) |
-| `MRG-001` | Conversion of the delivered `article` manuscript to the family's `amsart` and biblatex shape | applied | 2026-12-06 | [20261206_MRG-001_class_and_bibliography_conversion.md](20261206_MRG-001_class_and_bibliography_conversion.md) |
-| `PEND-001` | Wave status of this repository: closed, open, blocked | live list | 2026-12-06 | [20261206_PEND-001_wave_status.md](20261206_PEND-001_wave_status.md) |
-| `HAND-001` | Handoff: the real changes in the repository and the decisions still open for the principal author | current | 2026-12-06 | [20261206_HAND-001_handoff.md](20261206_HAND-001_handoff.md) |

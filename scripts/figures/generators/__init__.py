@@ -62,5 +62,5 @@ _parent_dir = Path(__file__).resolve().parent.parent
 if str(_parent_dir) not in sys.path:
     sys.path.insert(0, str(_parent_dir))
 
-import generators.background  # noqa: F401,E402  -> images/fig_background.pdf
-import generators.levels_clock  # noqa: F401,E402  -> images/fig_levels_clock.pdf
+# No generator is registered: the manuscript's figures are committed assets.
+# The round's reproduce_hcp_v1.py joins this registry when it is folded in.
