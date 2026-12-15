@@ -4,7 +4,7 @@
 |---|---|
 | id | CIT-001 |
 | Title | The citation source of 09-hcp: 178 records, hand-written from the bibitems and verified row by row |
-| Status | closed |
+| Status | applied |
 | Date | 2026-12-15 |
 | Version | v0.1.0 |
 

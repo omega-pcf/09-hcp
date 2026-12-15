@@ -4,7 +4,7 @@
 |---|---|
 | id | AUD-001 |
 | Title | The independent passes over the 178 records: re-check, correspondence, and what they changed |
-| Status | closed |
+| Status | applied |
 | Date | 2026-12-15 |
 | Version | v0.1.0 |
 
