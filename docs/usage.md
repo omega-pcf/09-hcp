@@ -67,7 +67,8 @@ estimates and stay outside the mechanism.
 Most of the build pipeline is shared by **byte, not by copy**: the
 repositories of the family (`01-hilbert-polya`, `02-odd-zeta`,
 `03-crystalline-worldsheet`, `04-mersenne-cr`, `05-kkgt`,
-`06-law-instrument`, `07-rep-wh`) carry the same `scripts/tasks/*.ts`, `scripts/types*`, `scripts/schemas/*`,
+`06-law-instrument`, `07-rep-wh`, `08-sp-clock`,
+`09-hcp`) carry the same `scripts/tasks/*.ts`, `scripts/types*`, `scripts/schemas/*`,
 `scripts/utils/git.ts`, `tsconfig.json`, `.latexmkrc` and the toolchain pins.
 What must stay identical is pinned in
 [`scripts/shared-files.json`](../scripts/shared-files.json) — one SHA-256 per

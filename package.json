@@ -1,12 +1,11 @@
 {
-  "name": "@omega-pcf/07-rep-wh",
-  "version": "0.4.0",
-  "description": "How Can a Wormhole Be Really Represented?: Presentation of a research program on toy models in quantum gravity from a perspective leaning toward critical realism",
+  "name": "@omega-pcf/09-hcp",
+  "version": "0.1.0",
+  "description": "The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the 𝔽₁ Programme",
   "metadata": {
-    "citationKey": "Gonzalez2026WormholeRep",
-    "doi": "10.5281/zenodo.24948556",
-    "abstract": "This article presents a research program of ten works that treats the problem of vacuum selection, in its various forms within the AdS/CFT correspondence---among them, the lack of an individual boundary theory in low dimensions---as a problem of representation rather than of selection. The program grew out of an investigation into the relationship between cosmology, cosmogony, and art. That investigation brought to light resources that quantum gravity shares with art and design: the toy model as a prototype, holographic encoding as a representation of the third dimension on the plane, and the use of geometries such as the hyperbolic and the conformal to transform a representation without losing its information. However, an analysis of the literature, published separately, shows that quantum gravity seldom discusses its tools of representation, or their possibilities and limitations. We call that absence a metaphysical, epistemological, and representational bias. The program responds with a critical realist methodology combined with tools from design thinking and the digital humanities, as well as the Lean proof assistant, in order to formulate a method and a methodology with which a series of prototypes was developed to attack the problem articulated above. If the toy model is to the theoretical physicist what the laboratory is to the empirical physicist, would it not be worth modeling the processes by which prototypes are built inside that laboratory?",
-    "keywordsPrinted": "AdS/CFT; vacuum selection; wormhole; representation; prototypes; toy models; exploration and exploitation; critical realism; scientific illustration; $\\Fun$",
+    "citationKey": "Gonzalez2026HolographicPalace",
+    "abstract": "Celestial holography and Penrose's palatial twistor theory meet at one datum, the infinity twistor, and each lacks what the other has: the first has the celestial sphere and its symmetries in flat space, without the scale that a cosmological constant sets; the second has that scale, without an explicit algebra in which the two gluings of twistor space live. We propose an object that shows the two programmes two faces of itself, as the carved block on the cover of Gödel, Escher, Bach casts different letters in different directions. The object is one microstate of modulus 1/2 on the quantum torus at θ=φ^-1, read in levels z=φ^σ that form a throat, each level a de Sitter patch with Λ=6φ^-σ. Seen from palatial twistor theory, it is the infinity twistor of each level, I_n=diag(ε, φ^-n ε): the quantum torus is a palatial algebra that contains both gluings, that of the nonlinear graviton and that of the googly; the bracket of I_n is the deformation of w(1+∞) by the cosmological constant, its form is preserved by the gluing of the level, whose metric is Einstein, and the flat sphere of celestial holography is the limit of the levels. Seen from quantum gravity and holography, it is a single closed string wound in a torus a Fibonacci number of times at each level: the degrees of its windings act as the Frobenius lifts of Z[φ], the shadow transform of the sphere is the functional equation of ζ, its amplitude carries ζ through the product of its p-adic factors, the levels generate the tree of each prime and are glued to it by cyclotomic factors, and at the compressed end the tube of flux that is read as confinement is the same winding. The results are organised by dimension, from the string to the five-dimensional throat, and each is checked by a reproducible script of 319 tests; of 56 requirements collected from the two programmes and from their joining, all but three are met, and the three are stated as open.",
+    "keywordsPrinted": "twistor theory; palatial twistor theory; googly problem; celestial holography; $w_{1+\\infty}$; infinity twistor; de~Sitter holography; golden ratio; $p$-adic numbers; Riemann zeta function; Crystalline Worldsheet",
     "language": "eng",
     "resourceType": "preprint",
     "dataverseSubject": "Mathematical Sciences",
@@ -20,11 +19,6 @@
         "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
       },
       {
-        "family-names": "García Ordóñez",
-        "given-names": "Luz María",
-        "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
-      },
-      {
         "family-names": "González García",
         "given-names": "Víctor Manuel",
         "orcid": "https://orcid.org/0009-0009-0935-2954",
@@ -34,6 +28,11 @@
         "family-names": "Dressler Pérez",
         "given-names": "Itzel Marion",
         "affiliation": "Independent Researcher"
+      },
+      {
+        "family-names": "García Ordóñez",
+        "given-names": "Luz María",
+        "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
       }
     ]
   },
@@ -99,19 +98,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/omega-pcf/07-rep-wh.git"
+    "url": "https://github.com/omega-pcf/09-hcp.git"
   },
   "keywords": [
-    "AdS/CFT",
-    "Vacuum selection",
-    "Wormhole",
-    "Representation",
-    "Prototypes",
-    "Toy models",
-    "Exploration and exploitation",
-    "Critical realism",
-    "Scientific illustration",
-    "Field with one element"
+    "Twistor theory",
+    "Palatial twistor theory",
+    "Googly problem",
+    "Celestial holography",
+    "w(1+∞)",
+    "Infinity twistor",
+    "De Sitter holography",
+    "Golden ratio",
+    "p-adic numbers",
+    "Riemann zeta function",
+    "Crystalline Worldsheet"
   ],
   "license": "CC-BY-4.0"
 }

@@ -15,8 +15,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/omega-pcf/07-rep-wh.git
-cd 07-rep-wh
+git clone https://github.com/omega-pcf/09-hcp.git
+cd 09-hcp
 pnpm install
 ```
 

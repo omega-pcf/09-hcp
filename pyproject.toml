@@ -1,7 +1,7 @@
 [project]
-name = "07-rep-wh"
-version = "0.4.0"
-description = "How Can a Wormhole Be Really Represented?"
+name = "09-hcp"
+version = "0.1.0"
+description = "The holographic celestial palace"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
