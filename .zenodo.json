@@ -1,0 +1,940 @@
+{
+  "title": "The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the 𝔽₁ Programme",
+  "description": "Celestial holography and Penrose's palatial twistor theory meet at one datum, the infinity twistor, and each lacks what the other has: the first has the celestial sphere and its symmetries in flat space, without the scale that a cosmological constant sets; the second has that scale, without an explicit algebra in which the two gluings of twistor space live. We propose an object that shows the two programmes two faces of itself, as the carved block on the cover of Gödel, Escher, Bach casts different letters in different directions. The object is one microstate of modulus 1/2 on the quantum torus at θ=φ^-1, read in levels z=φ^σ that form a throat, each level a de Sitter patch with Λ=6φ^-σ. Seen from palatial twistor theory, it is the infinity twistor of each level, I_n=diag(ε, φ^-n ε): the quantum torus is a palatial algebra that contains both gluings, that of the nonlinear graviton and that of the googly; the bracket of I_n is the deformation of w(1+∞) by the cosmological constant, its form is preserved by the gluing of the level, whose metric is Einstein, and the flat sphere of celestial holography is the limit of the levels. Seen from quantum gravity and holography, it is a single closed string wound in a torus a Fibonacci number of times at each level: the degrees of its windings act as the Frobenius lifts of Z[φ], the shadow transform of the sphere is the functional equation of ζ, its amplitude carries ζ through the product of its p-adic factors, the levels generate the tree of each prime and are glued to it by cyclotomic factors, and at the compressed end the tube of flux that is read as confinement is the same winding. The results are organised by dimension, from the string to the five-dimensional throat, and each is checked by a reproducible script of 319 tests; of 56 requirements collected from the two programmes and from their joining, all but three are met, and the three are stated as open.",
+  "version": "0.1.0",
+  "publication_date": "2026-12-15",
+  "creators": [
+    {
+      "name": "González García, Jorge Armando",
+      "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico",
+      "orcid": "0009-0000-2845-5486"
+    },
+    {
+      "name": "González García, Víctor Manuel",
+      "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico",
+      "orcid": "0009-0009-0935-2954"
+    },
+    {
+      "name": "Dressler Pérez, Itzel Marion",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "García Ordóñez, Luz María",
+      "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
+    }
+  ],
+  "keywords": [
+    "Twistor theory",
+    "Palatial twistor theory",
+    "Googly problem",
+    "Celestial holography",
+    "w(1+∞)",
+    "Infinity twistor",
+    "De Sitter holography",
+    "Golden ratio",
+    "p-adic numbers",
+    "Riemann zeta function",
+    "Crystalline Worldsheet"
+  ],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "language": "eng",
+  "references": [
+    "'t Hooft, G. (1981). Topology of the gauge condition and new confinement phases in non-Abelian gauge theories. Nuclear Physics B. 190(3), 455–478. https://doi.org/10.1016/0550-3213(81)90442-9",
+    "'t Hooft, G. (1994). Dimensional reduction in quantum gravity. Salamfestschrift., 284–296.",
+    "Ablowitz, M. J.; Baldwin, D. E. (2012). Nonlinear shallow ocean-wave soliton interactions on flat beaches. Physical Review E. 86(3), 036305. https://doi.org/10.1103/PhysRevE.86.036305",
+    "Adamo, T. (2015). Gravity with a cosmological constant from rational curves. Journal of High Energy Physics. 11, 098. https://doi.org/10.1007/JHEP11(2015)098",
+    "Adamo, T.; Mason, L.; Sharma, A. (2022). Celestial w₁₊∞ symmetries from twistor space. Symmetry, Integrability and Geometry: Methods and Applications. 18, 016. https://doi.org/10.3842/SIGMA.2022.016",
+    "Alberti, L. B. (1435). De pictura.",
+    "Alberti, L. B. (1485). De re aedificatoria.",
+    "Almheiri, A.; Marolf, D.; Polchinski, J.; Sully, J. (2013). Black holes: complementarity or firewalls?. Journal of High Energy Physics. 02, 062. https://doi.org/10.1007/JHEP02(2013)062 https://arxiv.org/abs/1207.3123",
+    "Argand, J.-R. (1806). Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques.",
+    "Arkani-Hamed, Nima; Bai, Yuntao; He, Song; Yan, Gongwang (2018). Scattering forms and the positive geometry of kinematics, color and the worldsheet. JHEP. 2018(5), 096. https://doi.org/10.1007/JHEP05(2018)096",
+    "Arkani-Hamed, Nima; He, Song; Lam, Thomas; Thomas, Hugh (2019). Binary geometries, generalized particles and strings, and cluster algebras. arXiv. https://doi.org/10.48550/arXiv.1912.11764",
+    "Atiyah, M. F.; Hitchin, N. J.; Drinfeld, V. G.; Manin, Yu. I. (1978). Construction of instantons. Physics Letters A. 65(3), 185–187. https://doi.org/10.1016/0375-9601(78)90141-X",
+    "Atiyah, M.; Dunajski, M.; Mason, L. J. (2017). Twistor theory at fifty: from contour integrals to twistor strings. Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences. 473(2206), 20170530. https://doi.org/10.1098/rspa.2017.0530",
+    "Baake, M.; Grimm, U. (2013). Aperiodic Order. Vol. 1: A Mathematical Invitation. Cambridge University Press. https://doi.org/10.1017/CBO9781139025256",
+    "Barnich, G.; Troessaert, C. (2011). BMS charge algebra. Journal of High Energy Physics. 2011(12), 105. https://doi.org/10.1007/JHEP12(2011)105",
+    "Belavin, A. A.; Polyakov, A. M.; Schwartz, A. S.; Tyupkin, Yu. S. (1975). Pseudoparticle solutions of the Yang–Mills equations. Physics Letters B. 59(1), 85–87. https://doi.org/10.1016/0370-2693(75)90163-X",
+    "Bern, Z.; Carrasco, J. J. M.; Johansson, H. (2010). Perturbative quantum gravity as a double copy of gauge theory. Physical Review Letters. 105(6), 061602. https://doi.org/10.1103/PhysRevLett.105.061602",
+    "Berry, M. V.; Klein, S. (1996). Integer, fractional and fractal Talbot effects. Journal of Modern Optics. 43(10), 2139–2164. https://doi.org/10.1080/09500349608232876",
+    "Berthier, M.; Provenzi, E. (2021). The quantum nature of color perception: uncertainty relations for chromatic opposition. Journal of Imaging. 7(2), 40. https://doi.org/10.3390/jimaging7020040",
+    "Bhaskar, R. (1975). A Realist Theory of Science. Leeds Books.",
+    "Bhaskar, R. (2013). Prolegomenon: the consequences of the revindication of philosophical ontology for philosophy and social theory. Engaging with the World., 11–21. https://doi.org/10.4324/9780203066928-8",
+    "Bhatt, B.; Scholze, P. (2022). Prisms and prismatic cohomology. Annals of Mathematics. 196(3), 1135–1275. https://doi.org/10.4007/annals.2022.196.3.5",
+    "Bianconi, G. (2025). Gravity from entropy. Physical Review D. 111(6), 066001. https://doi.org/10.1103/PhysRevD.111.066001",
+    "Bittleston, R.; Bogna, G.; Heuveline, S.; Kmec, A.; Mason, L.; Skinner, D. (2024). On AdS₄ deformations of celestial symmetries. Journal of High Energy Physics. 2024(07), 010. https://doi.org/10.1007/JHEP07(2024)010",
+    "Bittleston, R.; Heuveline, S.; Skinner, D. (2023). The celestial chiral algebra of self-dual gravity on Eguchi-Hanson space. Journal of High Energy Physics. 09, 008. https://doi.org/10.1007/JHEP09(2023)008",
+    "Boethius, A. M. S. (). De institutione arithmetica.",
+    "Bondi, H.; van der Burg, M. G. J.; Metzner, A. W. K. (1962). Gravitational waves in general relativity. VII. Waves from axisymmetric isolated systems. Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences. 269(1336), 21–52. https://doi.org/10.1098/rspa.1962.0161",
+    "Bousso, Raphael; Polchinski, Joseph (2000). Quantization of four-form fluxes and dynamical neutralization of the cosmological constant. Journal of High Energy Physics. 06, 006. https://doi.org/10.1088/1126-6708/2000/06/006",
+    "Bragg, W. L. (1913). The diffraction of short electromagnetic waves by a crystal. Proc. Cambridge Philos. Soc. 17, 43–57.",
+    "Braginsky, V. B.; Thorne, K. S. (1987). Gravitational-wave bursts with memory and experimental prospects. Nature. 327(6118), 123–125. https://doi.org/10.1038/327123a0",
+    "Bravais, Louis; Bravais, Auguste (1837). Essai sur la disposition des feuilles curvisériées. Annales des sciences naturelles. Botanique. 7, 42–110.",
+    "Brown, J. D.; Henneaux, Marc (1986). Central charges in the canonical realization of asymptotic symmetries: an example from three dimensional gravity. Commun. Math. Phys. 104(2), 207–226. https://doi.org/10.1007/BF01211590",
+    "Cannon, James W.; Floyd, William J.; Kenyon, Richard; Parry, Walter R. (1997). Hyperbolic geometry. Flavors of Geometry., 59–116. https://doi.org/10.1017/9781009701853.003",
+    "Chakravarty, S.; Kodama, Y. (2009). Soliton solutions of the KP equation and application to shallow water waves. Studies in Applied Mathematics. 123(1), 83–151. https://doi.org/10.1111/j.1467-9590.2009.00448.x",
+    "Chandrasekaran, V.; Longo, R.; Penington, G.; Witten, E. (2023). An algebra of observables for de Sitter space. Journal of High Energy Physics. 2023(2), 082. https://doi.org/10.1007/JHEP02(2023)082",
+    "Connes, A.; Douglas, M. R.; Schwarz, A. (1998). Noncommutative geometry and matrix theory: compactification on tori. Journal of High Energy Physics. 1998(02), 003. https://doi.org/10.1088/1126-6708/1998/02/003",
+    "Costello, K.; Paquette, N. M. (2022). Celestial holography meets twisted holography: 4d amplitudes from chiral correlators. Journal of High Energy Physics. 10, 193. https://doi.org/10.1007/JHEP10(2022)193",
+    "Cruz, Norman; Olivares, Marco; Villanueva, J. R. (2017). The golden ratio in Schwarzschild–Kottler black holes. Eur. Phys. J. C. 77(2), 123. https://doi.org/10.1140/epjc/s10052-017-4670-7",
+    "Dareau, A.; Levy, E.; Bosch Aguilera, M.; Bouganne, R.; Akkermans, E.; Gerbier, F.; Beugnon, J. (2017). Revealing the topology of quasicrystals with a diffraction experiment. Physical Review Letters. 119(21), 215304. https://doi.org/10.1103/PhysRevLett.119.215304",
+    "Dauter, Z.; Wilson, K. S. (2012). Principles of monochromatic data collection. International Tables for Crystallography. F, 211–230. https://doi.org/10.1107/97809553602060000824",
+    "de Boer, J.; Solodukhin, S. N. (2003). A holographic reduction of Minkowski space-time. Nuclear Physics B. 665, 545–593. https://doi.org/10.1016/S0550-3213(03)00494-2",
+    "de Broglie, L. (1925). Recherches sur la théorie des quanta. Annales de Physique. 10(3), 22–128. https://doi.org/10.1051/anphys/192510030022",
+    "Deninger, C. (1998). Some analogies between number theory and dynamical systems on foliated spaces. Documenta Mathematica. Extra Vol. ICM 1998, I, 163–186. https://doi.org/10.4171/dms/1-1/2",
+    "Desargues, Girard (1639). Brouillon project d'une atteinte aux événemens des rencontres du cône avec un plan.",
+    "Deser, S.; Levin, O. (1997). Accelerated detectors and temperature in (anti-) de Sitter spaces. Classical and Quantum Gravity. 14(9), L163–L168. https://doi.org/10.1088/0264-9381/14/9/003",
+    "Drummond, J. M.; Henn, J.; Korchemsky, G. P.; Sokatchev, E. (2009). Hexagon Wilson loop = six-gluon MHV amplitude. Nuclear Physics B. 815(1-2), 142–173. https://doi.org/10.1016/j.nuclphysb.2009.02.015",
+    "Drummond, J. M.; Henn, J.; Korchemsky, G. P.; Sokatchev, E. (2010). Conformal Ward identities for Wilson loops and a test of the duality with gluon amplitudes. Nuclear Physics B. 826(1-2), 337–364. https://doi.org/10.1016/j.nuclphysb.2009.10.013",
+    "Effros, E. G.; Shen, C.-L. (1980). Approximately finite C∗-algebras and continued fractions. Indiana University Mathematics Journal. 29(2), 191–204. https://doi.org/10.1512/iumj.1980.29.29013",
+    "Eguchi, T.; Hanson, A. J. (1978). Asymptotically flat self-dual solutions to Euclidean gravity. Physics Letters B. 74(3), 249–251. https://doi.org/10.1016/0370-2693(78)90566-X",
+    "Ende, Michael (1973). Momo oder Die seltsame Geschichte von den Zeit-Dieben und von dem Kind, das den Menschen die gestohlene Zeit zurückbrachte. Thienemann.",
+    "Euclid (). Elements.",
+    "Ewald, P. P. (1921). VII. Das „reziproke Gitter“ in der Strukturtheorie. Zeitschrift für Kristallographie. 56, 129–156. https://doi.org/10.1524/zkri.1921.56.1.129",
+    "Fairlie, D. B.; Fletcher, P.; Zachos, C. K. (1990). Infinite-dimensional algebras and a trigonometric basis for the classical Lie algebras. Journal of Mathematical Physics. 31(5), 1088–1094. https://doi.org/10.1063/1.528788",
+    "Fan, W.; Fotopoulos, A.; Taylor, T. R. (2019). Soft limits of Yang–Mills amplitudes and conformal correlators. Journal of High Energy Physics. 2019(05), 121. https://doi.org/10.1007/JHEP05(2019)121",
+    "Feynman, Richard Phillips (1985). QED: The Strange Theory of Light and Matter. Princeton University Press.",
+    "Fomin, S.; Zelevinsky, A. (2003). Cluster algebras II: Finite type classification. Inventiones Mathematicae. 154(1), 63–121. https://doi.org/10.1007/s00222-003-0302-y",
+    "Frenkel, I. B.; Kac, V. G. (1980). Basic representations of affine Lie algebras and dual resonance models. Inventiones Mathematicae. 62(1), 23–66. https://doi.org/10.1007/BF01391662",
+    "Freund, P. G. O.; Witten, E. (1987). Adelic string amplitudes. Physics Letters B. 199(2), 191–194. https://doi.org/10.1016/0370-2693(87)91357-8",
+    "Friedrich, W.; Knipping, P.; Laue, M. (1913). Interferenzerscheinungen bei Röntgenstrahlen. Ann. Phys. 346(10), 971–988. https://doi.org/10.1002/andp.19133461004",
+    "Frobenius, Georg (1878). Über lineare Substitutionen und bilineare Formen. J. reine angew. Math. 84, 1–63. https://doi.org/10.1515/crelle-1878-18788403",
+    "Gibbons, G. W.; Hawking, S. W. (1977). Cosmological event horizons, thermodynamics, and particle creation. Physical Review D. 15(10), 2738. https://doi.org/10.1103/PhysRevD.15.2738",
+    "Gleason, A. M. (1957). Measures on the closed subspaces of a Hilbert space. Journal of Mathematics and Mechanics. 6(4), 885–893. https://doi.org/10.1512/iumj.1957.6.56050",
+    "Golden, J. K.; Goncharov, A. B.; Spradlin, M.; Vergu, C.; Volovich, A. (2014). Motivic amplitudes and cluster coordinates. Journal of High Energy Physics. 01, 091. https://doi.org/10.1007/JHEP01(2014)091",
+    "González García, J. A. (2026). reproduce_hcp_v1.py: reproduction script of The holographic celestial palace. Zenodo.",
+    "González García, J. A.; García Ordóñez, L. M.; González García, V. M.; Dressler Pérez, I. M. (2026). The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower. Zenodo. https://doi.org/10.5281/zenodo.25225157",
+    "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (). La ley del instrumento en la física teórica. Planteamiento de un programa de investigación sobre los problemas de la gravedad cuántica (The law of the instrument in theoretical physics: outline of a research programme on the problems of quantum gravity).",
+    "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (2026). Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the character χ₅, and the zeta function. Zenodo. https://doi.org/10.5281/zenodo.19492791",
+    "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (2026). One object instead of a choice of vacuum to put the observer in de Sitter space: From wormholes, black holes and baby universes to the criteria for an observer in de Sitter, contrasted with the Kaluza–Klein graviton candidates and with the cosmological constant. Zenodo. https://doi.org/10.5281/zenodo.24635463",
+    "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (2026). Simultaneous identities of the golden ratio and Euler's identity, formally verified in Lean 4 over the known Mersenne prime exponents. Zenodo. https://doi.org/10.5281/zenodo.21681394",
+    "González García, J. A.; González García, V. M.; García Ordóñez, L. M.; Dressler Pérez, I. M. (2026). The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁ for the de Sitter observer problem. Zenodo. https://doi.org/10.5281/zenodo.21343602",
+    "González García, Jorge Armando; García Ordóñez, Luz María; González García, Víctor Manuel; Dressler Pérez, Itzel Marion (2026). How Can a Wormhole Be Really Represented?: Presentation of a research program on toy models in quantum gravity from a perspective leaning toward critical realism. Zenodo. https://doi.org/10.5281/zenodo.24948556",
+    "Good, Michael R. R.; Ong, Yen Chin (2015). Are black holes springlike?. Phys. Rev. D. 91(4), 044031. https://doi.org/10.1103/PhysRevD.91.044031",
+    "Griffiths, P.; Harris, J. (1978). On Cayley's explicit solution to Poncelet's porism. L'Enseignement Mathématique. 24, 31–40.",
+    "Gubser, S. S.; Klebanov, I. R.; Polyakov, A. M. (1998). Gauge theory correlators from non-critical string theory. Physics Letters B. 428(1-2), 105–114. https://doi.org/10.1016/S0370-2693(98)00377-3",
+    "Gubser, Steven S.; Knaute, Johannes; Parikh, Sarthak; Samberg, Andreas; Witaszczyk, Przemek (2017). p-adic AdS/CFT. Commun. Math. Phys. 352(3), 1019–1059. https://doi.org/10.1007/s00220-016-2813-6",
+    "Hannay, J. H.; Berry, M. V. (1980). Quantization of linear maps on a torus—Fresnel diffraction by a periodic grating. Physica D: Nonlinear Phenomena. 1(3), 267–290. https://doi.org/10.1016/0167-2789(80)90026-3",
+    "Hartnoll, Sean A.; Yang, Ming (2025). The conformal primon gas at the end of time. JHEP. 2025(7), 281. https://doi.org/10.1007/JHEP07(2025)281",
+    "He, T.; Lysov, V.; Mitra, P.; Strominger, A. (2015). BMS supertranslations and Weinberg's soft graviton theorem. Journal of High Energy Physics. 05, 151. https://doi.org/10.1007/JHEP05(2015)151",
+    "Heisenberg, W. (1927). Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik. Zeitschrift für Physik. 43(3-4), 172–198. https://doi.org/10.1007/BF01397280",
+    "Heisenberg, W. (1971). Physics and Beyond: Encounters and Conversations. Harper & Row.",
+    "Heydeman, Matthew; Marcolli, Matilde; Saberi, Ingmar A.; Stoica, Bogdan (2018). Tensor networks, p-adic fields, and algebraic curves: arithmetic and the AdS₃/CFT₂ correspondence. Adv. Theor. Math. Phys. 22(1), 93–176. https://doi.org/10.4310/ATMP.2018.v22.n1.a4",
+    "Hodges, A. (2013). Eliminating spurious poles from gauge-theoretic amplitudes. Journal of High Energy Physics. 05, 135. https://doi.org/10.1007/JHEP05(2013)135",
+    "Hofstadter, Douglas R. (1979). Gödel, Escher, Bach: an Eternal Golden Braid. Basic Books.",
+    "Holly, Jan E. (2001). Pictures of ultrametric spaces, the p-adic numbers, and valued fields. Amer. Math. Monthly. 108(8), 721–728. https://doi.org/10.1080/00029890.2001.11919803",
+    "Hopf, H. (1931). Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche. Mathematische Annalen. 104(1), 637–665. https://doi.org/10.1007/BF01457962",
+    "Huygens, C. (1673). Horologium oscillatorium sive de motu pendulorum ad horologia aptato demonstrationes geometricae. Muguet.",
+    "Huygens, C. (1690). Traité de la lumière. Van der Aa.",
+    "International Union of Crystallography (1992). Report of the Executive Committee for 1991. Acta Cryst. A. 48(6), 922–946. https://doi.org/10.1107/S0108767392008328",
+    "Jacobi, C. G. J. (1828). Über die Anwendung der elliptischen Transcendenten auf ein bekanntes Problem der Elementargeometrie. Journal für die reine und angewandte Mathematik. 3, 376–389. https://doi.org/10.1515/crll.1828.3.376",
+    "Jacobson, T. (1995). Thermodynamics of spacetime: the Einstein equation of state. Physical Review Letters. 75(7), 1260. https://doi.org/10.1103/PhysRevLett.75.1260",
+    "Julia, Bernard L. (1990). Statistical theory of numbers. Number Theory and Physics. 47, 276–293. https://doi.org/10.1007/978-3-642-75405-0_30",
+    "Kachru, Shamit; Kallosh, Renata; Linde, Andrei; Trivedi, Sandip P. (2003). de Sitter vacua in string theory. Physical Review D. 68(4), 046005. https://doi.org/10.1103/PhysRevD.68.046005",
+    "Kapec, D.; Mitra, P.; Raclariu, A.-M.; Strominger, A. (2017). 2D stress tensor for 4D gravity. Physical Review Letters. 119(12), 121601. https://doi.org/10.1103/PhysRevLett.119.121601",
+    "Kawai, H.; Lewellen, D. C.; Tye, S.-H. H. (1986). A relation between tree amplitudes of closed and open strings. Nuclear Physics B. 269(1), 1–23. https://doi.org/10.1016/0550-3213(86)90362-7",
+    "Klein, F. (1884). Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade. Teubner.",
+    "Kodama, Y.; Williams, L. (2014). KP solitons and total positivity for the Grassmannian. Inventiones Mathematicae. 198(3), 637–699. https://doi.org/10.1007/s00222-014-0506-3",
+    "Lan, S.-Y.; Kuan, P.-C.; Estey, B.; English, D.; Brown, J. M.; Hohensee, M. A.; Müller, H. (2013). A clock directly linking time to a particle's mass. Science. 339(6119), 554–557. https://doi.org/10.1126/science.1230767",
+    "Loday, Jean-Louis (2004). Realization of the Stasheff polytope. Arch. Math. 83(3), 267–278. https://doi.org/10.1007/s00013-004-1026-y",
+    "Lukierski, J. (2021). Palatial twistors from quantum inhomogeneous conformal symmetries and twistorial DSR algebras. arXiv. https://doi.org/10.48550/arXiv.2104.14306 https://arxiv.org/abs/2104.14306",
+    "Mackay, Alan L. (1982). Crystallography and the Penrose pattern. Physica A. 114(1-3), 609–613. https://doi.org/10.1016/0378-4371(82)90359-4",
+    "Maldacena, J. (1998). The large N limit of superconformal field theories and supergravity. Advances in Theoretical and Mathematical Physics. 2(2), 231–252. https://doi.org/10.4310/ATMP.1998.v2.n2.a1",
+    "Mandelstam, S. (1976). Vortices and quark confinement in non-Abelian gauge theories. Physics Reports. 23(3), 245–249. https://doi.org/10.1016/0370-1573(76)90043-0",
+    "Manin, Yu. I. (1991). Three-dimensional hyperbolic geometry as ∞-adic Arakelov geometry. Invent. Math. 104(1), 223–243. https://doi.org/10.1007/BF01245074",
+    "Manin, Yu. I. (2004). Real Multiplication and Noncommutative Geometry (ein Alterstraum). The Legacy of Niels Henrik Abel., 685–727. https://doi.org/10.1007/978-3-642-18908-1_23",
+    "Manin, Yuri I.; Marcolli, Matilde (2001). Holography principle and arithmetic of algebraic curves. Adv. Theor. Math. Phys. 5(3), 617–650. https://doi.org/10.4310/ATMP.2001.v5.n3.a6",
+    "Marcolli, M.; Penrose, R. (2021). Gluing non-commutative twistor spaces. The Quarterly Journal of Mathematics. 72(1-2), 417–454. https://doi.org/10.1093/qmath/haab024",
+    "Monge, G. (1799). Géométrie descriptive. Baudouin.",
+    "Monteiro, R.; O'Connell, D. (2011). The kinematic algebra from the self-dual sector. Journal of High Energy Physics. 07, 007. https://doi.org/10.1007/JHEP07(2011)007",
+    "Montgomery, H. L. (1973). The pair correlation of zeros of the zeta function. Proceedings of Symposia in Pure Mathematics. 24, 181–193. https://doi.org/10.1090/pspum/024/9944",
+    "Newton, Isaac (1687). Philosophiæ Naturalis Principia Mathematica. Royal Society.",
+    "Odlyzko, A. M. (1987). On the distribution of spacings between zeros of the zeta function. Mathematics of Computation. 48(177), 273–308. https://doi.org/10.1090/S0025-5718-1987-0866115-0",
+    "Osterwalder, K.; Schrader, R. (1973). Axioms for Euclidean Green's functions. Communications in Mathematical Physics. 31(2), 83–112. https://doi.org/10.1007/BF01645738",
+    "Pacioli, L. (1509). De divina proportione. Paganini.",
+    "Page, D. N. (1993). Average entropy of a subsystem. Physical Review Letters. 71(9), 1291–1294. https://doi.org/10.1103/PhysRevLett.71.1291",
+    "Pano, Y.; Pasterski, S.; Puhm, A. (2021). Conformally soft fermions. Journal of High Energy Physics. 2021(12), 166. https://doi.org/10.1007/JHEP12(2021)166",
+    "Pasterski, S. (2023). A chapter on celestial holography. arXiv. https://doi.org/10.48550/arXiv.2310.04932",
+    "Pasterski, S.; Pate, M.; Raclariu, A.-M. (2021). Celestial holography. arXiv. https://doi.org/10.48550/arXiv.2111.11392 https://arxiv.org/abs/2111.11392",
+    "Pasterski, S.; Puhm, A.; Trevisani, E. (2021). Celestial diamonds: conformal multiplets in celestial CFT. Journal of High Energy Physics. 2021(11), 072. https://doi.org/10.1007/JHEP11(2021)072",
+    "Pasterski, S.; Shao, S.-H.; Strominger, A. (2017). Flat space amplitudes and conformal symmetry of the celestial sphere. Physical Review D. 96(6), 065026. https://doi.org/10.1103/PhysRevD.96.065026",
+    "Pasterski, S.; Strominger, A.; Zhiboedov, A. (2016). New gravitational memories. Journal of High Energy Physics. 12, 053. https://doi.org/10.1007/JHEP12(2016)053",
+    "Pate, M.; Raclariu, A.-M.; Strominger, A. (2017). Color memory: a Yang-Mills analog of gravitational wave memory. Physical Review Letters. 119(26), 261602. https://doi.org/10.1103/PhysRevLett.119.261602",
+    "Pate, M.; Raclariu, A.-M.; Strominger, A. (2019). Conformally soft theorem in gauge theory. Physical Review D. 100(8), 085017. https://doi.org/10.1103/PhysRevD.100.085017",
+    "Pate, M.; Raclariu, A.-M.; Strominger, A.; Yuan, E. Y. (2019). Celestial operator products of gluons and gravitons. arXiv. https://doi.org/10.48550/arXiv.1910.07424 https://arxiv.org/abs/1910.07424",
+    "Penrose, R. (1959). The apparent shape of a relativistically moving sphere. Mathematical Proceedings of the Cambridge Philosophical Society. 55(1), 137-139. https://doi.org/10.1017/S0305004100033776",
+    "Penrose, R. (1960). A spinor approach to general relativity. Annals of Physics. 10(2), 171–201. https://doi.org/10.1016/0003-4916(60)90021-X",
+    "Penrose, R. (1967). Twistor algebra. Journal of Mathematical Physics. 8(2), 345–366. https://doi.org/10.1063/1.1705200",
+    "Penrose, R. (1969). Solutions of the zero-rest-mass equations. Journal of Mathematical Physics. 10(1), 38–39. https://doi.org/10.1063/1.1664756",
+    "Penrose, R. (1976). Nonlinear gravitons and curved twistor theory. General Relativity and Gravitation. 7(1), 31–52. https://doi.org/10.1007/BF00762011",
+    "Penrose, R. (1987). On the origins of twistor theory. Gravitation and Geometry.",
+    "Penrose, R. (1996). On gravity's role in quantum state reduction. General Relativity and Gravitation. 28(5), 581–600. https://doi.org/10.1007/BF02105068",
+    "Penrose, R. (2010). Cycles of Time: An Extraordinary New View of the Universe. The Bodley Head.",
+    "Penrose, R. (2014). On the gravitization of quantum mechanics 1: quantum state reduction. Foundations of Physics. 44(5), 557–575. https://doi.org/10.1007/s10701-013-9770-0",
+    "Penrose, R. (2015). Palatial twistor theory and the twistor googly problem. Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences. 373(2047), 20140237. https://doi.org/10.1098/rsta.2014.0237",
+    "Penrose, R.; MacCallum, M. A. H. (1973). Twistor theory: an approach to the quantisation of fields and space-time. Physics Reports. 6(4), 241–315. https://doi.org/10.1016/0370-1573(73)90008-2",
+    "Penrose, R.; Rindler, W. (1984). Spinors and Space-Time, Vol. 1: Two-Spinor Calculus and Relativistic Fields. Cambridge University Press. https://doi.org/10.1017/CBO9780511564048",
+    "Penrose, R.; Rindler, W. (1986). Spinors and Space-Time, Vol. 2: Spinor and Twistor Methods in Space-Time Geometry. Cambridge University Press. https://doi.org/10.1017/CBO9780511524486",
+    "Penrose, Roger (1963). Asymptotic properties of fields and space-times. Phys. Rev. Lett. 10(2), 66–68. https://doi.org/10.1103/PhysRevLett.10.66",
+    "Poncelet, J.-V. (1822). Traité des propriétés projectives des figures. Bachelier.",
+    "Rieffel, M. A. (1981). C∗-algebras associated with irrational rotations. Pacific Journal of Mathematics. 93(2), 415–429. https://doi.org/10.2140/pjm.1981.93.415",
+    "Riemann, B. (1857). Theorie der Abel'schen Functionen. Journal für die reine und angewandte Mathematik. 54, 115–155. https://doi.org/10.1515/crll.1857.54.115",
+    "Robinson, I. (1961). Null electromagnetic fields. Journal of Mathematical Physics. 2(3), 290–291. https://doi.org/10.1063/1.1703712",
+    "Roiban, R.; Spradlin, M.; Volovich, A. (2004). On the tree-level S-matrix of Yang–Mills theory. Physical Review D. 70(2), 026009. https://doi.org/10.1103/PhysRevD.70.026009",
+    "Saad, Phil; Shenker, Stephen H.; Stanford, Douglas (2019). JT gravity as a matrix integral. arXiv. https://doi.org/10.48550/arXiv.1903.11115",
+    "Sachs, R. K. (1962). Gravitational waves in general relativity. VIII. Waves in asymptotically flat space-times. Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences. 270(1340), 103–126. https://doi.org/10.1098/rspa.1962.0206",
+    "Scholze, P. (2014). Lectures on p-adic geometry.",
+    "Scholze, P.; Weinstein, J. (2020). Berkeley Lectures on p-adic Geometry. Princeton University Press. 207. https://doi.org/10.23943/princeton/9780691202082.001.0001",
+    "Schubring, G. (2001). Argand and the early work on graphical representation: new sources and interpretations. Around Caspar Wessel and the Geometric Representation of Complex Numbers. 46(2), 125–146.",
+    "Schwarz, Albert (1998). Morita equivalence and duality. Nuclear Physics B. 534(3), 720–738. https://doi.org/10.1016/S0550-3213(98)00550-1",
+    "Scott, J. S. (2006). Grassmannians and cluster algebras. Proceedings of the London Mathematical Society. 92(2), 345–380. https://doi.org/10.1112/S0024611505015571",
+    "Serre, J.-P. (1980). Trees. Springer. https://doi.org/10.1007/978-3-642-61856-7",
+    "Shechtman, D.; Blech, I.; Gratias, D.; Cahn, J. W. (1984). Metallic phase with long-range orientational order and no translational symmetry. Phys. Rev. Lett. 53(20), 1951–1953. https://doi.org/10.1103/PhysRevLett.53.1951",
+    "Simons Foundation (2023). Foundation announces the Simons Collaboration on Celestial Holography. https://www.simonsfoundation.org/news/foundation-announces-the-simons-collaboration-on-celestial-holography",
+    "Smith, P. H. (1939). Transmission line calculator. Electronics. 12(1), 29–31.",
+    "Sonnino, Giorgio; Nardone, Pasquale (2024). The golden ratio family of extremal Kerr–Newman black holes and its implications for the cosmological constant. Axioms. 13(12), 862. https://doi.org/10.3390/axioms13120862",
+    "Sós, V. T. (1958). On the distribution mod 1 of the sequence nα. Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae, Sectio Mathematica. 1, 127–134.",
+    "Stieberger, S.; Taylor, T. R. (2018). Strings on celestial sphere. Nuclear Physics B. 935, 388–411. https://doi.org/10.1016/j.nuclphysb.2018.08.019",
+    "Strominger, A. (2014). On BMS invariance of gravitational scattering. Journal of High Energy Physics. 07, 152. https://doi.org/10.1007/JHEP07(2014)152",
+    "Strominger, A. (2021). w₁₊∞ algebra and the celestial sphere: infinite towers of soft graviton, photon, and gluon symmetries. Physical Review Letters. 127(22), 221601. https://doi.org/10.1103/PhysRevLett.127.221601",
+    "Sun, Zhi-Hong; Sun, Zhi-Wei (1992). Fibonacci numbers and Fermat's last theorem. Acta Arithmetica. 60(4), 371–388. https://doi.org/10.4064/aa-60-4-371-388",
+    "Susskind, L. (1995). The world as a hologram. Journal of Mathematical Physics. 36(11), 6377–6396. https://doi.org/10.1063/1.531249",
+    "Tarski, Alfred (1951). A Decision Method for Elementary Algebra and Geometry. University of California Press. https://doi.org/10.1525/9780520348097",
+    "Taylor, T. R.; Zhu, B. (2024). w₁₊∞ algebra with a cosmological constant and the celestial sphere. Physical Review Letters. 132(22), 221602. https://doi.org/10.1103/PhysRevLett.132.221602",
+    "Terrell, J. (1959). Invisibility of the Lorentz contraction. Physical Review. 116(4), 1041–1045. https://doi.org/10.1103/PhysRev.116.1041",
+    "Tits, Jacques (1957). Sur les analogues algébriques des groupes semi-simples complexes. Colloque d'algèbre supérieure (Bruxelles, 1956)., 261–289.",
+    "Veneziano, G. (1968). Construction of a crossing-symmetric, Regge-behaved amplitude for linearly rising trajectories. Il Nuovo Cimento A. 57(1), 190–197. https://doi.org/10.1007/BF02824451",
+    "Vignola, G. B. da (1562). Regola delli cinque ordini d'architettura.",
+    "Vitruvius (1914). De architectura. Harvard University Press.",
+    "Vogel, Helmut (1979). A better way to construct the sunflower head. Mathematical Biosciences. 44(3-4), 179–189. https://doi.org/10.1016/0025-5564(79)90080-4",
+    "Wall, D. D. (1960). Fibonacci series modulo m. The American Mathematical Monthly. 67(6), 525–532. https://doi.org/10.1080/00029890.1960.11989541",
+    "Ward, R. S. (1977). On self-dual gauge fields. Physics Letters A. 61(2), 81–82. https://doi.org/10.1016/0375-9601(77)90842-8",
+    "Weil, André (1948). Sur les courbes algébriques et les variétés qui s'en déduisent. Hermann.",
+    "Weinberg, S. (1965). Infrared photons and gravitons. Physical Review. 140(2B), B516–B524. https://doi.org/10.1103/PhysRev.140.B516",
+    "Wilson, K. G. (1974). Confinement of quarks. Physical Review D. 10(8), 2445–2459. https://doi.org/10.1103/PhysRevD.10.2445",
+    "Witten, E. (1998). Anti de Sitter space and holography. Advances in Theoretical and Mathematical Physics. 2(2), 253–291. https://doi.org/10.4310/ATMP.1998.v2.n2.a2",
+    "Witten, E. (2001). Quantum gravity in de Sitter space. arXiv. https://doi.org/10.48550/arXiv.hep-th/0106109 https://arxiv.org/abs/hep-th/0106109",
+    "Witten, E. (2004). Perturbative gauge theory as a string theory in twistor space. Communications in Mathematical Physics. 252(1-3), 189–258. https://doi.org/10.1007/s00220-004-1187-3",
+    "Zabrodin, A. V. (1989). Non-archimedean strings and Bruhat–Tits trees. Commun. Math. Phys. 123(3), 463–483. https://doi.org/10.1007/BF01238811"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/omega-pcf/09-hcp",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.1017/S0305004100033776",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRev.116.1041",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0003-4916(60)90021-X",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/CBO9780511564048",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1017/CBO9780511524486",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1063/1.1703712",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1063/1.1705200",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0370-1573(73)90008-2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01457962",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1063/1.1664756",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF00762011",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1098/rspa.2017.0530",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0375-9601(77)90842-8",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0375-9601(78)90141-X",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0370-2693(75)90163-X",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1098/rsta.2014.0237",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/qmath/haab024",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.2104.14306",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.21343602",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.24635463",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.25225157",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.19492791",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-642-18908-1_23",
+      "relation": "cites",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1088/1126-6708/1998/02/003",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.75.1260",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.hep-th/0106109",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP02(2023)082",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.15.2738",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF02824451",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1090/pspum/024/9944",
+      "relation": "cites",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1090/S0025-5718-1987-0866115-0",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.105.061602",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1051/anphys/192510030022",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1126/science.1230767",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF02105068",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s10701-013-9770-0",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.2111.11392",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.96.065026",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRev.140.B516",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.100.085017",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP05(2019)121",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.1910.07424",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP11(2021)072",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP12(2021)166",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.127.221601",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.3842/SIGMA.2022.016",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.132.221602",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP07(2024)010",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00220-004-1187-3",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.70.026009",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.nuclphysb.2018.08.019",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP12(2011)105",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0550-3213(86)90362-7",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4007/annals.2022.196.3.5",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/09500349608232876",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0167-2789(80)90026-3",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.119.215304",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.3390/jimaging7020040",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP05(2013)135",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1112/S0024611505015571",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00222-003-0302-y",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP01(2014)091",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1512/iumj.1980.29.29013",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.2140/pjm.1981.93.415",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1063/1.528788",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP07(2011)007",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01391662",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.10.2445",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.119.261602",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01645738",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0370-2693(78)90566-X",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/S0370-2693(98)00377-3",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4310/ATMP.1998.v2.n2.a2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1512/iumj.1957.6.56050",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01397280",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1111/j.1467-9590.2009.00448.x",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevE.86.036305",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00222-014-0506-3",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.111.066001",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.71.1291",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP02(2013)062",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1088/0264-9381/14/9/003",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0370-2693(87)91357-8",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1038/327123a0",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4171/dms/1-1/2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-642-61856-7",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1063/1.531249",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.21681394",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.5281/zenodo.24948556",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP10(2022)193",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP09(2023)008",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4310/ATMP.1998.v2.n2.a1",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.2310.04932",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1098/rspa.1962.0161",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1098/rspa.1962.0206",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/S0550-3213(03)00494-2",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP07(2014)152",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP05(2015)151",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP12(2016)053",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.119.121601",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.23943/princeton/9780691202082.001.0001",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1016/0550-3213(81)90442-9",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0370-1573(76)90043-0",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/00029890.1960.11989541",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4064/aa-60-4-371-388",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/CBO9781139025256",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1007/JHEP11(2015)098",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.nuclphysb.2009.10.013",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.nuclphysb.2009.02.015",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/JHEP05(2018)096",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.1912.11764",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00013-004-1026-y",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/00029890.2001.11919803",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01245074",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4310/ATMP.2001.v5.n3.a6",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01238811",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00220-016-2813-6",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.4310/ATMP.2018.v22.n1.a4",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.10.66",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/crelle-1878-18788403",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/978-3-642-75405-0_30",
+      "relation": "cites",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1007/JHEP07(2025)281",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.3390/axioms13120862",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1140/epjc/s10052-017-4670-7",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.91.044031",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.48550/arXiv.1903.11115",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01211590",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1525/9780520348097",
+      "relation": "cites",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.1002/andp.19133461004",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1107/97809553602060000824",
+      "relation": "cites",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1016/0378-4371(82)90359-4",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.53.1951",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1107/S0108767392008328",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/9781009701853.003",
+      "relation": "cites",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.4324/9780203066928-8",
+      "relation": "cites",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "10.1515/crll.1828.3.376",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/S0550-3213(98)00550-1",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1088/1126-6708/2000/06/006",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.68.046005",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0025-5564(79)90080-4",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1515/crll.1857.54.115",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1524/zkri.1921.56.1.129",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    }
+  ]
+}

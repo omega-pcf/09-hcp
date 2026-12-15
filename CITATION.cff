@@ -1,28 +1,28 @@
 cff-version: 1.2.0
 message: If you use this software, please cite it using these metadata.
-title: "The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the
-  𝔽₁ Programme"
+title: "The holographic celestial palace: Between Palatial Twistor Theory,
+  Celestial Holography and the 𝔽₁ Programme"
 type: software
 version: 0.1.0
-date-released: 2026-12-14
+date-released: 2026-12-15
 authors:
   - family-names: González García
     given-names: Jorge Armando
     orcid: https://orcid.org/0009-0000-2845-5486
-    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division,
-      Naucalpan de Juárez, State of Mexico, Mexico
+    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+      Division, Naucalpan de Juárez, State of Mexico, Mexico
   - family-names: González García
     given-names: Víctor Manuel
     orcid: https://orcid.org/0009-0009-0935-2954
-    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division,
-      Naucalpan de Juárez, State of Mexico, Mexico
+    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+      Division, Naucalpan de Juárez, State of Mexico, Mexico
   - family-names: Dressler Pérez
     given-names: Itzel Marion
     affiliation: Independent Researcher
   - family-names: García Ordóñez
     given-names: Luz María
-    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division,
-      Naucalpan de Juárez, State of Mexico, Mexico
+    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+      Division, Naucalpan de Juárez, State of Mexico, Mexico
 repository-code: https://github.com/omega-pcf/09-hcp
 license: CC-BY-4.0
 keywords:
@@ -37,26 +37,3048 @@ keywords:
   - p-adic numbers
   - Riemann zeta function
   - Crystalline Worldsheet
-abstract: "Celestial holography and Penrose's palatial twistor theory meet at one datum, the
-  infinity twistor, and each lacks what the other has: the first has the celestial sphere
-  and its symmetries in flat space, without the scale that a cosmological constant sets;
-  the second has that scale, without an explicit algebra in which the two gluings of
-  twistor space live. We propose an object that shows the two programmes two faces of
-  itself, as the carved block on the cover of Gödel, Escher, Bach casts different letters
-  in different directions. The object is one microstate of modulus 1/2 on the quantum
-  torus at θ=φ^-1, read in levels z=φ^σ that form a throat, each level a de Sitter patch
-  with Λ=6φ^-σ. Seen from palatial twistor theory, it is the infinity twistor of each
-  level, I_n=diag(ε, φ^-n ε): the quantum torus is a palatial algebra that contains both
-  gluings, that of the nonlinear graviton and that of the googly; the bracket of I_n is
-  the deformation of w(1+∞) by the cosmological constant, its form is preserved by the
-  gluing of the level, whose metric is Einstein, and the flat sphere of celestial
-  holography is the limit of the levels. Seen from quantum gravity and holography, it is
-  a single closed string wound in a torus a Fibonacci number of times at each level: the
-  degrees of its windings act as the Frobenius lifts of Z[φ], the shadow transform of the
-  sphere is the functional equation of ζ, its amplitude carries ζ through the product of
-  its p-adic factors, the levels generate the tree of each prime and are glued to it by
-  cyclotomic factors, and at the compressed end the tube of flux that is read as
-  confinement is the same winding. The results are organised by dimension, from the
-  string to the five-dimensional throat, and each is checked by a reproducible script of
-  319 tests; of 56 requirements collected from the two programmes and from their joining,
-  all but three are met, and the three are stated as open."
+abstract: "Celestial holography and Penrose's palatial twistor theory meet at
+  one datum, the infinity twistor, and each lacks what the other has: the first
+  has the celestial sphere and its symmetries in flat space, without the scale
+  that a cosmological constant sets; the second has that scale, without an
+  explicit algebra in which the two gluings of twistor space live. We propose an
+  object that shows the two programmes two faces of itself, as the carved block
+  on the cover of Gödel, Escher, Bach casts different letters in different
+  directions. The object is one microstate of modulus 1/2 on the quantum torus
+  at θ=φ^-1, read in levels z=φ^σ that form a throat, each level a de Sitter
+  patch with Λ=6φ^-σ. Seen from palatial twistor theory, it is the infinity
+  twistor of each level, I_n=diag(ε, φ^-n ε): the quantum torus is a palatial
+  algebra that contains both gluings, that of the nonlinear graviton and that of
+  the googly; the bracket of I_n is the deformation of w(1+∞) by the
+  cosmological constant, its form is preserved by the gluing of the level, whose
+  metric is Einstein, and the flat sphere of celestial holography is the limit
+  of the levels. Seen from quantum gravity and holography, it is a single closed
+  string wound in a torus a Fibonacci number of times at each level: the degrees
+  of its windings act as the Frobenius lifts of Z[φ], the shadow transform of
+  the sphere is the functional equation of ζ, its amplitude carries ζ through
+  the product of its p-adic factors, the levels generate the tree of each prime
+  and are glued to it by cyclotomic factors, and at the compressed end the tube
+  of flux that is read as confinement is the same winding. The results are
+  organised by dimension, from the string to the five-dimensional throat, and
+  each is checked by a reproducible script of 319 tests; of 56 requirements
+  collected from the two programmes and from their joining, all but three are
+  met, and the three are stated as open."
+references:
+  - type: article
+    title: The apparent shape of a relativistically moving sphere
+    authors:
+      - family-names: Penrose
+        given-names: R.
+    year: 1959
+    journal: Mathematical Proceedings of the Cambridge Philosophical Society
+    volume: "55"
+    issue: "1"
+    pages: 137-139
+    doi: 10.1017/S0305004100033776
+  - authors:
+      - family-names: Terrell
+        given-names: J.
+    doi: 10.1103/PhysRev.116.1041
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRev.116.1041
+    title: Invisibility of the Lorentz contraction
+    date-published: 1959-01-01
+    year: 1959
+    issue: "4"
+    journal: Physical Review
+    start: "1041"
+    end: "1045"
+    type: article
+    volume: "116"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1016/0003-4916(60)90021-X
+    identifiers:
+      - type: doi
+        value: 10.1016/0003-4916(60)90021-X
+    title: A spinor approach to general relativity
+    date-published: 1960-01-01
+    year: 1960
+    issue: "2"
+    journal: Annals of Physics
+    start: "171"
+    end: "201"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+      - family-names: Rindler
+        given-names: W.
+    doi: 10.1017/CBO9780511564048
+    identifiers:
+      - type: doi
+        value: 10.1017/CBO9780511564048
+    title: "Spinors and Space-Time, Vol. 1: Two-Spinor Calculus and Relativistic
+      Fields"
+    date-published: 1984-01-01
+    year: 1984
+    publisher:
+      name: Cambridge University Press
+    type: book
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+      - family-names: Rindler
+        given-names: W.
+    doi: 10.1017/CBO9780511524486
+    identifiers:
+      - type: doi
+        value: 10.1017/CBO9780511524486
+    title: "Spinors and Space-Time, Vol. 2: Spinor and Twistor Methods in Space-Time
+      Geometry"
+    date-published: 1986-01-01
+    year: 1986
+    publisher:
+      name: Cambridge University Press
+    type: book
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    title: On the origins of twistor theory
+    date-published: 1987-01-01
+    year: 1987
+    editors:
+      - family-names: Rindler
+        given-names: W.
+      - family-names: Trautman
+        given-names: A.
+    journal: Gravitation and Geometry
+    notes: "No DOI for this chapter: Crossref's bibliographic search returns no
+      match, and OpenAlex (record W7248953588, sourced from zbMATH 4071799)
+      lists it as a 1987 book part without a DOI."
+    publisher:
+      name: Bibliopolis
+    type: generic
+  - authors:
+      - family-names: Robinson
+        given-names: I.
+    doi: 10.1063/1.1703712
+    identifiers:
+      - type: doi
+        value: 10.1063/1.1703712
+    title: Null electromagnetic fields
+    date-published: 1961-01-01
+    year: 1961
+    issue: "3"
+    journal: Journal of Mathematical Physics
+    start: "290"
+    end: "291"
+    type: article
+    volume: "2"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1063/1.1705200
+    identifiers:
+      - type: doi
+        value: 10.1063/1.1705200
+    title: Twistor algebra
+    date-published: 1967-01-01
+    year: 1967
+    issue: "2"
+    journal: Journal of Mathematical Physics
+    start: "345"
+    end: "366"
+    type: article
+    volume: "8"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+      - family-names: MacCallum
+        given-names: M. A. H.
+    doi: 10.1016/0370-1573(73)90008-2
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-1573(73)90008-2
+    title: "Twistor theory: an approach to the quantisation of fields and space-time"
+    date-published: 1973-01-01
+    year: 1973
+    issue: "4"
+    journal: Physics Reports
+    start: "241"
+    end: "315"
+    type: article
+    volume: "6"
+  - authors:
+      - family-names: Hopf
+        given-names: H.
+    doi: 10.1007/BF01457962
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01457962
+    title: Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche
+    date-published: 1931-01-01
+    year: 1931
+    issue: "1"
+    journal: Mathematische Annalen
+    start: "637"
+    end: "665"
+    type: article
+    volume: "104"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1063/1.1664756
+    identifiers:
+      - type: doi
+        value: 10.1063/1.1664756
+    title: Solutions of the zero-rest-mass equations
+    date-published: 1969-01-01
+    year: 1969
+    issue: "1"
+    journal: Journal of Mathematical Physics
+    start: "38"
+    end: "39"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1007/BF00762011
+    identifiers:
+      - type: doi
+        value: 10.1007/BF00762011
+    title: Nonlinear gravitons and curved twistor theory
+    date-published: 1976-01-01
+    year: 1976
+    issue: "1"
+    journal: General Relativity and Gravitation
+    start: "31"
+    end: "52"
+    type: article
+    volume: "7"
+  - authors:
+      - family-names: Atiyah
+        given-names: M.
+      - family-names: Dunajski
+        given-names: M.
+      - family-names: Mason
+        given-names: L. J.
+    doi: 10.1098/rspa.2017.0530
+    identifiers:
+      - type: doi
+        value: 10.1098/rspa.2017.0530
+    title: "Twistor theory at fifty: from contour integrals to twistor strings"
+    date-published: 2017-01-01
+    year: 2017
+    issue: "2206"
+    journal: "Proceedings of the Royal Society A: Mathematical, Physical and
+      Engineering Sciences"
+    start: "20170530"
+    type: article
+    volume: "473"
+  - authors:
+      - family-names: Ward
+        given-names: R. S.
+    doi: 10.1016/0375-9601(77)90842-8
+    identifiers:
+      - type: doi
+        value: 10.1016/0375-9601(77)90842-8
+    title: On self-dual gauge fields
+    date-published: 1977-01-01
+    year: 1977
+    issue: "2"
+    journal: Physics Letters A
+    start: "81"
+    end: "82"
+    type: article
+    volume: "61"
+  - authors:
+      - family-names: Atiyah
+        given-names: M. F.
+      - family-names: Hitchin
+        given-names: N. J.
+      - family-names: Drinfeld
+        given-names: V. G.
+      - family-names: Manin
+        given-names: Yu. I.
+    doi: 10.1016/0375-9601(78)90141-X
+    identifiers:
+      - type: doi
+        value: 10.1016/0375-9601(78)90141-X
+    title: Construction of instantons
+    date-published: 1978-01-01
+    year: 1978
+    issue: "3"
+    journal: Physics Letters A
+    start: "185"
+    end: "187"
+    type: article
+    volume: "65"
+  - authors:
+      - family-names: Belavin
+        given-names: A. A.
+      - family-names: Polyakov
+        given-names: A. M.
+      - family-names: Schwartz
+        given-names: A. S.
+      - family-names: Tyupkin
+        given-names: Yu. S.
+    doi: 10.1016/0370-2693(75)90163-X
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-2693(75)90163-X
+    title: Pseudoparticle solutions of the Yang–Mills equations
+    date-published: 1975-01-01
+    year: 1975
+    issue: "1"
+    journal: Physics Letters B
+    start: "85"
+    end: "87"
+    type: article
+    volume: "59"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1098/rsta.2014.0237
+    identifiers:
+      - type: doi
+        value: 10.1098/rsta.2014.0237
+    title: Palatial twistor theory and the twistor googly problem
+    date-published: 2015-01-01
+    year: 2015
+    issue: "2047"
+    journal: "Philosophical Transactions of the Royal Society A: Mathematical,
+      Physical and Engineering Sciences"
+    start: "20140237"
+    type: article
+    volume: "373"
+  - authors:
+      - family-names: Marcolli
+        given-names: M.
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1093/qmath/haab024
+    identifiers:
+      - type: doi
+        value: 10.1093/qmath/haab024
+    title: Gluing non-commutative twistor spaces
+    date-published: 2021-01-01
+    year: 2021
+    issue: 1-2
+    journal: The Quarterly Journal of Mathematics
+    notes: arXiv:2012.02823
+    start: "417"
+    end: "454"
+    type: article
+    volume: "72"
+  - authors:
+      - family-names: Lukierski
+        given-names: J.
+    doi: 10.48550/arXiv.2104.14306
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2104.14306
+      - type: url
+        value: https://arxiv.org/abs/2104.14306
+    title: Palatial twistors from quantum inhomogeneous conformal symmetries and
+      twistorial DSR algebras
+    url: https://arxiv.org/abs/2104.14306
+    date-published: 2021-01-01
+    year: 2021
+    journal: arXiv
+    notes: Preprint; arXiv:2104.14306
+    type: article
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+      - family-names: González García
+        given-names: V. M.
+      - family-names: García Ordóñez
+        given-names: L. M.
+      - family-names: Dressler Pérez
+        given-names: I. M.
+    doi: 10.5281/zenodo.21343602
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.21343602
+    title: "The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁
+      for the de Sitter observer problem"
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: Preprint
+    type: article
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+      - family-names: González García
+        given-names: V. M.
+      - family-names: Dressler Pérez
+        given-names: I. M.
+      - family-names: García Ordóñez
+        given-names: L. M.
+    doi: 10.5281/zenodo.24635463
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.24635463
+    title: "One object instead of a choice of vacuum to put the observer in de
+      Sitter space: From wormholes, black holes and baby universes to the
+      criteria for an observer in de Sitter, contrasted with the Kaluza–Klein
+      graviton candidates and with the cosmological constant"
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: In preparation (2026) as cited in the manuscript; deposited on Zenodo on
+      2026-12-04 as a preprint.
+    type: article
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+      - family-names: García Ordóñez
+        given-names: L. M.
+      - family-names: González García
+        given-names: V. M.
+      - family-names: Dressler Pérez
+        given-names: I. M.
+    doi: 10.5281/zenodo.25225157
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.25225157
+    title: "The lifetime of a superposition as the clock of a level: Penrose's
+      criteria for state reduction on the golden tower"
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: In preparation (2026) as cited in the manuscript; deposited on Zenodo on
+      2026-12-15 as a preprint.
+    type: article
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+      - family-names: González García
+        given-names: V. M.
+      - family-names: Dressler Pérez
+        given-names: I. M.
+      - family-names: García Ordóñez
+        given-names: L. M.
+    doi: 10.5281/zenodo.19492791
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.19492791
+    title: "Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the
+      character χ₅, and the zeta function"
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: Preprint
+    type: article
+  - authors:
+      - family-names: Manin
+        given-names: Yu. I.
+    doi: 10.1007/978-3-642-18908-1_23
+    identifiers:
+      - type: doi
+        value: 10.1007/978-3-642-18908-1_23
+    title: Real Multiplication and Noncommutative Geometry (ein Alterstraum)
+    date-published: 2004-01-01
+    year: 2004
+    journal: The Legacy of Niels Henrik Abel
+    publisher:
+      name: Springer
+    start: "685"
+    end: "727"
+    type: generic
+  - authors:
+      - family-names: Connes
+        given-names: A.
+      - family-names: Douglas
+        given-names: M. R.
+      - family-names: Schwarz
+        given-names: A.
+    doi: 10.1088/1126-6708/1998/02/003
+    identifiers:
+      - type: doi
+        value: 10.1088/1126-6708/1998/02/003
+    title: "Noncommutative geometry and matrix theory: compactification on tori"
+    date-published: 1998-01-01
+    year: 1998
+    issue: "02"
+    journal: Journal of High Energy Physics
+    start: "003"
+    type: article
+    volume: "1998"
+  - authors:
+      - family-names: Jacobson
+        given-names: T.
+    doi: 10.1103/PhysRevLett.75.1260
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.75.1260
+    title: "Thermodynamics of spacetime: the Einstein equation of state"
+    date-published: 1995-01-01
+    year: 1995
+    issue: "7"
+    journal: Physical Review Letters
+    start: "1260"
+    type: article
+    volume: "75"
+  - authors:
+      - family-names: Witten
+        given-names: E.
+    doi: 10.48550/arXiv.hep-th/0106109
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.hep-th/0106109
+      - type: url
+        value: https://arxiv.org/abs/hep-th/0106109
+    title: Quantum gravity in de Sitter space
+    url: https://arxiv.org/abs/hep-th/0106109
+    date-published: 2001-01-01
+    year: 2001
+    journal: arXiv
+    notes: Preprint; arXiv:hep-th/0106109
+    type: article
+  - authors:
+      - family-names: Chandrasekaran
+        given-names: V.
+      - family-names: Longo
+        given-names: R.
+      - family-names: Penington
+        given-names: G.
+      - family-names: Witten
+        given-names: E.
+    doi: 10.1007/JHEP02(2023)082
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP02(2023)082
+    title: An algebra of observables for de Sitter space
+    date-published: 2023-01-01
+    year: 2023
+    issue: "2"
+    journal: Journal of High Energy Physics
+    start: "082"
+    type: article
+    volume: "2023"
+  - authors:
+      - family-names: Gibbons
+        given-names: G. W.
+      - family-names: Hawking
+        given-names: S. W.
+    doi: 10.1103/PhysRevD.15.2738
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.15.2738
+    title: Cosmological event horizons, thermodynamics, and particle creation
+    date-published: 1977-01-01
+    year: 1977
+    issue: "10"
+    journal: Physical Review D
+    start: "2738"
+    type: article
+    volume: "15"
+  - authors:
+      - family-names: Veneziano
+        given-names: G.
+    doi: 10.1007/BF02824451
+    identifiers:
+      - type: doi
+        value: 10.1007/BF02824451
+    title: Construction of a crossing-symmetric, Regge-behaved amplitude for
+      linearly rising trajectories
+    date-published: 1968-01-01
+    year: 1968
+    issue: "1"
+    journal: Il Nuovo Cimento A
+    notes: SpringerLink's 14 January 2016 date marks the digitization; the landing
+      page cites Volume 57, pages 190-197 (1968), the cited edition.
+    start: "190"
+    end: "197"
+    type: article
+    volume: "57"
+  - authors:
+      - family-names: Montgomery
+        given-names: H. L.
+    doi: 10.1090/pspum/024/9944
+    identifiers:
+      - type: doi
+        value: 10.1090/pspum/024/9944
+    title: The pair correlation of zeros of the zeta function
+    date-published: 1973-01-01
+    year: 1973
+    journal: Proceedings of Symposia in Pure Mathematics
+    publisher:
+      name: American Mathematical Society
+      city: Providence
+    start: "181"
+    end: "193"
+    type: conference-paper
+    volume: "24"
+  - authors:
+      - family-names: Odlyzko
+        given-names: A. M.
+    doi: 10.1090/S0025-5718-1987-0866115-0
+    identifiers:
+      - type: doi
+        value: 10.1090/S0025-5718-1987-0866115-0
+    title: On the distribution of spacings between zeros of the zeta function
+    date-published: 1987-01-01
+    year: 1987
+    issue: "177"
+    journal: Mathematics of Computation
+    start: "273"
+    end: "308"
+    type: article
+    volume: "48"
+  - authors:
+      - family-names: Bern
+        given-names: Z.
+      - family-names: Carrasco
+        given-names: J. J. M.
+      - family-names: Johansson
+        given-names: H.
+    doi: 10.1103/PhysRevLett.105.061602
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.105.061602
+    title: Perturbative quantum gravity as a double copy of gauge theory
+    date-published: 2010-01-01
+    year: 2010
+    issue: "6"
+    journal: Physical Review Letters
+    notes: arXiv:1004.0476
+    start: "061602"
+    type: article
+    volume: "105"
+  - authors:
+      - family-names: de Broglie
+        given-names: L.
+    doi: 10.1051/anphys/192510030022
+    identifiers:
+      - type: doi
+        value: 10.1051/anphys/192510030022
+    title: Recherches sur la théorie des quanta
+    date-published: 1925-01-01
+    year: 1925
+    issue: "3"
+    journal: Annales de Physique
+    start: "22"
+    end: "128"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Lan
+        given-names: S.-Y.
+      - family-names: Kuan
+        given-names: P.-C.
+      - family-names: Estey
+        given-names: B.
+      - family-names: English
+        given-names: D.
+      - family-names: Brown
+        given-names: J. M.
+      - family-names: Hohensee
+        given-names: M. A.
+      - family-names: Müller
+        given-names: H.
+    doi: 10.1126/science.1230767
+    identifiers:
+      - type: doi
+        value: 10.1126/science.1230767
+    title: A clock directly linking time to a particle's mass
+    date-published: 2013-01-01
+    year: 2013
+    issue: "6119"
+    journal: Science
+    start: "554"
+    end: "557"
+    type: article
+    volume: "339"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1007/BF02105068
+    identifiers:
+      - type: doi
+        value: 10.1007/BF02105068
+    title: On gravity's role in quantum state reduction
+    date-published: 1996-01-01
+    year: 1996
+    issue: "5"
+    journal: General Relativity and Gravitation
+    start: "581"
+    end: "600"
+    type: article
+    volume: "28"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1007/s10701-013-9770-0
+    identifiers:
+      - type: doi
+        value: 10.1007/s10701-013-9770-0
+    title: "On the gravitization of quantum mechanics 1: quantum state reduction"
+    date-published: 2014-01-01
+    year: 2014
+    issue: "5"
+    journal: Foundations of Physics
+    start: "557"
+    end: "575"
+    type: article
+    volume: "44"
+  - authors:
+      - family-names: Pasterski
+        given-names: S.
+      - family-names: Pate
+        given-names: M.
+      - family-names: Raclariu
+        given-names: A.-M.
+    doi: 10.48550/arXiv.2111.11392
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2111.11392
+      - type: url
+        value: https://arxiv.org/abs/2111.11392
+    title: Celestial holography
+    url: https://arxiv.org/abs/2111.11392
+    date-published: 2021-01-01
+    year: 2021
+    journal: arXiv
+    notes: Preprint; Snowmass 2021 white paper; arXiv:2111.11392
+    type: article
+  - authors:
+      - family-names: Pasterski
+        given-names: S.
+      - family-names: Shao
+        given-names: S.-H.
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1103/PhysRevD.96.065026
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.96.065026
+    title: Flat space amplitudes and conformal symmetry of the celestial sphere
+    date-published: 2017-01-01
+    year: 2017
+    issue: "6"
+    journal: Physical Review D
+    start: "065026"
+    type: article
+    volume: "96"
+  - authors:
+      - family-names: Weinberg
+        given-names: S.
+    doi: 10.1103/PhysRev.140.B516
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRev.140.B516
+    title: Infrared photons and gravitons
+    date-published: 1965-01-01
+    year: 1965
+    issue: 2B
+    journal: Physical Review
+    start: B516
+    end: B524
+    type: article
+    volume: "140"
+  - authors:
+      - family-names: Pate
+        given-names: M.
+      - family-names: Raclariu
+        given-names: A.-M.
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1103/PhysRevD.100.085017
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.100.085017
+    title: Conformally soft theorem in gauge theory
+    date-published: 2019-01-01
+    year: 2019
+    issue: "8"
+    journal: Physical Review D
+    notes: "Bibitem venue Phys. Rev. Lett. 119 (2017) 261602 is the paper 'Color
+      memory: a Yang–Mills analog of gravitational wave memory' (cited
+      separately as PRS2017color); this title and these authors resolve to Phys.
+      Rev. D 100, 085017 (2019)."
+    start: "085017"
+    type: article
+    volume: "100"
+  - authors:
+      - family-names: Fan
+        given-names: W.
+      - family-names: Fotopoulos
+        given-names: A.
+      - family-names: Taylor
+        given-names: T. R.
+    doi: 10.1007/JHEP05(2019)121
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP05(2019)121
+    title: Soft limits of Yang–Mills amplitudes and conformal correlators
+    date-published: 2019-01-01
+    year: 2019
+    issue: "05"
+    journal: Journal of High Energy Physics
+    start: "121"
+    type: article
+    volume: "2019"
+  - authors:
+      - family-names: Pate
+        given-names: M.
+      - family-names: Raclariu
+        given-names: A.-M.
+      - family-names: Strominger
+        given-names: A.
+      - family-names: Yuan
+        given-names: E. Y.
+    doi: 10.48550/arXiv.1910.07424
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.1910.07424
+      - type: url
+        value: https://arxiv.org/abs/1910.07424
+    title: Celestial operator products of gluons and gravitons
+    url: https://arxiv.org/abs/1910.07424
+    date-published: 2019-01-01
+    year: 2019
+    journal: arXiv
+    notes: Preprint; arXiv:1910.07424; cited for eqs. (15) and (29)
+    type: article
+  - authors:
+      - family-names: Pasterski
+        given-names: S.
+      - family-names: Puhm
+        given-names: A.
+      - family-names: Trevisani
+        given-names: E.
+    doi: 10.1007/JHEP11(2021)072
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP11(2021)072
+    title: "Celestial diamonds: conformal multiplets in celestial CFT"
+    date-published: 2021-01-01
+    year: 2021
+    issue: "11"
+    journal: Journal of High Energy Physics
+    notes: arXiv:2105.03516
+    start: "072"
+    type: article
+    volume: "2021"
+  - authors:
+      - family-names: Pano
+        given-names: Y.
+      - family-names: Pasterski
+        given-names: S.
+      - family-names: Puhm
+        given-names: A.
+    doi: 10.1007/JHEP12(2021)166
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP12(2021)166
+    title: Conformally soft fermions
+    date-published: 2021-01-01
+    year: 2021
+    issue: "12"
+    journal: Journal of High Energy Physics
+    notes: arXiv:2108.11422
+    start: "166"
+    type: article
+    volume: "2021"
+  - authors:
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1103/PhysRevLett.127.221601
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.127.221601
+    title: "w₁₊∞ algebra and the celestial sphere: infinite towers of soft graviton,
+      photon, and gluon symmetries"
+    date-published: 2021-01-01
+    year: 2021
+    issue: "22"
+    journal: Physical Review Letters
+    notes: arXiv:2105.14346
+    start: "221601"
+    type: article
+    volume: "127"
+  - authors:
+      - family-names: Adamo
+        given-names: T.
+      - family-names: Mason
+        given-names: L.
+      - family-names: Sharma
+        given-names: A.
+    doi: 10.3842/SIGMA.2022.016
+    identifiers:
+      - type: doi
+        value: 10.3842/SIGMA.2022.016
+    title: Celestial w₁₊∞ symmetries from twistor space
+    date-published: 2022-01-01
+    year: 2022
+    journal: "Symmetry, Integrability and Geometry: Methods and Applications"
+    notes: arXiv:2110.06066
+    start: "016"
+    type: article
+    volume: "18"
+  - authors:
+      - family-names: Taylor
+        given-names: T. R.
+      - family-names: Zhu
+        given-names: B.
+    doi: 10.1103/PhysRevLett.132.221602
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.132.221602
+    title: w₁₊∞ algebra with a cosmological constant and the celestial sphere
+    date-published: 2024-01-01
+    year: 2024
+    issue: "22"
+    journal: Physical Review Letters
+    notes: arXiv:2312.00876
+    start: "221602"
+    type: article
+    volume: "132"
+  - authors:
+      - family-names: Bittleston
+        given-names: R.
+      - family-names: Bogna
+        given-names: G.
+      - family-names: Heuveline
+        given-names: S.
+      - family-names: Kmec
+        given-names: A.
+      - family-names: Mason
+        given-names: L.
+      - family-names: Skinner
+        given-names: D.
+    doi: 10.1007/JHEP07(2024)010
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP07(2024)010
+    title: On AdS₄ deformations of celestial symmetries
+    date-published: 2024-01-01
+    year: 2024
+    issue: "07"
+    journal: Journal of High Energy Physics
+    start: "010"
+    type: article
+    volume: "2024"
+  - authors:
+      - family-names: Witten
+        given-names: E.
+    doi: 10.1007/s00220-004-1187-3
+    identifiers:
+      - type: doi
+        value: 10.1007/s00220-004-1187-3
+    title: Perturbative gauge theory as a string theory in twistor space
+    date-published: 2004-01-01
+    year: 2004
+    issue: 1-3
+    journal: Communications in Mathematical Physics
+    notes: arXiv:hep-th/0312171; §3
+    start: "189"
+    end: "258"
+    type: article
+    volume: "252"
+  - authors:
+      - family-names: Roiban
+        given-names: R.
+      - family-names: Spradlin
+        given-names: M.
+      - family-names: Volovich
+        given-names: A.
+    doi: 10.1103/PhysRevD.70.026009
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.70.026009
+    title: On the tree-level S-matrix of Yang–Mills theory
+    date-published: 2004-01-01
+    year: 2004
+    issue: "2"
+    journal: Physical Review D
+    start: "026009"
+    type: article
+    volume: "70"
+  - authors:
+      - family-names: Stieberger
+        given-names: S.
+      - family-names: Taylor
+        given-names: T. R.
+    doi: 10.1016/j.nuclphysb.2018.08.019
+    identifiers:
+      - type: doi
+        value: 10.1016/j.nuclphysb.2018.08.019
+    title: Strings on celestial sphere
+    date-published: 2018-01-01
+    year: 2018
+    journal: Nuclear Physics B
+    notes: arXiv:1806.05688
+    start: "388"
+    end: "411"
+    type: article
+    volume: "935"
+  - authors:
+      - family-names: Barnich
+        given-names: G.
+      - family-names: Troessaert
+        given-names: C.
+    doi: 10.1007/JHEP12(2011)105
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP12(2011)105
+    title: BMS charge algebra
+    date-published: 2011-01-01
+    year: 2011
+    issue: "12"
+    journal: Journal of High Energy Physics
+    start: "105"
+    type: article
+    volume: "2011"
+  - authors:
+      - family-names: Kawai
+        given-names: H.
+      - family-names: Lewellen
+        given-names: D. C.
+      - family-names: Tye
+        given-names: S.-H. H.
+    doi: 10.1016/0550-3213(86)90362-7
+    identifiers:
+      - type: doi
+        value: 10.1016/0550-3213(86)90362-7
+    title: A relation between tree amplitudes of closed and open strings
+    date-published: 1986-01-01
+    year: 1986
+    issue: "1"
+    journal: Nuclear Physics B
+    start: "1"
+    end: "23"
+    type: article
+    volume: "269"
+  - authors:
+      - family-names: Bhatt
+        given-names: B.
+      - family-names: Scholze
+        given-names: P.
+    doi: 10.4007/annals.2022.196.3.5
+    identifiers:
+      - type: doi
+        value: 10.4007/annals.2022.196.3.5
+    title: Prisms and prismatic cohomology
+    date-published: 2022-01-01
+    year: 2022
+    issue: "3"
+    journal: Annals of Mathematics
+    notes: arXiv:1905.08229
+    start: "1135"
+    end: "1275"
+    type: article
+    volume: "196"
+  - authors:
+      - family-names: Berry
+        given-names: M. V.
+      - family-names: Klein
+        given-names: S.
+    doi: 10.1080/09500349608232876
+    identifiers:
+      - type: doi
+        value: 10.1080/09500349608232876
+    title: Integer, fractional and fractal Talbot effects
+    date-published: 1996-01-01
+    year: 1996
+    issue: "10"
+    journal: Journal of Modern Optics
+    start: "2139"
+    end: "2164"
+    type: article
+    volume: "43"
+  - authors:
+      - family-names: Hannay
+        given-names: J. H.
+      - family-names: Berry
+        given-names: M. V.
+    doi: 10.1016/0167-2789(80)90026-3
+    identifiers:
+      - type: doi
+        value: 10.1016/0167-2789(80)90026-3
+    title: Quantization of linear maps on a torus—Fresnel diffraction by a periodic
+      grating
+    date-published: 1980-01-01
+    year: 1980
+    issue: "3"
+    journal: "Physica D: Nonlinear Phenomena"
+    start: "267"
+    end: "290"
+    type: article
+    volume: "1"
+  - authors:
+      - family-names: Dareau
+        given-names: A.
+      - family-names: Levy
+        given-names: E.
+      - family-names: Bosch Aguilera
+        given-names: M.
+      - family-names: Bouganne
+        given-names: R.
+      - family-names: Akkermans
+        given-names: E.
+      - family-names: Gerbier
+        given-names: F.
+      - family-names: Beugnon
+        given-names: J.
+    doi: 10.1103/PhysRevLett.119.215304
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.119.215304
+    title: Revealing the topology of quasicrystals with a diffraction experiment
+    date-published: 2017-01-01
+    year: 2017
+    issue: "21"
+    journal: Physical Review Letters
+    notes: arXiv:1607.00901
+    start: "215304"
+    type: article
+    volume: "119"
+  - authors:
+      - family-names: Berthier
+        given-names: M.
+      - family-names: Provenzi
+        given-names: E.
+    doi: 10.3390/jimaging7020040
+    identifiers:
+      - type: doi
+        value: 10.3390/jimaging7020040
+    title: "The quantum nature of color perception: uncertainty relations for
+      chromatic opposition"
+    date-published: 2021-01-01
+    year: 2021
+    issue: "2"
+    journal: Journal of Imaging
+    start: "40"
+    type: article
+    volume: "7"
+  - authors:
+      - family-names: Klein
+        given-names: F.
+    title: Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom
+      fünften Grade
+    date-published: 1884-01-01
+    year: 1884
+    notes: Original Teubner edition, Leipzig 1884; pre-DOI book, no DOI exists
+    publisher:
+      name: Teubner
+    type: book
+  - authors:
+      - family-names: Hodges
+        given-names: A.
+    doi: 10.1007/JHEP05(2013)135
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP05(2013)135
+    title: Eliminating spurious poles from gauge-theoretic amplitudes
+    date-published: 2013-01-01
+    year: 2013
+    journal: Journal of High Energy Physics
+    notes: arXiv:0905.1473
+    start: "135"
+    type: article
+    volume: "05"
+  - authors:
+      - family-names: Scott
+        given-names: J. S.
+    doi: 10.1112/S0024611505015571
+    identifiers:
+      - type: doi
+        value: 10.1112/S0024611505015571
+    title: Grassmannians and cluster algebras
+    date-published: 2006-01-01
+    year: 2006
+    issue: "2"
+    journal: Proceedings of the London Mathematical Society
+    start: "345"
+    end: "380"
+    type: article
+    volume: "92"
+  - authors:
+      - family-names: Fomin
+        given-names: S.
+      - family-names: Zelevinsky
+        given-names: A.
+    doi: 10.1007/s00222-003-0302-y
+    identifiers:
+      - type: doi
+        value: 10.1007/s00222-003-0302-y
+    title: "Cluster algebras II: Finite type classification"
+    date-published: 2003-01-01
+    year: 2003
+    issue: "1"
+    journal: Inventiones Mathematicae
+    start: "63"
+    end: "121"
+    type: article
+    volume: "154"
+  - authors:
+      - family-names: Golden
+        given-names: J. K.
+      - family-names: Goncharov
+        given-names: A. B.
+      - family-names: Spradlin
+        given-names: M.
+      - family-names: Vergu
+        given-names: C.
+      - family-names: Volovich
+        given-names: A.
+    doi: 10.1007/JHEP01(2014)091
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP01(2014)091
+    title: Motivic amplitudes and cluster coordinates
+    date-published: 2014-01-01
+    year: 2014
+    journal: Journal of High Energy Physics
+    notes: arXiv:1305.1617
+    start: "091"
+    type: article
+    volume: "01"
+  - authors:
+      - family-names: Effros
+        given-names: E. G.
+      - family-names: Shen
+        given-names: C.-L.
+    doi: 10.1512/iumj.1980.29.29013
+    identifiers:
+      - type: doi
+        value: 10.1512/iumj.1980.29.29013
+    title: Approximately finite C∗-algebras and continued fractions
+    date-published: 1980-01-01
+    year: 1980
+    issue: "2"
+    journal: Indiana University Mathematics Journal
+    start: "191"
+    end: "204"
+    type: article
+    volume: "29"
+  - authors:
+      - family-names: Rieffel
+        given-names: M. A.
+    doi: 10.2140/pjm.1981.93.415
+    identifiers:
+      - type: doi
+        value: 10.2140/pjm.1981.93.415
+    title: C∗-algebras associated with irrational rotations
+    date-published: 1981-01-01
+    year: 1981
+    issue: "2"
+    journal: Pacific Journal of Mathematics
+    start: "415"
+    end: "429"
+    type: article
+    volume: "93"
+  - authors:
+      - family-names: Fairlie
+        given-names: D. B.
+      - family-names: Fletcher
+        given-names: P.
+      - family-names: Zachos
+        given-names: C. K.
+    doi: 10.1063/1.528788
+    identifiers:
+      - type: doi
+        value: 10.1063/1.528788
+    title: Infinite-dimensional algebras and a trigonometric basis for the classical
+      Lie algebras
+    date-published: 1990-01-01
+    year: 1990
+    issue: "5"
+    journal: Journal of Mathematical Physics
+    start: "1088"
+    end: "1094"
+    type: article
+    volume: "31"
+  - authors:
+      - family-names: Monteiro
+        given-names: R.
+      - family-names: O'Connell
+        given-names: D.
+    doi: 10.1007/JHEP07(2011)007
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP07(2011)007
+    title: The kinematic algebra from the self-dual sector
+    date-published: 2011-01-01
+    year: 2011
+    journal: Journal of High Energy Physics
+    notes: arXiv:1105.2565
+    start: "007"
+    type: article
+    volume: "07"
+  - authors:
+      - family-names: Frenkel
+        given-names: I. B.
+      - family-names: Kac
+        given-names: V. G.
+    doi: 10.1007/BF01391662
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01391662
+    title: Basic representations of affine Lie algebras and dual resonance models
+    date-published: 1980-01-01
+    year: 1980
+    issue: "1"
+    journal: Inventiones Mathematicae
+    start: "23"
+    end: "66"
+    type: article
+    volume: "62"
+  - authors:
+      - family-names: Wilson
+        given-names: K. G.
+    doi: 10.1103/PhysRevD.10.2445
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.10.2445
+    title: Confinement of quarks
+    date-published: 1974-01-01
+    year: 1974
+    issue: "8"
+    journal: Physical Review D
+    start: "2445"
+    end: "2459"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Pate
+        given-names: M.
+      - family-names: Raclariu
+        given-names: A.-M.
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1103/PhysRevLett.119.261602
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.119.261602
+    title: "Color memory: a Yang-Mills analog of gravitational wave memory"
+    date-published: 2017-01-01
+    year: 2017
+    issue: "26"
+    journal: Physical Review Letters
+    notes: arXiv:1707.08016
+    start: "261602"
+    type: article
+    volume: "119"
+  - authors:
+      - family-names: Osterwalder
+        given-names: K.
+      - family-names: Schrader
+        given-names: R.
+    doi: 10.1007/BF01645738
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01645738
+    title: Axioms for Euclidean Green's functions
+    date-published: 1973-01-01
+    year: 1973
+    issue: "2"
+    journal: Communications in Mathematical Physics
+    start: "83"
+    end: "112"
+    type: article
+    volume: "31"
+  - authors:
+      - family-names: Eguchi
+        given-names: T.
+      - family-names: Hanson
+        given-names: A. J.
+    doi: 10.1016/0370-2693(78)90566-X
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-2693(78)90566-X
+    title: Asymptotically flat self-dual solutions to Euclidean gravity
+    date-published: 1978-01-01
+    year: 1978
+    issue: "3"
+    journal: Physics Letters B
+    start: "249"
+    end: "251"
+    type: article
+    volume: "74"
+  - authors:
+      - family-names: Gubser
+        given-names: S. S.
+      - family-names: Klebanov
+        given-names: I. R.
+      - family-names: Polyakov
+        given-names: A. M.
+    doi: 10.1016/S0370-2693(98)00377-3
+    identifiers:
+      - type: doi
+        value: 10.1016/S0370-2693(98)00377-3
+    title: Gauge theory correlators from non-critical string theory
+    date-published: 1998-01-01
+    year: 1998
+    issue: 1-2
+    journal: Physics Letters B
+    start: "105"
+    end: "114"
+    type: article
+    volume: "428"
+  - authors:
+      - family-names: Witten
+        given-names: E.
+    doi: 10.4310/ATMP.1998.v2.n2.a2
+    identifiers:
+      - type: doi
+        value: 10.4310/ATMP.1998.v2.n2.a2
+    title: Anti de Sitter space and holography
+    date-published: 1998-01-01
+    year: 1998
+    issue: "2"
+    journal: Advances in Theoretical and Mathematical Physics
+    start: "253"
+    end: "291"
+    type: article
+    volume: "2"
+  - authors:
+      - family-names: Gleason
+        given-names: A. M.
+    doi: 10.1512/iumj.1957.6.56050
+    identifiers:
+      - type: doi
+        value: 10.1512/iumj.1957.6.56050
+    title: Measures on the closed subspaces of a Hilbert space
+    date-published: 1957-01-01
+    year: 1957
+    issue: "4"
+    journal: Journal of Mathematics and Mechanics
+    notes: "Published in the Journal of Mathematics and Mechanics (zbMATH: J. Math.
+      Mech. 6, 885-893, 1957); the DOI is registered by the Indiana University
+      Mathematics Journal, where the article is archived."
+    start: "885"
+    end: "893"
+    type: article
+    volume: "6"
+  - authors:
+      - family-names: Heisenberg
+        given-names: W.
+    doi: 10.1007/BF01397280
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01397280
+    title: Über den anschaulichen Inhalt der quantentheoretischen Kinematik und
+      Mechanik
+    date-published: 1927-01-01
+    year: 1927
+    issue: 3-4
+    journal: Zeitschrift für Physik
+    start: "172"
+    end: "198"
+    type: article
+    volume: "43"
+  - authors:
+      - family-names: Heisenberg
+        given-names: W.
+    title: "Physics and Beyond: Encounters and Conversations"
+    date-published: 1971-01-01
+    year: 1971
+    notes: Translated by A. J. Pomerans from Der Teil und das Ganze (Piper, Munich,
+      1969).
+    publisher:
+      name: Harper & Row
+    type: book
+  - authors:
+      - family-names: Bhaskar
+        given-names: R.
+    title: A Realist Theory of Science
+    date-published: 1975-01-01
+    year: 1975
+    notes: Also issued by Routledge, London (2008). No DOI exists for the cited 1975
+      Leeds Books printing (Crossref and DataCite searches); DOI
+      10.4324/9780203090732 resolves to the Routledge e-book (eBook published 27
+      January 2013) and is recorded here as the related edition, not as the
+      cited artefact.
+    publisher:
+      name: Leeds Books
+    type: book
+  - authors:
+      - family-names: Chakravarty
+        given-names: S.
+      - family-names: Kodama
+        given-names: Y.
+    doi: 10.1111/j.1467-9590.2009.00448.x
+    identifiers:
+      - type: doi
+        value: 10.1111/j.1467-9590.2009.00448.x
+    title: Soliton solutions of the KP equation and application to shallow water waves
+    date-published: 2009-01-01
+    year: 2009
+    issue: "1"
+    journal: Studies in Applied Mathematics
+    notes: arXiv:0902.4433
+    start: "83"
+    end: "151"
+    type: article
+    volume: "123"
+  - authors:
+      - family-names: Ablowitz
+        given-names: M. J.
+      - family-names: Baldwin
+        given-names: D. E.
+    doi: 10.1103/PhysRevE.86.036305
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevE.86.036305
+    title: Nonlinear shallow ocean-wave soliton interactions on flat beaches
+    date-published: 2012-01-01
+    year: 2012
+    issue: "3"
+    journal: Physical Review E
+    start: "036305"
+    type: article
+    volume: "86"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    title: "Cycles of Time: An Extraordinary New View of the Universe"
+    date-published: 2010-01-01
+    year: 2010
+    publisher:
+      name: The Bodley Head
+    type: book
+  - authors:
+      - family-names: Kodama
+        given-names: Y.
+      - family-names: Williams
+        given-names: L.
+    doi: 10.1007/s00222-014-0506-3
+    identifiers:
+      - type: doi
+        value: 10.1007/s00222-014-0506-3
+    title: KP solitons and total positivity for the Grassmannian
+    date-published: 2014-01-01
+    year: 2014
+    issue: "3"
+    journal: Inventiones Mathematicae
+    start: "637"
+    end: "699"
+    type: article
+    volume: "198"
+  - authors:
+      - family-names: Bianconi
+        given-names: G.
+    doi: 10.1103/PhysRevD.111.066001
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.111.066001
+    title: Gravity from entropy
+    date-published: 2025-01-01
+    year: 2025
+    issue: "6"
+    journal: Physical Review D
+    start: "066001"
+    type: article
+    volume: "111"
+  - authors:
+      - family-names: Page
+        given-names: D. N.
+    doi: 10.1103/PhysRevLett.71.1291
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.71.1291
+      - type: url
+        value: https://doi.org/10.1103/PhysRevLett.71.1291
+    title: Average entropy of a subsystem
+    url: https://doi.org/10.1103/PhysRevLett.71.1291
+    date-published: 1993-01-01
+    year: 1993
+    issue: "9"
+    journal: Physical Review Letters
+    start: "1291"
+    end: "1294"
+    type: article
+    volume: "71"
+  - authors:
+      - family-names: Almheiri
+        given-names: A.
+      - family-names: Marolf
+        given-names: D.
+      - family-names: Polchinski
+        given-names: J.
+      - family-names: Sully
+        given-names: J.
+    doi: 10.1007/JHEP02(2013)062
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP02(2013)062
+      - type: url
+        value: https://arxiv.org/abs/1207.3123
+    title: "Black holes: complementarity or firewalls?"
+    url: https://arxiv.org/abs/1207.3123
+    date-published: 2013-01-01
+    year: 2013
+    journal: Journal of High Energy Physics
+    start: "062"
+    type: article
+    volume: "02"
+  - authors:
+      - family-names: Deser
+        given-names: S.
+      - family-names: Levin
+        given-names: O.
+    doi: 10.1088/0264-9381/14/9/003
+    identifiers:
+      - type: doi
+        value: 10.1088/0264-9381/14/9/003
+    title: Accelerated detectors and temperature in (anti-) de Sitter spaces
+    date-published: 1997-01-01
+    year: 1997
+    issue: "9"
+    journal: Classical and Quantum Gravity
+    start: L163
+    end: L168
+    type: article
+    volume: "14"
+  - authors:
+      - family-names: Freund
+        given-names: P. G. O.
+      - family-names: Witten
+        given-names: E.
+    doi: 10.1016/0370-2693(87)91357-8
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-2693(87)91357-8
+    title: Adelic string amplitudes
+    date-published: 1987-01-01
+    year: 1987
+    issue: "2"
+    journal: Physics Letters B
+    start: "191"
+    end: "194"
+    type: article
+    volume: "199"
+  - authors:
+      - family-names: Braginsky
+        given-names: V. B.
+      - family-names: Thorne
+        given-names: K. S.
+    doi: 10.1038/327123a0
+    identifiers:
+      - type: doi
+        value: 10.1038/327123a0
+    title: Gravitational-wave bursts with memory and experimental prospects
+    date-published: 1987-01-01
+    year: 1987
+    issue: "6118"
+    journal: Nature
+    start: "123"
+    end: "125"
+    type: article
+    volume: "327"
+  - authors:
+      - family-names: Sós
+        given-names: V. T.
+    title: On the distribution mod 1 of the sequence nα
+    date-published: 1958-01-01
+    year: 1958
+    journal: Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös
+      Nominatae, Sectio Mathematica
+    start: "127"
+    end: "134"
+    type: article
+    volume: "1"
+  - authors:
+      - family-names: Deninger
+        given-names: C.
+    doi: 10.4171/dms/1-1/2
+    identifiers:
+      - type: doi
+        value: 10.4171/dms/1-1/2
+    title: Some analogies between number theory and dynamical systems on foliated
+      spaces
+    date-published: 1998-01-01
+    year: 1998
+    journal: Documenta Mathematica
+    start: "163"
+    end: "186"
+    type: article
+    volume: Extra Vol. ICM 1998, I
+  - authors:
+      - family-names: Serre
+        given-names: J.-P.
+    doi: 10.1007/978-3-642-61856-7
+    identifiers:
+      - type: doi
+        value: 10.1007/978-3-642-61856-7
+    title: Trees
+    date-published: 1980-01-01
+    year: 1980
+    publisher:
+      name: Springer
+    type: book
+  - authors:
+      - family-names: "'t Hooft"
+        given-names: G.
+    title: Dimensional reduction in quantum gravity
+    date-published: 1994-01-01
+    year: 1994
+    journal: Salamfestschrift
+    notes: "arXiv:gr-qc/9310026 (preprint, 1993); the cite key keeps the preprint
+      year. Pages from INSPIRE: no Crossref or publisher record exists for the
+      chapter."
+    publisher:
+      name: World Scientific
+    start: "284"
+    end: "296"
+    type: generic
+  - authors:
+      - family-names: Susskind
+        given-names: L.
+    doi: 10.1063/1.531249
+    identifiers:
+      - type: doi
+        value: 10.1063/1.531249
+    title: The world as a hologram
+    date-published: 1995-01-01
+    year: 1995
+    issue: "11"
+    journal: Journal of Mathematical Physics
+    start: "6377"
+    end: "6396"
+    type: article
+    volume: "36"
+  - authors:
+      - family-names: Smith
+        given-names: P. H.
+    title: Transmission line calculator
+    date-published: 1939-01-01
+    year: 1939
+    issue: "1"
+    journal: Electronics
+    notes: Pre-DOI trade journal (McGraw-Hill, January 1939); no record in Crossref
+      or OpenAlex, so no DOI could be added.
+    start: "29"
+    end: "31"
+    type: article
+    volume: "12"
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+      - family-names: González García
+        given-names: V. M.
+      - family-names: Dressler Pérez
+        given-names: I. M.
+      - family-names: García Ordóñez
+        given-names: L. M.
+    doi: 10.5281/zenodo.21681394
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.21681394
+    title: Simultaneous identities of the golden ratio and Euler's identity,
+      formally verified in Lean 4 over the known Mersenne prime exponents
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: The delivered bibitem cites version DOI 10.5281/zenodo.21731878 (1 August
+      2026); the record carries the concept DOI, as the family records of this
+      work do (02, 03, 07).
+    type: article
+  - authors:
+      - family-names: González García
+        given-names: Jorge Armando
+      - family-names: García Ordóñez
+        given-names: Luz María
+      - family-names: González García
+        given-names: Víctor Manuel
+      - family-names: Dressler Pérez
+        given-names: Itzel Marion
+    doi: 10.5281/zenodo.24948556
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.24948556
+    title: "How Can a Wormhole Be Really Represented?: Presentation of a research
+      program on toy models in quantum gravity from a perspective leaning toward
+      critical realism"
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: In preparation (2026), with the Spanish title and a single author, as
+      cited in the manuscript; deposited on Zenodo on 2026-12-09 as a preprint
+      (the concept DOI of the 07-rep-wh deposit).
+    type: article
+  - authors:
+      - family-names: Costello
+        given-names: K.
+      - family-names: Paquette
+        given-names: N. M.
+    doi: 10.1007/JHEP10(2022)193
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP10(2022)193
+    title: "Celestial holography meets twisted holography: 4d amplitudes from chiral
+      correlators"
+    date-published: 2022-01-01
+    year: 2022
+    journal: Journal of High Energy Physics
+    notes: arXiv:2201.02595
+    start: "193"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Bittleston
+        given-names: R.
+      - family-names: Heuveline
+        given-names: S.
+      - family-names: Skinner
+        given-names: D.
+    doi: 10.1007/JHEP09(2023)008
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP09(2023)008
+    title: The celestial chiral algebra of self-dual gravity on Eguchi-Hanson space
+    date-published: 2023-01-01
+    year: 2023
+    journal: Journal of High Energy Physics
+    notes: arXiv:2305.09451
+    start: "008"
+    type: article
+    volume: "09"
+  - authors:
+      - family-names: Maldacena
+        given-names: J.
+    doi: 10.4310/ATMP.1998.v2.n2.a1
+    identifiers:
+      - type: doi
+        value: 10.4310/ATMP.1998.v2.n2.a1
+    title: The large N limit of superconformal field theories and supergravity
+    date-published: 1998-01-01
+    year: 1998
+    issue: "2"
+    journal: Advances in Theoretical and Mathematical Physics
+    notes: arXiv:hep-th/9711200
+    start: "231"
+    end: "252"
+    type: article
+    volume: "2"
+  - authors:
+      - family-names: Pasterski
+        given-names: S.
+    doi: 10.48550/arXiv.2310.04932
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2310.04932
+    title: A chapter on celestial holography
+    date-published: 2023-01-01
+    year: 2023
+    journal: arXiv
+    notes: arXiv:2310.04932
+    type: article
+  - authors:
+      - family-names: Bondi
+        given-names: H.
+      - family-names: van der Burg
+        given-names: M. G. J.
+      - family-names: Metzner
+        given-names: A. W. K.
+    doi: 10.1098/rspa.1962.0161
+    identifiers:
+      - type: doi
+        value: 10.1098/rspa.1962.0161
+    title: Gravitational waves in general relativity. VII. Waves from axisymmetric
+      isolated systems
+    date-published: 1962-01-01
+    year: 1962
+    issue: "1336"
+    journal: Proceedings of the Royal Society of London. Series A. Mathematical and
+      Physical Sciences
+    start: "21"
+    end: "52"
+    type: article
+    volume: "269"
+  - authors:
+      - family-names: Sachs
+        given-names: R. K.
+    doi: 10.1098/rspa.1962.0206
+    identifiers:
+      - type: doi
+        value: 10.1098/rspa.1962.0206
+    title: Gravitational waves in general relativity. VIII. Waves in asymptotically
+      flat space-times
+    date-published: 1962-01-01
+    year: 1962
+    issue: "1340"
+    journal: Proceedings of the Royal Society of London. Series A. Mathematical and
+      Physical Sciences
+    start: "103"
+    end: "126"
+    type: article
+    volume: "270"
+  - authors:
+      - family-names: de Boer
+        given-names: J.
+      - family-names: Solodukhin
+        given-names: S. N.
+    doi: 10.1016/S0550-3213(03)00494-2
+    identifiers:
+      - type: doi
+        value: 10.1016/S0550-3213(03)00494-2
+    title: A holographic reduction of Minkowski space-time
+    date-published: 2003-01-01
+    year: 2003
+    journal: Nuclear Physics B
+    notes: arXiv:hep-th/0303006
+    start: "545"
+    end: "593"
+    type: article
+    volume: "665"
+  - authors:
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1007/JHEP07(2014)152
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP07(2014)152
+    title: On BMS invariance of gravitational scattering
+    date-published: 2014-01-01
+    year: 2014
+    journal: Journal of High Energy Physics
+    notes: arXiv:1312.2229
+    start: "152"
+    type: article
+    volume: "07"
+  - authors:
+      - family-names: He
+        given-names: T.
+      - family-names: Lysov
+        given-names: V.
+      - family-names: Mitra
+        given-names: P.
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1007/JHEP05(2015)151
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP05(2015)151
+    title: BMS supertranslations and Weinberg's soft graviton theorem
+    date-published: 2015-01-01
+    year: 2015
+    journal: Journal of High Energy Physics
+    notes: arXiv:1401.7026
+    start: "151"
+    type: article
+    volume: "05"
+  - authors:
+      - family-names: Pasterski
+        given-names: S.
+      - family-names: Strominger
+        given-names: A.
+      - family-names: Zhiboedov
+        given-names: A.
+    doi: 10.1007/JHEP12(2016)053
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP12(2016)053
+    title: New gravitational memories
+    date-published: 2016-01-01
+    year: 2016
+    journal: Journal of High Energy Physics
+    notes: arXiv:1502.06120
+    start: "053"
+    type: article
+    volume: "12"
+  - authors:
+      - family-names: Kapec
+        given-names: D.
+      - family-names: Mitra
+        given-names: P.
+      - family-names: Raclariu
+        given-names: A.-M.
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1103/PhysRevLett.119.121601
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.119.121601
+    title: 2D stress tensor for 4D gravity
+    date-published: 2017-01-01
+    year: 2017
+    issue: "12"
+    journal: Physical Review Letters
+    notes: arXiv:1609.00282
+    start: "121601"
+    type: article
+    volume: "119"
+  - authors:
+      - name: Simons Foundation
+    identifiers:
+      - type: url
+        value: https://www.simonsfoundation.org/news/foundation-announces-the-simons-collaboration-on-celestial-holography
+    title: Foundation announces the Simons Collaboration on Celestial Holography
+    url: https://www.simonsfoundation.org/news/foundation-announces-the-simons-collaboration-on-celestial-holography
+    date-published: 2023-01-01
+    year: 2023
+    notes: 21 August 2023
+    type: website
+  - authors:
+      - family-names: Scholze
+        given-names: P.
+    title: Lectures on p-adic geometry
+    date-published: 2014-01-01
+    year: 2014
+    notes: Lecture notes, Berkeley, Fall 2014; notes by J. Weinstein, version of 29
+      January 2015; Figure 3. No register record; the circulating PDF mirrors
+      carry later, undated drafts, so no URL was adopted.
+    type: generic
+  - authors:
+      - family-names: Scholze
+        given-names: P.
+      - family-names: Weinstein
+        given-names: J.
+    doi: 10.23943/princeton/9780691202082.001.0001
+    identifiers:
+      - type: doi
+        value: 10.23943/princeton/9780691202082.001.0001
+    title: Berkeley Lectures on p-adic Geometry
+    collection-title: Annals of Mathematics Studies
+    date-published: 2020-01-01
+    year: 2020
+    publisher:
+      name: Princeton University Press
+    type: book
+    volume: "207"
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+    title: "reproduce_hcp_v1.py: reproduction script of The holographic celestial
+      palace"
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: Deposited with the article; DataCite and Zenodo searches by script name
+      and by article title return no deposit, so no DOI could be added.
+    type: generic
+  - authors:
+      - family-names: "'t Hooft"
+        given-names: G.
+    doi: 10.1016/0550-3213(81)90442-9
+    identifiers:
+      - type: doi
+        value: 10.1016/0550-3213(81)90442-9
+    title: Topology of the gauge condition and new confinement phases in non-Abelian
+      gauge theories
+    date-published: 1981-01-01
+    year: 1981
+    issue: "3"
+    journal: Nuclear Physics B
+    start: "455"
+    end: "478"
+    type: article
+    volume: "190"
+  - authors:
+      - family-names: Mandelstam
+        given-names: S.
+    doi: 10.1016/0370-1573(76)90043-0
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-1573(76)90043-0
+    title: Vortices and quark confinement in non-Abelian gauge theories
+    date-published: 1976-01-01
+    year: 1976
+    issue: "3"
+    journal: Physics Reports
+    start: "245"
+    end: "249"
+    type: article
+    volume: "23"
+  - authors:
+      - family-names: Wall
+        given-names: D. D.
+    doi: 10.1080/00029890.1960.11989541
+    identifiers:
+      - type: doi
+        value: 10.1080/00029890.1960.11989541
+    title: Fibonacci series modulo m
+    date-published: 1960-01-01
+    year: 1960
+    issue: "6"
+    journal: The American Mathematical Monthly
+    start: "525"
+    end: "532"
+    type: article
+    volume: "67"
+  - authors:
+      - family-names: Sun
+        given-names: Zhi-Hong
+      - family-names: Sun
+        given-names: Zhi-Wei
+    doi: 10.4064/aa-60-4-371-388
+    identifiers:
+      - type: doi
+        value: 10.4064/aa-60-4-371-388
+    title: Fibonacci numbers and Fermat's last theorem
+    date-published: 1992-01-01
+    year: 1992
+    issue: "4"
+    journal: Acta Arithmetica
+    notes: The publisher's article PDF and its running head print two authors,
+      Zhi-Hong Sun and Zhi-Wei Sun; the publisher's HTML metadata and the
+      Crossref deposit record only Zhi-Wei Sun (the first author is missing from
+      the metadata). The delivered bibitem lists both.
+    start: "371"
+    end: "388"
+    type: article
+    volume: "60"
+  - authors:
+      - family-names: Baake
+        given-names: M.
+      - family-names: Grimm
+        given-names: U.
+    doi: 10.1017/CBO9781139025256
+    identifiers:
+      - type: doi
+        value: 10.1017/CBO9781139025256
+    title: "Aperiodic Order. Vol. 1: A Mathematical Invitation"
+    date-published: 2013-01-01
+    year: 2013
+    publisher:
+      name: Cambridge University Press
+    type: book
+  - authors:
+      - family-names: Adamo
+        given-names: T.
+    doi: 10.1007/JHEP11(2015)098
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP11(2015)098
+    title: Gravity with a cosmological constant from rational curves
+    date-published: 2015-01-01
+    year: 2015
+    journal: Journal of High Energy Physics
+    notes: arXiv:1508.02554
+    start: "098"
+    type: article
+    volume: "11"
+  - authors:
+      - family-names: Drummond
+        given-names: J. M.
+      - family-names: Henn
+        given-names: J.
+      - family-names: Korchemsky
+        given-names: G. P.
+      - family-names: Sokatchev
+        given-names: E.
+    doi: 10.1016/j.nuclphysb.2009.10.013
+    identifiers:
+      - type: doi
+        value: 10.1016/j.nuclphysb.2009.10.013
+    title: Conformal Ward identities for Wilson loops and a test of the duality with
+      gluon amplitudes
+    date-published: 2010-01-01
+    year: 2010
+    issue: 1-2
+    journal: Nuclear Physics B
+    notes: arXiv:0712.1223; the cite key keeps the preprint year (venue year 2010).
+    start: "337"
+    end: "364"
+    type: article
+    volume: "826"
+  - authors:
+      - family-names: Drummond
+        given-names: J. M.
+      - family-names: Henn
+        given-names: J.
+      - family-names: Korchemsky
+        given-names: G. P.
+      - family-names: Sokatchev
+        given-names: E.
+    doi: 10.1016/j.nuclphysb.2009.02.015
+    identifiers:
+      - type: doi
+        value: 10.1016/j.nuclphysb.2009.02.015
+    title: Hexagon Wilson loop = six-gluon MHV amplitude
+    date-published: 2009-01-01
+    year: 2009
+    issue: 1-2
+    journal: Nuclear Physics B
+    notes: arXiv:0803.1466; the cite key keeps the preprint year (venue year 2009).
+    start: "142"
+    end: "173"
+    type: article
+    volume: "815"
+  - authors:
+      - family-names: Arkani-Hamed
+        given-names: Nima
+      - family-names: Bai
+        given-names: Yuntao
+      - family-names: He
+        given-names: Song
+      - family-names: Yan
+        given-names: Gongwang
+    doi: 10.1007/JHEP05(2018)096
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP05(2018)096
+    title: Scattering forms and the positive geometry of kinematics, color and the
+      worldsheet
+    date-published: 2018-01-01
+    year: 2018
+    issue: "5"
+    journal: JHEP
+    notes: arXiv:1711.09102
+    start: "096"
+    type: article
+    volume: "2018"
+  - authors:
+      - family-names: Arkani-Hamed
+        given-names: Nima
+      - family-names: He
+        given-names: Song
+      - family-names: Lam
+        given-names: Thomas
+      - family-names: Thomas
+        given-names: Hugh
+    doi: 10.48550/arXiv.1912.11764
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.1912.11764
+    title: Binary geometries, generalized particles and strings, and cluster algebras
+    date-published: 2019-01-01
+    year: 2019
+    journal: arXiv
+    notes: arXiv:1912.11764
+    type: article
+  - authors:
+      - family-names: Loday
+        given-names: Jean-Louis
+    doi: 10.1007/s00013-004-1026-y
+    identifiers:
+      - type: doi
+        value: 10.1007/s00013-004-1026-y
+    title: Realization of the Stasheff polytope
+    date-published: 2004-01-01
+    year: 2004
+    issue: "3"
+    journal: Arch. Math.
+    start: "267"
+    end: "278"
+    type: article
+    volume: "83"
+  - authors:
+      - family-names: Hofstadter
+        given-names: Douglas R.
+    title: "Gödel, Escher, Bach: an Eternal Golden Braid"
+    date-published: 1979-01-01
+    year: 1979
+    publisher:
+      name: Basic Books
+    type: book
+  - authors:
+      - family-names: Holly
+        given-names: Jan E.
+    doi: 10.1080/00029890.2001.11919803
+    identifiers:
+      - type: doi
+        value: 10.1080/00029890.2001.11919803
+    title: Pictures of ultrametric spaces, the p-adic numbers, and valued fields
+    date-published: 2001-01-01
+    year: 2001
+    issue: "8"
+    journal: Amer. Math. Monthly
+    start: "721"
+    end: "728"
+    type: article
+    volume: "108"
+  - authors:
+      - family-names: Manin
+        given-names: Yu. I.
+    doi: 10.1007/BF01245074
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01245074
+    title: Three-dimensional hyperbolic geometry as ∞-adic Arakelov geometry
+    date-published: 1991-01-01
+    year: 1991
+    issue: "1"
+    journal: Invent. Math.
+    start: "223"
+    end: "243"
+    type: article
+    volume: "104"
+  - authors:
+      - family-names: Manin
+        given-names: Yuri I.
+      - family-names: Marcolli
+        given-names: Matilde
+    doi: 10.4310/ATMP.2001.v5.n3.a6
+    identifiers:
+      - type: doi
+        value: 10.4310/ATMP.2001.v5.n3.a6
+    title: Holography principle and arithmetic of algebraic curves
+    date-published: 2001-01-01
+    year: 2001
+    issue: "3"
+    journal: Adv. Theor. Math. Phys.
+    notes: arXiv:hep-th/0201036
+    start: "617"
+    end: "650"
+    type: article
+    volume: "5"
+  - authors:
+      - family-names: Zabrodin
+        given-names: A. V.
+    doi: 10.1007/BF01238811
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01238811
+    title: Non-archimedean strings and Bruhat–Tits trees
+    date-published: 1989-01-01
+    year: 1989
+    issue: "3"
+    journal: Commun. Math. Phys.
+    start: "463"
+    end: "483"
+    type: article
+    volume: "123"
+  - authors:
+      - family-names: Gubser
+        given-names: Steven S.
+      - family-names: Knaute
+        given-names: Johannes
+      - family-names: Parikh
+        given-names: Sarthak
+      - family-names: Samberg
+        given-names: Andreas
+      - family-names: Witaszczyk
+        given-names: Przemek
+    doi: 10.1007/s00220-016-2813-6
+    identifiers:
+      - type: doi
+        value: 10.1007/s00220-016-2813-6
+    title: p-adic AdS/CFT
+    date-published: 2017-01-01
+    year: 2017
+    issue: "3"
+    journal: Commun. Math. Phys.
+    notes: arXiv:1605.01061
+    start: "1019"
+    end: "1059"
+    type: article
+    volume: "352"
+  - authors:
+      - family-names: Heydeman
+        given-names: Matthew
+      - family-names: Marcolli
+        given-names: Matilde
+      - family-names: Saberi
+        given-names: Ingmar A.
+      - family-names: Stoica
+        given-names: Bogdan
+    doi: 10.4310/ATMP.2018.v22.n1.a4
+    identifiers:
+      - type: doi
+        value: 10.4310/ATMP.2018.v22.n1.a4
+    title: "Tensor networks, p-adic fields, and algebraic curves: arithmetic and the
+      AdS₃/CFT₂ correspondence"
+    date-published: 2018-01-01
+    year: 2018
+    issue: "1"
+    journal: Adv. Theor. Math. Phys.
+    notes: arXiv:1605.07639
+    start: "93"
+    end: "176"
+    type: article
+    volume: "22"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    doi: 10.1103/PhysRevLett.10.66
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.10.66
+    title: Asymptotic properties of fields and space-times
+    date-published: 1963-01-01
+    year: 1963
+    issue: "2"
+    journal: Phys. Rev. Lett.
+    start: "66"
+    end: "68"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Frobenius
+        given-names: Georg
+    doi: 10.1515/crelle-1878-18788403
+    identifiers:
+      - type: doi
+        value: 10.1515/crelle-1878-18788403
+    title: Über lineare Substitutionen und bilineare Formen
+    date-published: 1878-01-01
+    year: 1878
+    journal: J. reine angew. Math.
+    start: "1"
+    end: "63"
+    type: article
+    volume: "84"
+  - authors:
+      - family-names: Julia
+        given-names: Bernard L.
+    doi: 10.1007/978-3-642-75405-0_30
+    identifiers:
+      - type: doi
+        value: 10.1007/978-3-642-75405-0_30
+    title: Statistical theory of numbers
+    collection-title: Springer Proceedings in Physics
+    date-published: 1990-01-01
+    year: 1990
+    journal: Number Theory and Physics
+    publisher:
+      name: Springer
+    start: "276"
+    end: "293"
+    type: generic
+    volume: "47"
+  - authors:
+      - family-names: Hartnoll
+        given-names: Sean A.
+      - family-names: Yang
+        given-names: Ming
+    doi: 10.1007/JHEP07(2025)281
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP07(2025)281
+    title: The conformal primon gas at the end of time
+    date-published: 2025-01-01
+    year: 2025
+    issue: "7"
+    journal: JHEP
+    start: "281"
+    type: article
+    volume: "2025"
+  - authors:
+      - family-names: Sonnino
+        given-names: Giorgio
+      - family-names: Nardone
+        given-names: Pasquale
+    doi: 10.3390/axioms13120862
+    identifiers:
+      - type: doi
+        value: 10.3390/axioms13120862
+    title: The golden ratio family of extremal Kerr–Newman black holes and its
+      implications for the cosmological constant
+    date-published: 2024-01-01
+    year: 2024
+    issue: "12"
+    journal: Axioms
+    start: "862"
+    type: article
+    volume: "13"
+  - authors:
+      - family-names: Cruz
+        given-names: Norman
+      - family-names: Olivares
+        given-names: Marco
+      - family-names: Villanueva
+        given-names: J. R.
+    doi: 10.1140/epjc/s10052-017-4670-7
+    identifiers:
+      - type: doi
+        value: 10.1140/epjc/s10052-017-4670-7
+    title: The golden ratio in Schwarzschild–Kottler black holes
+    date-published: 2017-01-01
+    year: 2017
+    issue: "2"
+    journal: Eur. Phys. J. C
+    start: "123"
+    type: article
+    volume: "77"
+  - authors:
+      - family-names: Good
+        given-names: Michael R. R.
+      - family-names: Ong
+        given-names: Yen Chin
+    doi: 10.1103/PhysRevD.91.044031
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.91.044031
+    title: Are black holes springlike?
+    date-published: 2015-01-01
+    year: 2015
+    issue: "4"
+    journal: Phys. Rev. D
+    start: "044031"
+    type: article
+    volume: "91"
+  - authors:
+      - family-names: Saad
+        given-names: Phil
+      - family-names: Shenker
+        given-names: Stephen H.
+      - family-names: Stanford
+        given-names: Douglas
+    doi: 10.48550/arXiv.1903.11115
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.1903.11115
+    title: JT gravity as a matrix integral
+    date-published: 2019-01-01
+    year: 2019
+    journal: arXiv
+    notes: arXiv:1903.11115
+    type: article
+  - authors:
+      - family-names: Brown
+        given-names: J. D.
+      - family-names: Henneaux
+        given-names: Marc
+    doi: 10.1007/BF01211590
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01211590
+    title: "Central charges in the canonical realization of asymptotic symmetries:
+      an example from three dimensional gravity"
+    date-published: 1986-01-01
+    year: 1986
+    issue: "2"
+    journal: Commun. Math. Phys.
+    start: "207"
+    end: "226"
+    type: article
+    volume: "104"
+  - authors:
+      - family-names: Tarski
+        given-names: Alfred
+    doi: 10.1525/9780520348097
+    identifiers:
+      - type: doi
+        value: 10.1525/9780520348097
+    title: A Decision Method for Elementary Algebra and Geometry
+    date-published: 1951-01-01
+    year: 1951
+    edition: 2nd
+    notes: Second edition (revised), prepared for publication with the assistance of
+      J. C. C. McKinsey; the DOI is the publisher's e-book deposit of the 1951
+      edition.
+    publisher:
+      name: University of California Press
+    type: book
+  - authors:
+      - family-names: González García
+        given-names: J. A.
+      - family-names: González García
+        given-names: V. M.
+      - family-names: Dressler Pérez
+        given-names: I. M.
+      - family-names: García Ordóñez
+        given-names: L. M.
+    title: "La ley del instrumento en la física teórica. Planteamiento de un
+      programa de investigación sobre los problemas de la gravedad cuántica (The
+      law of the instrument in theoretical physics: outline of a research
+      programme on the problems of quantum gravity)"
+    notes: In preparation (2026).
+    type: historical-work
+  - authors:
+      - family-names: Weil
+        given-names: André
+    title: Sur les courbes algébriques et les variétés qui s'en déduisent
+    collection-title: Actualités Scientifiques et Industrielles
+    date-published: 1948-01-01
+    year: 1948
+    publisher:
+      name: Hermann
+    type: book
+  - authors:
+      - family-names: Tits
+        given-names: Jacques
+    title: Sur les analogues algébriques des groupes semi-simples complexes
+    date-published: 1957-01-01
+    year: 1957
+    journal: Colloque d'algèbre supérieure (Bruxelles, 1956)
+    notes: Also published by Gauthier-Villars, Paris.
+    publisher:
+      name: Établissements Ceuterick
+    start: "261"
+    end: "289"
+    type: conference-paper
+  - authors:
+      - family-names: Friedrich
+        given-names: W.
+      - family-names: Knipping
+        given-names: P.
+      - family-names: Laue
+        given-names: M.
+    doi: 10.1002/andp.19133461004
+    identifiers:
+      - type: doi
+        value: 10.1002/andp.19133461004
+    title: Interferenzerscheinungen bei Röntgenstrahlen
+    date-published: 1913-01-01
+    year: 1913
+    issue: "10"
+    journal: Ann. Phys.
+    start: "971"
+    end: "988"
+    type: article
+    volume: "346"
+  - authors:
+      - family-names: Bragg
+        given-names: W. L.
+    title: The diffraction of short electromagnetic waves by a crystal
+    date-published: 1913-01-01
+    year: 1913
+    journal: Proc. Cambridge Philos. Soc.
+    notes: "No DOI: the 1913 original has no Crossref or OpenAlex deposit;
+      10.1016/B978-0-08-011999-1.50015-8 is a 1966 reprint (X-ray and Neutron
+      Diffraction), not the cited article."
+    start: "43"
+    end: "57"
+    type: article
+    volume: "17"
+  - authors:
+      - family-names: Dauter
+        given-names: Z.
+      - family-names: Wilson
+        given-names: K. S.
+    doi: 10.1107/97809553602060000824
+    identifiers:
+      - type: doi
+        value: 10.1107/97809553602060000824
+    title: Principles of monochromatic data collection
+    date-published: 2012-01-01
+    year: 2012
+    journal: International Tables for Crystallography
+    publisher:
+      name: International Union of Crystallography
+    start: "211"
+    end: "230"
+    type: generic
+    volume: F
+  - authors:
+      - family-names: Mackay
+        given-names: Alan L.
+    doi: 10.1016/0378-4371(82)90359-4
+    identifiers:
+      - type: doi
+        value: 10.1016/0378-4371(82)90359-4
+    title: Crystallography and the Penrose pattern
+    date-published: 1982-01-01
+    year: 1982
+    issue: 1-3
+    journal: Physica A
+    start: "609"
+    end: "613"
+    type: article
+    volume: "114"
+  - authors:
+      - family-names: Shechtman
+        given-names: D.
+      - family-names: Blech
+        given-names: I.
+      - family-names: Gratias
+        given-names: D.
+      - family-names: Cahn
+        given-names: J. W.
+    doi: 10.1103/PhysRevLett.53.1951
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.53.1951
+    title: Metallic phase with long-range orientational order and no translational
+      symmetry
+    date-published: 1984-01-01
+    year: 1984
+    issue: "20"
+    journal: Phys. Rev. Lett.
+    start: "1951"
+    end: "1953"
+    type: article
+    volume: "53"
+  - authors:
+      - name: International Union of Crystallography
+    doi: 10.1107/S0108767392008328
+    identifiers:
+      - type: doi
+        value: 10.1107/S0108767392008328
+    title: Report of the Executive Committee for 1991
+    date-published: 1992-01-01
+    year: 1992
+    issue: "6"
+    journal: Acta Cryst. A
+    start: "922"
+    end: "946"
+    type: article
+    volume: "48"
+  - authors:
+      - family-names: Cannon
+        given-names: James W.
+      - family-names: Floyd
+        given-names: William J.
+      - family-names: Kenyon
+        given-names: Richard
+      - family-names: Parry
+        given-names: Walter R.
+    doi: 10.1017/9781009701853.003
+    identifiers:
+      - type: doi
+        value: 10.1017/9781009701853.003
+    title: Hyperbolic geometry
+    collection-title: MSRI Publications
+    date-published: 1997-01-01
+    year: 1997
+    journal: Flavors of Geometry
+    publisher:
+      name: Cambridge University Press
+    start: "59"
+    end: "116"
+    type: generic
+  - authors:
+      - family-names: Bhaskar
+        given-names: R.
+    doi: 10.4324/9780203066928-8
+    identifiers:
+      - type: doi
+        value: 10.4324/9780203066928-8
+    title: "Prolegomenon: the consequences of the revindication of philosophical
+      ontology for philosophy and social theory"
+    date-published: 2013-01-01
+    year: 2013
+    editors:
+      - family-names: Archer
+        given-names: M.
+      - family-names: Maccarini
+        given-names: A.
+    journal: Engaging with the World
+    notes: Crossref's e-chapter deposit for this DOI gives pages 18-28; the print
+      pages cited by the manuscript (and by independent reference lists) are
+      11-21, which the record follows.
+    publisher:
+      name: Routledge
+    start: "11"
+    end: "21"
+    type: generic
+  - authors:
+      - family-names: Poncelet
+        given-names: J.-V.
+    title: Traité des propriétés projectives des figures
+    date-published: 1822-01-01
+    year: 1822
+    notes: First edition, Paris, 1822; pre-DOI work, details not yet verified
+      against a scan of the original.
+    publisher:
+      name: Bachelier
+    type: book
+  - authors:
+      - family-names: Jacobi
+        given-names: C. G. J.
+    doi: 10.1515/crll.1828.3.376
+    identifiers:
+      - type: doi
+        value: 10.1515/crll.1828.3.376
+    title: Über die Anwendung der elliptischen Transcendenten auf ein bekanntes
+      Problem der Elementargeometrie
+    date-published: 1828-01-01
+    year: 1828
+    journal: Journal für die reine und angewandte Mathematik
+    notes: The printed heading continues after the colon with a quoted subtitle (a
+      relation between the radii of two circles, one inscribed and one
+      circumscribed about a polygon), which the bibitem omits; the Crossref/De
+      Gruyter deposit reproduces it with OCR damage ("lieber" for "Über").
+    start: "376"
+    end: "389"
+    type: article
+    volume: "3"
+  - authors:
+      - family-names: Griffiths
+        given-names: P.
+      - family-names: Harris
+        given-names: J.
+    title: On Cayley's explicit solution to Poncelet's porism
+    date-published: 1978-01-01
+    year: 1978
+    journal: L'Enseignement Mathématique
+    start: "31"
+    end: "40"
+    type: article
+    volume: "24"
+  - authors:
+      - family-names: Schwarz
+        given-names: Albert
+    doi: 10.1016/S0550-3213(98)00550-1
+    identifiers:
+      - type: doi
+        value: 10.1016/S0550-3213(98)00550-1
+    title: Morita equivalence and duality
+    date-published: 1998-01-01
+    year: 1998
+    issue: "3"
+    journal: Nuclear Physics B
+    start: "720"
+    end: "738"
+    type: article
+    volume: "534"
+  - authors:
+      - family-names: Bousso
+        given-names: Raphael
+      - family-names: Polchinski
+        given-names: Joseph
+    doi: 10.1088/1126-6708/2000/06/006
+    identifiers:
+      - type: doi
+        value: 10.1088/1126-6708/2000/06/006
+    title: Quantization of four-form fluxes and dynamical neutralization of the
+      cosmological constant
+    date-published: 2000-01-01
+    year: 2000
+    journal: Journal of High Energy Physics
+    start: "006"
+    type: article
+    volume: "06"
+  - authors:
+      - family-names: Kachru
+        given-names: Shamit
+      - family-names: Kallosh
+        given-names: Renata
+      - family-names: Linde
+        given-names: Andrei
+      - family-names: Trivedi
+        given-names: Sandip P.
+    doi: 10.1103/PhysRevD.68.046005
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.68.046005
+    title: de Sitter vacua in string theory
+    date-published: 2003-01-01
+    year: 2003
+    issue: "4"
+    journal: Physical Review D
+    start: "046005"
+    type: article
+    volume: "68"
+  - authors:
+      - family-names: Ende
+        given-names: Michael
+    title: Momo oder Die seltsame Geschichte von den Zeit-Dieben und von dem Kind,
+      das den Menschen die gestohlene Zeit zurückbrachte
+    date-published: 1973-01-01
+    year: 1973
+    publisher:
+      name: Thienemann
+    type: book
+  - authors:
+      - family-names: Vitruvius
+    title: De architectura
+    date-published: 1914-01-01
+    year: 1914
+    notes: Written in the first century BC; cited from M. H. Morgan's English
+      translation, The Ten Books on Architecture (Harvard University Press,
+      1914).
+    publisher:
+      name: Harvard University Press
+    type: book
+  - authors:
+      - family-names: Boethius
+        given-names: A. M. S.
+    title: De institutione arithmetica
+    notes: Early sixth-century work; cited from book I, chapter 1. Undated, so no
+      year is recorded, and not yet verified against a source edition.
+    type: book
+  - authors:
+      - family-names: Newton
+        given-names: Isaac
+    title: Philosophiæ Naturalis Principia Mathematica
+    date-published: 1687-01-01
+    year: 1687
+    notes: First edition, 1687; the imprint runs "printed by order of the Royal
+      Society by Joseph Streater, London", with the booksellers named in the
+      imprint.
+    publisher:
+      name: Royal Society
+    type: book
+  - authors:
+      - family-names: Alberti
+        given-names: L. B.
+    title: De pictura
+    date-published: 1435-01-01
+    year: 1435
+    notes: Treatise written in 1435; no printed edition is cited and the record is
+      not yet verified against a source.
+    type: book
+  - authors:
+      - family-names: Alberti
+        given-names: L. B.
+    title: De re aedificatoria
+    date-published: 1485-01-01
+    year: 1485
+    notes: Composed c. 1452 and first printed in Florence in 1485 (the cite key
+      retains 1452); cited from book IX. Not yet verified against a scan.
+    type: book
+  - authors:
+      - family-names: Desargues
+        given-names: Girard
+    title: Brouillon project d'une atteinte aux événemens des rencontres du cône
+      avec un plan
+    date-published: 1639-01-01
+    year: 1639
+    notes: Printed in Paris in 1639 (no printer is named in the citation); pre-DOI,
+      not yet verified against a scan.
+    type: book
+  - authors:
+      - family-names: Euclid
+    title: Elements
+    notes: Book VI, definition 3 of the Elements; an ancient work with no
+      publication date, so no year is recorded, and not yet verified against a
+      source edition.
+    type: book
+  - authors:
+      - family-names: Pacioli
+        given-names: L.
+    title: De divina proportione
+    date-published: 1509-01-01
+    year: 1509
+    notes: With illustrations by Leonardo da Vinci; first edition, Venice, 1509;
+      pre-DOI, not yet verified against a scan.
+    publisher:
+      name: Paganini
+    type: book
+  - authors:
+      - family-names: Bravais
+        given-names: Louis
+      - family-names: Bravais
+        given-names: Auguste
+    title: Essai sur la disposition des feuilles curvisériées
+    date-published: 1837-01-01
+    year: 1837
+    journal: Annales des sciences naturelles. Botanique
+    notes: Second series (série 2), tome 7 of the journal.
+    start: "42"
+    end: "110"
+    type: article
+    volume: "7"
+  - authors:
+      - family-names: Vogel
+        given-names: Helmut
+    doi: 10.1016/0025-5564(79)90080-4
+    identifiers:
+      - type: doi
+        value: 10.1016/0025-5564(79)90080-4
+    title: A better way to construct the sunflower head
+    date-published: 1979-01-01
+    year: 1979
+    issue: 3-4
+    journal: Mathematical Biosciences
+    start: "179"
+    end: "189"
+    type: article
+    volume: "44"
+  - authors:
+      - family-names: Vignola
+        given-names: G. B. da
+    title: Regola delli cinque ordini d'architettura
+    date-published: 1562-01-01
+    year: 1562
+    notes: Printed in Rome in 1562 (no printer is named in the citation); pre-DOI,
+      not yet verified against a scan.
+    type: book
+  - authors:
+      - family-names: Monge
+        given-names: G.
+    title: Géométrie descriptive
+    date-published: 1799-01-01
+    year: 1799
+    notes: Published in year VII of the French Republic (1799); pre-DOI, not yet
+      verified against a scan.
+    publisher:
+      name: Baudouin
+    type: book
+  - authors:
+      - family-names: Huygens
+        given-names: C.
+    title: Horologium oscillatorium sive de motu pendulorum ad horologia aptato
+      demonstrationes geometricae
+    date-published: 1673-01-01
+    year: 1673
+    notes: First edition, Paris, 1673; pre-DOI, not yet verified against a scan of
+      the original.
+    publisher:
+      name: Muguet
+    type: book
+  - authors:
+      - family-names: Huygens
+        given-names: C.
+    title: Traité de la lumière
+    date-published: 1690-01-01
+    year: 1690
+    notes: First edition, Leiden, 1690; pre-DOI, not yet verified against a scan of
+      the original.
+    publisher:
+      name: Van der Aa
+    type: book
+  - authors:
+      - family-names: Argand
+        given-names: J.-R.
+    title: Essai sur une manière de représenter les quantités imaginaires dans les
+      constructions géométriques
+    date-published: 1806-01-01
+    year: 1806
+    notes: Printed in Paris in 1806 (no printer is named in the citation); pre-DOI,
+      not yet verified against a scan.
+    type: book
+  - authors:
+      - family-names: Schubring
+        given-names: G.
+    title: "Argand and the early work on graphical representation: new sources and
+      interpretations"
+    collection-title: Matematisk-fysiske Meddelelser
+    date-published: 2001-01-01
+    year: 2001
+    editors:
+      - family-names: Lützen
+        given-names: J.
+    issue: "2"
+    journal: Around Caspar Wessel and the Geometric Representation of Complex Numbers
+    publisher:
+      name: Det Kongelige Danske Videnskabernes Selskab
+    start: "125"
+    end: "146"
+    type: generic
+    volume: "46"
+  - authors:
+      - family-names: Riemann
+        given-names: B.
+    doi: 10.1515/crll.1857.54.115
+    identifiers:
+      - type: doi
+        value: 10.1515/crll.1857.54.115
+    title: Theorie der Abel'schen Functionen
+    date-published: 1857-01-01
+    year: 1857
+    journal: Journal für die reine und angewandte Mathematik
+    notes: The bibitem gives pages 101-155; the Crossref deposit for this DOI and
+      the EuDML scan record both give 115-155, which the record follows.
+    start: "115"
+    end: "155"
+    type: article
+    volume: "54"
+  - authors:
+      - family-names: Feynman
+        given-names: Richard Phillips
+    title: "QED: The Strange Theory of Light and Matter"
+    date-published: 1985-01-01
+    year: 1985
+    publisher:
+      name: Princeton University Press
+    type: book
+  - authors:
+      - family-names: Ewald
+        given-names: P. P.
+    doi: 10.1524/zkri.1921.56.1.129
+    identifiers:
+      - type: doi
+        value: 10.1524/zkri.1921.56.1.129
+    title: VII. Das „reziproke Gitter“ in der Strukturtheorie
+    date-published: 1921-01-01
+    year: 1921
+    journal: Zeitschrift für Kristallographie
+    notes: Crossref titles the article "VII. Das „reziproke Gitter“ in der
+      Strukturtheorie" (the section number is kept) and gives pages 129-156,
+      while the bibitem gives only the first page 129; the modern Crossref
+      container title is "Zeitschrift für Kristallographie - Crystalline
+      Materials", the journal's name in 1921 is used here.
+    start: "129"
+    end: "156"
+    type: article
+    volume: "56"
