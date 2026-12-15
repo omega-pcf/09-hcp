@@ -4,7 +4,7 @@
 |---|---|
 | id | DEC-003 |
 | Title | What the 137 delivered `\tier` marks become under the witness contract |
-| Status | pending |
+| Status | ruled — rows 1 and 2 applied in `MRG-003`; row 3 needs no ruling |
 | Date | 2026-12-15 |
 | Version | 1.0 |
 
@@ -37,7 +37,19 @@ tagged P *is proved there*).
 
 ## Ruled
 
-_None ruled yet._
+- **Row 1 — the author's message of 2026-12-15**: *retire L and R to
+  prose as we did in the others (the precedent); the alphabet freezes at
+  P and N and the standard macros are used.* Applied in `MRG-003`: all
+  67 `L`/`R` marks retired to prose on the `FTI-001` route, 70 marks
+  converted, 0 `\tier{` left.
+- **Row 2 — gloss**: rewritten to two classes with the manuscript's own
+  definitions of `P` and `N` kept verbatim (the exact text is in
+  `MRG-003` §gloss); the subsection is now *Units and marks*.
+- **Row 3 — the meaning of `P`**: needs no ruling — the delivered
+  definition (*proved, in the article or in the cited source*) was kept
+  as the author's own words, which the message did not ask to change.
+  Reopen only if the contract's certificate language of §6.2 is wanted
+  in the printed gloss instead.
 
 ## Notes
 
