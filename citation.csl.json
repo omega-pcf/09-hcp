@@ -1,0 +1,4706 @@
+[
+  {
+    "id": "Penrose1959",
+    "type": "article-journal",
+    "title": "The apparent shape of a relativistically moving sphere",
+    "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1959
+        ]
+      ]
+    },
+    "volume": "55",
+    "issue": "1",
+    "page": "137-139",
+    "DOI": "10.1017/S0305004100033776"
+  },
+  {
+    "id": "Terrell1959",
+    "type": "article-journal",
+    "title": "Invisibility of the Lorentz contraction",
+    "container-title": "Physical Review",
+    "author": [
+      {
+        "given": "J.",
+        "family": "Terrell"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1959
+        ]
+      ]
+    },
+    "volume": "116",
+    "issue": "4",
+    "page": "1041-1045",
+    "DOI": "10.1103/PhysRev.116.1041"
+  },
+  {
+    "id": "Penrose1960",
+    "type": "article-journal",
+    "title": "A spinor approach to general relativity",
+    "container-title": "Annals of Physics",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1960
+        ]
+      ]
+    },
+    "volume": "10",
+    "issue": "2",
+    "page": "171-201",
+    "DOI": "10.1016/0003-4916(60)90021-X"
+  },
+  {
+    "id": "PR1984",
+    "type": "book",
+    "title": "Spinors and Space-Time, Vol. 1: Two-Spinor Calculus and Relativistic Fields",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      },
+      {
+        "given": "W.",
+        "family": "Rindler"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "DOI": "10.1017/CBO9780511564048"
+  },
+  {
+    "id": "PR1986",
+    "type": "book",
+    "title": "Spinors and Space-Time, Vol. 2: Spinor and Twistor Methods in Space-Time Geometry",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      },
+      {
+        "given": "W.",
+        "family": "Rindler"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "DOI": "10.1017/CBO9780511524486"
+  },
+  {
+    "id": "Penrose1987",
+    "type": "chapter",
+    "title": "On the origins of twistor theory",
+    "container-title": "Gravitation and Geometry",
+    "editor": [
+      {
+        "given": "W.",
+        "family": "Rindler"
+      },
+      {
+        "given": "A.",
+        "family": "Trautman"
+      }
+    ],
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "publisher": "Bibliopolis",
+    "publisher-place": "Naples",
+    "note": "No DOI for this chapter: Crossref's bibliographic search returns no match, and OpenAlex (record W7248953588, sourced from zbMATH 4071799) lists it as a 1987 book part without a DOI."
+  },
+  {
+    "id": "Robinson1961",
+    "type": "article-journal",
+    "title": "Null electromagnetic fields",
+    "container-title": "Journal of Mathematical Physics",
+    "author": [
+      {
+        "given": "I.",
+        "family": "Robinson"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1961
+        ]
+      ]
+    },
+    "volume": "2",
+    "issue": "3",
+    "page": "290-291",
+    "DOI": "10.1063/1.1703712"
+  },
+  {
+    "id": "Penrose1967",
+    "type": "article-journal",
+    "title": "Twistor algebra",
+    "container-title": "Journal of Mathematical Physics",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    },
+    "volume": "8",
+    "issue": "2",
+    "page": "345-366",
+    "DOI": "10.1063/1.1705200"
+  },
+  {
+    "id": "PM1973",
+    "type": "article-journal",
+    "title": "Twistor theory: an approach to the quantisation of fields and space-time",
+    "container-title": "Physics Reports",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      },
+      {
+        "given": "M. A. H.",
+        "family": "MacCallum"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "volume": "6",
+    "issue": "4",
+    "page": "241-315",
+    "DOI": "10.1016/0370-1573(73)90008-2"
+  },
+  {
+    "id": "Hopf1931",
+    "type": "article-journal",
+    "title": "Über die Abbildungen der dreidimensionalen Sphäre auf die Kugelfläche",
+    "container-title": "Mathematische Annalen",
+    "author": [
+      {
+        "given": "H.",
+        "family": "Hopf"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1931
+        ]
+      ]
+    },
+    "volume": "104",
+    "issue": "1",
+    "page": "637-665",
+    "DOI": "10.1007/BF01457962"
+  },
+  {
+    "id": "Penrose1969",
+    "type": "article-journal",
+    "title": "Solutions of the zero-rest-mass equations",
+    "container-title": "Journal of Mathematical Physics",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1969
+        ]
+      ]
+    },
+    "volume": "10",
+    "issue": "1",
+    "page": "38-39",
+    "DOI": "10.1063/1.1664756"
+  },
+  {
+    "id": "Penrose1976",
+    "type": "article-journal",
+    "title": "Nonlinear gravitons and curved twistor theory",
+    "container-title": "General Relativity and Gravitation",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "volume": "7",
+    "issue": "1",
+    "page": "31-52",
+    "DOI": "10.1007/BF00762011"
+  },
+  {
+    "id": "ADM2017",
+    "type": "article-journal",
+    "title": "Twistor theory at fifty: from contour integrals to twistor strings",
+    "container-title": "Proceedings of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Atiyah"
+      },
+      {
+        "given": "M.",
+        "family": "Dunajski"
+      },
+      {
+        "given": "L. J.",
+        "family": "Mason"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "volume": "473",
+    "issue": "2206",
+    "page": "20170530",
+    "DOI": "10.1098/rspa.2017.0530"
+  },
+  {
+    "id": "Ward1977",
+    "type": "article-journal",
+    "title": "On self-dual gauge fields",
+    "container-title": "Physics Letters A",
+    "author": [
+      {
+        "given": "R. S.",
+        "family": "Ward"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1977
+        ]
+      ]
+    },
+    "volume": "61",
+    "issue": "2",
+    "page": "81-82",
+    "DOI": "10.1016/0375-9601(77)90842-8"
+  },
+  {
+    "id": "ADHM1978",
+    "type": "article-journal",
+    "title": "Construction of instantons",
+    "container-title": "Physics Letters A",
+    "author": [
+      {
+        "given": "M. F.",
+        "family": "Atiyah"
+      },
+      {
+        "given": "N. J.",
+        "family": "Hitchin"
+      },
+      {
+        "given": "V. G.",
+        "family": "Drinfeld"
+      },
+      {
+        "given": "Yu. I.",
+        "family": "Manin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1978
+        ]
+      ]
+    },
+    "volume": "65",
+    "issue": "3",
+    "page": "185-187",
+    "DOI": "10.1016/0375-9601(78)90141-X"
+  },
+  {
+    "id": "BPST1975",
+    "type": "article-journal",
+    "title": "Pseudoparticle solutions of the Yang–Mills equations",
+    "container-title": "Physics Letters B",
+    "author": [
+      {
+        "given": "A. A.",
+        "family": "Belavin"
+      },
+      {
+        "given": "A. M.",
+        "family": "Polyakov"
+      },
+      {
+        "given": "A. S.",
+        "family": "Schwartz"
+      },
+      {
+        "given": "Yu. S.",
+        "family": "Tyupkin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "volume": "59",
+    "issue": "1",
+    "page": "85-87",
+    "DOI": "10.1016/0370-2693(75)90163-X"
+  },
+  {
+    "id": "Penrose2015",
+    "type": "article-journal",
+    "title": "Palatial twistor theory and the twistor googly problem",
+    "container-title": "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "volume": "373",
+    "issue": "2047",
+    "page": "20140237",
+    "DOI": "10.1098/rsta.2014.0237"
+  },
+  {
+    "id": "MarcolliPenrose2021",
+    "type": "article-journal",
+    "title": "Gluing non-commutative twistor spaces",
+    "container-title": "The Quarterly Journal of Mathematics",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Marcolli"
+      },
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "volume": "72",
+    "issue": "1-2",
+    "page": "417-454",
+    "DOI": "10.1093/qmath/haab024",
+    "note": "arXiv:2012.02823"
+  },
+  {
+    "id": "Lukierski2021",
+    "type": "article",
+    "title": "Palatial twistors from quantum inhomogeneous conformal symmetries and twistorial DSR algebras",
+    "container-title": "arXiv",
+    "author": [
+      {
+        "given": "J.",
+        "family": "Lukierski"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2104.14306",
+    "URL": "https://arxiv.org/abs/2104.14306",
+    "note": "Preprint; arXiv:2104.14306"
+  },
+  {
+    "id": "CW6",
+    "type": "article",
+    "title": "The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁ for the de Sitter observer problem",
+    "container-title": "Zenodo",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      },
+      {
+        "given": "V. M.",
+        "family": "González García"
+      },
+      {
+        "given": "L. M.",
+        "family": "García Ordóñez"
+      },
+      {
+        "given": "I. M.",
+        "family": "Dressler Pérez"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.21343602",
+    "note": "Preprint"
+  },
+  {
+    "id": "ART9",
+    "type": "article",
+    "title": "One object instead of a choice of vacuum to put the observer in de Sitter space: From wormholes, black holes and baby universes to the criteria for an observer in de Sitter, contrasted with the Kaluza–Klein graviton candidates and with the cosmological constant",
+    "container-title": "Zenodo",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      },
+      {
+        "given": "V. M.",
+        "family": "González García"
+      },
+      {
+        "given": "I. M.",
+        "family": "Dressler Pérez"
+      },
+      {
+        "given": "L. M.",
+        "family": "García Ordóñez"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.24635463",
+    "note": "In preparation (2026) as cited in the manuscript; deposited on Zenodo on 2026-12-04 as a preprint."
+  },
+  {
+    "id": "LT",
+    "type": "article",
+    "title": "The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower",
+    "container-title": "Zenodo",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      },
+      {
+        "given": "L. M.",
+        "family": "García Ordóñez"
+      },
+      {
+        "given": "V. M.",
+        "family": "González García"
+      },
+      {
+        "given": "I. M.",
+        "family": "Dressler Pérez"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.25225157",
+    "note": "In preparation (2026) as cited in the manuscript; deposited on Zenodo on 2026-12-15 as a preprint."
+  },
+  {
+    "id": "F1",
+    "type": "article",
+    "title": "Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the character χ₅, and the zeta function",
+    "container-title": "Zenodo",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      },
+      {
+        "given": "V. M.",
+        "family": "González García"
+      },
+      {
+        "given": "I. M.",
+        "family": "Dressler Pérez"
+      },
+      {
+        "given": "L. M.",
+        "family": "García Ordóñez"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.19492791",
+    "note": "Preprint"
+  },
+  {
+    "id": "manin04",
+    "type": "chapter",
+    "title": "Real Multiplication and Noncommutative Geometry (ein Alterstraum)",
+    "container-title": "The Legacy of Niels Henrik Abel",
+    "author": [
+      {
+        "given": "Yu. I.",
+        "family": "Manin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "page": "685-727",
+    "publisher": "Springer",
+    "DOI": "10.1007/978-3-642-18908-1_23"
+  },
+  {
+    "id": "connes98",
+    "type": "article-journal",
+    "title": "Noncommutative geometry and matrix theory: compactification on tori",
+    "container-title": "Journal of High Energy Physics",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Connes"
+      },
+      {
+        "given": "M. R.",
+        "family": "Douglas"
+      },
+      {
+        "given": "A.",
+        "family": "Schwarz"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "volume": "1998",
+    "issue": "02",
+    "page": "003",
+    "DOI": "10.1088/1126-6708/1998/02/003"
+  },
+  {
+    "id": "Jac95",
+    "type": "article-journal",
+    "title": "Thermodynamics of spacetime: the Einstein equation of state",
+    "container-title": "Physical Review Letters",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Jacobson"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "volume": "75",
+    "issue": "7",
+    "page": "1260",
+    "DOI": "10.1103/PhysRevLett.75.1260"
+  },
+  {
+    "id": "Wit01",
+    "type": "article",
+    "title": "Quantum gravity in de Sitter space",
+    "container-title": "arXiv",
+    "author": [
+      {
+        "given": "E.",
+        "family": "Witten"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.hep-th/0106109",
+    "URL": "https://arxiv.org/abs/hep-th/0106109",
+    "note": "Preprint; arXiv:hep-th/0106109"
+  },
+  {
+    "id": "CLPW23",
+    "type": "article-journal",
+    "title": "An algebra of observables for de Sitter space",
+    "container-title": "Journal of High Energy Physics",
+    "author": [
+      {
+        "given": "V.",
+        "family": "Chandrasekaran"
+      },
+      {
+        "given": "R.",
+        "family": "Longo"
+      },
+      {
+        "given": "G.",
+        "family": "Penington"
+      },
+      {
+        "given": "E.",
+        "family": "Witten"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "volume": "2023",
+    "issue": "2",
+    "page": "082",
+    "DOI": "10.1007/JHEP02(2023)082"
+  },
+  {
+    "id": "GH77",
+    "type": "article-journal",
+    "title": "Cosmological event horizons, thermodynamics, and particle creation",
+    "container-title": "Physical Review D",
+    "author": [
+      {
+        "given": "G. W.",
+        "family": "Gibbons"
+      },
+      {
+        "given": "S. W.",
+        "family": "Hawking"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1977
+        ]
+      ]
+    },
+    "volume": "15",
+    "issue": "10",
+    "page": "2738",
+    "DOI": "10.1103/PhysRevD.15.2738"
+  },
+  {
+    "id": "Veneziano",
+    "type": "article-journal",
+    "title": "Construction of a crossing-symmetric, Regge-behaved amplitude for linearly rising trajectories",
+    "container-title": "Il Nuovo Cimento A",
+    "author": [
+      {
+        "given": "G.",
+        "family": "Veneziano"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "volume": "57",
+    "issue": "1",
+    "page": "190-197",
+    "DOI": "10.1007/BF02824451",
+    "note": "SpringerLink's 14 January 2016 date marks the digitization; the landing page cites Volume 57, pages 190-197 (1968), the cited edition."
+  },
+  {
+    "id": "Montgomery73",
+    "type": "paper-conference",
+    "title": "The pair correlation of zeros of the zeta function",
+    "author": [
+      {
+        "given": "H. L.",
+        "family": "Montgomery"
+      }
+    ],
+    "container-title": "Proceedings of Symposia in Pure Mathematics",
+    "volume": "24",
+    "page": "181-193",
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "publisher": "American Mathematical Society",
+    "publisher-place": "Providence, USA",
+    "DOI": "10.1090/pspum/024/9944"
+  },
+  {
+    "id": "Odlyzko87",
+    "type": "article-journal",
+    "title": "On the distribution of spacings between zeros of the zeta function",
+    "author": [
+      {
+        "given": "A. M.",
+        "family": "Odlyzko"
+      }
+    ],
+    "container-title": "Mathematics of Computation",
+    "volume": "48",
+    "issue": "177",
+    "page": "273-308",
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "DOI": "10.1090/S0025-5718-1987-0866115-0"
+  },
+  {
+    "id": "BCJ",
+    "type": "article-journal",
+    "title": "Perturbative quantum gravity as a double copy of gauge theory",
+    "author": [
+      {
+        "given": "Z.",
+        "family": "Bern"
+      },
+      {
+        "given": "J. J. M.",
+        "family": "Carrasco"
+      },
+      {
+        "given": "H.",
+        "family": "Johansson"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "105",
+    "issue": "6",
+    "page": "061602",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.105.061602",
+    "note": "arXiv:1004.0476"
+  },
+  {
+    "id": "dB25",
+    "type": "article-journal",
+    "title": "Recherches sur la théorie des quanta",
+    "author": [
+      {
+        "given": "L.",
+        "family": "de Broglie"
+      }
+    ],
+    "container-title": "Annales de Physique",
+    "volume": "10",
+    "issue": "3",
+    "page": "22-128",
+    "issued": {
+      "date-parts": [
+        [
+          1925
+        ]
+      ]
+    },
+    "DOI": "10.1051/anphys/192510030022"
+  },
+  {
+    "id": "Lan13",
+    "type": "article-journal",
+    "title": "A clock directly linking time to a particle's mass",
+    "author": [
+      {
+        "given": "S.-Y.",
+        "family": "Lan"
+      },
+      {
+        "given": "P.-C.",
+        "family": "Kuan"
+      },
+      {
+        "given": "B.",
+        "family": "Estey"
+      },
+      {
+        "given": "D.",
+        "family": "English"
+      },
+      {
+        "given": "J. M.",
+        "family": "Brown"
+      },
+      {
+        "given": "M. A.",
+        "family": "Hohensee"
+      },
+      {
+        "given": "H.",
+        "family": "Müller"
+      }
+    ],
+    "container-title": "Science",
+    "volume": "339",
+    "issue": "6119",
+    "page": "554-557",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1126/science.1230767"
+  },
+  {
+    "id": "Pen96",
+    "type": "article-journal",
+    "title": "On gravity's role in quantum state reduction",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "container-title": "General Relativity and Gravitation",
+    "volume": "28",
+    "issue": "5",
+    "page": "581-600",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF02105068"
+  },
+  {
+    "id": "Pen14",
+    "type": "article-journal",
+    "title": "On the gravitization of quantum mechanics 1: quantum state reduction",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "container-title": "Foundations of Physics",
+    "volume": "44",
+    "issue": "5",
+    "page": "557-575",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/s10701-013-9770-0"
+  },
+  {
+    "id": "PPR2021",
+    "type": "article",
+    "title": "Celestial holography",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Pasterski"
+      },
+      {
+        "given": "M.",
+        "family": "Pate"
+      },
+      {
+        "given": "A.-M.",
+        "family": "Raclariu"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2111.11392",
+    "URL": "https://arxiv.org/abs/2111.11392",
+    "note": "Preprint; Snowmass 2021 white paper; arXiv:2111.11392"
+  },
+  {
+    "id": "PSS2017",
+    "type": "article-journal",
+    "title": "Flat space amplitudes and conformal symmetry of the celestial sphere",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Pasterski"
+      },
+      {
+        "given": "S.-H.",
+        "family": "Shao"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "96",
+    "issue": "6",
+    "page": "065026",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.96.065026"
+  },
+  {
+    "id": "Weinberg1965",
+    "type": "article-journal",
+    "title": "Infrared photons and gravitons",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Weinberg"
+      }
+    ],
+    "container-title": "Physical Review",
+    "volume": "140",
+    "issue": "2B",
+    "page": "B516-B524",
+    "issued": {
+      "date-parts": [
+        [
+          1965
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRev.140.B516"
+  },
+  {
+    "id": "PRS2017",
+    "type": "article-journal",
+    "title": "Conformally soft theorem in gauge theory",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Pate"
+      },
+      {
+        "given": "A.-M.",
+        "family": "Raclariu"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "100",
+    "issue": "8",
+    "page": "085017",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.100.085017",
+    "note": "Bibitem venue Phys. Rev. Lett. 119 (2017) 261602 is the paper 'Color memory: a Yang–Mills analog of gravitational wave memory' (cited separately as PRS2017color); this title and these authors resolve to Phys. Rev. D 100, 085017 (2019)."
+  },
+  {
+    "id": "FFT2019",
+    "type": "article-journal",
+    "title": "Soft limits of Yang–Mills amplitudes and conformal correlators",
+    "author": [
+      {
+        "given": "W.",
+        "family": "Fan"
+      },
+      {
+        "given": "A.",
+        "family": "Fotopoulos"
+      },
+      {
+        "given": "T. R.",
+        "family": "Taylor"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2019",
+    "issue": "05",
+    "page": "121",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP05(2019)121"
+  },
+  {
+    "id": "PRSY2019",
+    "type": "article",
+    "title": "Celestial operator products of gluons and gravitons",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Pate"
+      },
+      {
+        "given": "A.-M.",
+        "family": "Raclariu"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      },
+      {
+        "given": "E. Y.",
+        "family": "Yuan"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.1910.07424",
+    "URL": "https://arxiv.org/abs/1910.07424",
+    "note": "Preprint; arXiv:1910.07424; cited for eqs. (15) and (29)"
+  },
+  {
+    "id": "PPT2021",
+    "type": "article-journal",
+    "title": "Celestial diamonds: conformal multiplets in celestial CFT",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Pasterski"
+      },
+      {
+        "given": "A.",
+        "family": "Puhm"
+      },
+      {
+        "given": "E.",
+        "family": "Trevisani"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2021",
+    "issue": "11",
+    "page": "072",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP11(2021)072",
+    "note": "arXiv:2105.03516"
+  },
+  {
+    "id": "PPP2021",
+    "type": "article-journal",
+    "title": "Conformally soft fermions",
+    "author": [
+      {
+        "given": "Y.",
+        "family": "Pano"
+      },
+      {
+        "given": "S.",
+        "family": "Pasterski"
+      },
+      {
+        "given": "A.",
+        "family": "Puhm"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2021",
+    "issue": "12",
+    "page": "166",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP12(2021)166",
+    "note": "arXiv:2108.11422"
+  },
+  {
+    "id": "Strominger2021",
+    "type": "article-journal",
+    "title": "w₁₊∞ algebra and the celestial sphere: infinite towers of soft graviton, photon, and gluon symmetries",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "127",
+    "issue": "22",
+    "page": "221601",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.127.221601",
+    "note": "arXiv:2105.14346"
+  },
+  {
+    "id": "AMS2022",
+    "type": "article-journal",
+    "title": "Celestial w₁₊∞ symmetries from twistor space",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Adamo"
+      },
+      {
+        "given": "L.",
+        "family": "Mason"
+      },
+      {
+        "given": "A.",
+        "family": "Sharma"
+      }
+    ],
+    "container-title": "Symmetry, Integrability and Geometry: Methods and Applications",
+    "volume": "18",
+    "page": "016",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.3842/SIGMA.2022.016",
+    "note": "arXiv:2110.06066"
+  },
+  {
+    "id": "TaylorZhu2024",
+    "type": "article-journal",
+    "title": "w₁₊∞ algebra with a cosmological constant and the celestial sphere",
+    "author": [
+      {
+        "given": "T. R.",
+        "family": "Taylor"
+      },
+      {
+        "given": "B.",
+        "family": "Zhu"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "132",
+    "issue": "22",
+    "page": "221602",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.132.221602",
+    "note": "arXiv:2312.00876"
+  },
+  {
+    "id": "BBHKMS2024",
+    "type": "article-journal",
+    "title": "On AdS₄ deformations of celestial symmetries",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Bittleston"
+      },
+      {
+        "given": "G.",
+        "family": "Bogna"
+      },
+      {
+        "given": "S.",
+        "family": "Heuveline"
+      },
+      {
+        "given": "A.",
+        "family": "Kmec"
+      },
+      {
+        "given": "L.",
+        "family": "Mason"
+      },
+      {
+        "given": "D.",
+        "family": "Skinner"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2024",
+    "issue": "07",
+    "page": "010",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP07(2024)010"
+  },
+  {
+    "id": "Witten2004",
+    "type": "article-journal",
+    "title": "Perturbative gauge theory as a string theory in twistor space",
+    "author": [
+      {
+        "given": "E.",
+        "family": "Witten"
+      }
+    ],
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "252",
+    "issue": "1-3",
+    "page": "189-258",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "DOI": "10.1007/s00220-004-1187-3",
+    "note": "arXiv:hep-th/0312171; §3"
+  },
+  {
+    "id": "RSV2004",
+    "type": "article-journal",
+    "title": "On the tree-level S-matrix of Yang–Mills theory",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Roiban"
+      },
+      {
+        "given": "M.",
+        "family": "Spradlin"
+      },
+      {
+        "given": "A.",
+        "family": "Volovich"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "70",
+    "issue": "2",
+    "page": "026009",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.70.026009"
+  },
+  {
+    "id": "StiebergerTaylor2018",
+    "type": "article-journal",
+    "title": "Strings on celestial sphere",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Stieberger"
+      },
+      {
+        "given": "T. R.",
+        "family": "Taylor"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "935",
+    "page": "388-411",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.nuclphysb.2018.08.019",
+    "note": "arXiv:1806.05688"
+  },
+  {
+    "id": "BarnichTroessaert2011",
+    "type": "article-journal",
+    "title": "BMS charge algebra",
+    "author": [
+      {
+        "given": "G.",
+        "family": "Barnich"
+      },
+      {
+        "given": "C.",
+        "family": "Troessaert"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "2011",
+    "issue": "12",
+    "page": "105",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP12(2011)105"
+  },
+  {
+    "id": "KLT1986",
+    "type": "article-journal",
+    "title": "A relation between tree amplitudes of closed and open strings",
+    "author": [
+      {
+        "given": "H.",
+        "family": "Kawai"
+      },
+      {
+        "given": "D. C.",
+        "family": "Lewellen"
+      },
+      {
+        "given": "S.-H. H.",
+        "family": "Tye"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "269",
+    "issue": "1",
+    "page": "1-23",
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "DOI": "10.1016/0550-3213(86)90362-7"
+  },
+  {
+    "id": "BhattScholze2022",
+    "type": "article-journal",
+    "title": "Prisms and prismatic cohomology",
+    "author": [
+      {
+        "given": "B.",
+        "family": "Bhatt"
+      },
+      {
+        "given": "P.",
+        "family": "Scholze"
+      }
+    ],
+    "container-title": "Annals of Mathematics",
+    "volume": "196",
+    "issue": "3",
+    "page": "1135-1275",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.4007/annals.2022.196.3.5",
+    "note": "arXiv:1905.08229"
+  },
+  {
+    "id": "BerryKlein1996",
+    "type": "article-journal",
+    "title": "Integer, fractional and fractal Talbot effects",
+    "author": [
+      {
+        "given": "M. V.",
+        "family": "Berry"
+      },
+      {
+        "given": "S.",
+        "family": "Klein"
+      }
+    ],
+    "container-title": "Journal of Modern Optics",
+    "volume": "43",
+    "issue": "10",
+    "page": "2139-2164",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "DOI": "10.1080/09500349608232876"
+  },
+  {
+    "id": "HannayBerry1980",
+    "type": "article-journal",
+    "title": "Quantization of linear maps on a torus—Fresnel diffraction by a periodic grating",
+    "author": [
+      {
+        "given": "J. H.",
+        "family": "Hannay"
+      },
+      {
+        "given": "M. V.",
+        "family": "Berry"
+      }
+    ],
+    "container-title": "Physica D: Nonlinear Phenomena",
+    "volume": "1",
+    "issue": "3",
+    "page": "267-290",
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "DOI": "10.1016/0167-2789(80)90026-3"
+  },
+  {
+    "id": "Dareau2017",
+    "type": "article-journal",
+    "title": "Revealing the topology of quasicrystals with a diffraction experiment",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Dareau"
+      },
+      {
+        "given": "E.",
+        "family": "Levy"
+      },
+      {
+        "given": "M.",
+        "family": "Bosch Aguilera"
+      },
+      {
+        "given": "R.",
+        "family": "Bouganne"
+      },
+      {
+        "given": "E.",
+        "family": "Akkermans"
+      },
+      {
+        "given": "F.",
+        "family": "Gerbier"
+      },
+      {
+        "given": "J.",
+        "family": "Beugnon"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "119",
+    "issue": "21",
+    "page": "215304",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.119.215304",
+    "note": "arXiv:1607.00901"
+  },
+  {
+    "id": "BerthierProvenzi2021",
+    "type": "article-journal",
+    "title": "The quantum nature of color perception: uncertainty relations for chromatic opposition",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Berthier"
+      },
+      {
+        "given": "E.",
+        "family": "Provenzi"
+      }
+    ],
+    "container-title": "Journal of Imaging",
+    "volume": "7",
+    "issue": "2",
+    "page": "40",
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "DOI": "10.3390/jimaging7020040"
+  },
+  {
+    "id": "Klein1884",
+    "type": "book",
+    "title": "Vorlesungen über das Ikosaeder und die Auflösung der Gleichungen vom fünften Grade",
+    "author": [
+      {
+        "given": "F.",
+        "family": "Klein"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1884
+        ]
+      ]
+    },
+    "publisher": "Teubner",
+    "publisher-place": "Leipzig",
+    "note": "Original Teubner edition, Leipzig 1884; pre-DOI book, no DOI exists"
+  },
+  {
+    "id": "Hodges2013",
+    "type": "article-journal",
+    "title": "Eliminating spurious poles from gauge-theoretic amplitudes",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Hodges"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "container-title-short": "JHEP",
+    "volume": "05",
+    "page": "135",
+    "DOI": "10.1007/JHEP05(2013)135",
+    "note": "arXiv:0905.1473"
+  },
+  {
+    "id": "Scott2006",
+    "type": "article-journal",
+    "title": "Grassmannians and cluster algebras",
+    "author": [
+      {
+        "given": "J. S.",
+        "family": "Scott"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2006
+        ]
+      ]
+    },
+    "container-title": "Proceedings of the London Mathematical Society",
+    "container-title-short": "Proc. LMS",
+    "volume": "92",
+    "issue": "2",
+    "page": "345-380",
+    "DOI": "10.1112/S0024611505015571"
+  },
+  {
+    "id": "FominZelevinsky2003",
+    "type": "article-journal",
+    "title": "Cluster algebras II: Finite type classification",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Fomin"
+      },
+      {
+        "given": "A.",
+        "family": "Zelevinsky"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "container-title-short": "Invent. Math.",
+    "volume": "154",
+    "issue": "1",
+    "page": "63-121",
+    "DOI": "10.1007/s00222-003-0302-y"
+  },
+  {
+    "id": "Golden2014",
+    "type": "article-journal",
+    "title": "Motivic amplitudes and cluster coordinates",
+    "author": [
+      {
+        "given": "J. K.",
+        "family": "Golden"
+      },
+      {
+        "given": "A. B.",
+        "family": "Goncharov"
+      },
+      {
+        "given": "M.",
+        "family": "Spradlin"
+      },
+      {
+        "given": "C.",
+        "family": "Vergu"
+      },
+      {
+        "given": "A.",
+        "family": "Volovich"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "container-title-short": "JHEP",
+    "volume": "01",
+    "page": "091",
+    "DOI": "10.1007/JHEP01(2014)091",
+    "note": "arXiv:1305.1617"
+  },
+  {
+    "id": "EffrosShen1980",
+    "type": "article-journal",
+    "title": "Approximately finite C∗-algebras and continued fractions",
+    "author": [
+      {
+        "given": "E. G.",
+        "family": "Effros"
+      },
+      {
+        "given": "C.-L.",
+        "family": "Shen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "container-title": "Indiana University Mathematics Journal",
+    "container-title-short": "Indiana Univ. Math. J.",
+    "volume": "29",
+    "issue": "2",
+    "page": "191-204",
+    "DOI": "10.1512/iumj.1980.29.29013"
+  },
+  {
+    "id": "Rieffel1981",
+    "type": "article-journal",
+    "title": "C∗-algebras associated with irrational rotations",
+    "author": [
+      {
+        "given": "M. A.",
+        "family": "Rieffel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "container-title": "Pacific Journal of Mathematics",
+    "container-title-short": "Pacific J. Math.",
+    "volume": "93",
+    "issue": "2",
+    "page": "415-429",
+    "DOI": "10.2140/pjm.1981.93.415"
+  },
+  {
+    "id": "FFZ1990",
+    "type": "article-journal",
+    "title": "Infinite-dimensional algebras and a trigonometric basis for the classical Lie algebras",
+    "author": [
+      {
+        "given": "D. B.",
+        "family": "Fairlie"
+      },
+      {
+        "given": "P.",
+        "family": "Fletcher"
+      },
+      {
+        "given": "C. K.",
+        "family": "Zachos"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Physics",
+    "container-title-short": "J. Math. Phys.",
+    "volume": "31",
+    "issue": "5",
+    "page": "1088-1094",
+    "DOI": "10.1063/1.528788"
+  },
+  {
+    "id": "MonteiroOConnell2011",
+    "type": "article-journal",
+    "title": "The kinematic algebra from the self-dual sector",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Monteiro"
+      },
+      {
+        "given": "D.",
+        "family": "O'Connell"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "container-title-short": "JHEP",
+    "volume": "07",
+    "page": "007",
+    "DOI": "10.1007/JHEP07(2011)007",
+    "note": "arXiv:1105.2565"
+  },
+  {
+    "id": "FrenkelKac1980",
+    "type": "article-journal",
+    "title": "Basic representations of affine Lie algebras and dual resonance models",
+    "author": [
+      {
+        "given": "I. B.",
+        "family": "Frenkel"
+      },
+      {
+        "given": "V. G.",
+        "family": "Kac"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "container-title-short": "Invent. Math.",
+    "volume": "62",
+    "issue": "1",
+    "page": "23-66",
+    "DOI": "10.1007/BF01391662"
+  },
+  {
+    "id": "Wilson1974",
+    "type": "article-journal",
+    "title": "Confinement of quarks",
+    "author": [
+      {
+        "given": "K. G.",
+        "family": "Wilson"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1974
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "container-title-short": "Phys. Rev. D",
+    "volume": "10",
+    "issue": "8",
+    "page": "2445-2459",
+    "DOI": "10.1103/PhysRevD.10.2445"
+  },
+  {
+    "id": "PRS2017color",
+    "type": "article-journal",
+    "title": "Color memory: a Yang-Mills analog of gravitational wave memory",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Pate"
+      },
+      {
+        "given": "A.-M.",
+        "family": "Raclariu"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "container-title-short": "Phys. Rev. Lett.",
+    "volume": "119",
+    "issue": "26",
+    "page": "261602",
+    "DOI": "10.1103/PhysRevLett.119.261602",
+    "note": "arXiv:1707.08016"
+  },
+  {
+    "id": "OS1973",
+    "type": "article-journal",
+    "title": "Axioms for Euclidean Green's functions",
+    "author": [
+      {
+        "given": "K.",
+        "family": "Osterwalder"
+      },
+      {
+        "given": "R.",
+        "family": "Schrader"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "container-title": "Communications in Mathematical Physics",
+    "container-title-short": "Commun. Math. Phys.",
+    "volume": "31",
+    "issue": "2",
+    "page": "83-112",
+    "DOI": "10.1007/BF01645738"
+  },
+  {
+    "id": "EguchiHanson1978",
+    "type": "article-journal",
+    "title": "Asymptotically flat self-dual solutions to Euclidean gravity",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Eguchi"
+      },
+      {
+        "given": "A. J.",
+        "family": "Hanson"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1978
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "container-title-short": "Phys. Lett. B",
+    "volume": "74",
+    "issue": "3",
+    "page": "249-251",
+    "DOI": "10.1016/0370-2693(78)90566-X"
+  },
+  {
+    "id": "GKP98",
+    "type": "article-journal",
+    "title": "Gauge theory correlators from non-critical string theory",
+    "author": [
+      {
+        "given": "S. S.",
+        "family": "Gubser"
+      },
+      {
+        "given": "I. R.",
+        "family": "Klebanov"
+      },
+      {
+        "given": "A. M.",
+        "family": "Polyakov"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "container-title-short": "Phys. Lett. B",
+    "volume": "428",
+    "issue": "1-2",
+    "page": "105-114",
+    "DOI": "10.1016/S0370-2693(98)00377-3"
+  },
+  {
+    "id": "Witten98",
+    "type": "article-journal",
+    "title": "Anti de Sitter space and holography",
+    "author": [
+      {
+        "given": "E.",
+        "family": "Witten"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "Advances in Theoretical and Mathematical Physics",
+    "container-title-short": "Adv. Theor. Math. Phys.",
+    "volume": "2",
+    "issue": "2",
+    "page": "253-291",
+    "DOI": "10.4310/ATMP.1998.v2.n2.a2"
+  },
+  {
+    "id": "Gleason1957",
+    "type": "article-journal",
+    "title": "Measures on the closed subspaces of a Hilbert space",
+    "author": [
+      {
+        "given": "A. M.",
+        "family": "Gleason"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1957
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Mechanics",
+    "container-title-short": "J. Math. Mech.",
+    "volume": "6",
+    "issue": "4",
+    "page": "885-893",
+    "DOI": "10.1512/iumj.1957.6.56050",
+    "note": "Published in Journal of Mathematical Mechanics; the journal was later renamed Indiana University Mathematics Journal, where this article's DOI is registered."
+  },
+  {
+    "id": "Heisenberg1927",
+    "type": "article-journal",
+    "title": "Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik",
+    "author": [
+      {
+        "given": "W.",
+        "family": "Heisenberg"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1927
+        ]
+      ]
+    },
+    "container-title": "Zeitschrift für Physik",
+    "container-title-short": "Z. Phys.",
+    "volume": "43",
+    "issue": "3-4",
+    "page": "172-198",
+    "DOI": "10.1007/BF01397280"
+  },
+  {
+    "id": "Heisenberg1971",
+    "type": "book",
+    "title": "Physics and Beyond: Encounters and Conversations",
+    "author": [
+      {
+        "given": "W.",
+        "family": "Heisenberg"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1971
+        ]
+      ]
+    },
+    "publisher": "Harper & Row",
+    "publisher-place": "New York",
+    "note": "Translated by A. J. Pomerans from Der Teil und das Ganze (Piper, Munich, 1969)."
+  },
+  {
+    "id": "Bhaskar1975",
+    "type": "book",
+    "title": "A Realist Theory of Science",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Bhaskar"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "publisher": "Leeds Books",
+    "publisher-place": "Leeds",
+    "DOI": "10.4324/9780203090732",
+    "note": "Also issued by Routledge, London (2008); the record's DOI resolves to that Routledge edition (first published 2008, eBook published 27 January 2013)."
+  },
+  {
+    "id": "ChakravartyKodama2009",
+    "type": "article-journal",
+    "title": "Soliton solutions of the KP equation and application to shallow water waves",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Chakravarty"
+      },
+      {
+        "given": "Y.",
+        "family": "Kodama"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "container-title": "Studies in Applied Mathematics",
+    "container-title-short": "Stud. Appl. Math.",
+    "volume": "123",
+    "issue": "1",
+    "page": "83-151",
+    "DOI": "10.1111/j.1467-9590.2009.00448.x",
+    "note": "arXiv:0902.4433"
+  },
+  {
+    "id": "AblowitzBaldwin2012",
+    "type": "article-journal",
+    "title": "Nonlinear shallow ocean-wave soliton interactions on flat beaches",
+    "author": [
+      {
+        "given": "M. J.",
+        "family": "Ablowitz"
+      },
+      {
+        "given": "D. E.",
+        "family": "Baldwin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "container-title": "Physical Review E",
+    "container-title-short": "Phys. Rev. E",
+    "volume": "86",
+    "issue": "3",
+    "page": "036305",
+    "DOI": "10.1103/PhysRevE.86.036305"
+  },
+  {
+    "id": "Penrose2010",
+    "type": "book",
+    "title": "Cycles of Time: An Extraordinary New View of the Universe",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Penrose"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "publisher": "The Bodley Head",
+    "publisher-place": "London"
+  },
+  {
+    "id": "KodamaWilliams2014",
+    "type": "article-journal",
+    "title": "KP solitons and total positivity for the Grassmannian",
+    "author": [
+      {
+        "given": "Y.",
+        "family": "Kodama"
+      },
+      {
+        "given": "L.",
+        "family": "Williams"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Inventiones Mathematicae",
+    "container-title-short": "Invent. Math.",
+    "volume": "198",
+    "issue": "3",
+    "page": "637-699",
+    "DOI": "10.1007/s00222-014-0506-3"
+  },
+  {
+    "id": "Bianconi2025",
+    "type": "article-journal",
+    "title": "Gravity from entropy",
+    "author": [
+      {
+        "given": "G.",
+        "family": "Bianconi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "container-title-short": "Phys. Rev. D",
+    "volume": "111",
+    "issue": "6",
+    "page": "066001",
+    "DOI": "10.1103/PhysRevD.111.066001"
+  },
+  {
+    "id": "Page1993",
+    "type": "article-journal",
+    "title": "Average entropy of a subsystem",
+    "author": [
+      {
+        "given": "D. N.",
+        "family": "Page"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "container-title-short": "Phys. Rev. Lett.",
+    "volume": "71",
+    "issue": "9",
+    "page": "1291-1294",
+    "DOI": "10.1103/PhysRevLett.71.1291",
+    "URL": "https://doi.org/10.1103/PhysRevLett.71.1291"
+  },
+  {
+    "id": "AMPS13",
+    "type": "article-journal",
+    "title": "Black holes: complementarity or firewalls?",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Almheiri"
+      },
+      {
+        "given": "D.",
+        "family": "Marolf"
+      },
+      {
+        "given": "J.",
+        "family": "Polchinski"
+      },
+      {
+        "given": "J.",
+        "family": "Sully"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "container-title-short": "JHEP",
+    "volume": "02",
+    "page": "062",
+    "DOI": "10.1007/JHEP02(2013)062",
+    "URL": "https://arxiv.org/abs/1207.3123"
+  },
+  {
+    "id": "DeserLevin1997",
+    "type": "article-journal",
+    "title": "Accelerated detectors and temperature in (anti-) de Sitter spaces",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Deser"
+      },
+      {
+        "given": "O.",
+        "family": "Levin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Classical and Quantum Gravity",
+    "container-title-short": "Class. Quant. Grav.",
+    "volume": "14",
+    "issue": "9",
+    "page": "L163-L168",
+    "DOI": "10.1088/0264-9381/14/9/003"
+  },
+  {
+    "id": "FreundWitten1987",
+    "type": "article-journal",
+    "title": "Adelic string amplitudes",
+    "author": [
+      {
+        "given": "P. G. O.",
+        "family": "Freund"
+      },
+      {
+        "given": "E.",
+        "family": "Witten"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Physics Letters B",
+    "container-title-short": "Phys. Lett. B",
+    "volume": "199",
+    "issue": "2",
+    "page": "191-194",
+    "DOI": "10.1016/0370-2693(87)91357-8"
+  },
+  {
+    "id": "BraginskyThorne1987",
+    "type": "article-journal",
+    "title": "Gravitational-wave bursts with memory and experimental prospects",
+    "author": [
+      {
+        "given": "V. B.",
+        "family": "Braginsky"
+      },
+      {
+        "given": "K. S.",
+        "family": "Thorne"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Nature",
+    "container-title-short": "Nature",
+    "volume": "327",
+    "issue": "6118",
+    "page": "123-125",
+    "DOI": "10.1038/327123a0"
+  },
+  {
+    "id": "Sos1958",
+    "type": "article-journal",
+    "title": "On the distribution mod 1 of the sequence nα",
+    "author": [
+      {
+        "given": "V. T.",
+        "family": "Sós"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1958
+        ]
+      ]
+    },
+    "container-title": "Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae, Sectio Mathematica",
+    "volume": "1",
+    "page": "127-134"
+  },
+  {
+    "id": "Deninger1998",
+    "type": "article-journal",
+    "title": "Some analogies between number theory and dynamical systems on foliated spaces",
+    "author": [
+      {
+        "given": "C.",
+        "family": "Deninger"
+      }
+    ],
+    "container-title": "Documenta Mathematica",
+    "volume": "Extra Vol. ICM 1998, I",
+    "page": "163-186",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.4171/dms/1-1/2"
+  },
+  {
+    "id": "Serre1980",
+    "type": "book",
+    "title": "Trees",
+    "author": [
+      {
+        "given": "J.-P.",
+        "family": "Serre"
+      }
+    ],
+    "publisher": "Springer",
+    "publisher-place": "Berlin",
+    "issued": {
+      "date-parts": [
+        [
+          1980
+        ]
+      ]
+    },
+    "DOI": "10.1007/978-3-642-61856-7"
+  },
+  {
+    "id": "tHooft1993",
+    "type": "chapter",
+    "title": "Dimensional reduction in quantum gravity",
+    "author": [
+      {
+        "given": "G.",
+        "family": "'t Hooft"
+      }
+    ],
+    "container-title": "Salamfestschrift",
+    "publisher": "World Scientific",
+    "publisher-place": "Singapore",
+    "page": "284-296",
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "note": "arXiv:gr-qc/9310026 (preprint, 1993); the cite key keeps the preprint year. Pages from INSPIRE: no Crossref or publisher record exists for the chapter."
+  },
+  {
+    "id": "Susskind1995",
+    "type": "article-journal",
+    "title": "The world as a hologram",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Susskind"
+      }
+    ],
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "36",
+    "issue": "11",
+    "page": "6377-6396",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "DOI": "10.1063/1.531249"
+  },
+  {
+    "id": "Smith1939",
+    "type": "article-journal",
+    "title": "Transmission line calculator",
+    "author": [
+      {
+        "given": "P. H.",
+        "family": "Smith"
+      }
+    ],
+    "container-title": "Electronics",
+    "volume": "12",
+    "issue": "1",
+    "page": "29-31",
+    "issued": {
+      "date-parts": [
+        [
+          1939
+        ]
+      ]
+    },
+    "note": "Pre-DOI trade journal (McGraw-Hill, January 1939); no record in Crossref or OpenAlex, so no DOI could be added."
+  },
+  {
+    "id": "Mersenne2026",
+    "type": "article",
+    "title": "Simultaneous identities of the golden ratio and Euler's identity, formally verified in Lean 4 over the known Mersenne prime exponents",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      },
+      {
+        "given": "V. M.",
+        "family": "González García"
+      },
+      {
+        "given": "I. M.",
+        "family": "Dressler Pérez"
+      },
+      {
+        "given": "L. M.",
+        "family": "García Ordóñez"
+      }
+    ],
+    "container-title": "Zenodo",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.5281/zenodo.21731878",
+    "note": "Preprint"
+  },
+  {
+    "id": "PRES",
+    "type": "manuscript",
+    "title": "¿Cómo representar un agujero de gusano? Presentación de un programa de investigación sobre modelos de juguete en gravedad cuántica desde una perspectiva de tendencia realista crítica",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "note": "In preparation (2026); no external record exists."
+  },
+  {
+    "id": "CostelloPaquette2022",
+    "type": "article-journal",
+    "title": "Celestial holography meets twisted holography: 4d amplitudes from chiral correlators",
+    "author": [
+      {
+        "given": "K.",
+        "family": "Costello"
+      },
+      {
+        "given": "N. M.",
+        "family": "Paquette"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "10",
+    "page": "193",
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP10(2022)193",
+    "note": "arXiv:2201.02595"
+  },
+  {
+    "id": "BHS2023",
+    "type": "article-journal",
+    "title": "The celestial chiral algebra of self-dual gravity on Eguchi-Hanson space",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Bittleston"
+      },
+      {
+        "given": "S.",
+        "family": "Heuveline"
+      },
+      {
+        "given": "D.",
+        "family": "Skinner"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "09",
+    "page": "008",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP09(2023)008",
+    "note": "arXiv:2305.09451"
+  },
+  {
+    "id": "Maldacena1998",
+    "type": "article-journal",
+    "title": "The large N limit of superconformal field theories and supergravity",
+    "author": [
+      {
+        "given": "J.",
+        "family": "Maldacena"
+      }
+    ],
+    "container-title": "Advances in Theoretical and Mathematical Physics",
+    "volume": "2",
+    "issue": "2",
+    "page": "231-252",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.4310/ATMP.1998.v2.n2.a1",
+    "note": "arXiv:hep-th/9711200"
+  },
+  {
+    "id": "Pasterski2023",
+    "type": "article",
+    "title": "A chapter on celestial holography",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Pasterski"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2310.04932",
+    "note": "arXiv:2310.04932"
+  },
+  {
+    "id": "BMS1962",
+    "type": "article-journal",
+    "title": "Gravitational waves in general relativity. VII. Waves from axisymmetric isolated systems",
+    "author": [
+      {
+        "given": "H.",
+        "family": "Bondi"
+      },
+      {
+        "given": "M. G. J.",
+        "family": "van der Burg"
+      },
+      {
+        "given": "A. W. K.",
+        "family": "Metzner"
+      }
+    ],
+    "container-title": "Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences",
+    "volume": "269",
+    "issue": "1336",
+    "page": "21-52",
+    "issued": {
+      "date-parts": [
+        [
+          1962
+        ]
+      ]
+    },
+    "DOI": "10.1098/rspa.1962.0161"
+  },
+  {
+    "id": "Sachs1962",
+    "type": "article-journal",
+    "title": "Gravitational waves in general relativity. VIII. Waves in asymptotically flat space-times",
+    "author": [
+      {
+        "given": "R. K.",
+        "family": "Sachs"
+      }
+    ],
+    "container-title": "Proceedings of the Royal Society of London. Series A. Mathematical and Physical Sciences",
+    "volume": "270",
+    "issue": "1340",
+    "page": "103-126",
+    "issued": {
+      "date-parts": [
+        [
+          1962
+        ]
+      ]
+    },
+    "DOI": "10.1098/rspa.1962.0206"
+  },
+  {
+    "id": "deBoerSolodukhin2003",
+    "type": "article-journal",
+    "title": "A holographic reduction of Minkowski space-time",
+    "author": [
+      {
+        "given": "J.",
+        "family": "de Boer"
+      },
+      {
+        "given": "S. N.",
+        "family": "Solodukhin"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "665",
+    "page": "545-593",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "DOI": "10.1016/S0550-3213(03)00494-2",
+    "note": "arXiv:hep-th/0303006"
+  },
+  {
+    "id": "Strominger2014",
+    "type": "article-journal",
+    "title": "On BMS invariance of gravitational scattering",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "07",
+    "page": "152",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP07(2014)152",
+    "note": "arXiv:1312.2229"
+  },
+  {
+    "id": "HLMS2015",
+    "type": "article-journal",
+    "title": "BMS supertranslations and Weinberg's soft graviton theorem",
+    "author": [
+      {
+        "given": "T.",
+        "family": "He"
+      },
+      {
+        "given": "V.",
+        "family": "Lysov"
+      },
+      {
+        "given": "P.",
+        "family": "Mitra"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "05",
+    "page": "151",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP05(2015)151",
+    "note": "arXiv:1401.7026"
+  },
+  {
+    "id": "PSZ2016",
+    "type": "article-journal",
+    "title": "New gravitational memories",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Pasterski"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      },
+      {
+        "given": "A.",
+        "family": "Zhiboedov"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "12",
+    "page": "053",
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP12(2016)053",
+    "note": "arXiv:1502.06120"
+  },
+  {
+    "id": "KMRS2017",
+    "type": "article-journal",
+    "title": "2D stress tensor for 4D gravity",
+    "author": [
+      {
+        "given": "D.",
+        "family": "Kapec"
+      },
+      {
+        "given": "P.",
+        "family": "Mitra"
+      },
+      {
+        "given": "A.-M.",
+        "family": "Raclariu"
+      },
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "119",
+    "issue": "12",
+    "page": "121601",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.119.121601",
+    "note": "arXiv:1609.00282"
+  },
+  {
+    "id": "SimonsCH2023",
+    "type": "webpage",
+    "title": "Foundation announces the Simons Collaboration on Celestial Holography",
+    "author": [
+      {
+        "literal": "Simons Foundation"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2023
+        ]
+      ]
+    },
+    "URL": "https://www.simonsfoundation.org/news/foundation-announces-the-simons-collaboration-on-celestial-holography",
+    "note": "21 August 2023"
+  },
+  {
+    "id": "Scholze2014",
+    "type": "document",
+    "title": "Lectures on p-adic geometry",
+    "author": [
+      {
+        "given": "P.",
+        "family": "Scholze"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "note": "Lecture notes, Berkeley, Fall 2014; notes by J. Weinstein, version of 29 January 2015; Figure 3. No register record; the circulating PDF mirrors carry later, undated drafts, so no URL was adopted."
+  },
+  {
+    "id": "ScholzeWeinstein2020",
+    "type": "book",
+    "title": "Berkeley Lectures on p-adic Geometry",
+    "author": [
+      {
+        "given": "P.",
+        "family": "Scholze"
+      },
+      {
+        "given": "J.",
+        "family": "Weinstein"
+      }
+    ],
+    "collection-title": "Annals of Mathematics Studies",
+    "volume": "207",
+    "publisher": "Princeton University Press",
+    "publisher-place": "Princeton",
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "DOI": "10.23943/princeton/9780691202082.001.0001"
+  },
+  {
+    "id": "HCPcode",
+    "type": "document",
+    "title": "reproduce_hcp_v1.py: reproduction script of The holographic celestial palace",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      }
+    ],
+    "container-title": "Zenodo",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "note": "Deposited with the article; DataCite and Zenodo searches by script name and by article title return no deposit, so no DOI could be added."
+  },
+  {
+    "id": "tHooft1981",
+    "type": "article-journal",
+    "title": "Topology of the gauge condition and new confinement phases in non-Abelian gauge theories",
+    "author": [
+      {
+        "given": "G.",
+        "family": "'t Hooft"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "190",
+    "issue": "3",
+    "page": "455-478",
+    "issued": {
+      "date-parts": [
+        [
+          1981
+        ]
+      ]
+    },
+    "DOI": "10.1016/0550-3213(81)90442-9"
+  },
+  {
+    "id": "Mandelstam1976",
+    "type": "article-journal",
+    "title": "Vortices and quark confinement in non-Abelian gauge theories",
+    "author": [
+      {
+        "given": "S.",
+        "family": "Mandelstam"
+      }
+    ],
+    "container-title": "Physics Reports",
+    "volume": "23",
+    "issue": "3",
+    "page": "245-249",
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "DOI": "10.1016/0370-1573(76)90043-0"
+  },
+  {
+    "id": "Wall1960",
+    "type": "article-journal",
+    "title": "Fibonacci series modulo m",
+    "author": [
+      {
+        "given": "D. D.",
+        "family": "Wall"
+      }
+    ],
+    "container-title": "The American Mathematical Monthly",
+    "volume": "67",
+    "issue": "6",
+    "page": "525-532",
+    "issued": {
+      "date-parts": [
+        [
+          1960
+        ]
+      ]
+    },
+    "DOI": "10.1080/00029890.1960.11989541"
+  },
+  {
+    "id": "SunSun1992",
+    "type": "article-journal",
+    "title": "Fibonacci numbers and Fermat's last theorem",
+    "author": [
+      {
+        "given": "Z.-H.",
+        "family": "Sun"
+      },
+      {
+        "given": "Z.-W.",
+        "family": "Sun"
+      }
+    ],
+    "container-title": "Acta Arithmetica",
+    "volume": "60",
+    "issue": "4",
+    "page": "371-388",
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "DOI": "10.4064/aa-60-4-371-388"
+  },
+  {
+    "id": "BaakeGrimm2013",
+    "type": "book",
+    "title": "Aperiodic Order. Vol. 1: A Mathematical Invitation",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Baake"
+      },
+      {
+        "given": "U.",
+        "family": "Grimm"
+      }
+    ],
+    "publisher": "Cambridge University Press",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1017/CBO9781139025256"
+  },
+  {
+    "id": "Adamo2015",
+    "type": "article-journal",
+    "title": "Gravity with a cosmological constant from rational curves",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Adamo"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "11",
+    "page": "098",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP11(2015)098",
+    "note": "arXiv:1508.02554"
+  },
+  {
+    "id": "DHKS2008",
+    "type": "article-journal",
+    "title": "Conformal Ward identities for Wilson loops and a test of the duality with gluon amplitudes",
+    "author": [
+      {
+        "given": "J. M.",
+        "family": "Drummond"
+      },
+      {
+        "given": "J.",
+        "family": "Henn"
+      },
+      {
+        "given": "G. P.",
+        "family": "Korchemsky"
+      },
+      {
+        "given": "E.",
+        "family": "Sokatchev"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "826",
+    "issue": "1-2",
+    "page": "337-364",
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.nuclphysb.2009.10.013",
+    "note": "arXiv:0712.1223; the cite key keeps the preprint year (venue year 2010)."
+  },
+  {
+    "id": "DHKS2008hex",
+    "type": "article-journal",
+    "title": "Hexagon Wilson loop = six-gluon MHV amplitude",
+    "author": [
+      {
+        "given": "J. M.",
+        "family": "Drummond"
+      },
+      {
+        "given": "J.",
+        "family": "Henn"
+      },
+      {
+        "given": "G. P.",
+        "family": "Korchemsky"
+      },
+      {
+        "given": "E.",
+        "family": "Sokatchev"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "815",
+    "issue": "1-2",
+    "page": "142-173",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.nuclphysb.2009.02.015",
+    "note": "arXiv:0803.1466; the cite key keeps the preprint year (venue year 2009)."
+  },
+  {
+    "id": "ABHY2018",
+    "type": "article-journal",
+    "title": "Scattering forms and the positive geometry of kinematics, color and the worldsheet",
+    "author": [
+      {
+        "given": "Nima",
+        "family": "Arkani-Hamed"
+      },
+      {
+        "given": "Yuntao",
+        "family": "Bai"
+      },
+      {
+        "given": "Song",
+        "family": "He"
+      },
+      {
+        "given": "Gongwang",
+        "family": "Yan"
+      }
+    ],
+    "container-title": "JHEP",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "volume": "2018",
+    "issue": "5",
+    "page": "096",
+    "DOI": "10.1007/JHEP05(2018)096",
+    "note": "arXiv:1711.09102"
+  },
+  {
+    "id": "AHLT2019",
+    "type": "article",
+    "title": "Binary geometries, generalized particles and strings, and cluster algebras",
+    "author": [
+      {
+        "given": "Nima",
+        "family": "Arkani-Hamed"
+      },
+      {
+        "given": "Song",
+        "family": "He"
+      },
+      {
+        "given": "Thomas",
+        "family": "Lam"
+      },
+      {
+        "given": "Hugh",
+        "family": "Thomas"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.1912.11764",
+    "note": "arXiv:1912.11764"
+  },
+  {
+    "id": "Loday2004",
+    "type": "article-journal",
+    "title": "Realization of the Stasheff polytope",
+    "author": [
+      {
+        "given": "Jean-Louis",
+        "family": "Loday"
+      }
+    ],
+    "container-title": "Arch. Math.",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "volume": "83",
+    "issue": "3",
+    "page": "267-278",
+    "DOI": "10.1007/s00013-004-1026-y"
+  },
+  {
+    "id": "Hofstadter1979",
+    "type": "book",
+    "title": "Gödel, Escher, Bach: an Eternal Golden Braid",
+    "author": [
+      {
+        "given": "Douglas R.",
+        "family": "Hofstadter"
+      }
+    ],
+    "publisher": "Basic Books",
+    "publisher-place": "New York",
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    }
+  },
+  {
+    "id": "Holly2001",
+    "type": "article-journal",
+    "title": "Pictures of ultrametric spaces, the p-adic numbers, and valued fields",
+    "author": [
+      {
+        "given": "Jan E.",
+        "family": "Holly"
+      }
+    ],
+    "container-title": "Amer. Math. Monthly",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "volume": "108",
+    "issue": "8",
+    "page": "721-728",
+    "DOI": "10.1080/00029890.2001.11919803"
+  },
+  {
+    "id": "Manin1991",
+    "type": "article-journal",
+    "title": "Three-dimensional hyperbolic geometry as ∞-adic Arakelov geometry",
+    "author": [
+      {
+        "given": "Yu. I.",
+        "family": "Manin"
+      }
+    ],
+    "container-title": "Invent. Math.",
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "volume": "104",
+    "issue": "1",
+    "page": "223-243",
+    "DOI": "10.1007/BF01245074"
+  },
+  {
+    "id": "ManinMarcolli2001",
+    "type": "article-journal",
+    "title": "Holography principle and arithmetic of algebraic curves",
+    "author": [
+      {
+        "given": "Yuri I.",
+        "family": "Manin"
+      },
+      {
+        "given": "Matilde",
+        "family": "Marcolli"
+      }
+    ],
+    "container-title": "Adv. Theor. Math. Phys.",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "volume": "5",
+    "issue": "3",
+    "page": "617-650",
+    "DOI": "10.4310/ATMP.2001.v5.n3.a6",
+    "note": "arXiv:hep-th/0201036"
+  },
+  {
+    "id": "Zabrodin1989",
+    "type": "article-journal",
+    "title": "Non-archimedean strings and Bruhat–Tits trees",
+    "author": [
+      {
+        "given": "A. V.",
+        "family": "Zabrodin"
+      }
+    ],
+    "container-title": "Commun. Math. Phys.",
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "volume": "123",
+    "issue": "3",
+    "page": "463-483",
+    "DOI": "10.1007/BF01238811"
+  },
+  {
+    "id": "GKPSW2017",
+    "type": "article-journal",
+    "title": "p-adic AdS/CFT",
+    "author": [
+      {
+        "given": "Steven S.",
+        "family": "Gubser"
+      },
+      {
+        "given": "Johannes",
+        "family": "Knaute"
+      },
+      {
+        "given": "Sarthak",
+        "family": "Parikh"
+      },
+      {
+        "given": "Andreas",
+        "family": "Samberg"
+      },
+      {
+        "given": "Przemek",
+        "family": "Witaszczyk"
+      }
+    ],
+    "container-title": "Commun. Math. Phys.",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "volume": "352",
+    "issue": "3",
+    "page": "1019-1059",
+    "DOI": "10.1007/s00220-016-2813-6",
+    "note": "arXiv:1605.01061"
+  },
+  {
+    "id": "HMSS2018",
+    "type": "article-journal",
+    "title": "Tensor networks, p-adic fields, and algebraic curves: arithmetic and the AdS₃/CFT₂ correspondence",
+    "author": [
+      {
+        "given": "Matthew",
+        "family": "Heydeman"
+      },
+      {
+        "given": "Matilde",
+        "family": "Marcolli"
+      },
+      {
+        "given": "Ingmar A.",
+        "family": "Saberi"
+      },
+      {
+        "given": "Bogdan",
+        "family": "Stoica"
+      }
+    ],
+    "container-title": "Adv. Theor. Math. Phys.",
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "volume": "22",
+    "issue": "1",
+    "page": "93-176",
+    "DOI": "10.4310/ATMP.2018.v22.n1.a4",
+    "note": "arXiv:1605.07639"
+  },
+  {
+    "id": "Penrose1963",
+    "type": "article-journal",
+    "title": "Asymptotic properties of fields and space-times",
+    "author": [
+      {
+        "given": "Roger",
+        "family": "Penrose"
+      }
+    ],
+    "container-title": "Phys. Rev. Lett.",
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "volume": "10",
+    "issue": "2",
+    "page": "66-68",
+    "DOI": "10.1103/PhysRevLett.10.66"
+  },
+  {
+    "id": "Fro78",
+    "type": "article-journal",
+    "title": "Über lineare Substitutionen und bilineare Formen",
+    "author": [
+      {
+        "given": "Georg",
+        "family": "Frobenius"
+      }
+    ],
+    "container-title": "J. reine angew. Math.",
+    "issued": {
+      "date-parts": [
+        [
+          1878
+        ]
+      ]
+    },
+    "volume": "84",
+    "page": "1-63",
+    "DOI": "10.1515/crelle-1878-18788403"
+  },
+  {
+    "id": "Jul90",
+    "type": "chapter",
+    "title": "Statistical theory of numbers",
+    "author": [
+      {
+        "given": "Bernard L.",
+        "family": "Julia"
+      }
+    ],
+    "container-title": "Number Theory and Physics",
+    "collection-title": "Springer Proceedings in Physics",
+    "volume": "47",
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "page": "276-293",
+    "publisher": "Springer",
+    "publisher-place": "Berlin",
+    "DOI": "10.1007/978-3-642-75405-0_30"
+  },
+  {
+    "id": "HY25",
+    "type": "article-journal",
+    "title": "The conformal primon gas at the end of time",
+    "author": [
+      {
+        "given": "Sean A.",
+        "family": "Hartnoll"
+      },
+      {
+        "given": "Ming",
+        "family": "Yang"
+      }
+    ],
+    "container-title": "JHEP",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "2025",
+    "issue": "7",
+    "page": "281",
+    "DOI": "10.1007/JHEP07(2025)281"
+  },
+  {
+    "id": "SN24",
+    "type": "article-journal",
+    "title": "The golden ratio family of extremal Kerr–Newman black holes and its implications for the cosmological constant",
+    "author": [
+      {
+        "given": "Giorgio",
+        "family": "Sonnino"
+      },
+      {
+        "given": "Pasquale",
+        "family": "Nardone"
+      }
+    ],
+    "container-title": "Axioms",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "volume": "13",
+    "issue": "12",
+    "page": "862",
+    "DOI": "10.3390/axioms13120862"
+  },
+  {
+    "id": "COV17",
+    "type": "article-journal",
+    "title": "The golden ratio in Schwarzschild–Kottler black holes",
+    "author": [
+      {
+        "given": "Norman",
+        "family": "Cruz"
+      },
+      {
+        "given": "Marco",
+        "family": "Olivares"
+      },
+      {
+        "given": "J. R.",
+        "family": "Villanueva"
+      }
+    ],
+    "container-title": "Eur. Phys. J. C",
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "volume": "77",
+    "issue": "2",
+    "page": "123",
+    "DOI": "10.1140/epjc/s10052-017-4670-7"
+  },
+  {
+    "id": "GO15",
+    "type": "article-journal",
+    "title": "Are black holes springlike?",
+    "author": [
+      {
+        "given": "Michael R. R.",
+        "family": "Good"
+      },
+      {
+        "given": "Yen Chin",
+        "family": "Ong"
+      }
+    ],
+    "container-title": "Phys. Rev. D",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "volume": "91",
+    "issue": "4",
+    "page": "044031",
+    "DOI": "10.1103/PhysRevD.91.044031"
+  },
+  {
+    "id": "SSS19",
+    "type": "article",
+    "title": "JT gravity as a matrix integral",
+    "author": [
+      {
+        "given": "Phil",
+        "family": "Saad"
+      },
+      {
+        "given": "Stephen H.",
+        "family": "Shenker"
+      },
+      {
+        "given": "Douglas",
+        "family": "Stanford"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.1903.11115",
+    "note": "arXiv:1903.11115"
+  },
+  {
+    "id": "BH86",
+    "type": "article-journal",
+    "title": "Central charges in the canonical realization of asymptotic symmetries: an example from three dimensional gravity",
+    "author": [
+      {
+        "given": "J. D.",
+        "family": "Brown"
+      },
+      {
+        "given": "Marc",
+        "family": "Henneaux"
+      }
+    ],
+    "container-title": "Commun. Math. Phys.",
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "volume": "104",
+    "issue": "2",
+    "page": "207-226",
+    "DOI": "10.1007/BF01211590"
+  },
+  {
+    "id": "Tarski1951",
+    "type": "book",
+    "title": "A Decision Method for Elementary Algebra and Geometry",
+    "author": [
+      {
+        "given": "Alfred",
+        "family": "Tarski"
+      }
+    ],
+    "publisher": "University of California Press",
+    "publisher-place": "Berkeley and Los Angeles",
+    "issued": {
+      "date-parts": [
+        [
+          1951
+        ]
+      ]
+    },
+    "edition": "2nd",
+    "DOI": "10.1525/9780520348097",
+    "note": "Second edition (revised), prepared for publication with the assistance of J. C. C. McKinsey; the DOI is the publisher's e-book deposit of the 1951 edition."
+  },
+  {
+    "id": "LAW",
+    "type": "manuscript",
+    "title": "La ley del instrumento en la física teórica. Planteamiento de un programa de investigación sobre los problemas de la gravedad cuántica (The law of the instrument in theoretical physics: outline of a research programme on the problems of quantum gravity)",
+    "author": [
+      {
+        "given": "J. A.",
+        "family": "González García"
+      },
+      {
+        "given": "V. M.",
+        "family": "González García"
+      },
+      {
+        "given": "I. M.",
+        "family": "Dressler Pérez"
+      },
+      {
+        "given": "L. M.",
+        "family": "García Ordóñez"
+      }
+    ],
+    "note": "In preparation (2026)."
+  },
+  {
+    "id": "Weil1948",
+    "type": "book",
+    "title": "Sur les courbes algébriques et les variétés qui s'en déduisent",
+    "author": [
+      {
+        "given": "André",
+        "family": "Weil"
+      }
+    ],
+    "publisher": "Hermann",
+    "publisher-place": "Paris",
+    "collection-title": "Actualités Scientifiques et Industrielles",
+    "collection-number": "1041",
+    "issued": {
+      "date-parts": [
+        [
+          1948
+        ]
+      ]
+    }
+  },
+  {
+    "id": "Tit57",
+    "type": "paper-conference",
+    "title": "Sur les analogues algébriques des groupes semi-simples complexes",
+    "author": [
+      {
+        "given": "Jacques",
+        "family": "Tits"
+      }
+    ],
+    "container-title": "Colloque d'algèbre supérieure (Bruxelles, 1956)",
+    "issued": {
+      "date-parts": [
+        [
+          1957
+        ]
+      ]
+    },
+    "page": "261-289",
+    "publisher": "Établissements Ceuterick",
+    "publisher-place": "Louvain",
+    "note": "Also published by Gauthier-Villars, Paris."
+  },
+  {
+    "id": "FKL1913",
+    "type": "article-journal",
+    "title": "Interferenzerscheinungen bei Röntgenstrahlen",
+    "author": [
+      {
+        "given": "W.",
+        "family": "Friedrich"
+      },
+      {
+        "given": "P.",
+        "family": "Knipping"
+      },
+      {
+        "given": "M.",
+        "family": "Laue"
+      }
+    ],
+    "container-title": "Ann. Phys.",
+    "issued": {
+      "date-parts": [
+        [
+          1913
+        ]
+      ]
+    },
+    "volume": "346",
+    "issue": "10",
+    "page": "971-988",
+    "DOI": "10.1002/andp.19133461004"
+  },
+  {
+    "id": "Bragg1913",
+    "type": "article-journal",
+    "title": "The diffraction of short electromagnetic waves by a crystal",
+    "author": [
+      {
+        "given": "W. L.",
+        "family": "Bragg"
+      }
+    ],
+    "container-title": "Proc. Cambridge Philos. Soc.",
+    "issued": {
+      "date-parts": [
+        [
+          1913
+        ]
+      ]
+    },
+    "volume": "17",
+    "page": "43-57",
+    "note": "No DOI: the 1913 original has no Crossref or OpenAlex deposit; 10.1016/B978-0-08-011999-1.50015-8 is a 1966 reprint (X-ray and Neutron Diffraction), not the cited article."
+  },
+  {
+    "id": "DauterWilson2012",
+    "type": "chapter",
+    "title": "Principles of monochromatic data collection",
+    "author": [
+      {
+        "given": "Z.",
+        "family": "Dauter"
+      },
+      {
+        "given": "K. S.",
+        "family": "Wilson"
+      }
+    ],
+    "container-title": "International Tables for Crystallography",
+    "volume": "F",
+    "chapter-number": "9.1",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "page": "211-230",
+    "publisher": "International Union of Crystallography",
+    "DOI": "10.1107/97809553602060000824"
+  },
+  {
+    "id": "Mackay1982",
+    "type": "article-journal",
+    "title": "Crystallography and the Penrose pattern",
+    "author": [
+      {
+        "given": "Alan L.",
+        "family": "Mackay"
+      }
+    ],
+    "container-title": "Physica A",
+    "issued": {
+      "date-parts": [
+        [
+          1982
+        ]
+      ]
+    },
+    "volume": "114",
+    "issue": "1-3",
+    "page": "609-613",
+    "DOI": "10.1016/0378-4371(82)90359-4"
+  },
+  {
+    "id": "Shechtman1984",
+    "type": "article-journal",
+    "title": "Metallic phase with long-range orientational order and no translational symmetry",
+    "author": [
+      {
+        "given": "D.",
+        "family": "Shechtman"
+      },
+      {
+        "given": "I.",
+        "family": "Blech"
+      },
+      {
+        "given": "D.",
+        "family": "Gratias"
+      },
+      {
+        "given": "J. W.",
+        "family": "Cahn"
+      }
+    ],
+    "container-title": "Phys. Rev. Lett.",
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "volume": "53",
+    "issue": "20",
+    "page": "1951-1953",
+    "DOI": "10.1103/PhysRevLett.53.1951"
+  },
+  {
+    "id": "IUCr1992",
+    "type": "article-journal",
+    "title": "Report of the Executive Committee for 1991",
+    "author": [
+      {
+        "literal": "International Union of Crystallography"
+      }
+    ],
+    "container-title": "Acta Cryst. A",
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "volume": "48",
+    "issue": "6",
+    "page": "922-946",
+    "DOI": "10.1107/S0108767392008328"
+  },
+  {
+    "id": "CFKP1997",
+    "type": "chapter",
+    "title": "Hyperbolic geometry",
+    "author": [
+      {
+        "given": "James W.",
+        "family": "Cannon"
+      },
+      {
+        "given": "William J.",
+        "family": "Floyd"
+      },
+      {
+        "given": "Richard",
+        "family": "Kenyon"
+      },
+      {
+        "given": "Walter R.",
+        "family": "Parry"
+      }
+    ],
+    "container-title": "Flavors of Geometry",
+    "collection-title": "MSRI Publications",
+    "collection-number": "31",
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "page": "59-116",
+    "publisher": "Cambridge University Press",
+    "DOI": "10.1017/9781009701853.003"
+  },
+  {
+    "id": "Bhaskar2013",
+    "type": "chapter",
+    "title": "Prolegomenon: the consequences of the revindication of philosophical ontology for philosophy and social theory",
+    "author": [
+      {
+        "given": "R.",
+        "family": "Bhaskar"
+      }
+    ],
+    "editor": [
+      {
+        "given": "M.",
+        "family": "Archer"
+      },
+      {
+        "given": "A.",
+        "family": "Maccarini"
+      }
+    ],
+    "container-title": "Engaging with the World",
+    "publisher": "Routledge",
+    "publisher-place": "London",
+    "page": "11-21",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.4324/9780203066928-8",
+    "note": "Crossref's e-chapter deposit for this DOI gives pages 18-28; the print pages cited by the manuscript (and by independent reference lists) are 11-21, which the record follows."
+  },
+  {
+    "id": "Poncelet1822",
+    "type": "book",
+    "title": "Traité des propriétés projectives des figures",
+    "author": [
+      {
+        "given": "J.-V.",
+        "family": "Poncelet"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1822
+        ]
+      ]
+    },
+    "publisher": "Bachelier",
+    "publisher-place": "Paris",
+    "note": "First edition, Paris, 1822; pre-DOI work, details not yet verified against a scan of the original."
+  },
+  {
+    "id": "Jacobi1828",
+    "type": "article-journal",
+    "title": "Über die Anwendung der elliptischen Transcendenten auf ein bekanntes Problem der Elementargeometrie",
+    "author": [
+      {
+        "given": "C. G. J.",
+        "family": "Jacobi"
+      }
+    ],
+    "container-title": "Journal für die reine und angewandte Mathematik",
+    "volume": "3",
+    "page": "376-389",
+    "issued": {
+      "date-parts": [
+        [
+          1828
+        ]
+      ]
+    },
+    "DOI": "10.1515/crll.1828.3.376",
+    "note": "The printed heading continues after the colon with a quoted subtitle (a relation between the radii of two circles, one inscribed and one circumscribed about a polygon), which the bibitem omits; the Crossref/De Gruyter deposit reproduces it with OCR damage (\"lieber\" for \"Über\")."
+  },
+  {
+    "id": "GriffithsHarris1978",
+    "type": "article-journal",
+    "title": "On Cayley's explicit solution to Poncelet's porism",
+    "author": [
+      {
+        "given": "P.",
+        "family": "Griffiths"
+      },
+      {
+        "given": "J.",
+        "family": "Harris"
+      }
+    ],
+    "container-title": "L'Enseignement Mathématique",
+    "volume": "24",
+    "page": "31-40",
+    "issued": {
+      "date-parts": [
+        [
+          1978
+        ]
+      ]
+    }
+  },
+  {
+    "id": "Schwarz1998",
+    "type": "article-journal",
+    "title": "Morita equivalence and duality",
+    "author": [
+      {
+        "given": "Albert",
+        "family": "Schwarz"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "534",
+    "issue": "3",
+    "page": "720-738",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1016/S0550-3213(98)00550-1"
+  },
+  {
+    "id": "BoussoPolchinski2000",
+    "type": "article-journal",
+    "title": "Quantization of four-form fluxes and dynamical neutralization of the cosmological constant",
+    "author": [
+      {
+        "given": "Raphael",
+        "family": "Bousso"
+      },
+      {
+        "given": "Joseph",
+        "family": "Polchinski"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "06",
+    "page": "006",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "DOI": "10.1088/1126-6708/2000/06/006"
+  },
+  {
+    "id": "KKLT2003",
+    "type": "article-journal",
+    "title": "de Sitter vacua in string theory",
+    "author": [
+      {
+        "given": "Shamit",
+        "family": "Kachru"
+      },
+      {
+        "given": "Renata",
+        "family": "Kallosh"
+      },
+      {
+        "given": "Andrei",
+        "family": "Linde"
+      },
+      {
+        "given": "Sandip P.",
+        "family": "Trivedi"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "68",
+    "issue": "4",
+    "page": "046005",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.68.046005"
+  },
+  {
+    "id": "Ende1973",
+    "type": "book",
+    "title": "Momo oder Die seltsame Geschichte von den Zeit-Dieben und von dem Kind, das den Menschen die gestohlene Zeit zurückbrachte",
+    "author": [
+      {
+        "given": "Michael",
+        "family": "Ende"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "publisher": "Thienemann",
+    "publisher-place": "Stuttgart"
+  },
+  {
+    "id": "Vitruvius",
+    "type": "book",
+    "title": "De architectura",
+    "author": [
+      {
+        "family": "Vitruvius"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1914
+        ]
+      ]
+    },
+    "publisher": "Harvard University Press",
+    "publisher-place": "Cambridge MA",
+    "note": "Written in the first century BC; cited from M. H. Morgan's English translation, The Ten Books on Architecture (Harvard University Press, 1914)."
+  },
+  {
+    "id": "Boethius",
+    "type": "book",
+    "title": "De institutione arithmetica",
+    "author": [
+      {
+        "given": "A. M. S.",
+        "family": "Boethius"
+      }
+    ],
+    "note": "Early sixth-century work; cited from book I, chapter 1. Undated, so no year is recorded, and not yet verified against a source edition."
+  },
+  {
+    "id": "Newton1687",
+    "type": "book",
+    "title": "Philosophiæ Naturalis Principia Mathematica",
+    "author": [
+      {
+        "given": "Isaac",
+        "family": "Newton"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1687
+        ]
+      ]
+    },
+    "publisher": "Royal Society",
+    "publisher-place": "London",
+    "note": "First edition, 1687; the imprint runs \"printed by order of the Royal Society by Joseph Streater, London\", with the booksellers named in the imprint."
+  },
+  {
+    "id": "Alberti1435",
+    "type": "book",
+    "title": "De pictura",
+    "author": [
+      {
+        "given": "L. B.",
+        "family": "Alberti"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1435
+        ]
+      ]
+    },
+    "note": "Treatise written in 1435; no printed edition is cited and the record is not yet verified against a source."
+  },
+  {
+    "id": "Alberti1452",
+    "type": "book",
+    "title": "De re aedificatoria",
+    "author": [
+      {
+        "given": "L. B.",
+        "family": "Alberti"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1485
+        ]
+      ]
+    },
+    "note": "Composed c. 1452 and first printed in Florence in 1485 (the cite key retains 1452); cited from book IX. Not yet verified against a scan."
+  },
+  {
+    "id": "Desargues1639",
+    "type": "book",
+    "title": "Brouillon project d'une atteinte aux événemens des rencontres du cône avec un plan",
+    "author": [
+      {
+        "given": "Girard",
+        "family": "Desargues"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1639
+        ]
+      ]
+    },
+    "note": "Printed in Paris in 1639 (no printer is named in the citation); pre-DOI, not yet verified against a scan."
+  },
+  {
+    "id": "Euclid",
+    "type": "book",
+    "title": "Elements",
+    "author": [
+      {
+        "family": "Euclid"
+      }
+    ],
+    "note": "Book VI, definition 3 of the Elements; an ancient work with no publication date, so no year is recorded, and not yet verified against a source edition."
+  },
+  {
+    "id": "Pacioli1509",
+    "type": "book",
+    "title": "De divina proportione",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Pacioli"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1509
+        ]
+      ]
+    },
+    "publisher": "Paganini",
+    "publisher-place": "Venice",
+    "note": "With illustrations by Leonardo da Vinci; first edition, Venice, 1509; pre-DOI, not yet verified against a scan."
+  },
+  {
+    "id": "Bravais1837",
+    "type": "article-journal",
+    "title": "Essai sur la disposition des feuilles curvisériées",
+    "author": [
+      {
+        "given": "Louis",
+        "family": "Bravais"
+      },
+      {
+        "given": "Auguste",
+        "family": "Bravais"
+      }
+    ],
+    "container-title": "Annales des sciences naturelles. Botanique",
+    "volume": "7",
+    "page": "42-110",
+    "issued": {
+      "date-parts": [
+        [
+          1837
+        ]
+      ]
+    },
+    "note": "Second series (série 2), tome 7 of the journal."
+  },
+  {
+    "id": "Vogel1979",
+    "type": "article-journal",
+    "title": "A better way to construct the sunflower head",
+    "author": [
+      {
+        "given": "Helmut",
+        "family": "Vogel"
+      }
+    ],
+    "container-title": "Mathematical Biosciences",
+    "volume": "44",
+    "issue": "3-4",
+    "page": "179-189",
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "DOI": "10.1016/0025-5564(79)90080-4"
+  },
+  {
+    "id": "Vignola1562",
+    "type": "book",
+    "title": "Regola delli cinque ordini d'architettura",
+    "author": [
+      {
+        "given": "G. B. da",
+        "family": "Vignola"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1562
+        ]
+      ]
+    },
+    "note": "Printed in Rome in 1562 (no printer is named in the citation); pre-DOI, not yet verified against a scan."
+  },
+  {
+    "id": "Monge1799",
+    "type": "book",
+    "title": "Géométrie descriptive",
+    "author": [
+      {
+        "given": "G.",
+        "family": "Monge"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1799
+        ]
+      ]
+    },
+    "publisher": "Baudouin",
+    "publisher-place": "Paris",
+    "note": "Published in year VII of the French Republic (1799); pre-DOI, not yet verified against a scan."
+  },
+  {
+    "id": "Huygens1673",
+    "type": "book",
+    "title": "Horologium oscillatorium sive de motu pendulorum ad horologia aptato demonstrationes geometricae",
+    "author": [
+      {
+        "given": "C.",
+        "family": "Huygens"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1673
+        ]
+      ]
+    },
+    "publisher": "Muguet",
+    "publisher-place": "Paris",
+    "note": "First edition, Paris, 1673; pre-DOI, not yet verified against a scan of the original."
+  },
+  {
+    "id": "Huygens1690",
+    "type": "book",
+    "title": "Traité de la lumière",
+    "author": [
+      {
+        "given": "C.",
+        "family": "Huygens"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1690
+        ]
+      ]
+    },
+    "publisher": "Van der Aa",
+    "publisher-place": "Leiden",
+    "note": "First edition, Leiden, 1690; pre-DOI, not yet verified against a scan of the original."
+  },
+  {
+    "id": "Argand1806",
+    "type": "book",
+    "title": "Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques",
+    "author": [
+      {
+        "given": "J.-R.",
+        "family": "Argand"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1806
+        ]
+      ]
+    },
+    "note": "Printed in Paris in 1806 (no printer is named in the citation); pre-DOI, not yet verified against a scan."
+  },
+  {
+    "id": "Schubring2001",
+    "type": "chapter",
+    "title": "Argand and the early work on graphical representation: new sources and interpretations",
+    "author": [
+      {
+        "given": "G.",
+        "family": "Schubring"
+      }
+    ],
+    "editor": [
+      {
+        "given": "J.",
+        "family": "Lützen"
+      }
+    ],
+    "container-title": "Around Caspar Wessel and the Geometric Representation of Complex Numbers",
+    "collection-title": "Matematisk-fysiske Meddelelser",
+    "volume": "46",
+    "issue": "2",
+    "page": "125-146",
+    "issued": {
+      "date-parts": [
+        [
+          2001
+        ]
+      ]
+    },
+    "publisher": "Det Kongelige Danske Videnskabernes Selskab",
+    "publisher-place": "Copenhagen"
+  },
+  {
+    "id": "Riemann1857",
+    "type": "article-journal",
+    "title": "Theorie der Abel'schen Functionen",
+    "author": [
+      {
+        "given": "B.",
+        "family": "Riemann"
+      }
+    ],
+    "container-title": "Journal für die reine und angewandte Mathematik",
+    "volume": "54",
+    "page": "115-155",
+    "issued": {
+      "date-parts": [
+        [
+          1857
+        ]
+      ]
+    },
+    "DOI": "10.1515/crll.1857.54.115",
+    "note": "The bibitem gives pages 101-155; the Crossref deposit for this DOI and the EuDML scan record both give 115-155, which the record follows."
+  },
+  {
+    "id": "deBroglie1925",
+    "type": "article-journal",
+    "title": "Recherches sur la théorie des quanta",
+    "author": [
+      {
+        "given": "Louis",
+        "family": "de Broglie"
+      }
+    ],
+    "container-title": "Annales de Physique",
+    "volume": "10",
+    "issue": "3",
+    "page": "22-128",
+    "issued": {
+      "date-parts": [
+        [
+          1925
+        ]
+      ]
+    },
+    "DOI": "10.1051/anphys/192510030022"
+  },
+  {
+    "id": "FeynmanQED",
+    "type": "book",
+    "title": "QED: The Strange Theory of Light and Matter",
+    "author": [
+      {
+        "given": "Richard Phillips",
+        "family": "Feynman"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "publisher": "Princeton University Press",
+    "publisher-place": "Princeton"
+  },
+  {
+    "id": "Ewald1921",
+    "type": "article-journal",
+    "title": "VII. Das „reziproke Gitter“ in der Strukturtheorie",
+    "author": [
+      {
+        "given": "P. P.",
+        "family": "Ewald"
+      }
+    ],
+    "container-title": "Zeitschrift für Kristallographie",
+    "volume": "56",
+    "page": "129-156",
+    "issued": {
+      "date-parts": [
+        [
+          1921
+        ]
+      ]
+    },
+    "DOI": "10.1524/zkri.1921.56.1.129",
+    "note": "Crossref titles the article \"VII. Das „reziproke Gitter“ in der Strukturtheorie\" (the section number is kept) and gives pages 129-156, while the bibitem gives only the first page 129; the modern Crossref container title is \"Zeitschrift für Kristallographie - Crystalline Materials\", the journal's name in 1921 is used here."
+  }
+]
