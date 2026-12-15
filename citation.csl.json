@@ -2129,13 +2129,13 @@
         ]
       ]
     },
-    "container-title": "Journal of Mathematical Mechanics",
+    "container-title": "Journal of Mathematics and Mechanics",
     "container-title-short": "J. Math. Mech.",
     "volume": "6",
     "issue": "4",
     "page": "885-893",
     "DOI": "10.1512/iumj.1957.6.56050",
-    "note": "Published in Journal of Mathematical Mechanics; the journal was later renamed Indiana University Mathematics Journal, where this article's DOI is registered."
+    "note": "Published in the Journal of Mathematics and Mechanics (zbMATH: J. Math. Mech. 6, 885-893, 1957); the DOI is registered by the Indiana University Mathematics Journal, where the article is archived."
   },
   {
     "id": "Heisenberg1927",
@@ -2201,8 +2201,7 @@
     },
     "publisher": "Leeds Books",
     "publisher-place": "Leeds",
-    "DOI": "10.4324/9780203090732",
-    "note": "Also issued by Routledge, London (2008); the record's DOI resolves to that Routledge edition (first published 2008, eBook published 27 January 2013)."
+    "note": "Also issued by Routledge, London (2008). No DOI exists for the cited 1975 Leeds Books printing (Crossref and DataCite searches); DOI 10.4324/9780203090732 resolves to the Routledge e-book (eBook published 27 January 2013) and is recorded here as the related edition, not as the cited artefact."
   },
   {
     "id": "ChakravartyKodama2009",
@@ -2641,17 +2640,29 @@
         ]
       ]
     },
-    "DOI": "10.5281/zenodo.21731878",
-    "note": "Preprint"
+    "DOI": "10.5281/zenodo.21681394",
+    "note": "The delivered bibitem cites version DOI 10.5281/zenodo.21731878 (1 August 2026); the record carries the concept DOI, as the family records of this work do (02, 03, 07)."
   },
   {
     "id": "PRES",
-    "type": "manuscript",
-    "title": "¿Cómo representar un agujero de gusano? Presentación de un programa de investigación sobre modelos de juguete en gravedad cuántica desde una perspectiva de tendencia realista crítica",
+    "type": "article",
+    "title": "How Can a Wormhole Be Really Represented?: Presentation of a research program on toy models in quantum gravity from a perspective leaning toward critical realism",
     "author": [
       {
-        "given": "J. A.",
+        "given": "Jorge Armando",
         "family": "González García"
+      },
+      {
+        "given": "Luz María",
+        "family": "García Ordóñez"
+      },
+      {
+        "given": "Víctor Manuel",
+        "family": "González García"
+      },
+      {
+        "given": "Itzel Marion",
+        "family": "Dressler Pérez"
       }
     ],
     "issued": {
@@ -2661,7 +2672,9 @@
         ]
       ]
     },
-    "note": "In preparation (2026); no external record exists."
+    "container-title": "Zenodo",
+    "DOI": "10.5281/zenodo.24948556",
+    "note": "In preparation (2026), with the Spanish title and a single author, as cited in the manuscript; deposited on Zenodo on 2026-12-09 as a preprint (the concept DOI of the 07-rep-wh deposit)."
   },
   {
     "id": "CostelloPaquette2022",
@@ -3132,11 +3145,7 @@
     "title": "Fibonacci numbers and Fermat's last theorem",
     "author": [
       {
-        "given": "Z.-H.",
-        "family": "Sun"
-      },
-      {
-        "given": "Z.-W.",
+        "given": "Zhi-Wei",
         "family": "Sun"
       }
     ],
@@ -3151,7 +3160,8 @@
         ]
       ]
     },
-    "DOI": "10.4064/aa-60-4-371-388"
+    "DOI": "10.4064/aa-60-4-371-388",
+    "note": "The delivered bibitem lists two authors (Z.-H. Sun, Z.-W. Sun); the publisher (Institute of Mathematics, Polish Academy of Sciences), EuDML and Crossref all give Zhi-Wei Sun as the single author."
   },
   {
     "id": "BaakeGrimm2013",
