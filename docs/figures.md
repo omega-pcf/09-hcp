@@ -43,7 +43,9 @@ and the figure files themselves were delivered in `figuras_hcp.zip`
 
 `reproduce_hcp_v1.py` (the round's script, at the repository root) runs
 the 319 checks first and draws each figure only after the tests of what it
-draws pass. The script is the round's evidence; the verification wave
-folds it into `tests/` and, should any figure need regeneration from the
-pipeline, registers its drawing code in `scripts/figures/generators/`.
-Until then the registry decides what `pnpm run figures` writes — nothing.
+draws pass; the fold of `TST-001` moved the computation into
+`tests/src/hcp/` and the checks into pytest, and the root script is now
+the thin runner over them. Should any figure need regeneration from the
+pipeline, its drawing code is still to be registered in
+`scripts/figures/generators/`; until then the registry decides what
+`pnpm run figures` writes — nothing.

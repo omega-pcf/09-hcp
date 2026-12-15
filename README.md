@@ -39,7 +39,7 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
 ### Manuscript
 
 - **`main.tex`**: the manuscript, a single file, in the English version of the delivered round.
-- **`reproduce_hcp_v1.py`**: the round's own verification script — the 319 checks (T1–T311 and R1–R8) that gate every figure it draws; to be folded into `tests/` by the verification wave.
+- **`reproduce_hcp_v1.py`**: the round's own verification script — the 319 checks (T1–T311 and R1–R8) that gate every figure it draws; folded into `tests/` as a pytest suite (`TST-001`), with the root script kept as the thin runner over it.
 
 ### Author round
 
