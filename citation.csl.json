@@ -3145,6 +3145,10 @@
     "title": "Fibonacci numbers and Fermat's last theorem",
     "author": [
       {
+        "given": "Zhi-Hong",
+        "family": "Sun"
+      },
+      {
         "given": "Zhi-Wei",
         "family": "Sun"
       }
@@ -3161,7 +3165,7 @@
       ]
     },
     "DOI": "10.4064/aa-60-4-371-388",
-    "note": "The delivered bibitem lists two authors (Z.-H. Sun, Z.-W. Sun); the publisher (Institute of Mathematics, Polish Academy of Sciences), EuDML and Crossref all give Zhi-Wei Sun as the single author."
+    "note": "The publisher's article PDF and its running head print two authors, Zhi-Hong Sun and Zhi-Wei Sun; the publisher's HTML metadata and the Crossref deposit record only Zhi-Wei Sun (the first author is missing from the metadata). The delivered bibitem lists both."
   },
   {
     "id": "BaakeGrimm2013",
