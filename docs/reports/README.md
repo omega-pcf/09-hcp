@@ -101,3 +101,4 @@ evidence and the method.>
 |---|---|---|---|---|
 | `SCF-001` | Scaffold of 09-hcp: donor, method, decisions, census, script runs and gate status | applied | 2026-12-14 | [20261214_SCF-001_scaffold_and_gate_status.md](20261214_SCF-001_scaffold_and_gate_status.md) |
 | `FIG-001` | Reproducibility of the fifteen delivered figures | applied | 2026-12-15 | [20261215_FIG-001_figure_reproducibility.md](20261215_FIG-001_figure_reproducibility.md) |
+| `MRG-001` | Plan for the class and bibliography conversion of `main.tex` | plan | 2026-12-15 | [20261215_MRG-001_class_and_bibliography_conversion_plan.md](20261215_MRG-001_class_and_bibliography_conversion_plan.md) |
