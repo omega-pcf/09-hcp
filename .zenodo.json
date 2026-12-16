@@ -41,6 +41,7 @@
   "access_right": "open",
   "license": "CC-BY-4.0",
   "language": "eng",
+  "doi": "10.5281/zenodo.25304931",
   "references": [
     "'t Hooft, G. (1981). Topology of the gauge condition and new confinement phases in non-Abelian gauge theories. Nuclear Physics B. 190(3), 455–478. https://doi.org/10.1016/0550-3213(81)90442-9",
     "'t Hooft, G. (1994). Dimensional reduction in quantum gravity. Salamfestschrift., 284–296.",
@@ -105,7 +106,7 @@
     "Gibbons, G. W.; Hawking, S. W. (1977). Cosmological event horizons, thermodynamics, and particle creation. Physical Review D. 15(10), 2738. https://doi.org/10.1103/PhysRevD.15.2738",
     "Gleason, A. M. (1957). Measures on the closed subspaces of a Hilbert space. Journal of Mathematics and Mechanics. 6(4), 885–893. https://doi.org/10.1512/iumj.1957.6.56050",
     "Golden, J. K.; Goncharov, A. B.; Spradlin, M.; Vergu, C.; Volovich, A. (2014). Motivic amplitudes and cluster coordinates. Journal of High Energy Physics. 01, 091. https://doi.org/10.1007/JHEP01(2014)091",
-    "González García, J. A. (2026). reproduce_hcp_v1.py: reproduction script of The holographic celestial palace. Zenodo.",
+    "González García, J. A. (2026). reproduce_hcp_v1.py: reproduction script of The holographic celestial palace. Zenodo. https://doi.org/10.5281/zenodo.25304931",
     "González García, J. A.; García Ordóñez, L. M.; González García, V. M.; Dressler Pérez, I. M. (2026). The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower. Zenodo. https://doi.org/10.5281/zenodo.25225157",
     "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (). La ley del instrumento en la física teórica. Planteamiento de un programa de investigación sobre los problemas de la gravedad cuántica (The law of the instrument in theoretical physics: outline of a research programme on the problems of quantum gravity).",
     "González García, J. A.; González García, V. M.; Dressler Pérez, I. M.; García Ordóñez, L. M. (2026). Odd Zeta Values from Pentagonal 𝔽₁-Descent: a Λ-structure on ℤ[φ], the character χ₅, and the zeta function. Zenodo. https://doi.org/10.5281/zenodo.19492791",
@@ -730,6 +731,11 @@
       "identifier": "10.23943/princeton/9780691202082.001.0001",
       "relation": "cites",
       "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.5281/zenodo.25304931",
+      "relation": "cites",
+      "resource_type": "publication"
     },
     {
       "identifier": "10.1016/0550-3213(81)90442-9",
