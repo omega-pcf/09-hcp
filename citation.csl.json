@@ -3021,7 +3021,8 @@
         ]
       ]
     },
-    "note": "Lecture notes, Berkeley, Fall 2014; notes by J. Weinstein, version of 29 January 2015; Figure 3. No register record; the circulating PDF mirrors carry later, undated drafts, so no URL was adopted."
+    "URL": "https://math.bu.edu/people/jsweinst/Math274/ScholzeLectures.pdf",
+    "note": "Lecture notes, Berkeley, Fall 2014; notes by J. Weinstein, version of 29 January 2015; Figure 3 (the diamond with an incoming and an outgoing light beam). No register record; the URL is the draft hosted by J. Weinstein at Boston University, whose first page reads \"Last updated on 29 Jan. 2015\" (fetched 2026-12-15)."
   },
   {
     "id": "ScholzeWeinstein2020",
@@ -4335,7 +4336,7 @@
         "family": "Boethius"
       }
     ],
-    "note": "Early sixth-century work; cited from book I, chapter 1. Undated, so no year is recorded, and not yet verified against a source edition."
+    "note": "Early sixth-century work; cited from book I, chapter 1. The work itself is undated, so no year is recorded. Earliest printed edition located: De Arithmetica, Augsburg, Erhard Ratdolt, 20 May 1488 (BnF catalogue, ark:/12148/cb30118268v)."
   },
   {
     "id": "Newton1687",
@@ -4375,7 +4376,7 @@
         ]
       ]
     },
-    "note": "Treatise written in 1435; no printed edition is cited and the record is not yet verified against a source."
+    "note": "Treatise written in 1435 (the composition date itself was not re-checked in this pass); no printed edition is cited. First printed edition located: Basel, 1540, ed. Thomas Venatorius (BnF catalogue, ark:/12148/cb30007820w)."
   },
   {
     "id": "Alberti1452",
@@ -4394,7 +4395,7 @@
         ]
       ]
     },
-    "note": "Composed c. 1452 and first printed in Florence in 1485 (the cite key retains 1452); cited from book IX. Not yet verified against a scan."
+    "note": "Composed c. 1452 and first printed in Florence in 1485 (the cite key retains 1452); cited from book IX. First edition confirmed against the BnF catalogue record: Florentiae, opere N. Laurentii Alamanni, 1485 (ark:/12148/cb30007823x)."
   },
   {
     "id": "Desargues1639",
