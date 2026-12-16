@@ -776,7 +776,11 @@ unit $\ell=\sqrt2\,\ell_P$, in which $G_N=\tfrac12$~\cite{ART9,LT}. Each claim c
 carries, in the bracket after the letter, the identifiers of the tests and declarations that check the
 claim, \witness[\testref{T147}]{P}. A statement imported from~\cite{CW6} or~\cite{ART9} and tagged
 \witness{P} is proved there and formalised in the Lean~4 development of that paper; the article uses that
-Lean code, not a new one, and names its declarations in brackets.
+Lean code, not a new one, and names its declarations in brackets. \emph{Proved in Lean} means exactly
+that: the statement carries a derivation certificate --- the kernel of Lean~4 checks the derivation of the
+formal statement printed beside it ---, and the article claims that formal statement to be its own, exact.
+The certificate guarantees the derivation; the claim of exactness is the article's, made where the mark
+is set.
 
 \subsection{The object: the microstate on the quantum torus}\label{ssec:m-object}
 The object of~\cite{CW6} comes from Manin's use of the noncommutative tori of M-theory to approach the
