@@ -1,6 +1,7 @@
 # The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the 𝔽₁ Programme
 
 <!-- selfcite:begin id="badge" -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25304931.svg)](https://doi.org/10.5281/zenodo.25304931)
 <!-- selfcite:end id="badge" -->
 
 ## Authors
@@ -21,7 +22,7 @@ Celestial holography and Penrose's palatial twistor theory meet at one datum, th
 <!-- selfcite:begin id="citation" -->
 ## Citation
 
-González García, J. A., González García, V. M., Dressler Pérez, I. M., & García Ordóñez, L. M. (2026). *The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the 𝔽₁ Programme*. Preprint. Repository: [omega-pcf/09-hcp](https://github.com/omega-pcf/09-hcp).
+González García, J. A., González García, V. M., Dressler Pérez, I. M., & García Ordóñez, L. M. (2026). *The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the 𝔽₁ Programme*. Preprint. DOI: [10.5281/zenodo.25304931](https://doi.org/10.5281/zenodo.25304931).
 
 ```bibtex
 @article{Gonzalez2026HolographicPalace,
@@ -29,7 +30,8 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
   title   = {The holographic celestial palace: Between Palatial Twistor Theory, Celestial Holography and the 𝔽₁ Programme},
   journal = {Preprint},
   year    = {2026},
-  url     = {https://github.com/omega-pcf/09-hcp}
+  doi     = {10.5281/zenodo.25304931},
+  url     = {https://doi.org/10.5281/zenodo.25304931}
 }
 ```
 <!-- selfcite:end id="citation" -->
