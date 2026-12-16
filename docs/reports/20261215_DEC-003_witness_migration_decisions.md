@@ -47,9 +47,12 @@ tagged P *is proved there*).
   `MRG-003` §gloss); the subsection is now *Units and marks*.
 - **Row 3 — the meaning of `P`**: needs no ruling — the delivered
   definition (*proved, in the article or in the cited source*) was kept
-  as the author's own words, which the message did not ask to change.
-  Reopen only if the contract's certificate language of §6.2 is wanted
-  in the printed gloss instead.
+  as the author's own words. Follow-through 2026-12-15 (the author's
+  A6): the gloss now also defines the idiom *proved in Lean* for the
+  imported statements (certificate + kernel + exactness, contract §6.2
+  in this article's voice, `cef61ce`), and a family-wide audit of the
+  idiom across every witness repository is running; its per-repo rows
+  land as their own report.
 
 ## Notes
 
