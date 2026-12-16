@@ -13,13 +13,13 @@
 \usepackage{mathtools}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{xcolor}
+\usepackage{xcolor}\definecolor{linkred}{rgb}{0.78,0.08,0.12}
 \usepackage[htt]{hyphenat}
 \setlength{\emergencystretch}{3em}
 \usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
 \addbibresource{src/bibliography.bib}
 \AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=linkred,citecolor=blue]{hyperref}
 \graphicspath{{images/}}
 
 \newcommand{\golden}{\varphi}
@@ -774,9 +774,10 @@ Throughout, $\hbar=c=k_B=1$ unless units are shown. Lengths and curvatures are r
 unit $\ell=\sqrt2\,\ell_P$, in which $G_N=\tfrac12$~\cite{ART9,LT}. Each claim carries one of two marks:
 \witness{P} proved, in the article or in the cited source; \witness{N} checked numerically. Each mark
 carries, in the bracket after the letter, the identifiers of the tests and declarations that check the
-claim, or, where the statement is imported whole, the citation of its source, \witness[\testref{T147}]{P}. A statement imported from~\cite{CW6} or~\cite{ART9} and tagged
-\witness{P} is proved there and formalised in the Lean~4 development of that paper; the article uses that
-Lean code, not a new one, and names its declarations in brackets. \emph{Proved in Lean} means exactly
+claim, or, where the statement is imported whole, the citation of its source, \witness[\testref{T147}]{P}. A statement tagged
+\witness{P} and imported from~\cite{CW6} or~\cite{ART9} is proved in the Lean~4 development of the
+paper it comes from; this article uses that Lean code, not a new one, and names its declarations in
+brackets. \emph{Proved in Lean} means exactly
 that: the statement carries a derivation certificate --- the kernel of Lean~4 checks the derivation of the
 formal statement printed beside it ---, and the article claims that formal statement to be its own, exact.
 The certificate guarantees the derivation; the claim of exactness is the article's, made where the mark
