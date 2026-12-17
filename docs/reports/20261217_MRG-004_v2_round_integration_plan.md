@@ -1,0 +1,119 @@
+# MRG-004 — Plan for integrating author round 261217-hcp (manuscript v2)
+
+- Date: 2026-12-17
+- Status: plan (waves not yet applied)
+- Provenance: `~/Downloads/261217-hcp/` — five artifacts, sha256 recorded in the intake probe (below); extracted to scratch `round261217/` (`paper/`, `laminas/`, `full/`, `probe/`).
+- Baseline for the three-way: `a165662 chore: add manuscript sources as received` (the v1 received tex `holographic_celestial_palace.tex`, 480,939-byte script) against the integrated `main.tex` at HEAD (`488a2c4`).
+
+## Rulings in force (verbatim, with their operational translation)
+
+1. **Principal author, 2026-12-17**: «tenemos nuevo provenance, me indica autor principal que es un major version ya que hay cambios significativos en todo el manuscript, por lo que convendra que el primer merge tenga feat!: para bump ese major cuando hagamos el release.» → **W1's commit carries `feat!:`**; `release-it` with `bumpStrict` maps `feat!`/`BREAKING CHANGE` to major, so the next release computes **v1.0.0** from v0.2.0. This overrides the reference's default («no `!` appears anywhere in the campaign»), which assumed an identity-preserving round; the principal author has declared the identity-changing one.
+2. **Operator, same message**: «granularity esta excluido, al respecto de pendientes de decision tendremos que diferir hasta despues de este nuevo merge» → `05-granularity`'s six bracketless marks (D5) and **all decision pendings D1–D6** are deferred until after this merge; they are carried in this plan's decision log as tiered pendings and are NOT re-presented during the waves.
+3. Standing from the v1 campaign (still in force): the L/R retirement to prose (FTI-001 precedent), the frozen P/N alphabet with `\witness[ids]{X}`, bibliography 100 % manual, no invented citation, never port the author's date/version block.
+
+## Intake probe (scratch, before any tree change)
+
+### Provenance (sha256 of the received artifacts)
+
+| Artifact | sha256 (first 16) |
+|---|---|
+| `Codigo laminas Palacio Celeste v2.zip` | `4a1899c301008632` |
+| `Codigo paper Palacio celeste v2.zip` | `793d7bc35d12dd5b` |
+| `Paquete completo paper_v2 (con figuras).zip` | `cfa0285dcd04ba60` |
+| `Palacio celeste v2 (final) (1).pdf` | `0cccf6db2a32e1a6` |
+| `Palacio celeste v2.docx` | `c4bfd6972006a717` |
+
+No handoff document declares a competing hash (the package ships `VERIFICACION.md` and `REVISION_2.md`, neither carrying a hash) — single-anchor provenance; nothing supersedes anything.
+
+### The manuscript: `hcp_v2.tex` (3,779 lines, 341,712 bytes)
+
+| Measure | v1 received | v2 received |
+|---|---|---|
+| `\bibitem` keys | 178 | **195** (+17, 0 removed) |
+| distinct `\cite` keys | — | 195 (equals the bibitem count) |
+| `\label` / `\ref` | — | 259 / 645 |
+| sections / subsections | 36 | 34 (7 top sections) |
+| marks | legacy `\tier`/`\Lean` | **192 `\tier`** (P 77, N 23, L 28, R 64) + **66 `\Lean`** (351 names), 0 `\witness`, 0 `\testref`, 0 `P*` |
+| `\tableofcontents` | yes | yes |
+| `\keywords{}` | — | **absent** (family frontmatter to restore in W2) |
+| `thebibliography` | 1 | 1 (line 3420 → 3776; the second grep hit is the author's comment `--- entradas nuevas para … ---`, not a second block) |
+| `\input`/`\include` | — | none (self-contained) |
+| engine | — | `pdflatex` (his `compile.sh`), utf8/T1, amsmath+mathtools+graphicx+float+placeins+geometry+hyperref+multicol+longtable+array |
+| graphics | 15 | **30, kept from v1: 0** — every reference changed |
+
+Author's delta (base → theirs): **+2,473 −1,880 over 156 hunks**; ours since base (base → ours): +329 −480 over 108 hunks. The round is a wholesale rewrite — the principal author's «cambios significativos en todo el manuscript» is confirmed by measurement.
+
+### Compile probe (his tex + his figs, three pdflatex passes, scratch)
+
+**0 errors, 86 pages, 0 undefined references, 0 undefined citations, 1 `Float too large`, 28 `Overfull`** — the round already compiles clean under `article`, so no unblocking wave is needed. (His `VERIFICACION.md` quotes 84 pages for the DOCX path; the pdflatex render is 86.)
+
+### Bibliography delta (the 17 new keys)
+
+`ACT25, BTVW2011, DESI25, DESILya26, Dovekie26, Israel66, KikkawaYamasaki1984, MLS16, Manin2010, Manin2014, Mil99, MontonenOlive1977, OOSV2018, Papadopoulos2026, SakaiSenda1986, Tao2019, Weil1940` — authored in W3 from the `\bibitem` text with the usual verification (DOI checks against Crossref; a record that cannot be verified stays UNVERIFIABLE, never invented). `REVISION_2.md` states three of them were «verificadas en OpenAlex» by the author (Background 2.1 duality paragraph).
+
+### Script and run log
+
+- `reproduce_hcp_v1.py`: **781,946 bytes** (v1 received: 480,939), md5 `c8c29f359a5bfb712` — the three delivered copies (paper zip, laminas zip, full package) are byte-identical; v1's md5 was `bdec84a06fbfb9ca` → the script changed.
+- Shipped log `reproduce_salida_16dic.log` (666 lines) + `VERIFICACION.md`: **356 checks, 355 OK on the 16-dic run; the single failure (T266, coverage of the tests cited in the article) was fixed in `hcp_v2.tex` fase 9 and re-run 2026-12-17 → 356/356 OK.** Our suite currently holds 319 tests → +37 to port (W6).
+- The script self-locates the article by name (`hcp_v2.tex` then `holographic_celestial_palace.tex`, line 10823) — after the layout rename it must open `main.tex`; the untracked-symlink rule applies until W6 repoints the sites in the fold.
+- **A local run of the delivered script at the probe was attempted and blocked (no operator consent within the window)** — recorded as such; the shipped log is the cross-check baseline and the run is re-requested at W6, which needs the code executing anyway.
+
+### Figures
+
+- The full package ships `figs/` with **58 files**; the manuscript references **30**.
+- Of the v1's 15 references, **none survives**: 9 return renamed as framed variants (`fig_diamond` → `fig_diamond_marco`, likewise `fig_dof`, `fig_ewald2d/3d`, `fig_palace`, `fig_reading`, `fig_smith`, `fig_superspace`, `fig_levels` → `fig_levels_torus_marco`, `fig_plate1` → `fig_plate1_h_marco`), `fig_plate4` → `fig_plate4_marco`, and **`fig_background_art9.pdf`, `fig_plate2/3/5` are dropped entirely**.
+- 15 genuinely new drawings (`cadena_cerrada`, `capa_varillas`, `ciclotomia_poligonos`, `cubo_dodecaedro_icosaedro`, `demostracion_mapa`, `diamante_celeste`, `esfera_fase_fibonacci_K`, `farish_tres`, `garganta_disco_modular`, `garganta_icosaedro_densifica`, `garganta_pentagono_triangulo`, `k_teclado_grados`, `monge_esfera`, `particulas_haces_masa`, `v3_celda`, `v3_cuerda_k`, `v3_esfera_lineas`, `v3_fluido`, `v3_toro` — counted with the v3 group).
+- The round also ships figure **generators** for the first time: `laminas_code/` (`generar_laminas.py`, `ramanujan/laminas_rr_A.py`, `laminas_rr_C.py`, `v3/{common,plates_v3,plate_compacta}.py`, `fichas/{nuevas_laminas,fichas_laminas_v2}.tex`) — the family pattern for shipped generators applies in W5 (place under `scripts/figures/`, wire `generate:figures`, adapt routing only, compare produced hashes against the round's own PDFs).
+
+### Author's own documents in the package
+
+- `VERIFICACION.md` (script verification state, quoted above; also notes the Lean module was NOT recompiled on his machine — no toolchain access).
+- `REVISION_2.md` (his continuity review: definitions restored to first-use stations, `[R]` readings restored, the (P1)–(P4) palacial conditions, the GUE passage with tests T226–T228, a new Background 2.1 duality paragraph with three new references, `check_linear.py` showing zero forward references, the ζ₅ letter unification, the 89-tile chain corrected to the level-7 ring; and a «found and not changed (author's decision)» list — 17 announced propositions, two instanton sizes, the ring radius convention, letters with several uses, the conclusions' closing line, and «La pasada de estilo frase por frase de las 84 páginas no está hecha»).
+- `build_paper_v2.py` + `fase1..11_block.py` (his paper builder), `notation_box.tex`, `introduction.tex`, `appendix_criteria.tex`, `discusion_v3_congelada/`, an esqueleto PDF, the DOCX and the rendered PDF. These are the author's working set: **provenance-recorded, not tracked** (the repo tracks sources; the renderings are redundant with the build).
+
+## Conflict classes (preliminary; refined per wave)
+
+| # | Class | Count / extent | Delicate item |
+|---|---|---|---|
+| C1 | Preamble and frontmatter (`article` shell vs amsart family shell) | whole preamble + front matter | the shims for his 192 `\tier` and 66 `\Lean` calls must land in the same commit as the class swap or the build dies (`\tier` is undefined in our preamble); the counts regions (7) must exist exactly once or `counts.ts` hard-fails before LaTeX runs |
+| C2 | Bibliography (`thebibliography` 195 → biblatex 194 records) | 476 `\cite` sites untouched; the block 3420–3776 | W3 must read the block before deleting it; the v1 duplicate-merge (two Broglie entries, one DOI) must be re-checked against his 195 |
+| C3 | Figures (all 30 references new) | 15 old references dropped, 9 renames by content, 19 additions, 28 unreferenced files in `figs/` | content comparison by text extract, not md5 (his renderer is not deterministic); `FIGURE_MD5` pins move in the same commit as their images |
+| C4 | Script and tests (480,939 → 781,946 bytes; 319 → 356 checks) | +37 tests to port | the fold must be redone from the v2 source; every new `N[ids]` earns its id by a test that actually runs |
+| C5 | Witness apparatus (192 `\tier` + 66 `\Lean` = 261 sites, 351 names) | whole manuscript | claim-by-claim migration (never blind replace); our gloss, `\testref` anchors and retired-macro block vanish with W1 and must be restored before W7 edits marks |
+| C6 | Our layer since v1 (gloss, P/N alphabet, `\witness` macro, counts, DOI thanks) | +329 −480 | restored from `git show HEAD:main.tex` in W2, re-expressed over his new sentences |
+
+## Wave plan
+
+Gates are re-run by the parent before each commit; subagents never commit.
+
+- **W1 — upsert as received (`feat!:`)**: swap the manuscript in at its delivery name (`hcp_v2.tex`), add the delivered script and the 58 `figs/` at the delivery path (`figuras/`), commit byte-exact with **`feat!: add author round 261217-hcp sources as received`** (the ruling's type; the subject states the major-version motive). Gate: `git status` shows only delivered files; sha256 of the committed tex equals the probe's.
+- **W2 — structural conversion (`refactor(class)` + `refactor(bibliography)` + `chore(build)` as separate commits)**: amsart shell, biblatex wiring, graphicspath, the seven counts regions, the family frontmatter (title short form, abstract his, keywords from `package.json`, date line with selfcite markers, `\tableofcontents` his), the compatibility shims for `\tier`/`\Lean` inside `\makeatletter` marked `removed in W7`, `longtable`/`placeins`/`multicol` kept as his body needs, and the restoration of our apparatus from HEAD's `main.tex` (gloss placeholder, `\testref` anchors, retired-macro block). Gate: `grep -c '^!' build/main.log` = 0 with the undefined-key list declared (the manual block still stands), counts markers exactly one pair each.
+- **W3 — citations (`feat(citation)`)**: author the 17 new records from the `\bibitem` text (verified, never invented), re-check the Broglie duplicate against his 195, then swap to `\addbibresource` + `\printbibliography` in its own commit. Gate: `csl:check` 0/0, `csl ids == bibitem keys == distinct cite keys`.
+- **W4 — Lean**: N/A as a build (this repository carries no Lean suite, SCF-001); the statement guard for the 351 `\Lean` names runs against the external corpora (`03-crystalline-worldsheet/lean/`) inside W7.
+- **W5 — figures (`feat(figures)`)**: adopt the 30 referenced files from `figuras/` into `images/`, drop the 15 unreferenced old ones and the 28 unreferenced delivered ones, content-compare the 9 renames by text extract, re-pin `FIGURE_MD5` in the same commit as each image, place the shipped generators under `scripts/figures/` and wire `generate:figures` (routing only, never his numerics), update every counting doc (`docs/figures.md`, `tests/REPORT.md`). Gate: every `\includegraphics` target exists, no orphan tracked figure, byte-stability pins green.
+- **W6 — numerical port (`test(tests)`)**: fold the v2 script into `tests/src/hcp/` (the consolidated module rebuilt from the 781,946-byte source), port the +37 checks as disjoint new pytest modules via two agents, produce the section→node-id map W7 consumes, cross-check every printed value against `reproduce_salida_16dic.log` and a closed form. **Requires running the delivered code — consent re-requested here.** Gate: full pytest green at 356+ parity, `verify:py`, no named-old-entry-point in the manuscript.
+- **W7 — witness migration (`WIT-004`, own report)**: census → map → apply → verify, claim by claim: `\Lean{names}` → `\witness[names]{P}` with the statement guard both ways; `\tier{P}` → `\witness[name]{P}` from the sentence; `\tier{N}` → `\witness[\testref{earned-id}]{N}` only where a test that runs earns the id; **`L` (28) → mark deleted, citation stays; `R` (64) → mark deleted** (standing ruling); re-anchor our `\testref` pins against his rewritten sentences (they are re-derived, never copied); turn his front-matter legend into the in-body gloss at the first mark, reusing our approved gloss text. Gate: the four census tests, 0 `\tier`, 0 `\Lean`, counts refreshed.
+- **W8 — close**: counts, census, gates twice, the literal file-reference audit, the coverage audit at REST, fresh-eyes re-measurement of this plan's numbers, `validate` exit 0, push.
+
+Do-not-port list: his date/version block (the build regenerates it); the script's own prose pointers where they rename artifacts our manuscript does not name; the auxiliary documents (`build_paper_v2.py`, `fase*_block.py`, the DOCX, the esqueleto, `discusion_v3_congelada/`, the plates fichas as manuscript content) — recorded as provenance, not tracked; the 28 unreferenced `figs/` files after W5; any resurrected convention the family removed (handled claim-by-claim in W7, never blind-replaced).
+
+## Decision log
+
+| # | Item | State |
+|---|---|---|
+| R1 | `feat!:` on W1, major bump at release | **ruled** (principal author, verbatim above) |
+| R2 | D1–D6 + granularity deferred past this merge | **ruled** (operator, verbatim above) — carried as tiered pendings, not re-presented |
+| R3 | L/R retirement, P/N alphabet, manual bibliography, no invented citation | standing from v1 |
+| O1 | Local run of the delivered script | **open** — blocked at the probe (no consent); re-requested at W6 |
+| I1 | The 17 new records land as records (merge artifact) | informational |
+| I2 | `\keywords` restored from `package.json`; the date line regenerated; the DOI `\thanks` restored | informational merge artifacts (a decided change that visibly alters his document) |
+| I3 | His dropped figures (`fig_background_art9`, plates 2/3/5) and the `_marco` frame convention | informational — his content, integrated, never gated |
+| I4 | 86 pages (pdflatex) vs his 84 (DOCX) | informational — measurement of the render path |
+| I5 | His `VERIFICACION.md` state (356/356; Lean not recompiled on his machine) | informational; the Lean note is moot here (no local suite) |
+| G1 | Whether the Broglie duplicate survived in his 195 | provenance gap to measure in W3 |
+| G2 | Whether any of the 17 new keys verifies without a DOI | provenance gap to record in W3, never filled by guess |
+
+## Tiered pendings carried (per R2)
+
+- **After the merge**: D1 (Δ=0/−1 source), D2 (double copy + cohomology), D3 (Hodges), D4 (contract §6.2 iff), D5 (05-granularity's six marks — excluded by the operator), D6 (`\subjclass`/MSC codes).
+- **Release condition**: no `P*` exists in this round (measured: 0) — nothing of that class blocks v1.0.0.
