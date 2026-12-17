@@ -50,7 +50,7 @@ González García, J. A., González García, V. M., Dressler Pérez, I. M., & Ga
 ### Build and metadata pipeline
 
 - **`scripts/`**: the TypeScript tasks of the family build — citation, compile, checksums, self-citations, counts, manifest. Their chains are tabulated in [`docs/architecture.md`](docs/architecture.md).
-- **`scripts/figures/`**: the figure entry point. No generator is registered: the fifteen figures of `images/` are committed assets delivered by the round (`reproduce_hcp_v1.py` draws each of them only after its own tests pass). See [`docs/figures.md`](docs/figures.md).
+- **`scripts/figures/`**: the figure entry point. No generator is registered: the thirty figures of `images/` are committed assets delivered by round 261217-hcp (`reproduce_hcp_v1.py` draws each of them only after its own tests pass). See [`docs/figures.md`](docs/figures.md).
 - **`docs/`**: the family documentation — index at [`docs/README.md`](docs/README.md).
 
 ## Verification Execution
