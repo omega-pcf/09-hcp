@@ -4,7 +4,7 @@ title: "The holographic celestial palace: Between Palatial Twistor Theory,
   Celestial Holography and the 𝔽₁ Programme"
 type: software
 version: 0.2.0
-date-released: 2026-12-16
+date-released: 2026-12-17
 authors:
   - family-names: González García
     given-names: Jorge Armando
@@ -471,6 +471,43 @@ references:
     journal: Zenodo
     notes: Preprint
     type: article
+  - authors:
+      - family-names: Manin
+        given-names: Yu. I.
+    doi: 10.1134/S2070046613040055
+    identifiers:
+      - type: doi
+        value: 10.1134/S2070046613040055
+      - type: url
+        value: https://arxiv.org/abs/1312.5160
+    title: Numbers as functions
+    url: https://arxiv.org/abs/1312.5160
+    date-published: 2013-01-01
+    year: 2013
+    issue: "4"
+    journal: P-Adic Numbers, Ultrametric Analysis, and Applications
+    notes: Cite key Manin2014; the venue published the article in 2013 (issue 4);
+      preprint arXiv:1312.5160.
+    start: "313"
+    end: "325"
+    type: article
+    volume: "5"
+  - authors:
+      - family-names: Manin
+        given-names: Yu. I.
+    title: Cyclotomy and analytic geometry over 𝔽₁
+    collection-title: Clay Mathematics Proceedings
+    date-published: 2010-01-01
+    year: 2010
+    journal: Quanta of Maths
+    notes: "No DOI for the chapter in Crossref — DOI: UNVERIFIABLE (Crossref has no
+      DOI deposit for this chapter, so no DOI could be verified and none is
+      recorded); preprint version arXiv:0809.1564."
+    publisher:
+      name: American Mathematical Society
+    start: "385"
+    end: "408"
+    type: generic
   - authors:
       - family-names: Manin
         given-names: Yu. I.
@@ -1840,6 +1877,60 @@ references:
     type: article
     volume: "09"
   - authors:
+      - family-names: Kikkawa
+        given-names: K.
+      - family-names: Yamasaki
+        given-names: M.
+    doi: 10.1016/0370-2693(84)90423-4
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-2693(84)90423-4
+    title: Casimir effects in superstring theories
+    date-published: 1984-01-01
+    year: 1984
+    issue: 4-5
+    journal: Physics Letters B
+    start: "357"
+    end: "360"
+    type: article
+    volume: "149"
+  - authors:
+      - family-names: Sakai
+        given-names: N.
+      - family-names: Senda
+        given-names: I.
+    doi: 10.1143/PTP.75.692
+    identifiers:
+      - type: doi
+        value: 10.1143/PTP.75.692
+    title: Vacuum energies of string compactified on torus
+    date-published: 1986-01-01
+    year: 1986
+    issue: "3"
+    journal: Progress of Theoretical Physics
+    start: "692"
+    end: "705"
+    type: article
+    volume: "75"
+  - authors:
+      - family-names: Montonen
+        given-names: C.
+      - family-names: Olive
+        given-names: D.
+    doi: 10.1016/0370-2693(77)90076-4
+    identifiers:
+      - type: doi
+        value: 10.1016/0370-2693(77)90076-4
+    title: Magnetic monopoles as gauge particles?
+    date-published: 1977-01-01
+    year: 1977
+    issue: "1"
+    journal: Physics Letters B
+    start: "117"
+    end: "120"
+    type: article
+    volume: "72"
+  - authors:
       - family-names: Maldacena
         given-names: J.
     doi: 10.4310/ATMP.1998.v2.n2.a1
@@ -2553,6 +2644,21 @@ references:
     type: article
     volume: "104"
   - authors:
+      - family-names: Tao
+        given-names: T.
+    identifiers:
+      - type: url
+        value: https://terrytao.wordpress.com/2019/03/19/prismatic-cohomology/
+    title: Prismatic cohomology
+    url: https://terrytao.wordpress.com/2019/03/19/prismatic-cohomology/
+    date-published: 2019-01-01
+    year: 2019
+    journal: What's new
+    notes: "Blog post of 19 March 2019 on Peter Scholze's distinguished lectures at
+      UCLA. DOI: UNVERIFIABLE (blog post; no DOI is assigned to it, so no DOI
+      could be verified and none is recorded)."
+    type: website
+  - authors:
       - family-names: Tarski
         given-names: Alfred
     doi: 10.1525/9780520348097
@@ -3100,4 +3206,203 @@ references:
     end: "156"
     type: article
     volume: "56"
+  - authors:
+      - family-names: Israel
+        given-names: W.
+    doi: 10.1007/BF02710419
+    identifiers:
+      - type: doi
+        value: 10.1007/BF02710419
+    title: Singular hypersurfaces and thin shells in general relativity
+    date-published: 1966-01-01
+    year: 1966
+    issue: "1"
+    journal: Il Nuovo Cimento B
+    start: "1"
+    end: "14"
+    type: article
+    volume: "44"
+  - authors:
+      - name: DESI Collaboration
+    doi: 10.1103/tr6y-kpc6
+    identifiers:
+      - type: doi
+        value: 10.1103/tr6y-kpc6
+    title: DESI DR2 results. II. Measurements of baryon acoustic oscillations and
+      cosmological constraints
+    date-published: 2025-01-01
+    year: 2025
+    issue: "8"
+    journal: Physical Review D
+    start: "083515"
+    type: article
+    volume: "112"
+  - authors:
+      - name: DESI Collaboration
+    doi: 10.48550/arXiv.2607.27410
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2607.27410
+      - type: url
+        value: https://arxiv.org/abs/2607.27410
+    title: "DESI DR2 Results IV: Alcock-Paczyński Measurements from the Lyman Alpha
+      Forest and Cosmological Constraints"
+    url: https://arxiv.org/abs/2607.27410
+    date-published: 2026-01-01
+    year: 2026
+    journal: arXiv
+    notes: Preprint; arXiv:2607.27410.
+    type: article
+  - authors:
+      - name: B. Popovic et al.
+    doi: 10.1093/mnras/stag632
+    identifiers:
+      - type: doi
+        value: 10.1093/mnras/stag632
+    title: "The Dark Energy Survey supernova program: a reanalysis of cosmology
+      results and evidence for evolving dark energy with an updated Type Ia
+      supernova calibration"
+    date-published: 2026-01-01
+    year: 2026
+    issue: "4"
+    journal: Monthly Notices of the Royal Astronomical Society
+    notes: DES Collaboration.
+    type: article
+    volume: "548"
+  - authors:
+      - name: T. Louis et al.
+    doi: 10.1088/1475-7516/2025/11/062
+    identifiers:
+      - type: doi
+        value: 10.1088/1475-7516/2025/11/062
+    title: "The Atacama Cosmology Telescope: DR6 power spectra, likelihoods and ΛCDM
+      parameters"
+    date-published: 2025-01-01
+    year: 2025
+    issue: "11"
+    journal: Journal of Cosmology and Astroparticle Physics
+    notes: ACT Collaboration.
+    start: "062"
+    type: article
+    volume: "2025"
+  - authors:
+      - family-names: Milgrom
+        given-names: M.
+    doi: 10.1016/S0375-9601(99)00077-8
+    identifiers:
+      - type: doi
+        value: 10.1016/S0375-9601(99)00077-8
+    title: The modified dynamics as a vacuum effect
+    date-published: 1999-01-01
+    year: 1999
+    issue: 5-6
+    journal: Physics Letters A
+    start: "273"
+    end: "279"
+    type: article
+    volume: "253"
+  - authors:
+      - family-names: McGaugh
+        given-names: S. S.
+      - family-names: Lelli
+        given-names: F. L.
+      - family-names: Schombert
+        given-names: J. M.
+    doi: 10.1103/PhysRevLett.117.201101
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.117.201101
+    title: Radial Acceleration Relation in Rotationally Supported Galaxies
+    date-published: 2016-01-01
+    year: 2016
+    issue: "20"
+    journal: Physical Review Letters
+    start: "201101"
+    type: article
+    volume: "117"
+  - authors:
+      - family-names: Weil
+        given-names: André
+    doi: 10.1007/978-1-4757-1705-1_33
+    identifiers:
+      - type: doi
+        value: 10.1007/978-1-4757-1705-1_33
+    title: Une lettre et un extrait de lettre à Simone Weil
+    date-published: 1979-01-01
+    year: 1979
+    journal: Œuvres scientifiques / Collected Papers
+    notes: Letter of 26 March 1940; the collected-papers volume was published in
+      1979 (the cite key carries 1940), and the volume number I comes from the
+      bibitem because the Crossref deposit carries no volume field. English
+      transl. by M. Krieger, Notices Amer. Math. Soc. 52(3) (2005) 334-341, per
+      the bibitem (no Crossref record for that translation).
+    publisher:
+      name: Springer
+    start: "244"
+    end: "255"
+    type: generic
+    volume: I
+  - authors:
+      - family-names: Papadopoulos
+        given-names: A.
+    doi: 10.48550/arXiv.2602.06515
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2602.06515
+      - type: url
+        value: https://arxiv.org/abs/2602.06515
+    title: Simone Weil, André Weil, Bourbaki and Pythagorean mathematics
+    url: https://arxiv.org/abs/2602.06515
+    date-published: 2026-01-01
+    year: 2026
+    journal: arXiv
+    notes: Preprint; arXiv:2602.06515.
+    type: article
+  - authors:
+      - family-names: Obied
+        given-names: G.
+      - family-names: Ooguri
+        given-names: H.
+      - family-names: Spodyneiko
+        given-names: L.
+      - family-names: Vafa
+        given-names: C.
+    doi: 10.48550/arXiv.1806.08362
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.1806.08362
+      - type: url
+        value: https://arxiv.org/abs/1806.08362
+    title: De Sitter space and the swampland
+    url: https://arxiv.org/abs/1806.08362
+    date-published: 2018-01-01
+    year: 2018
+    journal: arXiv
+    notes: Preprint; arXiv:1806.08362.
+    type: article
+  - authors:
+      - family-names: Bourjaily
+        given-names: J. L.
+      - family-names: Trnka
+        given-names: J.
+      - family-names: Volovich
+        given-names: A.
+      - family-names: Wen
+        given-names: C.
+    doi: 10.1007/JHEP01(2011)038
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP01(2011)038
+      - type: url
+        value: https://arxiv.org/abs/1006.1899
+    title: "The Grassmannian and the twistor string: connecting all trees in 𝒩 = 4
+      SYM"
+    url: https://arxiv.org/abs/1006.1899
+    date-published: 2011-01-01
+    year: 2011
+    issue: "01"
+    journal: Journal of High Energy Physics
+    start: "038"
+    type: article
+    volume: "2011"
 doi: 10.5281/zenodo.25304931

@@ -620,6 +620,57 @@
     "note": "Preprint"
   },
   {
+    "id": "Manin2014",
+    "type": "article-journal",
+    "title": "Numbers as functions",
+    "container-title": "P-Adic Numbers, Ultrametric Analysis, and Applications",
+    "container-title-short": "p-Adic Numbers Ultrametric Anal. Appl.",
+    "author": [
+      {
+        "given": "Yu. I.",
+        "family": "Manin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "volume": "5",
+    "issue": "4",
+    "page": "313-325",
+    "DOI": "10.1134/S2070046613040055",
+    "URL": "https://arxiv.org/abs/1312.5160",
+    "note": "Cite key Manin2014; the venue published the article in 2013 (issue 4); preprint arXiv:1312.5160."
+  },
+  {
+    "id": "Manin2010",
+    "type": "chapter",
+    "title": "Cyclotomy and analytic geometry over 𝔽₁",
+    "container-title": "Quanta of Maths",
+    "collection-title": "Clay Mathematics Proceedings",
+    "collection-number": "11",
+    "author": [
+      {
+        "given": "Yu. I.",
+        "family": "Manin"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "publisher": "American Mathematical Society",
+    "publisher-place": "Providence",
+    "page": "385-408",
+    "note": "No DOI for the chapter in Crossref — DOI: UNVERIFIABLE (Crossref has no DOI deposit for this chapter, so no DOI could be verified and none is recorded); preprint version arXiv:0809.1564."
+  },
+  {
     "id": "manin04",
     "type": "chapter",
     "title": "Real Multiplication and Noncommutative Geometry (ein Alterstraum)",
@@ -2735,6 +2786,90 @@
     "note": "arXiv:2305.09451"
   },
   {
+    "id": "KikkawaYamasaki1984",
+    "type": "article-journal",
+    "title": "Casimir effects in superstring theories",
+    "container-title": "Physics Letters B",
+    "container-title-short": "Phys. Lett. B",
+    "author": [
+      {
+        "given": "K.",
+        "family": "Kikkawa"
+      },
+      {
+        "given": "M.",
+        "family": "Yamasaki"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "volume": "149",
+    "issue": "4-5",
+    "page": "357-360",
+    "DOI": "10.1016/0370-2693(84)90423-4"
+  },
+  {
+    "id": "SakaiSenda1986",
+    "type": "article-journal",
+    "title": "Vacuum energies of string compactified on torus",
+    "container-title": "Progress of Theoretical Physics",
+    "container-title-short": "Prog. Theor. Phys.",
+    "author": [
+      {
+        "given": "N.",
+        "family": "Sakai"
+      },
+      {
+        "given": "I.",
+        "family": "Senda"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "volume": "75",
+    "issue": "3",
+    "page": "692-705",
+    "DOI": "10.1143/PTP.75.692"
+  },
+  {
+    "id": "MontonenOlive1977",
+    "type": "article-journal",
+    "title": "Magnetic monopoles as gauge particles?",
+    "container-title": "Physics Letters B",
+    "container-title-short": "Phys. Lett. B",
+    "author": [
+      {
+        "given": "C.",
+        "family": "Montonen"
+      },
+      {
+        "given": "D.",
+        "family": "Olive"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1977
+        ]
+      ]
+    },
+    "volume": "72",
+    "issue": "1",
+    "page": "117-120",
+    "DOI": "10.1016/0370-2693(77)90076-4"
+  },
+  {
     "id": "Maldacena1998",
     "type": "article-journal",
     "title": "The large N limit of superconformal field theories and supergravity",
@@ -3812,6 +3947,27 @@
     "DOI": "10.1007/BF01211590"
   },
   {
+    "id": "Tao2019",
+    "type": "webpage",
+    "title": "Prismatic cohomology",
+    "container-title": "What's new",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Tao"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "URL": "https://terrytao.wordpress.com/2019/03/19/prismatic-cohomology/",
+    "note": "Blog post of 19 March 2019 on Peter Scholze's distinguished lectures at UCLA. DOI: UNVERIFIABLE (blog post; no DOI is assigned to it, so no DOI could be verified and none is recorded)."
+  },
+  {
     "id": "Tarski1951",
     "type": "book",
     "title": "A Decision Method for Elementary Algebra and Geometry",
@@ -4695,5 +4851,294 @@
     },
     "DOI": "10.1524/zkri.1921.56.1.129",
     "note": "Crossref titles the article \"VII. Das „reziproke Gitter“ in der Strukturtheorie\" (the section number is kept) and gives pages 129-156, while the bibitem gives only the first page 129; the modern Crossref container title is \"Zeitschrift für Kristallographie - Crystalline Materials\", the journal's name in 1921 is used here."
+  },
+  {
+    "id": "Israel66",
+    "type": "article-journal",
+    "title": "Singular hypersurfaces and thin shells in general relativity",
+    "container-title": "Il Nuovo Cimento B",
+    "container-title-short": "Nuovo Cim. B",
+    "author": [
+      {
+        "given": "W.",
+        "family": "Israel"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1966
+        ]
+      ]
+    },
+    "volume": "44",
+    "issue": "1",
+    "page": "1-14",
+    "DOI": "10.1007/BF02710419"
+  },
+  {
+    "id": "DESI25",
+    "type": "article-journal",
+    "title": "DESI DR2 results. II. Measurements of baryon acoustic oscillations and cosmological constraints",
+    "container-title": "Physical Review D",
+    "container-title-short": "Phys. Rev. D",
+    "author": [
+      {
+        "literal": "DESI Collaboration"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "112",
+    "issue": "8",
+    "page": "083515",
+    "DOI": "10.1103/tr6y-kpc6"
+  },
+  {
+    "id": "DESILya26",
+    "type": "article",
+    "title": "DESI DR2 Results IV: Alcock-Paczyński Measurements from the Lyman Alpha Forest and Cosmological Constraints",
+    "container-title": "arXiv",
+    "author": [
+      {
+        "literal": "DESI Collaboration"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2607.27410",
+    "URL": "https://arxiv.org/abs/2607.27410",
+    "note": "Preprint; arXiv:2607.27410."
+  },
+  {
+    "id": "Dovekie26",
+    "type": "article-journal",
+    "title": "The Dark Energy Survey supernova program: a reanalysis of cosmology results and evidence for evolving dark energy with an updated Type Ia supernova calibration",
+    "container-title": "Monthly Notices of the Royal Astronomical Society",
+    "container-title-short": "Mon. Not. R. Astron. Soc.",
+    "author": [
+      {
+        "literal": "B. Popovic et al."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "volume": "548",
+    "issue": "4",
+    "DOI": "10.1093/mnras/stag632",
+    "note": "DES Collaboration."
+  },
+  {
+    "id": "ACT25",
+    "type": "article-journal",
+    "title": "The Atacama Cosmology Telescope: DR6 power spectra, likelihoods and ΛCDM parameters",
+    "container-title": "Journal of Cosmology and Astroparticle Physics",
+    "container-title-short": "JCAP",
+    "author": [
+      {
+        "literal": "T. Louis et al."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "volume": "2025",
+    "issue": "11",
+    "page": "062",
+    "DOI": "10.1088/1475-7516/2025/11/062",
+    "note": "ACT Collaboration."
+  },
+  {
+    "id": "Mil99",
+    "type": "article-journal",
+    "title": "The modified dynamics as a vacuum effect",
+    "container-title": "Physics Letters A",
+    "container-title-short": "Phys. Lett. A",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Milgrom"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "volume": "253",
+    "issue": "5-6",
+    "page": "273-279",
+    "DOI": "10.1016/S0375-9601(99)00077-8"
+  },
+  {
+    "id": "MLS16",
+    "type": "article-journal",
+    "title": "Radial Acceleration Relation in Rotationally Supported Galaxies",
+    "container-title": "Physical Review Letters",
+    "container-title-short": "Phys. Rev. Lett.",
+    "author": [
+      {
+        "given": "S. S.",
+        "family": "McGaugh"
+      },
+      {
+        "given": "F. L.",
+        "family": "Lelli"
+      },
+      {
+        "given": "J. M.",
+        "family": "Schombert"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "volume": "117",
+    "issue": "20",
+    "page": "201101",
+    "DOI": "10.1103/PhysRevLett.117.201101"
+  },
+  {
+    "id": "Weil1940",
+    "type": "chapter",
+    "title": "Une lettre et un extrait de lettre à Simone Weil",
+    "container-title": "Œuvres scientifiques / Collected Papers",
+    "author": [
+      {
+        "given": "André",
+        "family": "Weil"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1979
+        ]
+      ]
+    },
+    "volume": "I",
+    "publisher": "Springer",
+    "publisher-place": "New York",
+    "page": "244-255",
+    "DOI": "10.1007/978-1-4757-1705-1_33",
+    "note": "Letter of 26 March 1940; the collected-papers volume was published in 1979 (the cite key carries 1940), and the volume number I comes from the bibitem because the Crossref deposit carries no volume field. English transl. by M. Krieger, Notices Amer. Math. Soc. 52(3) (2005) 334-341, per the bibitem (no Crossref record for that translation)."
+  },
+  {
+    "id": "Papadopoulos2026",
+    "type": "article",
+    "title": "Simone Weil, André Weil, Bourbaki and Pythagorean mathematics",
+    "container-title": "arXiv",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Papadopoulos"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.2602.06515",
+    "URL": "https://arxiv.org/abs/2602.06515",
+    "note": "Preprint; arXiv:2602.06515."
+  },
+  {
+    "id": "OOSV2018",
+    "type": "article",
+    "title": "De Sitter space and the swampland",
+    "container-title": "arXiv",
+    "author": [
+      {
+        "given": "G.",
+        "family": "Obied"
+      },
+      {
+        "given": "H.",
+        "family": "Ooguri"
+      },
+      {
+        "given": "L.",
+        "family": "Spodyneiko"
+      },
+      {
+        "given": "C.",
+        "family": "Vafa"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.1806.08362",
+    "URL": "https://arxiv.org/abs/1806.08362",
+    "note": "Preprint; arXiv:1806.08362."
+  },
+  {
+    "id": "BTVW2011",
+    "type": "article-journal",
+    "title": "The Grassmannian and the twistor string: connecting all trees in 𝒩 = 4 SYM",
+    "container-title": "Journal of High Energy Physics",
+    "container-title-short": "JHEP",
+    "author": [
+      {
+        "given": "J. L.",
+        "family": "Bourjaily"
+      },
+      {
+        "given": "J.",
+        "family": "Trnka"
+      },
+      {
+        "given": "A.",
+        "family": "Volovich"
+      },
+      {
+        "given": "C.",
+        "family": "Wen"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "volume": "2011",
+    "issue": "01",
+    "page": "038",
+    "DOI": "10.1007/JHEP01(2011)038",
+    "URL": "https://arxiv.org/abs/1006.1899"
   }
 ]
