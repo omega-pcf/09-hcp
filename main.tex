@@ -1,15 +1,31 @@
 % The holographic celestial palace — single merged source.
-\documentclass[11pt]{article}
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+% U+2212 (minus sign) reaches the bibliography through biber when a title
+% carries a Unicode superscript minus; pdflatex has no default mapping for it.
+\DeclareUnicodeCharacter{2212}{-}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[english]{babel}
 \usepackage{amsmath,amssymb,amsthm}
+\numberwithin{equation}{section}
 \usepackage{mathtools}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{placeins}
+\usepackage{multicol}
+\usepackage{longtable,array}
+\usepackage{xcolor}\definecolor{linkred}{rgb}{0.78,0.08,0.12}
 \usepackage[margin=1in]{geometry}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false}
+\usepackage[htt]{hyphenat}
+\setlength{\emergencystretch}{3em}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{src/bibliography.bib}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=linkred,citecolor=blue]{hyperref}
+\graphicspath{{images/}}
 
 \newcommand{\golden}{\varphi}
 \newcommand{\C}{\mathbb{C}}
@@ -21,9 +37,176 @@
 \newcommand{\Om}{\Omega}
 \newcommand{\Mpcf}{M_{\mathrm{PCF}}}
 \newcommand{\F}{\mathbb{F}}
+% ---------------------------------------------------------------------------
+% Witness system.  Colour by class; a mark with ids stays inline \witness[ids]{X}
+% and moves to a line of its own in list form, P[name1, name2], when the gates
+% of docs/witness-contract.md §6.10 hold: two ids or more at 35 characters or
+% more, the mark closing its sentence (r = 0), not closing a list item (i = 0),
+% and standing 75 words or more from the nearest witness block of its
+% blank-line paragraph (d >= 75).  Two heuristics sit between those gates in
+% the decision order - u, the shape of the run of marks a list already has, and
+% p, a mark at the close of its paragraph - both labelled in §6.10.
+% Every mark selects its own font with \normalfont..., so neither an enclosing
+% \itshape (amsthm's plain theorem style) nor an open \emph can leak into it.
+% ---------------------------------------------------------------------------
+\definecolor{tierP}{rgb}{0.15,0.35,0.65}   % blue   -- P: a derivation certificate of the module
+\definecolor{tierPs}{rgb}{0.70,0.45,0.05}  % ochre  -- written, not yet
+% verified against the corpus (docs/witness-contract.md §6.6): the star's
+% one denotation, intermediate layers only, zero stars at release
+\definecolor{tierN}{rgb}{0.05,0.40,0.20}   % green  -- N: a statement verified numerically, the test named in the mark
+\definecolor{tierW}{rgb}{0.00,0.35,0.45}   % teal   -- witness item
+% Line breaking of an id list (contract §6.12 S8): comma-first, "_" only as
+% a fallback.  The break after ", " is the natural interword break (penalty
+% 0) and the break inside an identifier is DISCOURAGED (penalty 500), so a
+% list splits at its commas and only an identifier longer than the remaining
+% measure is split at all -- never \allowbreak (= penalty 0), which made the
+% mid-identifier break equally attractive and produced twenty_divisor_ /
+% lattice_splits in the PDF.  The trailing \relax is load-bearing: after a
+% <dimen> TeX scans the keywords `plus' and `minus' of \hskip, and an
+% identifier that begins -- right after the underscore -- with the letters
+% `minus' or `plus' would be eaten as that keyword ("Missing number ...
+% Illegal unit of measure").  \relax is not a letter, so both keyword scans
+% push it back and the id prints whole.
+\makeatletter
+\DeclareRobustCommand{\brk@us}{\textunderscore\penalty500\hskip0pt\relax}
+\ExplSyntaxOn
+\tl_new:N \l__tier_src_tl
+\tl_new:N \l__tier_us_tl   \tl_set:Nx \l__tier_us_tl  { \char_generate:nn { 95 } { 8  } }
+\tl_new:N \l__tier_usx_tl  \tl_set:Nx \l__tier_usx_tl { \char_generate:nn { 95 } { 11 } }
+\tl_new:N \l__tier_uso_tl  \tl_set:Nx \l__tier_uso_tl { \char_generate:nn { 95 } { 12 } }
+% \tierids{<arbitrary string>}: \_ and a raw _ (any category code) both
+% become the family's breakable typewriter underscore; every other token of
+% the argument passes through unchanged.  \tl_replace_all does not descend
+% into brace groups, so every wrapper applies the normalisation to its own
+% argument (docs/witness-contract.md §6.5).
+\cs_new_protected:Npn \tierids #1
+  {
+    \tl_set:Nn \l__tier_src_tl {#1}
+    \tl_replace_all:Nnn \l__tier_src_tl { \_ } { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_us_tl  { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_usx_tl { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_uso_tl { \brk@us }
+    \tl_use:N \l__tier_src_tl
+  }
+\ExplSyntaxOff
+\newcommand{\code}[1]{{\upshape\ttfamily\tierids{#1}}}
+% the test that checks a number, cited by its name in the reproduction suite;
+% the argument is written with \_ so a long name can break across lines, and
+% the suite requires every one of them to exist
+\newcommand{\testref}[1]{{\upshape\small\ttfamily\tierids{#1}}}
+\@namedef{markcol@P}{\color{tierP}}
+% internal/protected: draft-stage marker between builds; functional and rendering, but not used in the final/release text
+\@namedef{markcol@P*}{\color{tierPs}}
+\@namedef{markcol@N}{\color{tierN}}
+\@namedef{markcol@W}{\color{tierW}}
+\newcommand{\markcol}[1]{\expandafter\ifx\csname markcol@#1\endcsname\relax\else\csname markcol@#1\endcsname\fi}
+% THE MARK -- ONE name, placement-driven (contract §6.12 S7): the shape
+% follows the position of the call in the source, never the class.
+%   own paragraph (\ifvmode)  -> the block, flush right, \medskip above and
+%                               below, indent 0, no terminal punctuation
+%                               (S2-S5);
+%   mid-line in the source
+%   (\ifhmode)               -> the mark inside the sentence: no \par, no
+%                               indent, no space is eaten, the paragraph
+%                               does not break; a mark that closes a list
+%                               item stays there (gate i = 0, S3).
+% ONE argument order for both branches: \witness[ids]{X} — the ids first,
+% in the optional argument, the class second; a site with no ids stays
+% class-pure and prints [X], no id is invented for it (contract §6.1).
+%   the ids hold INTERNAL ids only -- a \testref, or the raw names of
+%   declarations (ours, or a sibling repository's set beside its \cite),
+%   which are written raw (no macro
+%   around them) and print in tt inside the mark's own brackets, several of
+%   them separated by ','.  An external source is never a key of the mark: it
+%   is a real \cite set next to the mark ([N]~\cite{key}, [P] in~\cite{key}),
+%   so a tag never prints a number in its bracket; a literal \cite token
+%   inside the optional argument raises \PackageError.
+%   the optional argument is read as an ARBITRARY STRING (contract §6.5):
+%   \_ and a raw _ both print as the breakable typewriter underscore and
+%   every other token passes through -- the macro does not judge the SHAPE
+%   of what it holds, because a character test rejects a valid internal id
+%   such as F1PaperTorus.chi5WeilOrbit and cannot recognise a citation key,
+%   whose characters are the characters of an identifier.  Whether the
+%   bracket holds a citation key is measured where the key set exists, by
+%   the suite against citation.csl.json.
+% Colour is ONE branch for the whole mark (S6), the letter and the ids in
+% the class colour; the sizes are the family rule 13/15 (CVR-001 TYP-4):
+% the letter in \footnotesize, the ids in \small tt, upright.
+\def\witness@inside#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[\tierids{#1}]}}
+% raw internal names: the bracket is set in tt, with breakable underscores
+\def\witness@names#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[{\upshape\small\ttfamily\tierids{#1}}]}}
+\newcommand{\witness}[2][]{%
+  \ifvmode
+    \par\medskip\noindent\hfill
+    \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+      \ifx\relax#1\relax
+        {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+      \else
+        {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+      \fi}%
+    \par\medskip
+  \else
+    \ifx\relax#1\relax
+      {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+    \else
+      \in@{\cite}{#1}\ifin@%
+        \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}%
+        {An external source is a \string\cite\space set next to the mark, never its key;}%
+      \else%
+        \in@{\testref}{#1}\ifin@
+          \witness@inside{#1}{#2}%
+        \else%
+          \witness@names{#1}{#2}%
+        \fi%
+      \fi
+    \fi
+  \fi}
+% witness label of the W list: W1[CLPW]
+\newcommand{\wtag}[2]{{\normalfont\footnotesize\bfseries\markcol{W}#1\mdseries{\small\ttfamily[#2]}}}
+% ---------------------------------------------------------------------------
+% THE BLOCK -- the own-line mark with the scope note that belongs to it
+% (contract §6.12 S10, the own-line multi-id form, with the note folded in).
+% Same box as the \ifvmode branch of \witness, and the note
+% (#3) is set inside it, in \small: a mark followed by a fragment that names
+% what its ids cover ("(i), (ii) from Mathlib", "on the counting law of the
+% corpus") was printing that fragment as a body paragraph indented under the
+% box.  An empty #3 renders exactly the plain block.
+\newcommand{\witnessblock}[3][]{\par\medskip\noindent\hfill
+  \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+    \normalfont\footnotesize\bfseries\markcol{#2}#2%
+    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
+    \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
+  \par\medskip}
+\makeatother
+
+% The counted claims of the manuscript are anchored in `% counts:begin id="..."`
+% pairs -- the LaTeX grammar of scripts/tasks/counts.ts.  That task's region
+% table is empty in this repository, so the anchors mark where a measured
+% value goes and `pnpm run build` rewrites nothing; the wave that wires the
+% table owns the values.
+
+% ---------------------------------------------------------------------------
+% Compatibility shims for the delivered round's mark macros: \tier takes one
+% argument (the class P, N, L or R) and \Lean takes one (a comma-separated
+% list of declaration names).  DEPRECATED -- removed in W7, together with
+% their call sites, when every mark has migrated to \witness.
+% They sit inside \makeatletter...\makeatother with the family mark machinery:
+% \brk@us and \tierids are @-names, so the block that owns the mark helpers is
+% the block W7 folds these shims into -- outside an @-scope an @-name tokenizes
+% as two tokens and every call dies with `Undefined control sequence`.
+% ---------------------------------------------------------------------------
+\makeatletter
 \providecommand{\tier}[1]{{\footnotesize\textbf{[#1]}}}
 \newcommand{\Lean}[1]{{\small\ttfamily\spaceskip=.5em plus .6em minus .1em\def\_{\textunderscore\allowbreak}[#1]}}
+\makeatother
 \newcommand{\placeholder}[1]{\par\noindent\fbox{\parbox{0.96\linewidth}{\small\itshape #1}}\par}
+
+% The page-1 dates never come from the wall clock: `Last modified` is printed
+% from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
+% from the same content epoch that stamps the PDF (scripts/utils/git.ts).
+% Running `latexmk` by hand (not `pnpm run build`) fails on the missing
+% definition on purpose.
+\input{build/builddate}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -35,18 +218,38 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{The holographic celestial palace}\\[4pt]
-\large Between Palatial Twistor Theory, Celestial Holography and the $\F_1$ Programme}
-\author{J.~A.~Gonz\'alez Garc\'ia \and V.~M.~Gonz\'alez Garc\'ia \and I.~M.~Dressler P\'erez
-\and L.~M.~Garc\'ia Ord\'o\~nez\\[2pt]
-\small TTAMAYO PUNTO COM, S.A.P.I.\ de C.V.}
-\date{\today}
+\title[The holographic celestial palace]{\textbf{The holographic celestial palace}\\[4pt]
+Between Palatial Twistor Theory, Celestial Holography and the $\F_1$ Programme}
+\thanks{Zenodo All Versions DOI: \href{https://doi.org/10.5281/zenodo.25304931}{10.5281/zenodo.25304931}}
+% amsart prints the \address/\email blocks from \enddoc@text, i.e. at the end
+% of the document; the byline follows the manuscript's own order and keeps its
+% own form of the names. The addresses and e-mails are the family's canonical
+% blocks: the three institutional e-mail addresses are listed with the first
+% author, the independent author keeps her own address and e-mail.
+\author[J. A. González García et al.]{J.~A.~Gonz\'alez Garc\'ia}
+\address{TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research \& Development Division,
+Naucalpan de Juárez, State of Mexico, Mexico}
+\email{jorge@ttamayo.com, victor@ttamayo.com, luz@ttamayo.com}
+\author[]{V.~M.~Gonz\'alez Garc\'ia}
+\address{TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research \& Development Division,
+Naucalpan de Juárez, State of Mexico, Mexico}
+\author[]{I.~M.~Dressler P\'erez}
+\address{Independent researcher}
+\email{itzel@omega-pcf.com}
+\author[]{L.~M.~Garc\'ia Ord\'o~nez}
+\address{TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research \& Development Division,
+Naucalpan de Juárez, State of Mexico, Mexico}
+\renewcommand{\datename}{\textbf{Received:}}
+% The page-1 date line carries the release version between the selfcite
+% markers: `pnpm run selfcitations` writes the clean `vX.Y.Z` of package.json
+% between them, `pnpm run build` swaps in `vX.Y.Z-dev@<sha>` for the render and
+% restores the source bytes, and `pnpm run validate` fails when the committed
+% token and package.json differ.
+% selfcite:begin id="version"
+\date{December 16, 2026; \textbf{Last modified:} \builddate; \textbf{Version:} \texttt{v0.2.0}}
+% selfcite:end id="version"
 
-\usepackage{multicol}
-\usepackage{longtable}
-\usepackage{array}
 \begin{document}
-\maketitle
 
 \begin{abstract}
 Celestial holography and Penrose's palatial twistor theory meet at one datum, the infinity twistor, and each
@@ -70,8 +273,9 @@ of $56$ requirements collected from the two programmes and from their joining, a
 open.
 \end{abstract}
 
-\noindent\textbf{Keywords:} twistor theory; palatial twistor theory; googly problem; celestial holography;
-$w_{1+\infty}$; infinity twistor; de~Sitter holography; golden ratio; $p$-adic numbers; Riemann zeta function; Crystalline Worldsheet.
+\keywords{twistor theory; palatial twistor theory; googly problem; celestial holography; $w_{1+\infty}$; infinity twistor; de~Sitter holography; golden ratio; $p$-adic numbers; Riemann zeta function; Crystalline Worldsheet}
+
+\maketitle
 
 \tableofcontents
 
@@ -106,6 +310,19 @@ $R(\tau)$ & the continued fraction of Rogers and Ramanujan \\
 \end{minipage}}
 \end{center}
 
+% Our P/N mark gloss, restored from the integrated shell (488a2c4); W7 turns
+% the delivered legend into this gloss at the first mark.
+Each claim carries one of two marks:
+\witness{P} proved, in the article or in the cited source; \witness{N} checked numerically. Each mark
+carries, in the bracket after the letter, the identifiers of the tests and declarations that check the
+claim, or, where the statement is imported whole, the citation of its source, \witness[\testref{T147}]{P}. A statement tagged
+\witness{P} and imported from~\cite{CW6} or~\cite{ART9} is proved in the Lean~4 development of the
+paper it comes from; this article uses that Lean code, not a new one, and names its declarations in
+brackets. \emph{Proved in Lean} means exactly
+that: the statement carries a derivation certificate --- the kernel of Lean~4 checks the derivation of the
+formal statement printed beside it ---, and the article claims that formal statement to be its own, exact.
+The certificate guarantees the derivation; the claim of exactness is the article's, made where the mark
+is set.
 
 %======================================================================================================
 
@@ -543,7 +760,11 @@ congruence, and the Penrose transform in degrees $-2$ and $-4$) are checked by t
 script with their uncertainties (test T331).
 The reproduction script is \texttt{reproduce\_hcp\_v1.py}, written in Python~3.13 with NumPy~2.5, SciPy~1.18,
 SymPy~1.14 and Matplotlib~3.11, and deposited with this article~\cite{HCPcode}. Run as
-\texttt{python3 reproduce\_hcp\_v1.py}, it executes the $356$ tests, T1--T348 and R1--R8, the last eight checking the statements imported from~\cite{LT} and~\cite{ART9} against those papers, prints each as passed
+\texttt{python3 reproduce\_hcp\_v1.py}, it executes the
+% counts:begin id="suite-total"
+$356$ tests,
+% counts:end id="suite-total"
+T1--T348 and R1--R8, the last eight checking the statements imported from~\cite{LT} and~\cite{ART9} against those papers, prints each as passed
 or failed with a summary, and draws all thirty figures of the article, in the folder \texttt{figuras\_v2}: those that draw tested statements only after their tests have passed, and the plates of the demonstration and its map with assertions of their own. The plates need, besides, Pillow, cairocffi and a C compiler, for the Rogers--Ramanujan quotient $R(\tau)$. Each test carries
 in the script the statement it checks, and its number is the one cited in the text.
 
@@ -551,9 +772,36 @@ The Lean~4 code that the article imports is that of~\cite{CW6} and~\cite{ART9}. 
 of~\cite{CW6} compiles under Lean~v4.29.0 with Mathlib, declares no axiom and contains no \texttt{sorry}; the
 module \texttt{TorreKK\_LYR\_v41.lean} of~\cite{ART9} has one hundred and seventy-seven theorems and six axioms,
 no \texttt{sorry}, and is not yet compiled. The declarations named in brackets in the definitions of the stations are theirs. The Lean~4 file of the article, \texttt{holographic\_celestial\_palace.lean}~\cite{HCPcode}, compiles under Lean~v4.29.0
-with Mathlib~v4.29.0, has $424$ theorems, no \texttt{sorry} and no axiom beyond \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}; it formalises the identities and inequalities of arithmetic, algebra and real and complex analysis
+with Mathlib~v4.29.0, has
+% counts:begin id="lean"
+$424$ theorems,
+% counts:end id="lean"
+% counts:begin id="sorry-claim"
+no \texttt{sorry}
+% counts:end id="sorry-claim"
+and
+% counts:begin id="axioms"
+no axiom beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound};
+% counts:end id="axioms"
+it formalises the identities and inequalities of arithmetic, algebra and real and complex analysis
 among the statements of Sections~\ref{sec:methods} and~\ref{sec:results}, and encloses in rational bounds the numerical values they print.
+
+% Our layer: the three counted claims the delivered round does not state
+% (the sections, the appendix map, the repository's suite).  Re-stated by the
+% numerical wave; the values are measured, never typed.
+The manuscript is built in
+% counts:begin id="sections"
+seven sections,
+% counts:end id="sections"
+the last of them the appendix of criteria; Appendix~\ref{app:criteria} is
+% counts:begin id="sections-map"
+its map, each requirement met by a statement and the table naming the test that checks it.
+% counts:end id="sections-map"
+The repository carries a pytest suite over the delivered script, which collects
+% counts:begin id="suite-not-slow"
+$319$ tests,
+% counts:end id="suite-not-slow"
+none of them marked slow: \texttt{pnpm run test} runs them and \texttt{pnpm run verify:py} gates on them.
 
 %======================================================================================================
 
