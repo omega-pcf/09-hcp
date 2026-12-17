@@ -1,6 +1,6 @@
 """The canonical run of the round's checks — shared by both entry points.
 
-The delivered script ran its forty-seven sprints in one fixed order and
+The delivered script ran its fifty steps in one fixed order and
 printed one summary; that order is ``NAMES`` below, read from the
 delivered ``__main__`` block, and it is the only thing this module adds
 to it.  The order is not cosmetic: ``sprint83`` (T263) audits the
@@ -32,7 +32,10 @@ from hcp.consolidado import RESULTADOS, palabras61
 
 __all__ = ["NAMES", "SPRINTS", "LOG", "main", "print_summary", "results", "run_all"]
 
-#: The forty-seven sprints of the delivered script, in the order it ran them.
+#: The fifty steps of the delivered script, in the order it ran them.
+#: ``estaciones`` is the delivered header of the last step: the function
+#: is called ``estaciones_N``, so ``SPRINTS`` resolves it through
+#: ``_ALIASES`` and the printed line stays the delivered one.
 NAMES: tuple[str, ...] = (
     "sprint57", "sprint58", "sprint59", "retro60", "sprint60", "sprint62",
     "sprint63", "sprint63b", "sprint64", "sprint65", "sprint66", "sprint66b",
@@ -42,9 +45,15 @@ NAMES: tuple[str, ...] = (
     "sprint85", "sprint86", "sprint87", "sprint88", "sprint90", "sprint92",
     "sprint94", "sprint97", "sprint103", "sprint105", "sprint111", "sprint113",
     "sprint115", "sprint124", "sprint128", "sprint130", "sprint131",
+    "sprint148", "sprint149", "estaciones",
 )
 
-SPRINTS: list[tuple[str, object]] = [(name, getattr(consolidado, name)) for name in NAMES]
+#: Delivered header -> attribute of ``hcp.consolidado`` when they differ.
+_ALIASES: dict[str, str] = {"estaciones": "estaciones_N"}
+
+SPRINTS: list[tuple[str, object]] = [
+    (name, getattr(consolidado, _ALIASES.get(name, name))) for name in NAMES
+]
 
 #: The buffer of the last ``results()`` run, kept for a debugging session.
 LOG: io.StringIO | None = None
@@ -53,7 +62,7 @@ _RESULTS: dict[str, object] | None = None
 
 
 def run_all(echo=print) -> dict[str, object]:
-    """Run every sprint in the delivered order; return ``RESULTADOS``."""
+    """Run every step in the delivered order; return ``RESULTADOS``."""
     for nombre, fn in SPRINTS:
         echo("\n" + "=" * 20, nombre, "=" * 20)
         RESULTADOS.update(fn())
@@ -95,6 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else list(argv)
     run_all()
     print_summary()
+    consolidado.indice_por_seccion(RESULTADOS)
     if args:
         print("\n" + "=" * 20, "sprint61: por palabras", "=" * 20)
         palabras61(args)

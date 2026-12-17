@@ -1,0 +1,666 @@
+
+==================== sprint57 ====================
+paso de nivel por rapidez: esfera celeste 1.039 ; energía-nivel 2.0781 ; corte plano 4.1562
+periodo del espectro celestial de la torre 2π/log φ = 13.057
+Page <S_A>(2,50) = 0.67817 ; ln 2 = 0.69315 ; simulado 0.6777
+autovalores de ρ = P/2 para un punto de Gr(2,4): [0.  0.  0.5 0.5] ; cuádrica de Klein True
+
+==================== sprint58 ====================
+N(σ) = [3, 5, 8, 13, 21, 34, 56, 91, 147, 238] …; razón final 1.618032
+Fibonacci: N = 17712 ; I(0,1) = 0.1127 ; I(1,1) = 0.4928 ; I(1,2) = I(φ·(1,1)) = 0.7726 ; I(genérico) = 8.0e-09
+det p = 12.01934 ; |p34|² = 12.01934 ; luz: det p = 9.8e-17
+orden de φ mod p (p, (5|p), ord): [(3, -1, 8), (7, -1, 16), (11, 1, 10), (13, -1, 28), (17, -1, 36), (19, 1, 18), (23, -1, 48), (29, 1, 14), (31, 1, 30), (41, 1, 40), (59, 1, 58), (61, 1, 60), (89, 1, 44), (101, 1, 50), (211, 1, 42)]
+icosaedro de Klein: |ζ| de los vértices finitos = [np.float64(0.618034), np.float64(1.618034)] ; icosaedro: True
+normas N(Φ_n(φ)): {3: 4, 4: 5, 5: 11, 8: 9, 12: 4}
+masa bajo la dilatación t = −σ log φ, σ = 3: razón 4.236068 = φ³ = 4.236068
+
+==================== sprint59 ====================
+N/m en σ = 0, 5, 10, 39: [3.0, 3.06578, 3.13842, 3.14159] → π/m0
+puente: |p34(A)| = 0.210567 ; |p12(B)| = 0.210567
+n = N(σ): [3, 5, 8, 13, 21] ; triangulaciones: [1, 5, 132, 58786, 1767263190] ; dim Gr(2,n): [2, 6, 12, 22, 38]
+
+==================== retro60 ====================
+M_PCF = 67.8462 ; N/H a σ = 39: 0.04630463 = ε0 = 0.04630463
+M (MeV) = 313.86 ; T (keV) = 68.18
+fracción de la razón de relojes: [0.201, 0.514, 0.95, 0.999] ; cruce σ = 6.385
+niveles con d = 2^S > N(σ): [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+σ_sat = -1.4404 ; niveles del icosaedro: ±0.5
+
+==================== sprint60 ====================
+radio del parche del observador (m): 1.625e+26 ; H² en ℓ: 2.0e-122
+|A4| a lo largo del rayo con ε = 0.3 : ['3.29e+01', '4.91e-01', '7.82e-04', '6.98e-09']
+
+==================== sprint62 ====================
+fotones blandos por nivel (β = 0.5): 2.205e-04 = A log φ, igual en σ = −1, 0, 3, 12, 50
+cuantos blandos acumulados hasta σ = 12 y σ_obs: 2.963e-03 1.290e-01
+
+==================== sprint63 ====================
+memoria lineal Δh_+ = 1.924e-19 ; energía cinética = 1.801e+45 J = 1.648e+59 bits a T = 68.18 keV
+   nivel de esa cuenta de bits: σ = log_φ(ΔS/π) = 280.97
+holonomía SU(3) de un lazo: |W − 1| = 2.447 ; cociclo abeliano de la torre = 1: True
+
+==================== sprint63b ====================
+dim H(σ) con tres bosones libres: {3: 1654, 4: 3436182, 5: 820599769985}
+
+==================== sprint64 ====================
+c medido desde <0|[L_m,L_-m]|0>, m=2,3,4: [3.0, 3.0, 3.0]
+β = 5.0  directo 1.617497321  fórmula 1.617497321
+β = 6.3  directo 1.007502891  fórmula 1.007502891
+β = (5.5 + 2.0j)  directo (0.5354850518 - 0.2096866977j)  fórmula (0.5354850518 - 0.2096866977j)
+torre: 1.21012853212  Σ imágenes: (1.21012853211 + 0.0j)  continuo: (1.209480767 + 0.0j)
+rizo relativo de la imagen k=1: 0.0002873
+nivel autodual σ* = 4.3819  (h, h̄) de (n,w)=(1,1): 1.0 0.0
+T60 Virasoro c=3 (Sugawara de tres bosones) OK
+T61 [L_m,J_n] = -n J_(m+n) y nivel de Kac-Moody 1 OK
+T62 sin término central en L_-1,L_0,L_1 (Lorentz) OK
+T63 Mellin de Veneziano = Γ(β/2)·integral de Koba–Nielsen OK
+T64 polo blando en β = 4 con residuo 1/(AB) OK
+T65 suma sobre la torre = Σ_k Ã(β + 2πik/log φ) (Poisson) OK
+T66 periodicidad en Im β con periodo 2π/log φ = 13.057 OK
+T67 con el corte σ_sat la amplitud de la torre es finita en β = 4, 2, 0 OK
+T68 en σ* = log_φ√M_PCF los estados (±1,±1) son corrientes (1,0): SU(2)₁, c = 1·3/(1+2) = 1 OK
+
+==================== sprint65 ====================
+corrientes extra: Gauss T=U=i -> 4 ; Eisenstein T=U=ρ -> 6 ; U=ρ con B=0 (T=i√3/2) -> 0
+memoria de color: |W - 1| no abeliano = 2.055 ; solo Cartan (U(1)²) = 0.0
+KLT, cociente cerrada/(abierta×abierta): ['-1.0', '-1.0', '-1.0', '-1.0']
+gravitones blandos por doble copia (Δ, J): [(1, 2), (0, 2), (-1, 2)] → pesos [(1.5, -0.5), (1.0, -1.0), (0.5, -1.5)]
+n = 1  α's = 2.618034  |A₄| = 0.187433
+n = 2  α's = 6.854102  |A₄| = 0.00551187
+n = 3  α's = 17.944272  |A₄| = 1.33092e-7
+n = 4  α's = 46.978714  |A₄| = 1.68814e-15
+n = 5  α's = 122.99187  |A₄| = 1.36359e-38
+n = 6  α's = 321.99689  |A₄| = 5.0925e-101
+n = 7  α's = 842.99881  |A₄| = 9.38116e-256
+n = 8  α's = 2206.9995  |A₄| = 1.43898e-666
+T69 R = z(σ*) con R² = α' = M_PCF: σ* = log_φ√M_PCF = 4.382 OK
+T70 toro de las dos longitudes: T = i en todo nivel, U = i en σ* OK
+T71 Narain: 4 en τ=i (SU(2)²: 4+2=6), 6 en τ=ρ (SU(3): 6+2=8), como el apéndice de CW6 OK
+T72 la cara de Eisenstein pide B = Re T = -1/2; con B = 0 no hay enhancement OK
+T73 ceros modos de Frenkel–Kac en A₂: Jacobi exacto, Killing no degenerado (dim 8, su(3)) OK
+T74 nivel k = 2/α² = 1 y Sugawara c = k·8/(k+3) = 2 = rango OK
+T75 dos patadas de color no conmutan: memoria no abeliana ≠ 1; con solo el toro (Cartan) = 1 OK
+T76 KLT: la amplitud cerrada es el producto de dos de CW6 (cociente constante) OK
+T77 doble copia de los dos órdenes del gluón = los tres del gravitón (Δ = 1, 0, -1) OK
+T78 los niveles n ≥ 1 nunca caen en un polo de Regge: φ^{2n} = L_{2n} - φ^{-2n} (Pisot) OK
+T79 masa de Regge en j = L_{2n} contra el nivel dorado: √L_{2n}/φ^n - 1 < φ^{-4n} OK
+T80 en cinemática física la suma sobre la torre converge sin iε para todo β (decaimiento ~ 2^{-L_{2n}}) OK
+
+==================== sprint66 ====================
+desviación máxima |log N(Φ_n(φ)) − φ(n) log φ|, n ≤ 60: 0.647  cota 4φ² = 10.472
+modos por anillo ⌊πφ^σ⌋, σ = 0..6: [3, 5, 8, 13, 21, 34, 56]
+T81 figura p-ádica: la distancia en el plano está en la banda r^k con k = v_p(x−y) (círculos anidados = árbol) OK
+T82 una sola coordenada real σ(m) = Σ_p v_p(m) σ_p: la profundidad de m en cada árbol sale de la torre OK
+T83 |2|_2 = φ^(−λ) = 1/|ker G| = ½ y σ(2^e − 1) = eλ + log_φ(1 − 2^(−e)) OK
+T84 relojes: 3 en p=2, 8 en p=3, {5,10} en p=11; período de Fibonacci mod 5 = 20 = mcm(4,5) OK
+T85 pegado en suma por nivel del reloj: |log N(Φ_n(φ)) − φ(n) log φ| ≤ 4φ² OK
+T86 en Q_2 la parte angular de φ tiene orden 3: ω³ = 1, ω² + ω + 1 = 0 (mod 2^8); y −15 ≡ 1 mod 16 OK
+T87 Hopf: el toro del nivel n cae sobre el paralelo de altura tanh(2n log φ); el nivel 0 es el toro de Clifford OK
+T88 la rapidez por nivel, 2 log φ, es la del boost de F1 (formas binarias) y el exponente de Lyapunov de Cat = Fib² OK
+T89 carta de Smith: Γ(2ρ−1) = ℓ(ρ); Re ρ = ½ va al círculo |Γ| = 1; ℓ³ = id; punto fijo e^(iπ/3) OK
+T90 círculos de Apolonio de radio φ^(2m): traza r + 1/r = L_2m (2, 3, 7, 18, 47), los polos de Regge de T78 OK
+T91 ángulo áureo 137.51°; a lo más tres huecos; con N de Fibonacci, dos huecos en razón φ OK
+T92 anillos de la torre: ⌊πφ^σ⌋ = 3, 5, 8, 13, 21, 34 para σ = 0..5 (CW6: N(0) = 3, N(2) = 8) OK
+T93 amplitud de cuatro puntos simetrizada = Π ζ(1−x)/ζ(x), x = a, b, c: sus polos y ceros son los de ζ OK
+T94 factor p-ádico (1 − p^(x−1))/(1 − p^(−x)): sus dos productos de Euler dan ζ(x) y 1/ζ(1−x), el inverso de T93 OK
+T95 g₃(i) = 0 (toro cuadrado, Z₄) y g₂(ρ) = 0 (toro hexagonal, Z₆); μ₄ ∩ μ₆ = {±1}; mcm = 12; 5·4 = 20 OK
+
+==================== sprint66b ====================
+anillos n ≤ 120 sin primo nuevo: [1, 2, 6, 12, 20, 24]  (el nivel 4 lleva el primo ramificado √5)
+T96 anillo de radio φ^(2m): traza − 2 = L_2m − 2 = |N(φ^(2m) − 1)|, el producto de los primos cuyo reloj divide a 2m OK
+T97 todo anillo n ≤ 120 estrena al menos un primo, salvo n = 1, 2, 6, 12, 20, 24 OK
+T98 φ^Z es densa en μ_(reloj) × Z_p: orden de φ mod p^k = reloj·p^(k−1) (p ≤ 31, k ≤ 3; falla solo en un primo de Wall–Sun–Sun) OK
+T99 profundidad en el árbol: v_p(φ^(n₀p^j) − 1) sube en 1 con cada j (levantamiento del exponente) OK
+T100 proyección estereográfica: nivel n de Hopf ↔ círculo de Apolonio φ^(2n), traza L_2n; el boost z ↦ φ²z sube un nivel OK
+T101 ℓ = TS: (TS)³ = −1 (orden 6, μ₆), S² = −1 (orden 4, μ₄), μ₄ ∩ μ₆ = {±1}: SL(2,Z) = Z₄ *_(Z₂) Z₆ OK
+T102 ℓ y ρ ↦ 1 − ρ permutan {0, 1, ∞}: generan S₃ (ℓ: 0 → ∞ → 1 → 0) OK
+T103 Cat = Fib² = T·L con L = S⁻¹T⁻¹S: el camino de φ en el árbol de SL(2,Z) alterna siempre (fracción continua [1; 1, 1, …]) OK
+
+==================== sprint66c ====================
+v_5(N(φ^(4·5^k) − 1)) = [1, 3, 5, 7] → profundidad en el árbol de Q_5: [0.5, 1.5, 2.5, 3.5]
+T104 en 5 la fibra es ramificada: la profundidad sube en 1 por cada 5 pero parte de ½ (v_√5 = 2k + 1) OK
+T105 los modos de cada garganta son ceros de J₁: j_(1,k) − π(k + ¼) → 0; energía del vacío −B₂(¼)/4 = 1/192 (sector torcido de un cuarto de vuelta) OK
+T106 ningún cero de ζ en la franja cae en un anillo n ≥ 1 (traza L_2n ≥ 3): con γ₁ = 14.13, t < 2.005; los ceros viven en la banda del nivel 0 OK
+T107 vértices del árbol de Serre: i (fijado por S, la cara de Gauss) y e^(iπ/3) (fijado por ℓ, la de Eisenstein); el gato traslada 4 log φ; las capas de pentágonos de ART9 crecen ×φ² OK
+T108 la cuerda única: log p = σ_p log φ (órbita cerrada de Deninger de longitud log p, en unidades de la torre); períodos de Pisano 3, 8, 20, 10 en m = 2, 3, 5, 11 OK
+T109 árbol de Q_2: grado 3 = aridad del triángulo de CW6 = φ² + φ^(−2); esfera de radio k con 3·2^(k−1) vértices OK
+T110 ART9 y F1 usan la misma coordenada: el toro ventana n tiene |z₁/z₂| = φ^(2n) y traza L_2n; el nivel 0, Clifford, es la línea crítica (t = 2) OK
+
+==================== sprint67 ====================
+intensidades de los tres órdenes más brillantes (σ = 12): [0.493, 0.113, 0.019] ; órdenes sobre 0.1, 0.01, 0.001 por nivel: [[2, 5, 11], [2, 5, 14], [2, 5, 14], [2, 5, 12], [2, 5, 12], [2, 5, 12], [2, 5, 12], [2, 5, 12], [2, 5, 12], [2, 5, 12]]
+T111 rejilla de p^k rendijas = Π_j Φ_(p^j)(q), con Φ_(p^j)(q) = Φ_p(q^(p^(j−1))): cada dígito añade (p−1)p^(j−1) franjas oscuras OK
+T112 anillo σ: F_(σ+4) teselas; sus tres órdenes más brillantes están en m = F_(σ+4), F_(σ+3), F_(σ+2), las cuentas de teselas de los anillos σ, σ−1, σ−2 OK
+T113 saturación: el poder resolutivo crece ×φ por nivel, y el número de órdenes sobre un umbral fijo deja de crecer (2, 5 y 12 desde σ = 6) OK
+T114 duplicación de período: I(1/2^r) = (16/9)·4^(−r); la amplitud cae |2|₂ = ½ por nivel del árbol 2-ádico OK
+T115 Talbot fraccionario: q copias de la rejilla, cada una de amplitud 1/√q, con energía total 1 (q impar) OK
+T116 ABCD: sistema 2f = S⁻¹ (S² = −1, imagen invertida); propagar + lente convergente = orden 6, modo q = e^(iπ/3); propagar + lente divergente = gato, frente de onda φ, aumento φ² OK
+T117 la vuelta de la guía de lentes es ℓ² de F1: q ↦ 1/(1 − q); su modo gaussiano es el punto fijo del mapa de Li OK
+T118 e^(−πx²) es su propia transformada; los modos de Hermite–Gauss llevan (−i)^n; la transformada discreta tiene orden 4 OK
+T119 fase de Gouy a través de un foco: π/2 por dimensión transversal, un cuarto de vuelta (el ¼ de los modos de ART9); π en dos, media vuelta OK
+T120 vector de Jones ↦ Stokes es el mapa de Hopf; razón de amplitudes φ^(2n) ↦ S₁ = tanh(2n log φ); luz no polarizada = ½·Id OK
+T121 Z[φ] ⊂ ℝ² da la cadena; Z³ a lo largo de (1,1,1) da ejes a 120° de longitud² ⅔; seis ejes del icosaedro con |cos| = 1/√5; rayos de luz en 4D: espacio de dimensión 5 OK
+T122 por nivel: teselas ×φ; lazos N(σ) = φ^(2σ) ×φ², log₂N sube 2 log₂φ = 2/λ = 1.388; exponente de Lyapunov del gato 2 log φ por vuelta, dos niveles; φ² + φ^(−2) = 3 OK
+T123 ventana de ART9: e^(−πφ^(−2n)) pasa de ½ por primera vez en n = 2; theta de Hecke de Z[φ]: θ(t) = θ_dual(1/t)/(√5·t) OK
+
+==================== sprint68 ====================
+acción sobre (θ₂, θ₃, θ₄): S → [4, 3, 2]  T → [2, 4, 3]  gato → [3, 4, 2]
+(dimensión, direcciones compactas): {'sl2': (3, 1), 'so21': (3, 1), 'sp4': (10, 4), 'so32': (10, 4), 'so42': (15, 7)}
+amplitudes A_j, j = −2..2: {-2: 0.9527, -1: 0.879, 0: 0.702, 1: 0.3357, 2: -0.139}  intensidades A_j², j = 0, 1, 2: [0.4928, 0.1127, 0.0193]
+T124 grupo theta (ab y cd pares): contiene a S; ninguna matriz de traza 3 está en él (32 probadas); el gato módulo 2 tiene orden 3, el reloj de φ en el primo 2 OK
+T125 las tres características pares: S fija θ₃, T fija θ₂, y el gato las permuta en un ciclo de tres (SL(2, Z/2) ≅ S₃) OK
+T126 el gato es un conmutador: gato = T·S⁻¹·T⁻¹·S; la abelianización de SL(2,Z) es Z/12, así que los 12 levantamientos coinciden sobre él OK
+T127 un punto de la garganta es P(x)/z + z·I: la recta del punto de frontera y la recta del infinito; subir un nivel (z → φz) es un boost de rapidez log φ en el plano (+, −) OK
+T128 Klein: Pf(X) es la forma cuadrática de ℝ⁶; un bivector es una recta (rango 2) ⇔ Pf = 0; un punto de S⁵ da J = X·conj con J² = −1 OK
+T129 en S⁷ ⊂ ℂ⁴, Σ = |a|² − |b|²: los twistores nulos son |a|² = |b|² = ½ (S³ × S³, y módulo la fase, dimensión 5); el nivel n tiene Σ = tanh(2n log φ) OK
+T130 S³, S⁵, S⁷ tienen las dimensiones 3, 5, 7 de los espacios de rayos en d = 3, 4, 5; χ(CP¹, CP², CP³) = 2, 3, 4; con ℂ⁴ = ℂ³ ⊕ ℂ la carga de los bivectores es ±2: la fibra de S⁵ → CP² OK
+T131 óptica paraxial con una y dos dimensiones transversales: sl(2,ℝ) ≅ so(2,1) y sp(4,ℝ) ≅ so(3,2); la garganta completa es so(4,2) ≅ su(2,2): dimensiones 3, 10, 15 OK
+T132 una sola familia: ART9 da las amplitudes 0.95, 0.88, 0.70 (j = −2, −1, 0) y los anillos del sprint 67 las intensidades 0.493, 0.113, 0.019 (j = 0, 1, 2) OK
+T133 ζ = (3 − √5)/2 = φ^(−2) = ℓ(φ); la órbita de ℓ es {φ, φ^(−2), −φ}; sus convergentes F_(n−2)/F_n dan F_n copias de amplitud 1/√F_n OK
+
+==================== sprint69 ====================
+amplitud en k_q = q/τ (q, numérica, |sin(πq/τ)/(πq)|): [(1, np.float64(0.2967), 0.2967), (2, np.float64(0.1075), 0.1075), (3, np.float64(0.0469), 0.0469), (4, np.float64(0.0793), 0.0793), (5, np.float64(0.0178), 0.0178)]
+nivel: (λ/a, emborronado/a, copias resolubles): {4.382: (1.0, 0.25, 4.0), 6: (0.211, 0.115, 8.71), 12: (0.000654, 0.0064, 156.0), 24: (6.31e-09, 1.99e-05, 50400.0)}
+forma real de los bivectores: dimensión 6  signatura del pfaffiano (2, 4)
+(signo de Pf, signo de J²): [(-1, 1), (1, -1)]
+T134 geometría del experimento óptico (letras iguales): la amplitud del pico q es |sin(πq/τ)/(πq)|; los picos están en k_q = p + q/τ OK
+T135 con 89 elementos (F_10 en la indexación de Dareau et al., F_11 en la del artículo, el anillo σ = 7) hay 89 valores de q (de −44 a 44), como mide el experimento: el número de picos observables es el número de teselas OK
+T136 los aproximantes que Berry y Klein prueban, 8/21 y 13/34, son F_(n−2)/F_n → z_G = φ^(−2); z_T = a²/λ = 407.81 mm con a = 0.508 mm y λ = 632.8 nm OK
+T137 con λ/a = τ(σ)/z(σ) = M_PCF·φ^(−2σ): λ/a = 1 en σ* = 4.382; por encima la torre es paraxial y las copias resolubles 4·(a/λ)^(1/2) crecen ×φ por nivel OK
+T138 forma real (4,2): cada punto X da J = X·H·conj con J² proporcional a la identidad; un signo de X² da estructura cuaterniónica (J² < 0) y el otro estructura real (J² > 0) OK
+
+==================== sprint70 ====================
+T139 cuadrado de la torre: n ↦ φⁿ = F_n φ + F_(n−1) dentro de σ ↦ φ^σ; el paso de nivel es ×φ, y S = M_PCF·ε en todo nivel OK
+T140 triángulo de la esfera: la altura del nivel es la misma por la carta, por Hopf, por Σ de los twistores y por S₁ de la polarización: tanh(2σ log φ) OK
+T141 cuadrado de la carta: Γ(2ρ − 1) = (TS)·ρ, y la traza r + 1/r del anillo n es tr(gatoⁿ) = L_2n OK
+T142 cuadrado de Mellin: la transformada de Mellin en ω = ε₀φ^σ es la de Fourier en σ con frecuencia λ log φ OK
+T143 cuadrado de la garganta: dilatar (x, z) por φ y luego incrustar es incrustar y luego hacer el boost diag(φ⁻¹, φ) en ℝ^(4,2) OK
+T144 cuadrado aritmético: log m = Σ_p v_p(m) log p, y la reducción de φⁿ módulo p factoriza por n módulo el reloj (3, 8, 16, 10 en p = 2, 3, 7, 11) OK
+T145 cuadrado de la óptica: la acción de Möbius respeta la composición, y gato = T·L = T·S⁻¹·T⁻¹·S = Fib² OK
+T146 cuadrado de Hopf: SU(2) sobre S³ baja a SO(3) sobre S²; la media vuelta −1 de la fibra baja a la identidad OK
+
+==================== sprint71 ====================
+T147 paso de nivel (corrimiento y T-dualidad) sobre (n, w): partiendo de (1, 0) el enrollamiento recorre 0, 1, 1, 2, 3, 5, 8, …: d(σ+1) = d(σ) + d(σ−1) OK
+T148 una curva de grado d (z ↦ z^d) lleva el anillo del nivel n al nivel dn: es el levantamiento de Frobenius ψ_d de F1 sobre la torre, con ψ_d∘ψ_e = ψ_de OK
+T149 la suma de la cuerda sobre sus cubrimientos de grado d del toro, Σ σ₁(d) q^d/d, es −Σ log(1 − qⁿ): su exponencial es 1/η, el η(i) de la partición de CW6 §3 OK
+T150 la serie de Dirichlet de los grados, Σ σ₁(d) d^(−s), es ζ(s)ζ(s−1): en s = 3 da ζ(3)·π²/6, un valor impar de ζ OK
+T151 Mellin del factor colineal: ∫∫ ω₁^(Δ₁−2) ω₂^(Δ₂−2) f(ω₁+ω₂) = B(Δ₁−1, Δ₂−1)·∫ ω^(Δ₁+Δ₂−3) f(ω): el coeficiente de la OPE es la beta de Euler OK
+T152 en la torre el único corte colineal es t = φ^(−1), 1 − t = φ^(−2): la ley aditiva, la sustitución A → AB; la OPE funde niveles adyacentes, O_(σ−1)·O_(σ−2) → O_σ OK
+T153 el coeficiente de la OPE en la torre es Σ_t t^(Δ₁−2)(1−t)^(Δ₂−2) sobre los dos cortes; es entero en Δ (los polos blandos de B vuelven solo al sumar todos los niveles) OK
+T154 autoequivalencias de Morita de A_(1/φ): g = [[0,1],[1,1]] fija θ y multiplica el pseudorretículo Z + Zθ por φ; g² es conjugado del gato (traza 3, det 1); el estabilizador son las unidades ±φⁿ, la torre OK
+T155 cada anillo de F(σ+4) teselas es un álgebra de reloj y desplazamiento VU = e^(2πiθ_σ)UV con θ_σ = F(σ+3)/F(σ+4) → 1/φ; su transformada de Fourier intercambia U y V: el cambio de helicidad OK
+T156 el pfaffiano sobre los bivectores reales de ℝ⁴ tiene signatura (3, 3): la cuádrica de Klein real, la tercera forma real del mismo ℂ⁶ (junto a S⁵ y la garganta) OK
+T157 el gato (dos niveles, det +1) es totalmente positivo y conserva Gr≥0(2,4); un nivel solo (Fib, det −1) tiene un menor negativo: la positividad real es por vuelta OK
+T158 φ² es una unidad totalmente positiva (φ² > 0 y φ^(−2) > 0), φ no (su conjugado es −1/φ): las autoequivalencias que conservan la orientación son las de norma +1 OK
+
+==================== sprint72 ====================
+T159 en el anillo de N = F(σ+4) teselas, con VU = e^(2πiθ_σ)UV, los J_m = e^(iπθ m₁m₂) U^m₁ V^m₂ (m ≠ 0) son una base de sl(N) con [J_m, J_n] = −2i sin(πθ_σ m×n) J_(m+n): el color del anillo es el álgebra seno (Fairlie–Fletcher–Zachos) OK
+T160 S (Fourier, el cambio de helicidad), T y el gato conservan m×n: actúan como automorfismos del álgebra seno con las mismas constantes de estructura OK
+T161 con θ = 1/N, (N/π) sin(π m×n/N) → m×n: el límite es el corchete de Poisson {e_m, e_n} = −(m×n) e_(m+n), el álgebra cinemática autodual (Monteiro–O'Connell); a θ fijo es su deformación de Moyal OK
+T162 gravitón = YM²: ε±⊗ε± tienen helicidad ±2 = (±1)+(±1), son transversas y sin traza, y la paridad (la reflexión que S induce en la cinemática) las intercambia OK
+T163 la respuesta de entropía de CW6 (S' = log φ S, ε/S = 1/M_PCF) no depende de la helicidad: la dinámica no lineal δQ = TδS ⇒ Einstein es la misma para ±2 OK
+T164 la curva de grado d por los puntos de la torre (Veronese) da un marco totalmente positivo de Gr>0(d+1, n); el proyector de CW6 tiene tr P = k = d + 1; para d = 1 (MHV, una recta) ρ = P/2 tiene autovalores ½ = |Ω| OK
+T165 el residuo de la amplitud de CW6 en el nivel α's = n es un polinomio de grado n − 1 en u (regge_residue_degree): su espacio tiene dimensión n = d + 1, el rango k del grassmanniano OK
+T166 MHV en la recta de la torre: los corchetes consecutivos ⟨a a+1⟩ = x_(a+1) − x_a son positivos y el Parke–Taylor ⟨12⟩⁴/∏⟨a a+1⟩ es finito y de signo fijo OK
+T167 Σ sobre todos los niveles de t^(Δ₁−2)(1−t)^(Δ₂−2) con t = φ^(−k) y medida dσ = d log t / log φ: polos en Δ₁ = 1, 0, −1 con los residuos de la beta de Euler, y réplicas en Δ₁ = 1 + 2πim/log φ, sobre la serie principal Re Δ = 1 OK
+T168 la torre cortada en σ_sat (finitos niveles) no tiene polos: los polos blandos son del límite σ → −∞, el centro de la garganta; las réplicas tienen paso 2π/log φ = 13.057, el de Poisson del sprint 64 OK
+T169 en la torre, con m₀ = M (ART9), S(σ)/N(m(σ)) = πφ^σ/φ^σ = π = ε₀M_PCF en todo nivel: cada modo es una celda de entropía π; la cuenta por modos y la cuenta por bits son proporcionales OK
+T170 un punto de Gr(k, n) es un determinante de Slater de k fermiones en los n modos del nivel: sus amplitudes son los menores de Plücker (las relaciones de Plücker son las de Hirota) y su matriz densidad de un cuerpo es el proyector P de CW6, con tr = k OK
+T171 bosón–fermión (vía de Sato): los estados de carga cero de un fermión quiral cuentan p(E), los de un bosón libre; el Fock de c = 3 del nivel (ART9, W2) son tres de ellos OK
+T172 B = Re T = −½ da la fase e^(2πiB) = −1 = e^(iε₀M_PCF), la monodromía de medio giro de la fibra de CW6; B ↦ −B (mod 1) fija solo 0 y ½: el B cuantizado de los orientifoldes OK
+T173 σ* = 4.382 (círculo), 4.232 (toro de Eisenstein con Im T = √3/2): no enteros, como σ_sat = −1.440 y σ_obs = 583.79; los enteros son los toros ventana, la garganta es continua OK
+T174 la memoria de color es un elemento de SU(3); su parte cuantizada son los elementos centrales ω^k·1, que conmutan con todo y cuyas fases son las del triángulo ½ω^k de CW6; la parte continua depende del flujo de cada proceso OK
+T175 Ward de los factores blandos de doble copia: S⁰ = Σ(ε·p)²/(q·p) es invariante bajo ε → ε + λq si Σp = 0; el subdominante lo es si Σ J_k A = 0, que vale para toda amplitud invariante de Lorentz OK
+T176 sobre la amplitud de la torre (CW6, ec. veneziano): la doble copia KLT sin(πt)/π·A(s,t)A(t,u) es simétrica en s, t, u y vale −ΓΓΓ/ΓΓΓ: la consistencia de doble copia (simetría de Bose del gravitón) es exacta OK
+T177 las tres cortes del experimento (k = 0.618, 0.146, 0.472 para q = 1, −3, 4) son k_q = q/φ mod 1; la cadena de 89 da I₀(q) = sin²(πq/φ)/(πq)² dentro del 8 %, independiente de la fase Φ OK
+T178 ⌊S(σ)⌋ ≥ 3 desde σ = 0 (S(0) = π): todo nivel con registro tiene dimensión ≥ 3, la de Gleason, y los pesos son tr(ρQ); en σ_sat, S = π/2 OK
+T179 con un solo estado y un solo generador (el microestado y el flujo de nivel), los diamantes de dos observadores que se solapan asignan al solapamiento la misma matriz densidad en todo tiempo, también con excitaciones (estado local no máximamente mezclado) OK
+
+==================== sprint73 ====================
+T180 cuadrado de la cuerda: nivel σ ↦ (n, w) = Fib^σ(1, 0) da el grado F(σ); ψ_d (n ↦ dn) arriba es (·)^d sobre φ^(2n) abajo OK
+T181 cuadrado de los cubrimientos: exp(Σ σ₁(d) q^d/d) = ∏(1 − qⁿ)⁻¹ (el η de CW6 §3) y Σ σ₁(d) d^(−s) = ζ(s)ζ(s − 1) OK
+T182 cuadrado de la OPE: el corte colineal t = φ^(−1) parte φ^c en φ^(c−1) + φ^(c−2) para todo c; en niveles, σ ↦ (σ − 1, σ − 2) OK
+T183 cuadrado de los polos blandos: Res_(x=−j) de la suma sobre todos los niveles = Res_(x=−j) B(x, y), j = 0, 1, 2 OK
+T184 cuadrado de la helicidad: [J_Sm, J_Sn] = S([J_m, J_n]) en el anillo de 13 teselas: el cambio de helicidad es un automorfismo OK
+T185 cuadrado de la doble copia: color → cinemática (f ↦ f²) conmuta con S; con θ = 1/N, N → ∞, f² → (m×n)², el vértice de la gravedad autodual OK
+T186 triángulo Veronese–Fock–proyector: la recta de la torre (d = 1) da un Slater de dos fermiones cuya matriz densidad de un cuerpo es P, con autovalores ½ al normalizar OK
+T187 cuadrado de la positividad: Gr≥0(2,4) → Gr≥0(2,4) por el gato (una vuelta); un nivel (Fib, det −1) lo saca de Gr≥0 OK
+T188 cuadrado del campo B: B = −½ ↦ e^(2πiB) = −1 = e^(iε₀M_PCF), el medio giro de la fibra; Ω (B ↦ −B) fija {0, ½} OK
+T189 cuadrado KLT: permutar (s, t, u) y luego la doble copia = la doble copia y luego permutar (la amplitud cerrada de la torre es simétrica) OK
+
+==================== sprint74 ====================
+T190 con Z̄_α = −∂/∂Z^α, [Z^α, Z̄_β] = δ y la helicidad simetrizada s = ¼(Z·Z̄ + Z̄·Z) vale −(n + 2)/2 sobre grado n: n = −2s − 2 (Marcolli–Penrose); s = −2 ↔ n = +2 (gravitón no lineal), s = +2 ↔ n = −6 (googly) OK
+T191 Fourier en el álgebra de Heisenberg (Z ↦ ∂/∂W, ∂/∂Z ↦ −W) conserva el conmutador y lleva el operador de Euler a −(Υ_W + 4): grado n ↦ −n − 4, es decir +2 ↔ −6: el googly es el gravitón no lineal visto tras Fourier OK
+T192 la altura Σ = tanh(2σ log φ) del twistor del nivel es impar en σ: σ > 0, 0, < 0 son PT⁺, PN, PT⁻; σ ↦ −σ es la conjugación de Galois φⁿ ↦ (−1/φ)ⁿ, cuyo tamaño φ^(−n) es la coordenada espejo de ART9, Λ(n)/6 OK
+T193 el twistor de infinito del nivel n, I_n = diag(ε, (Λ(n)/6)ε), tiene pfaffiano φ^(−n) y es no degenerado (de Sitter); la dilatación de twistores con λ⁴ = φ lleva I_n a I_(n+1); en n → ∞ el rango cae a 2 (límite plano) OK
+T194 con N + 1 = F(σ+4) teselas, la ħ difusa del nivel es ħ_σ = 2/F(σ+4): cae por 1/φ en cada nivel y ħ_σ/(Λ(σ)/6) → 2√5/φ⁴ = 0.6525: la no conmutatividad del nivel es proporcional a su Λ OK
+T195 el paso de nivel es el diagrama de Bratteli de Fibonacci: M_F(σ+3) ⊕ M_F(σ+2) (teselas largas y cortas de ART9) entra en el nivel siguiente por [[1,1],[1,0]]; la traza única vale (φ^(−σ−2), φ^(−σ−3)) y sus valores están en ℤ + ℤ/φ, el K₀ de A_(1/φ) OK
+T196 el paso de un nivel (Fib, det −1) invierte m×n: lleva el álgebra del anillo a su opuesta, θ ↦ −θ, que es la conjugada compleja (J̄_(a,b) = J_(−a,b)): un nivel es twistor ↔ twistor dual; dos niveles, un automorfismo OK
+T197 en el anillo, conjugar por una función de U fija U (pegado del gravitón no lineal, izquierdo) y conjugar por una función de V fija V (pegado dual, derecho); D_U·D_V^(±1)·D_U es Fourier; D_U·D_V tiene traza 3 (gato) o 1 (orden 6) OK
+T198 la paridad de la cuerda de twistores (grado d ↔ n − d − 2) es el complemento del proyector de CW6: 1 − P tiene rango (n − d − 2) + 1, P(1 − P) = 0, y con signos alternados su marco vuelve a ser totalmente positivo OK
+
+==================== sprint75 ====================
+T199 modelo de registro de LT (estrella de espines, N = ⌊S(σ)⌋): dos observadores que leen fragmentos disjuntos de medio registro coinciden en el resultado con probabilidad que crece con el nivel: 1 − P < 10⁻³ en σ = 6 OK
+T200 en toda representación de dimensión finita el boost tiene tr(B²) > 0 y e^(ηB) no es unitaria (la rotación sí): no hay unitaria U(g) que sea homomorfismo de SO(1,4) sobre el espacio finito de un nivel (el W7 de ART9) OK
+T201 el transporte entre observadores, U(γ→γ′) = Σ|e_i(γ′)⟩⟨e_i(γ)|, es un grupoide: compone, tiene inverso, conjuga H_γ en H_γ′ y entrelaza los flujos; está fijado salvo las fases que conmutan con H: la unitaria es función del par de observadores, no de g OK
+T202 observador no geodésico: 2πT = √(H² + a²) = H/χ (Deser–Levin; LT) y Δσ = −log_φ(1 + a²/H²) = 2 log_φ χ: acelerar es bajar de nivel; para la aceleración de la Tierra, a/H = 1.8·10¹⁰, Δσ = −98.1 (LT) OK
+T203 con μ ∝ φ^σ y los coeficientes de CW6, b = (33/5, 1, −3), α_i⁻¹ cambia por nivel en −b_i log φ/2π = (−0.5055, −0.0766, +0.2298): la memoria de color lineal, proporcional a α₃, pierde 0.2298 en α₃⁻¹ por nivel (libertad asintótica) OK
+T204 la cadena del experimento, χ_n = sign[cos(2πn/τ + Φ + Φ₀) − cos(π/τ)] con 89 sitios: la fase de la amplitud en k_q da |q| vueltas al recorrer Φ (el número topológico), y |A_q| = 2|sin(πq/τ)|/(π|q|) dentro del 12 % OK
+T205 con el ruido del experimento (fracción η de espejos puesta al azar), la amplitud coherente de cada pico es (1 − η) veces la original y la intensidad (1 − η)²|A_q|² + η(2 − η)/N: predicción 0.9, 0.5, 0.2 en η = 0.1, 0.5, 0.8, con A₂/A₁ = |cos(π/τ)| = 0.362 y A₋₄/A₁ = 0.267 OK
+
+==================== sprint76 ====================
+T206 los puntos de Penrose como subálgebras conmutativas: L_x = {ω − ixπ, μ + ixλ} conmuta (es lagrangiano), es invariante por Υ (se parte en Z y W, 2 + 2) y su parte W es la anuladora de su parte Z; todo plano Z genérico da un único x; un lagrangiano genérico (familia de dimensión 10) no corta a las funciones de Z OK
+T207 los lagrangianos invariantes por Υ son ⊔ Gr(k, 4): k = 1 twistores (dim 3), k = 2 puntos (dim 4), k = 3 twistores duales (dim 3); solo en k = 2 el estado ρ = P/k de CW6 tiene autovalores ½ = |Ω|: el punto es la subálgebra conmutativa invariante por Υ con el módulo ½ OK
+T208 realidad: la conjugación que intercambia Z y W̄ (un paso de nivel, sprint 74) fija L_x exactamente cuando x es hermítica; det x es la norma de Minkowski (1, 3): la condición de Penrose para métricas lorentzianas reales es el punto fijo de esa conjugación OK
+T209 con el twistor de infinito de Penrose, el intervalo ε·X·Y/((I·X)(I·Y)) entre las rectas de x e y es, salvo una constante, det(x − y)/((1 − Λ det x/6)(1 − Λ det y/6)), es decir (x − y)²/((1 − Λx²/12)(1 − Λy²/12)) con la normalización x^{AA′} = x^a σ_a/√2: Minkowski en Λ = 0, de Sitter de constante Λ en otro caso OK
+T210 la métrica conforme g = δ/(1 + λu²/12)² que sale del intervalo es de Einstein: R_ab = λ g_ab (y R_01 = 0): el twistor de infinito de cada nivel da un espacio de Einstein con su Λ OK
+T211 en el nivel n el twistor de infinito tiene Λ(n)/6 = φ^(−n): la escala conforme del nivel es Λ(n) = 3H(n)², con ΛS = 6π en todo nivel; de un nivel al siguiente la escala cambia por φ (el factor e^(2A) de la garganta de ART9) OK
+T212 las transformaciones de twistores que conservan Θ_n = I_n dZ∧dZ forman un álgebra de dimensión 10, sp(4) ≅ so(5): las isometrías de de Sitter del nivel; el pegado que conserva Θ_n conserva el Λ(n) del nivel OK
+T213 el núcleo algebraico del argumento de Jacobson que CW6 §4 usa: un tensor simétrico que se anula sobre todo vector nulo es f·g (núcleo de dimensión 1, generado por η); con Bianchi, f es constante: G + Λg = 8πG T para cualquier métrica, sin elegir solución OK
+T214 la garganta de CW6 y ART9, ds² = e^(2A)η + dw² con A = −w = −σ log φ, es de Einstein: R_AB = −4 g_AB (Λ₅ = −6); su factor conforme e^(2A) = φ^(−2σ) es la escala que el twistor de infinito fija nivel a nivel OK
+
+==================== sprint77 ====================
+T215 la esfera celeste es la de Riemann: X ↦ AXA† con A ∈ SL(2,ℂ) conserva el intervalo det X y mueve las direcciones por la Möbius ζ ↦ (c + dζ)/(a + bζ); 3 parámetros complejos = 6 reales (3 giros, 3 boosts); el boost da la aberración tan(θ′/2) = e^(−η) tan(θ/2) OK
+T216 las Möbius conservan la razón doble: cuatro puntos de un círculo (razón doble real) van a cuatro puntos de un círculo; el contorno circular de una esfera sigue siendo un círculo para cualquier observador OK
+T217 un espinor (α, β) da el punto ζ = β/α de la esfera de Riemann, la dirección del espín; un giro de 2π lo lleva a −1 y uno de 4π a +1; el mismo espinor da el vector nulo π π̄ (det = 0) en esa dirección: un rayo de luz por el observador OK
+T218 twistor Z = (ω, π) con ω = i x π: forma Σ = Z̄·Z de signatura (2,2); los puntos reales dan rectas dentro de PN (Σ = 0); x − iy con y temporal futuro da PT⁺ y x + iy da PT⁻ (energía positiva y negativa); dos sucesos unidos por un rayo de luz comparten un twistor OK
+T219 cuenta de dimensiones: el espacio proyectivo de twistores ℂP³ tiene 6 dimensiones reales; Σ = 0 es una sola condición real regular (dΣ ≠ 0), así que PN tiene 5 = 3 + 2: posición y dirección de un rayo OK
+T220 la congruencia de Robinson de un twistor no nulo (los rayos Z con Ā·Z = 0), vista en un instante, tiene por direcciones el campo de Hopf (2(xz ± ay), 2(yz ∓ ax), a² − x² − y² + z²)/(a² + r²): círculos enlazados sobre toros anidados; a es proporcional a la norma Σ del twistor OK
+T221 transformada de Penrose, grado −2: φ(x) = (1/2πi)∮ f(ixπ, π) π·dπ con f = 1/((A·Z)(B·Z)) da φ = 1/(a₁b₀ − a₀b₁), que cumple la ecuación de ondas □φ = 0 para todo A, B: la ecuación se resuelve sola OK
+T222 transformada de Penrose, grado −4 (n = −2s − 2 con s = +1): φ_A′B′(x) = (1/2πi)∮ π_A′π_B′ f π·dπ cumple ∇^(AA′)φ_A′B′ = 0, las ecuaciones de Maxwell de una helicidad; el grado de homogeneidad decide el campo OK
+
+==================== sprint78 ====================
+T223 el instantón BPST, A^a_μ = 2η^a_μν x_ν/(x² + ρ²), tiene F^a_μν = −4η^a_μν ρ²/(x² + ρ²)², autodual (F = ⋆F) porque η lo es, y acción ¼∫F² = 8π²: un campo de una sola helicidad, el que Ward construye con haces sobre PT OK
+T224 los módulos del instantón (centro x₀, tamaño ρ) se mueven por el grupo conforme como puntos del espacio hiperbólico H⁵: la inversión lleva (x₀, ρ) a (x₀, ρ)/(x₀² + ρ²) y la dilatación a λ(x₀, ρ); con ρ = e^w = φ^σ la métrica (dx² + dρ²)/ρ² es la garganta de ART9 en euclídeo: el tamaño del instantón es el nivel OK
+T225 Eguchi–Hanson, ds² = dr²/(1 − a⁴/r⁴) + (r²/4)(σx² + σy²) + (r²/4)(1 − a⁴/r⁴)σz², es Ricci plano y su curvatura es (anti)autodual: un gravitón no lineal explícito; cerca de r = a es regular solo si ψ tiene periodo 2π, así que en el infinito es ℝ⁴/{±1}: el −1 del espinor, el medio giro de la fibra de CW6 OK
+T226 la correlación de pares de GUE es la de un determinante de Slater cuyo núcleo es un proyector: con k de M modos ocupados, 1 − abs(P(x, y))²/ρ² = 1 − (sin πu/πu)² (Dyson, Montgomery); en matrices GUE muestreadas los pares cercanos se repelen igual (R₂ ≈ 0 en u → 0, ≈ 1 en u ≳ 1) OK
+T227 los primeros 300 ceros de ζ, desplegados con N(T) = (T/2π) log(T/2πe) + 7/8: sus pares cercanos se repelen como en GUE (R₂ en u < 0.25 es menos de un tercio de la meseta, que es 1 lejos) OK
+T228 la intensidad del pico q de la cadena de Fibonacci (sprints 69 y 75) es la falta de pares de GUE en u = q/φ, dividida por φ²: I₀(q) = (1 − R₂(q/φ))/φ²; las dos son el cuadrado de la transformada de Fourier de una ventana, la del proyector OK
+T229 Penrose (LT, ec. intro-phase): si Ψ resuelve la ecuación libre en el marco que cae, Z = z − gt²/2, entonces ψ = Λ⁻¹Ψ con Λ = exp[(im/ħ)(g²t³/6 − gtz)] resuelve la de Schrödinger con el campo; la fase cúbica en t cambia qué frecuencias son positivas: dos vacíos OK
+T230 el piso de la caída: 2πT = √(H² + a²) ≥ H, con igualdad en caída libre (LT, E2): ningún observador cae por debajo de la temperatura del parche de de Sitter; y el reloj de la masa, τ(σ) = π/ε(σ), da S(σ)τ(σ) = πM_PCF en todo nivel (LT, prop. level) OK
+
+==================== sprint80 ====================
+T231 los cinco cuadrados de Bianconi: (D1) la información cuántica de Fisher de un estado de espín ½ dividida por 4 es la métrica de una esfera de radio ½ = |Ω|, la esfera celeste del espinor; (D2) |ln⌊πφ^σ⌋ − ln πφ^σ| < 1/(πφ^σ − 1) → 0; (D3) k = 1/4G = ½; (D4) 1 − H(½ + δ) = (2/ln 2)δ² fija β = ln 2/8; (D5) tres autovalores, tres grados de dimensión 1, 2, 1 OK
+T232 positividad de reflexión: ⟨ΘF, F⟩ = ⟨f, Tf⟩ = Σ c²e^(−aE) ≥ 0 en la torre; en la medida, la covarianza reflejada e^(−m(x+y))/2 sinh m es de rango 1 y positiva (una oscilante falla); en twistores la reflexión z ↦ z† cambia el signo de Σ: lleva PT⁺ (frecuencia positiva) a PT⁻ OK
+T233 Osterwalder–Schrader: T = e^(−aH) tiene autovalor 1 aislado (vacío único) y el siguiente es e^(−am₀) < 1; las correlaciones conexas decaen como e^(−am₀n); los estados de la torre se generan desde el vacío (el vacío es cíclico) OK
+T234 la isometría: el triángulo ½ω^k normalizado da V†V = 1 (CW6, lema de la isometría); y la transformada de Mellin f ↦ ∫ω^(iλ) f dω/ω, que lleva la energía a la dimensión Δ = 1 + iλ, conserva la norma: ∫|Mf|²dλ = 2π∫|f|²dω/ω (Plancherel), porque es Fourier en log ω, el nivel OK
+T235 espectro y brecha: H|σ⟩ = m₀φ^σ es creciente sin cota (espectro discreto) con E₁ − E₀ = m₀; el Casimir de SU(3) calculado con las matrices de Gell-Mann es 4/3 en la fundamental y 3 en la adjunta, C₂(n, 0) = n(n + 3)/3; la energía eléctrica (g²/2)C₂ de un flujo fundamental es la brecha Δ = ⅔g² OK
+T236 el campo de norma local: la acción de plaqueta Re tr(U₁U₂U₃†U₄†) de Wilson es invariante bajo transformaciones de norma SU(3) en los vértices; las constantes de estructura de su(3) cumplen Jacobi (F = dA + A∧A está bien definido); la red de Eisenstein ℤ[ω] tiene 6 vectores mínimos, las raíces de A₂ OK
+T237 la escalera: construidas explícitamente, las raíces positivas son 3, 12, 36, 120 (A₂, D₄, E₆, E₈; E₆ como centralizador de un A₂ en E₈), los vectores mínimos son el doble, y raíces + rango dan 8, 28, 78, 248 = dim su(3), so(8), e₆, e₈; las raíces casi positivas son 9 (A₃), 16 (D₄) y 42 (E₆): Gr(4,6) ≅ Gr(2,6) es A₃ y Gr(4,7) ≅ Gr(3,7) es E₆, los tipos de clúster de las amplitudes de 6 y 7 partículas en twistores de momento OK
+T238 Dirac–Kähler en el plano de la esfera celeste: las formas tienen grados 0 ⊕ 1 ⊕ 2 de dimensiones 1 + 2 + 1 = 4 = 2 × 2 (espinor por espinor); (d + δ)² = −∇² en los tres grados; ⋆² = −1 en las 1-formas, con autovectores dz y dz̄ (autovalores ∓i): el grado del medio se parte en las dos helicidades OK
+T239 una generación del Modelo Estándar: ΣY = 0 y ΣY³ = 0 (gravitacional y U(1)³), y las anomalías mixtas SU(3)²U(1) y SU(2)²U(1) se anulan; tr T₃²/tr Q² = 3/8 = sin²θ_W en la unificación, y es N(0)/N(2) = ⌊π⌋/⌊πφ²⌋ = 3/8 en la torre OK
+T240 los coeficientes β a un lazo, calculados desde las representaciones: SM (41/10, −19/6, −7); con un compañero de estadística invertida y la misma representación para cada campo, y el segundo doblete de Higgs, (33/5, 1, −3); la diferencia (5/2, 25/6, 4) es la suma de la tabla de CW6 (gauginos, sfermiones, higgsino, H_d) OK
+T241 la tensión soldada: V(σ)(D(σ) − 1) = ε₀² con |∂V|/V = log φ; con qq_m = 2π y ε₀ = π/M, σ_t(σ)S(σ) = 4π⁴/(q²M) en todo nivel; el generador modular 2πH_ξ/κ con H_ξ = κA/8πG es A/4G; con G = ½ la entropía πφ^σ fija H(σ) = √2 φ^(−σ/2), que es Λ(σ) = 3H² = 6φ^(−σ) de la garganta; la brecha de color √σ_t baja a la misma tasa que H OK
+T242 GKPW en la garganta euclídea (H⁵, ρ = e^w): K_Δ = (z/(z² + x²))^Δ cumple □K = Δ(Δ − 4)K, el propagador frontera–interior de un campo de masa m² = Δ(Δ − 4); la densidad del instantón BPST ρ⁴/(x² + ρ²)⁴ (T223) es K₄, el propagador de un campo sin masa: el instantón de la frontera es una fuente puntual en la garganta OK
+T243 el espectro confinante: los polos de Regge n = 1, 2, … dan Σn^(−s) = Π(1 − p^(−s))^(−1) = ζ(s) (en s = 2, π²/6 por los dos lados); la escala: ε₀M = π = 2π·½ y π = 5 arccos(φ/2); la colocación del protón: 6π⁵ = 1836.118 frente a 1836.153 medido, diferencia relativa 1.9 × 10⁻⁵ (comparación con datos) OK
+T244 la brecha sobrevive al continuo: con 1/g²(a) = b₀ log(1/aΛ), Λ_QCD(a) = a⁻¹ e^(−1/(b₀g²)) = Λ exactamente, sin depender del espaciado a OK
+
+==================== sprint81 ====================
+T245 en la red de niveles ω = φ^n la transformada de Mellin Σ f(φ^n)(φ^n)^(iλ) es la serie de Fourier en n: periódica en λ con periodo 2π/log φ (el de las réplicas de polos, T167) y con Plancherel Σ|f|² = (log φ/2π)∫|Mf|²dλ sobre un periodo OK
+T246 en una celda de tres niveles (n = 0, 1, 2) la transformada de Mellin evaluada en λ_j = 2πj/(3 log φ) es la DFT unitaria de orden 3, (φ^n)^(iλ_j)/√3 = ω^(jn)/√3; su fila j = 1 es exactamente V_k = ω^k/√3, la columna de la isometría de CW6 (y v = ½ω^k = (√3/2)V); V†V = 1 es la unitariedad de la DFT; las dimensiones son Δ₀ = 1 (el polo blando dominante de 4.2) y Δ_(1,2) = 1 ± 2πi/(3 log φ) módulo el periodo OK
+T247 la celda tiene tres niveles porque la aridad de CW6 es 3 = φ² + φ⁻²: subir un nivel dentro de la celda (el desplazamiento cíclico) tiene autovalores 1, ω, ω², las fases del triángulo ½ω^k, y V es su autovector de autovalor ω⁻¹: V es el modo de Mellin de la celda que el paso de nivel multiplica por la fase del triángulo OK
+T248 en la recta celeste CP¹: dz = −w⁻²dw, así que dz genera el fibrado canónico K = O(−2) (la medida π·dπ de la transformada de Penrose, T221, tiene grado 2); por Čech h⁰(O(n)) − h¹(O(n)) = n + 1 y la dualidad de Serre por dz es h¹(O(n)) = h⁰(O(−n − 2)): la parte dz del grado 1 empareja n con −n − 2 OK
+T249 en el espacio de twistores: la forma de volumen ε Z dZ dZ dZ tiene grado 4, K_PT = O(−4); la recta de un punto x se mueve con δω = i δx π, lineal en π: su fibrado normal es N = O(1) ⊕ O(1), con h⁰(N) = 4 = dimensión del espacio-tiempo complejo y det N = O(2); adjunción: K_L = K_PT|_L ⊗ det N = O(−4 + 2) = O(−2), el de dz OK
+T250 helicidades: h¹(O(−2h − 2)) = 2h + 1, las componentes de un campo de espín h, dado directamente en la recta; la helicidad opuesta, grado 2h − 2, tiene h¹ = 0 en la recta y pide potencial; el cambio de helicidad n ↦ −n − 4 es la dualidad de Serre de PT (K = O(−4)), la partición dz/dz̄ da la de la recta, n ↦ −n − 2; la diferencia entre ambas es 2 en todo n, el grado de det N; el escalar n = −2 es fijo de la primera y no de la segunda OK
+T251 la transformada de Fourier de una función homogénea de grado n en d variables es homogénea de grado −n − d (comprobado con la fórmula de r^(−a) y numéricamente en d = 1): en las dos variables π de la recta da −n − 2 (Serre por dz), en las cuatro de PT da −n − 4 (el googly en la torre, 4.5); las dos variables de diferencia son ω = ixπ, las del fibrado normal OK
+T252 en la esfera celeste las dos helicidades son simétricas: un giro z ↦ e^(iθ)z da a dz la fase e^(iθ) (pesos (1,0), J = +1) y a dz̄ la conjugada (J = −1), y la paridad z ↔ z̄ las intercambia; la asimetría del googly no está en la esfera sino en su inclusión en PT, holomorfa, donde una helicidad vive en H¹ de la recta y la otra pide las direcciones normales OK
+
+==================== sprint82 ====================
+T253 cuenta: las transformaciones de ℂ⁴ que conmutan con la estructura cuaterniónica y tienen traza real nula forman sl(2,ℍ) ≅ so(5,1), de dimensión 15 (el grupo conforme de S⁴); las que además conservan una forma hermítica, o la forma antisimétrica asociada, forman sp(2), de dimensión 10 (la forma real de sp(4,ℂ) de T212); el cociente tiene 15 − 10 = 5 dimensiones: H⁵ OK
+T254 el punto (x₀, z) de H⁵ (z la altura, ρ en las fórmulas de abajo) es la forma hermítica h = g⁻†g⁻¹ del espacio de twistores, con g ∈ SL(2,ℍ) la traslación por x₀ y la dilatación por ρ; restringida a la recta de x, det h = ((x − x₀)² + ρ²)²/ρ², y la densidad del instantón BPST es (det h)⁻² = ρ⁴/((x − x₀)² + ρ²)⁴; Ω = hJ es antisimétrica: la forma del tipo del twistor de infinito asociada OK
+T255 las cinco direcciones de H⁵ son independientes; cuatro mueven la recta celeste por δω = δx π, las secciones del fibrado normal N = O(1) ⊕ O(1); la quinta, la dilatación, deja la recta en su sitio y estira cada dirección normal por ρ, y el cociente de la forma h cambia por ρ², el cuadrado: la quinta dirección es la escala de det N = O(2), la pieza que falta entre la recta y PT en el googly (T250) OK
+T256 el twistor de infinito I = diag(aε, bε), aplicado a dos direcciones normales δω = δx π, da aε(δ₁xπ, δ₂xπ): una forma antisimétrica en N de grado 2 en π, es decir con valores en O(2) = det N; solo entra a, el bloque de ω: es la forma que en el gravitón no lineal de Penrose da la escala de la métrica (la estructura conforme la da N) OK
+T257 el nivel: la métrica δ/(1 + Λu²/12)² del twistor de infinito (T210) es la esfera de radio ℓ con ℓ² = 3/Λ, y su tamaño estereográfico es ρ_I = 2ℓ; con Λ(σ) = 6φ^(−σ): ρ_I² = 12/Λ = 2φ^σ = 2z y ℓ² = z/2; la entropía del horizonte, A/4G = πℓ²/G con G = ½, es πz = S(σ): la coordenada radial de la garganta z = e^w es el área del horizonte del nivel, el cuadrado de su radio OK
+T258 dos lecturas compatibles: (i) como espacios, los módulos H⁵ con ρ = z = e^w tienen la métrica de la garganta (T224); (ii) el instantón cuya forma es el twistor de infinito del nivel σ tiene ρ_I = √(2z): está sobre la misma geodésica radial, en w/2 + ½ log 2, y su factor 1/ρ_I² es Λ(σ)/12; la garganta mide el área (z) y el twistor de infinito el radio (√z): de un nivel al siguiente Λ cambia por φ y el factor e^(2A) por φ² OK
+T259 el periodo KMS del nivel, β = 2π/H con H = √2 φ^(−σ/2) (T241), es 2πℓ, la circunferencia de la esfera S⁴ del nivel, y es πρ_I: el tamaño del instantón del nivel fija la temperatura del observador, 2πT = H = 2/ρ_I, el piso de T230 OK
+
+==================== sprint83 ====================
+T260 con Λ = 0 el twistor de infinito es degenerado y su corchete actúa solo sobre μ (el bloque ω): los hamiltonianos w^p_m = μ₀^(p−1+m) μ₁^(p−1−m) cumplen {w^p_m, w^q_n} = 2(m(q − 1) − n(p − 1)) w^(p+q−2)_(m+n), el álgebra w₁₊∞ de la holografía celeste (Strominger; Adamo–Mason–Sharma como difeomorfismos de Poisson del espacio de twistores), con las potencias de λ como índice de lazo OK
+T261 con Λ ≠ 0 el twistor de infinito diag(ε, (Λ/6)ε) es no degenerado y su corchete sigue cumpliendo Jacobi (comprobado en polinomios al azar): es la deformación de w₁₊∞ por la constante cosmológica (Taylor–Zhu; Bittleston et al.); sus 10 hamiltonianos cuadráticos forman un álgebra con forma de Killing no degenerada (sp(4) ≅ so(5), las isometrías de de Sitter de T212) para Λ ≠ 0, y degenerada en Λ = 0 (la contracción de Poincaré, el límite plano) OK
+T262 en la torre el corchete del nivel n lleva Λ(n)/6 = φ^(−n); reescalar λ por s cambia Λ por Λs², así que dos niveles consecutivos dan álgebras isomorfas con s = φ^(−1/2), un cambio de radio y no de área (82.A131); el límite n → ∞ (Λ → 0) es w₁₊∞ de la holografía celeste plana: cada nivel lleva su Λ(n)·w₁₊∞, y el dato que la deforma es el bloque Λ/6 = 2/ρ_I² del twistor de infinito, el de ω en la normalización de T210, la coordenada de la quinta dirección (T254, T257) OK
+T263 auditoría del guion: 56 requisitos (33 de la holografía celeste, 15 de los twistores palaciegos, 8 de la integración); todas las comprobaciones que los respaldan existen y pasan en el consolidado; cuatro no tienen comprobación propia: S2 (condiciones de frontera), el álgebra quiral celeste de Costello–Paquette, el teorema de tipo Kodaira y la conjetura Θ ⇒ Einstein general OK
+
+==================== sprint84 ====================
+T264 el corchete del twistor de infinito con Λ, normalizado como el de Strominger, da exactamente el álgebra de Taylor y Zhu (su ec. 15) y de Bittleston et al. (su ec. 3.3): {w^p_(m,a), w^q_(n,b)} = (m(q − 1) − n(p − 1)) w^(p+q−2)_(m+n,a+b) − Λ(a(q − 2) − b(p − 2)) w^(p+q−1)_(m+n,a+b), con w^p_(m,a) = μ₀^(p−1+m) μ₁^(p−1−m) λ₀^(2−p+a) λ₁^(2−p−a); comprobado en 18225 pares OK
+T265 la subálgebra de 10 generadores que Taylor y Zhu señalan (w¹ con a = −1, 0, 1; w^(3/2) con índices ±½; w² con m = −1, 0, 1) es exactamente el conjunto de las 10 cuadráticas en (μ, λ), 3 + 4 + 3 por grado en μ, el mismo de T261: sp(4) para Λ ≠ 0 y su contracción en Λ = 0; Bittleston et al. identifican esas cuadráticas con las isometrías de AdS₄ (Sp(2), espín de SO(3,2)), y el signo de Λ da de Sitter OK
+
+==================== sprint85 ====================
+comprobaciones en el consolidado: 347 ; citadas en el artículo: 317
+diferidas: [36, 139, 140, 141, 142, 143, 144, 145, 146, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 263, 299, 302, 303, 305]
+sin ubicar: [210, 211, 212, 213, 214, 225, 312, 313]
+Δh_+ = 1.92e-19 ; T = u/M_PCF = 68.18 keV
+periodos de Pisano 2, 3, 5, 11: [3, 8, 20, 10]
+L_2m − φ^(2m): [0.381966, 0.145898, 0.055728, 0.021286]
+T266 cobertura: toda comprobación del consolidado está citada en el artículo o diferida con razón; FALLA
+
+==================== sprint86 ====================
+T267 conjugados: V(σ)(D(σ) − 1) = ε₀²; la tensión σ_t = q_m²V baja con el nivel, σ_t·S = 4π⁴/(q²M) constante, y es máxima en σ_sat, donde vale el doble que en el nivel 0 (la brecha de color, √2 veces) OK
+T268 el límite de compresión: la capacidad 2πz² del área en cuatro dimensiones sostiene los bits πz solo si z ≥ ½ (σ_sat = −log_φ 2, S = π/2); el anillo saturado tiene radio ℓ/2 = ℓ_P/√2, y un horizonte satura desde m_P/2√2 = 7.69 μg OK
+T269 tramos: en [σ_sat, log_φ(2/π)) = [−1.440, −0.938) un modo, hasta log_φ(3/π) = −0.096 dos, y desde ahí tres (la dimensión de Gleason), en el nivel 0 tres, luego 5, 8, 13, 21, 34, 56; la densidad del condensado crece por φ y los bits por unidad de masa son π en todo nivel OK
+T270 dirección: d log σ_t/dσ = −log φ y Δα₃⁻¹ = +0.2298 por nivel: la tensión y el acoplamiento fuerte bajan juntos al subir de nivel y suben juntos hacia la compresión; en el punto autodual q = q_m = √(2π) OK
+
+==================== sprint87 ====================
+T271 carta de Smith: Γ(z) = (z − 1)/(z + 1) con z = 2ρ − 1 es ℓ(ρ); |Γ| = 1, la reflexión total, ⟺ Re ρ = ½; |Γ| < 1 ⟺ Re ρ > ½; los anillos son círculos de Apolonio de traza L_2n = 3, 7, 18, 47 OK
+T272 binario y ternario: 3φ^σ(p) = 2^p con σ(p) = pλ − log_φ 3; Φ₃(φ) = 2φ² de norma 4 (el reloj 3, el del primo 2); la tríada ½ω^k: módulo ½, norma² ¾, V†V = 1; la aridad 3 = φ² + φ^(−2) OK
+T273 un número por nivel: Λ(σ)/6 = φ^(−σ) = 2/ρ_I² = H²/2 = (2πT)²/2, con ΛS = 6π, y ħ_σ φ⁴/(2√5) → φ^(−σ): la deformación de w₁₊∞, el radio del twistor de infinito, la temperatura del observador, la entropía del nivel y la no conmutatividad del anillo leen el mismo número OK
+T274 auditoría: τ = i es el único punto fijo de S en el semiplano superior, de modo que C.S2 (condiciones de frontera) queda respaldada (T6, T43); de los 56 requisitos quedan sin comprobación tres: C.L5 (álgebra quiral celeste en fondos autoduales), P.13 (teorema de tipo Kodaira) y P.14 (Θ ⇒ Einstein en general) OK
+
+==================== sprint88 ====================
+T276 figura, (a) y (b): el anillo del nivel σ lleva F_(σ+3) teselas largas y F_(σ+2) cortas, (2,1), (3,2), (5,3), …; toda frontera continúa al nivel siguiente; z = φ^σ crece y τ = Mφ^(−σ) se encoge con zτ = M y ετ = π en todo nivel OK
+T277 figura, (c): la esfera S⁴ de radio ℓ = ρ_I/2 apoyada en el origen tiene su cima en el instantón (0, ρ_I); proyectado desde él, su ecuador cae en |u| = ρ_I, base de la semiesfera totalmente geodésica de radio ρ_I, y la métrica es du²/(1 + Λu²/12)²; ρ_I y ℓ crecen por √φ, z por φ OK
+T278 figura, (d) y (f): tr Catⁿ = L_2n y los puntos del toro fijos por Catⁿ son |det(Catⁿ − 1)| = L_2n − 2 = 1, 5, 16, 45 (enumerados); el toro de Hopf del nivel tiene círculos en razón φ^(2n), el menor de radio (1 + φ^(4n))^(−1/2) OK
+T279 figura, (e): el toro del nivel cae por Hopf en el paralelo de altura Σ_n = tanh(2n log φ), con 1 − Σ_n = 2φ^(−4n)/(1 + φ^(−4n)); el punto de fases (α, β) cae en la longitud β − α OK
+T280 la figura de los niveles (fig_levels.png) se genera después de que T276–T279 pasen OK
+
+==================== sprint90 ====================
+T281 la fórmula de Hodges ⟨i i+1 j j+1⟩/(⟨i i+1 I⟩⟨j j+1 I⟩) con I = diag(ε, (Λ/6)ε) es ½(x − y)²/((1 + Λx²/12)(1 + Λy²/12)): el intervalo de la Prop. r5-metric entre los puntos duales OK
+T282 el intervalo es la cuerda² sobre la S⁴ de radio ℓ = √(3/Λ) apoyada en el origen; con Λ(n) = 6φ^(−n), ℓ(n) = φ^(n/2)/√2 = ϱ(n): las distancias duales del nivel n se leen sobre la esfera de su horizonte OK
+T283 las razones cruzadas duales no dependen del twistor de infinito (iguales en todo nivel y en Λ = 0), y cada distancia leída con I_n tiende a la plana de Hodges al subir el nivel OK
+T284 las coordenadas que no dependen del nivel son 3n − 15: ninguna para n = 4, 5; 3 para n = 6 y 6 para n = 7, los rangos de A₃ y E₆; para n = 4 el único invariante, x²₁₃/x²₂₄, es un cociente de corchetes con I: se lee entero con el nivel OK
+T285 cinco partículas: las ecuaciones u_13 + u_24 u_25 = 1 y sus imágenes cíclicas valen en M₀,₅; las cinco u son iguales solo en u = 1/φ (u + u² = 1), y con tres puntos en 0, 1, ∞ ese punto es la configuración 0, φ⁻², φ⁻¹, 1, ∞ OK
+T286 la geometría positiva de n partículas (asociaedro) tiene dimensión n − 3: segmento, pentágono y K₅ (14 vértices, 21 aristas, 9 facetas) para n = 4, 5, 6; las 9 facetas son las 9 variables de clúster de A₃ OK
+T287 las figuras de los grados de libertad (fig_dof.png) y de la lectura del nivel (fig_reading.png) se generan después de que T281–T286 pasen OK
+
+==================== sprint92 ====================
+T288 figura del diamante: el árbol es la imagen de Z_3 por Σ a_k 3^k ↦ Σ (1 − r) r^k v_(a_k) con r = 0.45 < ½: piezas disjuntas y |img(x) − img(y)| ≍ r^(v₃(x − y)), un homeomorfismo sobre la imagen; en el nivel σ = 0…4 de la torre, 3^σ piezas, las clases de Z_3 módulo 3^σ, en un triángulo de radio ×φ por nivel; el anillo es el del nivel 2, con 5 teselas largas y 3 cortas OK
+T289 la figura del diamante (fig_diamond.png) se dibuja después de que T288 pase OK
+
+==================== sprint94 ====================
+T290 la cuerda que confina es la que se enrolla: V = ε₀τ/M y D − 1 = ε₀z son los dos radios T-duales del anillo (V(D − 1) = ε₀² es zτ = M); un tubo de flujo de tensión σ_t enrollado w veces en el anillo del nivel σ tiene energía 2πzσ_t w = 2wσ_tS = 8π⁴w/(q²M), la misma en todo nivel, igual a 4π²ε₀w en el punto autodual q = √(2π); Ψ_d la multiplica por d, y con w = F_σ las energías de niveles consecutivos se suman como las teselas OK
+
+==================== sprint97 ====================
+T291 la estrella de cada vértice del árbol de Q_p es P¹(F_p), con p ramas hacia abajo (los dígitos de Holly) y una hacia arriba: en p = 2 PGL(2,F₂) actúa sobre las tres como S₃ y fijar la de arriba deja S₂, las dos ramas binarias; en p = 3 PGL(2,F₃) ≅ S₄ y fijar la de arriba deja S₃ sobre las tres ramas ternarias; hay (p+1)p^{k−1} vértices a distancia k OK
+T292 el espacio ultramétrico de Holly en p = 2, 3: todo triángulo es isósceles con el lado desigual el más corto, y todo punto de un disco es su centro (4000 triángulos por primo) OK
+
+==================== sprint103 ====================
+T293 dos medidas de la no conmutatividad del anillo de N = F_(σ+4) teselas: la fase θ_σ = F_(σ+3)/F_(σ+4) → φ⁻¹ fija el par de generadores; como F_(σ+3) y F_(σ+4) son coprimos, V′ = V^k con k·F_(σ+3) ≡ 1 (mod N) cumple V′U = e^(2πi/N)UV′: la celda es 1/N para toda θ_σ, y ħ_σ = 2/N cae por φ⁻¹ por nivel con ħ_σ/(Λ/6) → 2√5/φ⁴ OK
+
+==================== sprint105 ====================
+T294 la esfera de Ewald es la esfera celeste a energía fija: con p = ω(1 + |z|², z + z̄, −i(z − z̄), 1 − |z|²) nulo, (p_o − p_i)² = 4ω_oω_i|z_o − z_i|², que en la dispersión elástica es |G|² = |k_o − k_i|², la condición de Bragg, e invariante bajo z ↦ (az + b)/(cz + d), ω ↦ |cz + d|²ω OK
+T295 al subir un nivel (ω ↦ φω) los nodos dentro de la esfera límite y de la de Ewald crecen ×φ^d (d = 2: [np.int64(184), np.int64(496), np.int64(1304), np.int64(3388), np.int64(8896), np.int64(23296)]; d = 3: [np.int64(738), np.int64(2968), np.int64(12892), np.int64(54338), np.int64(229548), np.int64(974266)]) y los de la cáscara de espesor δ ×φ^(d−1), por la pendiente del ajuste OK
+T296 corte y proyección: la cadena de Fibonacci (teselas 1 y φ⁻¹) difracta en k = (m + nφ)/√5 con amplitud |sinc(φ²k*)|, k* = (m − n/φ)/√5; fuera del módulo la amplitud es nula; las unidades φⁿ/√5, una por nivel, son las más brillantes y crecen hacia 1: 0.336, 0.702, 0.879, 0.953 OK
+T297 carta de Smith con z = 2ρ − 1: los círculos de conductancia constante g = Re(1/z) tienen centro −g/(1 + g) y radio 1/(1 + g), tangentes en Γ = −1; el del nivel n del dibujo, por Γ = −1 + 2n/9, es g_n = (9 − n)/n, y g = 0 es |Γ| = 1, la línea Re ρ = ½; los 30 primeros ceros de ζ caen en |Γ| = 1 y su argumento decrece con la altura hacia Γ = 1 OK
+figuras 105 escritas: ['fig_ewald2d.png', 'fig_ewald3d.png', 'fig_superspace.png', 'fig_smith.png']
+
+==================== sprint111 ====================
+bits por nivel: KS(F) = 0.6942, Zeckendorf 0.6942, teselas 0.6942; KS(Cat) = 1.3885 por vuelta
+
+==================== sprint113 ====================
+figura del Background: ok
+
+==================== sprint115 ====================
+diamantes (s, Δ, (k, k̄), área): [(1, 1, (1, 1), 1), (1, 0, (0, 2), 0), (2, 1, (2, 2), 4), (2, 0, (1, 3), 3), (2, -1, (0, 4), 0)]
+
+==================== sprint124 ====================
+T301 lámina 1 (del módulo ½ a la celda): ½ fijo de x ↦ 1 − x; la tríada ½ω^k de módulo ½ y suma 0; (1,1,1) núcleo de la proyección, ejes de longitud² 2/3 a 120°; {0,1,2}³ da 19 sombras (multiplicidades 3, 2, 1 sobre 1, 6, 12), todas en Z[ω] OK
+T302 lámina 2 (de la celda a la torre): M = 67.85; φ = 1 + 1/φ y la ley aditiva; lados Mφ^σ = 68, 110, 178, 287, 465, 752; τ = i; z ↦ φz isometría del semiplano; cimas a distancia log φ OK
+T303 lámina 3 (de los horociclos a la garganta): S manda el círculo de diámetro φ^σ a t = φ^(−σ); el anillo σ tiene F(σ+4) teselas, F(σ+3) A y F(σ+2) B, fronteras anidadas, S(σ) = π(A/φ² + B/φ³) = πφ^σ; tractriz r′² + h′² = 1; ετ = π OK
+T304 lámina 4 (de la torre de celdas a la esfera): el anillo es M_N con VU = e^(2πiθ_σ)UV; Bratteli con traza φ^(−σ−2), φ^(−σ−3) y τ(1) = 1; red dual a·b = 2πδ; Bragg |k_out| = |k_in|; red ×φ⁻¹ = número de onda ×φ (razón → φ²); nodos dentro de 2k = los que una rotación lleva a la esfera; estereográfica invertible; domos ρ_I = 2ℓ, ρ_I² = 2z OK
+T305 lámina 5 (la esfera navegada por Gr₊): los diez menores de las columnas (1, z_j) del centro 0, φ⁻², φ⁻¹, 1, ∞ son positivos; las cinco u valen φ⁻¹ y siguen valiéndolo bajo ζ ↦ φ^(2n)ζ; paralelos tanh(2n log φ); la lectura es medio cuadrado de la cuerda y crece hacia la plana; ⌊πφ^σ⌋ = 3, 5, 8, 13, 21 y C_(n−2) = 1, 5, 132, 58786, 1767263190 OK
+
+==================== sprint128 ====================
+T306 la boca proyectada: la estereográfica desde (−1,0,0) lleva la hoja x₀² − x₁² − x₂² = 1 al disco de Poincaré isométricamente; la transformada de Cayley w ↦ i(1+w)/(1−w) lleva el disco al semiplano (borde al eje real, w = 1 al infinito), conforme e isométrica; tamaño euclídeo ∝ altura; los anillos Im z = φ^(−σ) van a círculos tangentes en w = 1; Smith: Γ lleva Re z > 0 al disco y Re z = r al círculo de centro r/(1+r), radio 1/(1+r), tangente en Γ = 1 OK
+T307 el monocristal: por la ley de Bragg ningún espaciado menor que λ/2 refleja, y la esfera límite |G| ≤ 2k es exactamente d ≥ λ/2; escalar la red por φ, subir un nivel, da los mismos nodos alcanzables que acortar la longitud de onda por φ OK
+
+==================== sprint130 ====================
+T308 errores de cierre: máx 5.870361984517378e-14  control 0.010583503339266163
+T308 el porisma de Poncelet: con número de rotación θ_σ = F_{σ+3}/F_{σ+4}, σ = 0…4, el polígono entre dos circunferencias no concéntricas cierra a los F_{σ+4} lados desde cualquier punto de partida (error < 1e-9; otra interior no cierra); la rotación por φ⁻¹ (o φ⁻²) no cierra nunca y casi cierra en los F con error 1/(√5F); los vértices son los puntos kφ⁻¹ mod 1 de la filotaxis; el anillo de cada nivel es, leído en anillo, la palabra mecánica de su frecuencia θ_σ OK
+T309 cerrar es tener una representación finita: VU = e^{2πiθ}UV en dimensión D exige θD ∈ Z; para θ_σ = F_{σ+3}/F_{σ+4} el par de reloj y desplazamiento la realiza en D = F_{σ+4} y toda D es múltiplo de F_{σ+4}; para θ = φ⁻¹ no hay ninguna, ni para las relaciones de Penrose [Z, Z̄] = ħ (traza de un conmutador nula); θ_σ alterna alrededor de φ⁻¹ con |θ_σ − φ⁻¹| = 1/(φ^{σ+4}F_{σ+4}) OK
+
+==================== sprint131 ====================
+T310 lámina del palacio: tramos idénticos a profundidades d_σ = d₀φ^(−σ/2), así que cada tramo es la homotecia de razón φ^((σ−σ_T)/2) del pórtico; en unidades de ℓ el anillo C (radio ℓ, centro (0, ℓ)), el triángulo T de vértice ρ_I = 2ℓ cuyos lados pasan por el ecuador (±ℓ, ℓ), las columnas en el ecuador y la bóveda D de radio ρ_I; las juntas de los anillos σ ≥ 0 siguen F_(σ+3) largas y F_(σ+2) cortas; el plano del suelo con ℓ_k ∝ φ^(−k/2); la rosa de 34 = F_9 pétalos al ángulo áureo OK
+T311 la lámina del palacio (fig_palace.png) se dibuja después de que T310 pase OK
+
+==================== sprint148 ====================
+T312 con x² = −t² + |x|², g = η/(1 + Λx²/12)² cumple R_ab = Λg_ab (de Sitter) y con 1 − Λx²/12, R_ab = −Λg_ab (anti-de Sitter, mismo |Λ|): cambiar el signo del cuadrado cambia el signo de la constante y conserva su tamaño OK
+T313 Pf(AᵀI_nA) = det A·Pf I_n para toda A; las transformaciones que conservan Θ_n forman un álgebra de dimensión 10 y su exponencial tiene det 1: conservan Pf I_n = φ^(−n) OK
+T314 el paso de nivel multiplica Pf I_n por φ^(−1): no conserva Θ_n, así que Λ cambia entre niveles y es constante en el parche (w = −1 por nivel); la celda ħ_σ = 2/F_(σ+4) cumple ħ_(σ+1)/ħ_σ → φ^(−1) y ħ_σ/φ^(−σ) → 2√5/φ⁴: la escala de Λ por nivel sale del álgebra de los anillos OK
+T315 la tensión y la constante caen juntas, σ_t ∝ Λ, y la brecha de color con Λ^(1/2); como σ_t S es constante, el exponente pide ΛS constante, y con S ∝ Λ^(−(d−2)/2) de Gibbons y Hawking eso ocurre solo en d = 4 OK
+T316 Λ(0) = 3/G_N = 6 y |Λ₅| = d(d−1)/2 coinciden solo en d = 4; la pendiente |∂_σV|/V = log φ es la normalización en σ de la conjetura de de Sitter OK
+T317 para el alabeo e^(2A(w)): G_ww = 6A′², G_μν = 3(A″ + 2A′²) g_μν; entre cáscaras la constante local es −6A′², y una cáscara de tensión λ da [A′] = −(8πG₅/3)λ = −(4π/3)λ con G₅ = ½ OK
+T318 el salto [A′] no depende de la orientación de w (A′ baja al cruzar la cáscara en ambas); en el nivel 0 es 0.185 de la pendiente OK
+T319 con |Λ₅| = 6 del lado del estallido el tamaño que lo cruza es 6; anclado más allá de las cáscaras de los niveles 0 a 6 (modos 3, 5, 8, 13, 21, 34, 56), con A = −w, sería 351 OK
+T320 con A = −w de la garganta, A′ = −1.185, −1.494, −1.988 tras las cáscaras de los niveles 0, 1, 2 y constantes locales −8.43, −13.39, −23.71: cada cáscara profundiza el lado de los anillos grandes OK
+T321 Λ(0) = 3/G_N no contiene cuenta de modos: G_N = ½ por el módulo, por la anomalía (3ℓ/2c_b con c_b = 3) y por la ley de área en el anillo (A/4S con A = 2πz, S = πz) OK
+T322 n_Pl = log_φ(M_Pl/M) = 93.737; las dos lecturas de una curvatura difieren en 2n_Pl + 2 log_φ M_PCF − log_φ 2 = 203.56 niveles OK
+T323 la escala k = ε de LT alcanza la energía de Planck (g = G_N k² = 1) en σ = log_φ(√2/ε₀) = 7.105, sin dato OK
+T324 de las 3300 relaciones σ_obs = a n_Pl + b (2a = 2,…,16; b suma con signo de dos de diez constantes del marco) ninguna toca 583.79 dentro de su error OK
+T325 la misma familia toca un nivel uniforme en [550, 620] con probabilidad ≈ 0.41: es amplia y aun así no une n_Pl con σ_obs OK
+T326 con G_N = ½, S_H = 2π/H² y T_GH = H/2π: T_GH dS_H/dt = 4π(ρ + p)/H²; con p = −ρ el calor es cero OK
+T327 Ω_Λ = S_H/S_obs con S_obs = 6π/Λ; con materia dS_H/dt = 6πΩ_m/H, 3Ω_m/log φ niveles por tiempo de Hubble; con Ω_m = 0.3027 el horizonte está 0.75 niveles bajo su capacidad y sube 1.89 OK
+T328 T_GH·S_H es la masa de la esfera de radio 1/H a la densidad crítica; contados a la temperatura 1/M_PCF, los bits del nivel del observador darían ≈ 10^39 masas críticas OK
+T329 sin la escalera de distancias el nivel del observador cae entre 583.75 y 583.96 (Planck, DESI DR2 + CMB, P-ACT-LB, DESI Lyα, H₀ sin escalera), nunca entero; los ajustes w₀w_a cruzan a w < −1 por encima de z = 0.35 a 0.51 OK
+T330 la proporción ω_c/ω_b no se deriva: leer como oscuros los modos bajo el nivel electromagnético da 16/124 = 0.13; los cocientes de sumas de cuentas tocan cualquier valor en [3, 8] con probabilidad ≈ 0.97; la inercia de 2πT_a = √(H² + a²) da la escala 2c√(Λ/3), 9 veces la medida OK
+T331 datos publicados usados en la Discusión, con sus incertidumbres: DESI DR2 + CMB (h = 0.6817, Ω_m = 0.3027), ACT y Planck (ω_c/ω_b = 5.22 y 5.36), ACT (w = −0.986 ± 0.025), DES-Dovekie, DESI Lyα OK
+
+==================== sprint149 ====================
+ok 19 -1.4404
+ok
+   _fig_monge_farish 1 s
+floor radii [ 0.642  1.681  4.4   11.519 30.158]
+ok
+   _fig_apolonio 1 s
+beams {1.9: 13, 3.074: 37}
+ok
+   _fig_capa 2 s
+ok
+   _fig_teclado 2 s
+ok
+   _fig_cupulas 3 s
+K=6 tiles 21 length 17.9443
+ok
+K 1 tiles 2 length 2.0
+K 2 tiles 3 length 2.618
+K 3 tiles 5 length 4.618
+K 4 tiles 8 length 6.854
+K 5 tiles 13 length 11.472
+ok
+saved
+   _fig_fase 68 s
+CompletedProcess(args=['gcc', '-O3', '-march=native', '-shared', '-fPIC', '-o', '/root/claude-science-work/claude-042486f3/.cache/fullrun2/figuras_v2/.cache_fig/rr/librr.so', '/root/claude-science-work/claude-042486f3/.cache/fullrun2/figuras_v2/.cache_fig/rr/rr.c', '-lm'], returncode=0, stdout='', stderr='')
+R(i) = (0.2840790438404123+0j)  expected sqrt((5+sqrt5)/2)-phi = 0.28407904384041216
+reduction vs direct series (where series converges):
+(0.31+0.42j) (0.5736991213825257+0.19092511626492142j) (0.5736991213825259+0.19092511626492145j)
+(-0.7+0.15j) (0.21352740944603382-0.8785786512173434j) (0.2135274094460344-0.8785786512173437j)
+(0.123+0.05j) (0.6491940910083301+0.024579691853445752j) (0.6491940910083305+0.02457969185344575j)
+(2.4+0.33j) (-0.7180120731205843+0.14983511848699638j) (-0.7180120731205845+0.14983511848699635j)
+R(i y) y= 0.5 0.5114284554037034  1/phi= 0.6180339887498948
+R(i y) y= 0.2 0.6154562214789765  1/phi= 0.6180339887498948
+R(i y) y= 0.1 0.6180291693716762  1/phi= 0.6180339887498948
+R(i y) y= 0.05 0.6180339887330879  1/phi= 0.6180339887498948
+R(i y) y= 0.02 0.6180339887498948  1/phi= 0.6180339887498948
+ring 0 tiles 3 long 2 short 1
+ring 1 tiles 5 long 3 short 2
+ring 2 tiles 8 long 5 short 3
+ring 3 tiles 13 long 8 short 5
+ring 4 tiles 21 long 13 short 8
+ring 5 tiles 34 long 21 short 13
+ring 6 tiles 55 long 34 short 21
+angles close: True
+raster done
+raster B
+saved
+   _fig_disco 94 s
+sigma  y_sigma   Ford circles crossed   (6/pi) phi^sigma   vertices visited
+    0  0.79577           5              1.91         5
+    1  0.49182           5              3.09         5
+    2  0.30396           5              5.00         5
+    3  0.18786          10              8.09        10
+    4  0.11610          10             13.09        10
+    5  0.07175          20             21.18        10
+    6  0.04435          30             34.27        10
+    7  0.02741          60             55.45        12
+ok
+{2: (5, 5), 3: (10, 10), 4: (10, 10), 5: (20, 10), 6: (30, 10), 7: (60, 12)}
+saved
+saved
+   _fig_densifica 121 s
+edges (one per midpoint): 1132
+ok
+raster
+saved
+saved
+angles of the triangle at vertex, face centre, midpoint (deg): 36.0 60.0 90.0
+saved
+image triangle angles at 0, R(rho), R(i): 36.0 60.0 90.0
+saved
+   _fig_pentagono 143 s
+n  deg Phi_n  2cos(2pi/n)   integer?
+ 1    1      +2.000000   True
+ 2    1      -2.000000   True
+ 3    2      -1.000000   True
+ 4    2      +0.000000   True
+ 5    4      +0.618034   False
+ 6    2      +1.000000   True
+ 7    6      +1.246980   False
+ 8    4      +1.414214   False
+ 9    6      +1.532089   False
+10    4      +1.618034   False
+11   10      +1.682507   False
+12    4      +1.732051   False
+2cos(2pi/5)=1/phi: True  2cos(pi/5)=phi: True
+dodecahedron: 20 vertices on one sphere: True  R^2 = 3.0
+edges 30  edge length 1.236067977 = 2/phi: True
+pentagon diagonals (vertex to second neighbour): {np.float64(2.0)}  cube edge = 2; diagonal/side = 1.618033989
+cube edges among the dodecahedron vertices: 12
+dodecahedron faces: 12  face centres point at the 12 icosahedron vertices: False
+inradius/circumradius: dodecahedron 0.794654472292  icosahedron 0.794654472292  sqrt((5+2sqrt5)/15)= 0.794654472292
+dual icosahedron (0,+-phi,+-1) and cyclic: face centres of the dodecahedron point at its 12 vertices: True
+(1,1,1) is still a 3-fold axis of it: True
+PSL2(F5) on P1(F5): order 60  element orders [(1, 1), (2, 15), (3, 20), (5, 24)]
+S, T on the six axes: order 60  element orders [(1, 1), (2, 15), (3, 20), (5, 24)]
+bijection P1(F5) -> six axes intertwining S and T: True
+  0,1,2,3,4,inf -> axes (1, 2, 3, 4, 5, 0)   axis of inf contains vertex index (0, 11)
+Cat mod 5: order 20 (Pisano period of 5 = 20)
+Cat^2 mod 5 = (2, 1, 1, 1)  det 1  as a map of P1(F5): order 5  cycle of [1, 4, 0, 3, 'inf', 2]
+saved
+faces: dodeca 12  ico 20  cube 6
+saved
+saved
+phi mod 5: x^2-x-1 at x=3: 0  2*3 mod 5 = 1 (so 3 = 1/2 mod 5)
+Cat as x -> 1+1/x fixes 3 mod 5: True  Cat^2 fixes: [3]
+saved
+saved
+ok
+saved
+   _fig_poliedros 145 s
+sum of the triad: True  six differences, all of length sqrt3: True  angles: [np.float64(30.0), np.float64(90.0), np.float64(150.0), np.float64(210.0), np.float64(270.0), np.float64(330.0)]
+beams: 13  first shell: 6  pair masses in the first shell: [np.float64(1.0), np.float64(1.732050808), np.float64(2.0)] = lattice distances 1, sqrt3, 2;  equals |G1-G2|: True
+pairs at each mass: [6, 6, 3]
+mass of the same pair of directions at k*phi / at k: 1.618033988749895
+saved
+   _fig_particulas 145 s
+icosahedron turned by 37.761 degrees about (1,1,1); shadows on the lattice rays at 1.1547 1.8683
+ok 7 19 1.1547 1.8683
+   _fig_farish_tres 145 s
+   _fig_v3 147 s
+unit amplitudes j=0..9: [np.float64(0.139), np.float64(0.336), np.float64(0.702), np.float64(0.879), np.float64(0.953), np.float64(0.982), np.float64(0.993), np.float64(0.997), np.float64(0.999), np.float64(1.0)]
+saved
+   _fig_cuerda_k 147 s
+tiles 55 peak width ~ 0.0213
+rings per band b=0..12: [1, 1, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199]
+Lucas L_(b-1), b=2..12: [1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199]
+rings drawn: 1118  max amplitude among non-units: 1.0
+saved
+   _fig_difraccion 156 s
+   _fig_diamante_celeste OK
+figura del Background: ok
+figuras del artículo v2 en /root/claude-science-work/claude-042486f3/.cache/fullrun2/figuras_v2: 30 de 30 
+
+==================== estaciones ====================
+T333 radios [np.float64(1.154700538), np.float64(1.868344718)]
+T334 lados [68, 110, 178, 287, 465, 752]
+T335 huecos [np.float64(0.525731), np.float64(0.850651)] longitud 198
+T339 cúspides [5, 10, 10, 20, 30, 60] clases [5, 10, 10, 10, 10, 12]
+T342 picos por banda [1, 3, 4, 7, 11, 18, 29, 47, 76, 123, 199]
+T345 haces 13 37
+T347 error relativo {0: np.float64(0.36052), 1: np.float64(0.30716), 2: np.float64(0.04593), 3: np.float64(0.03982), 4: np.float64(0.00657), 5: np.float64(0.00571), 6: np.float64(0.00096), 7: np.float64(0.00083), 8: np.float64(0.00014), 9: np.float64(0.00012), 10: np.float64(2e-05), 11: np.float64(2e-05), 12: np.float64(0.0)}
+T333  OK
+T334  OK
+T335  OK
+T336  OK
+T337  OK
+T338  OK
+T339  OK
+T340  OK
+T341  OK
+T342  OK
+T343  OK
+T344  OK
+T345  OK
+T346  OK
+T347  OK
+T348  OK
+
+==================== RESUMEN ====================
+T1:OK T2:OK T3:OK T4:OK T5:OK T6:OK T7:OK T8:OK T9:OK T10:OK T11:OK T12:OK T13:OK T14:OK T15:OK T16:OK T17:OK T18:OK T19:OK T20:OK T21:OK T22:OK T23:OK T24:OK T25:OK T26:OK T27:OK T28:OK T29:OK T30:OK T31:OK T32:OK T33:OK T34:OK T35:OK T36:OK T37:OK R1:OK R2:OK R3:OK R4:OK R5:OK R6:OK R7:OK R8:OK T38:OK T39:OK T40:OK T41:OK T42:OK T43:OK T44:OK T45:OK T46:OK T47:OK T48:OK T49:OK T50:OK T51:OK T52:OK T53:OK T54:OK T55:OK T56:OK T57:OK T58:OK T59:OK T60:OK T61:OK T62:OK T63:OK T64:OK T65:OK T66:OK T67:OK T68:OK T69:OK T70:OK T71:OK T72:OK T73:OK T74:OK T75:OK T76:OK T77:OK T78:OK T79:OK T80:OK T81:OK T82:OK T83:OK T84:OK T85:OK T86:OK T87:OK T88:OK T89:OK T90:OK T91:OK T92:OK T93:OK T94:OK T95:OK T96:OK T97:OK T98:OK T99:OK T100:OK T101:OK T102:OK T103:OK T104:OK T105:OK T106:OK T107:OK T108:OK T109:OK T110:OK T111:OK T112:OK T113:OK T114:OK T115:OK T116:OK T117:OK T118:OK T119:OK T120:OK T121:OK T122:OK T123:OK T124:OK T125:OK T126:OK T127:OK T128:OK T129:OK T130:OK T131:OK T132:OK T133:OK T134:OK T135:OK T136:OK T137:OK T138:OK T139:OK T140:OK T141:OK T142:OK T143:OK T144:OK T145:OK T146:OK T147:OK T148:OK T149:OK T150:OK T151:OK T152:OK T153:OK T154:OK T155:OK T156:OK T157:OK T158:OK T159:OK T160:OK T161:OK T162:OK T163:OK T164:OK T165:OK T166:OK T167:OK T168:OK T169:OK T170:OK T171:OK T172:OK T173:OK T174:OK T175:OK T176:OK T177:OK T178:OK T179:OK T180:OK T181:OK T182:OK T183:OK T184:OK T185:OK T186:OK T187:OK T188:OK T189:OK T190:OK T191:OK T192:OK T193:OK T194:OK T195:OK T196:OK T197:OK T198:OK T199:OK T200:OK T201:OK T202:OK T203:OK T204:OK T205:OK T206:OK T207:OK T208:OK T209:OK T210:OK T211:OK T212:OK T213:OK T214:OK T215:OK T216:OK T217:OK T218:OK T219:OK T220:OK T221:OK T222:OK T223:OK T224:OK T225:OK T226:OK T227:OK T228:OK T229:OK T230:OK T231:OK T232:OK T233:OK T234:OK T235:OK T236:OK T237:OK T238:OK T239:OK T240:OK T241:OK T242:OK T243:OK T244:OK T245:OK T246:OK T247:OK T248:OK T249:OK T250:OK T251:OK T252:OK T253:OK T254:OK T255:OK T256:OK T257:OK T258:OK T259:OK T260:OK T261:OK T262:OK T263:OK T264:OK T265:OK T266:FALLA T267 conjugados: V(σ)(D(σ) − 1) = ε₀²; la tensión σ_t = q_m²V baja con el nivel, σ_t·S = 4π⁴/(q²M) constante, y es máxima en σ_sat, donde vale el doble que en el nivel 0 (la brecha de color, √2 veces):OK T268 el límite de compresión: la capacidad 2πz² del área en cuatro dimensiones sostiene los bits πz solo si z ≥ ½ (σ_sat = −log_φ 2, S = π/2); el anillo saturado tiene radio ℓ/2 = ℓ_P/√2, y un horizonte satura desde m_P/2√2 = 7.69 μg:OK T269 tramos: en [σ_sat, log_φ(2/π)) = [−1.440, −0.938) un modo, hasta log_φ(3/π) = −0.096 dos, y desde ahí tres (la dimensión de Gleason), en el nivel 0 tres, luego 5, 8, 13, 21, 34, 56; la densidad del condensado crece por φ y los bits por unidad de masa son π en todo nivel:OK T270 dirección: d log σ_t/dσ = −log φ y Δα₃⁻¹ = +0.2298 por nivel: la tensión y el acoplamiento fuerte bajan juntos al subir de nivel y suben juntos hacia la compresión; en el punto autodual q = q_m = √(2π):OK T271 carta de Smith: Γ(z) = (z − 1)/(z + 1) con z = 2ρ − 1 es ℓ(ρ); |Γ| = 1, la reflexión total, ⟺ Re ρ = ½; |Γ| < 1 ⟺ Re ρ > ½; los anillos son círculos de Apolonio de traza L_2n = 3, 7, 18, 47:OK T272 binario y ternario: 3φ^σ(p) = 2^p con σ(p) = pλ − log_φ 3; Φ₃(φ) = 2φ² de norma 4 (el reloj 3, el del primo 2); la tríada ½ω^k: módulo ½, norma² ¾, V†V = 1; la aridad 3 = φ² + φ^(−2):OK T273 un número por nivel: Λ(σ)/6 = φ^(−σ) = 2/ρ_I² = H²/2 = (2πT)²/2, con ΛS = 6π, y ħ_σ φ⁴/(2√5) → φ^(−σ): la deformación de w₁₊∞, el radio del twistor de infinito, la temperatura del observador, la entropía del nivel y la no conmutatividad del anillo leen el mismo número:OK T274 auditoría: τ = i es el único punto fijo de S en el semiplano superior, de modo que C.S2 (condiciones de frontera) queda respaldada (T6, T43); de los 56 requisitos quedan sin comprobación tres: C.L5 (álgebra quiral celeste en fondos autoduales), P.13 (teorema de tipo Kodaira) y P.14 (Θ ⇒ Einstein en general):OK T275 el umbral del registro: τ_F = τ_D/√(2f) = τ_D ⟺ f = ½, el ½ del estado reducido del puente; los fragmentos 1/φ y 1/φ² de dos niveles consecutivos registran en 0.899 τ_D y 1.144 τ_D: el nivel mayor fija al menor:OK T276 figura, (a) y (b): el anillo del nivel σ lleva F_(σ+3) teselas largas y F_(σ+2) cortas, (2,1), (3,2), (5,3), …; toda frontera continúa al nivel siguiente; z = φ^σ crece y τ = Mφ^(−σ) se encoge con zτ = M y ετ = π en todo nivel:OK T277 figura, (c): la esfera S⁴ de radio ℓ = ρ_I/2 apoyada en el origen tiene su cima en el instantón (0, ρ_I); proyectado desde él, su ecuador cae en |u| = ρ_I, base de la semiesfera totalmente geodésica de radio ρ_I, y la métrica es du²/(1 + Λu²/12)²; ρ_I y ℓ crecen por √φ, z por φ:OK T278 figura, (d) y (f): tr Catⁿ = L_2n y los puntos del toro fijos por Catⁿ son |det(Catⁿ − 1)| = L_2n − 2 = 1, 5, 16, 45 (enumerados); el toro de Hopf del nivel tiene círculos en razón φ^(2n), el menor de radio (1 + φ^(4n))^(−1/2):OK T279 figura, (e): el toro del nivel cae por Hopf en el paralelo de altura Σ_n = tanh(2n log φ), con 1 − Σ_n = 2φ^(−4n)/(1 + φ^(−4n)); el punto de fases (α, β) cae en la longitud β − α:OK T280 la figura de los niveles (fig_levels.png) se genera después de que T276–T279 pasen:OK T281 la fórmula de Hodges ⟨i i+1 j j+1⟩/(⟨i i+1 I⟩⟨j j+1 I⟩) con I = diag(ε, (Λ/6)ε) es ½(x − y)²/((1 + Λx²/12)(1 + Λy²/12)): el intervalo de la Prop. r5-metric entre los puntos duales:OK T282 el intervalo es la cuerda² sobre la S⁴ de radio ℓ = √(3/Λ) apoyada en el origen; con Λ(n) = 6φ^(−n), ℓ(n) = φ^(n/2)/√2 = ϱ(n): las distancias duales del nivel n se leen sobre la esfera de su horizonte:OK T283 las razones cruzadas duales no dependen del twistor de infinito (iguales en todo nivel y en Λ = 0), y cada distancia leída con I_n tiende a la plana de Hodges al subir el nivel:OK T284 las coordenadas que no dependen del nivel son 3n − 15: ninguna para n = 4, 5; 3 para n = 6 y 6 para n = 7, los rangos de A₃ y E₆; para n = 4 el único invariante, x²₁₃/x²₂₄, es un cociente de corchetes con I: se lee entero con el nivel:OK T285 cinco partículas: las ecuaciones u_13 + u_24 u_25 = 1 y sus imágenes cíclicas valen en M₀,₅; las cinco u son iguales solo en u = 1/φ (u + u² = 1), y con tres puntos en 0, 1, ∞ ese punto es la configuración 0, φ⁻², φ⁻¹, 1, ∞:OK T286 la geometría positiva de n partículas (asociaedro) tiene dimensión n − 3: segmento, pentágono y K₅ (14 vértices, 21 aristas, 9 facetas) para n = 4, 5, 6; las 9 facetas son las 9 variables de clúster de A₃:OK T287 las figuras de los grados de libertad (fig_dof.png) y de la lectura del nivel (fig_reading.png) se generan después de que T281–T286 pasen:OK T288 figura del diamante: el árbol es la imagen de Z_3 por Σ a_k 3^k ↦ Σ (1 − r) r^k v_(a_k) con r = 0.45 < ½: piezas disjuntas y |img(x) − img(y)| ≍ r^(v₃(x − y)), un homeomorfismo sobre la imagen; en el nivel σ = 0…4 de la torre, 3^σ piezas, las clases de Z_3 módulo 3^σ, en un triángulo de radio ×φ por nivel; el anillo es el del nivel 2, con 5 teselas largas y 3 cortas:OK T289 la figura del diamante (fig_diamond.png) se dibuja después de que T288 pase:OK T290 la cuerda que confina es la que se enrolla: V = ε₀τ/M y D − 1 = ε₀z son los dos radios T-duales del anillo (V(D − 1) = ε₀² es zτ = M); un tubo de flujo de tensión σ_t enrollado w veces en el anillo del nivel σ tiene energía 2πzσ_t w = 2wσ_tS = 8π⁴w/(q²M), la misma en todo nivel, igual a 4π²ε₀w en el punto autodual q = √(2π); Ψ_d la multiplica por d, y con w = F_σ las energías de niveles consecutivos se suman como las teselas:OK T291 la estrella de cada vértice del árbol de Q_p es P¹(F_p), con p ramas hacia abajo (los dígitos de Holly) y una hacia arriba: en p = 2 PGL(2,F₂) actúa sobre las tres como S₃ y fijar la de arriba deja S₂, las dos ramas binarias; en p = 3 PGL(2,F₃) ≅ S₄ y fijar la de arriba deja S₃ sobre las tres ramas ternarias; hay (p+1)p^{k−1} vértices a distancia k:OK T292 el espacio ultramétrico de Holly en p = 2, 3: todo triángulo es isósceles con el lado desigual el más corto, y todo punto de un disco es su centro (4000 triángulos por primo):OK T293 dos medidas de la no conmutatividad del anillo de N = F_(σ+4) teselas: la fase θ_σ = F_(σ+3)/F_(σ+4) → φ⁻¹ fija el par de generadores; como F_(σ+3) y F_(σ+4) son coprimos, V′ = V^k con k·F_(σ+3) ≡ 1 (mod N) cumple V′U = e^(2πi/N)UV′: la celda es 1/N para toda θ_σ, y ħ_σ = 2/N cae por φ⁻¹ por nivel con ħ_σ/(Λ/6) → 2√5/φ⁴:OK T294 la esfera de Ewald es la esfera celeste a energía fija: con p = ω(1 + |z|², z + z̄, −i(z − z̄), 1 − |z|²) nulo, (p_o − p_i)² = 4ω_oω_i|z_o − z_i|², que en la dispersión elástica es |G|² = |k_o − k_i|², la condición de Bragg, e invariante bajo z ↦ (az + b)/(cz + d), ω ↦ |cz + d|²ω:OK T295 al subir un nivel (ω ↦ φω) los nodos dentro de la esfera límite y de la de Ewald crecen ×φ^d (d = 2: [np.int64(184), np.int64(496), np.int64(1304), np.int64(3388), np.int64(8896), np.int64(23296)]; d = 3: [np.int64(738), np.int64(2968), np.int64(12892), np.int64(54338), np.int64(229548), np.int64(974266)]) y los de la cáscara de espesor δ ×φ^(d−1), por la pendiente del ajuste:OK T296 corte y proyección: la cadena de Fibonacci (teselas 1 y φ⁻¹) difracta en k = (m + nφ)/√5 con amplitud |sinc(φ²k*)|, k* = (m − n/φ)/√5; fuera del módulo la amplitud es nula; las unidades φⁿ/√5, una por nivel, son las más brillantes y crecen hacia 1: 0.336, 0.702, 0.879, 0.953:OK T297 carta de Smith con z = 2ρ − 1: los círculos de conductancia constante g = Re(1/z) tienen centro −g/(1 + g) y radio 1/(1 + g), tangentes en Γ = −1; el del nivel n del dibujo, por Γ = −1 + 2n/9, es g_n = (9 − n)/n, y g = 0 es |Γ| = 1, la línea Re ρ = ½; los 30 primeros ceros de ζ caen en |Γ| = 1 y su argumento decrece con la altura hacia Γ = 1:OK T298 información por nivel: entropía KS del paso F = log φ, un dígito en base φ (Zeckendorf, F_(σ+2) palabras) y teselas ×φ dan log₂φ = 0.694 bits; el gato da 2 log₂φ por vuelta de dos niveles; φ es unidad y los niveles llenan el árbol de p, k dígitos con n₀p^(k−1) niveles:OK T299 figura del Background (fig_background_art9.pdf): sus enunciados dibujados pasan sus comprobaciones y sólo entonces se dibuja:OK T300 diamantes celestes: L₁L₋₁ᵏ|h⟩ = k(2h + k − 1)L₋₁ᵏ⁻¹|h⟩, primario si h = (1 − k)/2; esquinas radiativas J = ±s, el shadow (h, h̄) ↦ (1 − h, 1 − h̄) cambia arriba por abajo y una helicidad por la otra; todo diamante está centrado en h = h̄ = ½ (Δ = 1); para s = 1, 2 los órdenes suaves Δ = 1, …, 1 − s dan (k, k̄) = (s, s), …, (0, 2s), finitos salvo el último:OK T301 lámina 1 (del módulo ½ a la celda): ½ fijo de x ↦ 1 − x; la tríada ½ω^k de módulo ½ y suma 0; (1,1,1) núcleo de la proyección, ejes de longitud² 2/3 a 120°; {0,1,2}³ da 19 sombras (multiplicidades 3, 2, 1 sobre 1, 6, 12), todas en Z[ω]:OK T302 lámina 2 (de la celda a la torre): M = 67.85; φ = 1 + 1/φ y la ley aditiva; lados Mφ^σ = 68, 110, 178, 287, 465, 752; τ = i; z ↦ φz isometría del semiplano; cimas a distancia log φ:OK T303 lámina 3 (de los horociclos a la garganta): S manda el círculo de diámetro φ^σ a t = φ^(−σ); el anillo σ tiene F(σ+4) teselas, F(σ+3) A y F(σ+2) B, fronteras anidadas, S(σ) = π(A/φ² + B/φ³) = πφ^σ; tractriz r′² + h′² = 1; ετ = π:OK T304 lámina 4 (de la torre de celdas a la esfera): el anillo es M_N con VU = e^(2πiθ_σ)UV; Bratteli con traza φ^(−σ−2), φ^(−σ−3) y τ(1) = 1; red dual a·b = 2πδ; Bragg |k_out| = |k_in|; red ×φ⁻¹ = número de onda ×φ (razón → φ²); nodos dentro de 2k = los que una rotación lleva a la esfera; estereográfica invertible; domos ρ_I = 2ℓ, ρ_I² = 2z:OK T305 lámina 5 (la esfera navegada por Gr₊): los diez menores de las columnas (1, z_j) del centro 0, φ⁻², φ⁻¹, 1, ∞ son positivos; las cinco u valen φ⁻¹ y siguen valiéndolo bajo ζ ↦ φ^(2n)ζ; paralelos tanh(2n log φ); la lectura es medio cuadrado de la cuerda y crece hacia la plana; ⌊πφ^σ⌋ = 3, 5, 8, 13, 21 y C_(n−2) = 1, 5, 132, 58786, 1767263190:OK T306 la boca proyectada: la estereográfica desde (−1,0,0) lleva la hoja x₀² − x₁² − x₂² = 1 al disco de Poincaré isométricamente; la transformada de Cayley w ↦ i(1+w)/(1−w) lleva el disco al semiplano (borde al eje real, w = 1 al infinito), conforme e isométrica; tamaño euclídeo ∝ altura; los anillos Im z = φ^(−σ) van a círculos tangentes en w = 1; Smith: Γ lleva Re z > 0 al disco y Re z = r al círculo de centro r/(1+r), radio 1/(1+r), tangente en Γ = 1:OK T307 el monocristal: por la ley de Bragg ningún espaciado menor que λ/2 refleja, y la esfera límite |G| ≤ 2k es exactamente d ≥ λ/2; escalar la red por φ, subir un nivel, da los mismos nodos alcanzables que acortar la longitud de onda por φ:OK T308 el porisma de Poncelet: con número de rotación θ_σ = F_{σ+3}/F_{σ+4}, σ = 0…4, el polígono entre dos circunferencias no concéntricas cierra a los F_{σ+4} lados desde cualquier punto de partida (error < 1e-9; otra interior no cierra); la rotación por φ⁻¹ (o φ⁻²) no cierra nunca y casi cierra en los F con error 1/(√5F); los vértices son los puntos kφ⁻¹ mod 1 de la filotaxis; el anillo de cada nivel es, leído en anillo, la palabra mecánica de su frecuencia θ_σ:OK T309 cerrar es tener una representación finita: VU = e^{2πiθ}UV en dimensión D exige θD ∈ Z; para θ_σ = F_{σ+3}/F_{σ+4} el par de reloj y desplazamiento la realiza en D = F_{σ+4} y toda D es múltiplo de F_{σ+4}; para θ = φ⁻¹ no hay ninguna, ni para las relaciones de Penrose [Z, Z̄] = ħ (traza de un conmutador nula); θ_σ alterna alrededor de φ⁻¹ con |θ_σ − φ⁻¹| = 1/(φ^{σ+4}F_{σ+4}):OK T310 lámina del palacio: tramos idénticos a profundidades d_σ = d₀φ^(−σ/2), así que cada tramo es la homotecia de razón φ^((σ−σ_T)/2) del pórtico; en unidades de ℓ el anillo C (radio ℓ, centro (0, ℓ)), el triángulo T de vértice ρ_I = 2ℓ cuyos lados pasan por el ecuador (±ℓ, ℓ), las columnas en el ecuador y la bóveda D de radio ρ_I; las juntas de los anillos σ ≥ 0 siguen F_(σ+3) largas y F_(σ+2) cortas; el plano del suelo con ℓ_k ∝ φ^(−k/2); la rosa de 34 = F_9 pétalos al ángulo áureo:OK T311 la lámina del palacio (fig_palace.png) se dibuja después de que T310 pase:OK T312:OK T313:OK T314:OK T315:OK T316:OK T317:OK T318:OK T319:OK T320:OK T321:OK T322:OK T323:OK T324:OK T325:OK T326:OK T327:OK T328:OK T329:OK T330:OK T331:OK T332 diamantes celestes en lámina: las esquinas ((1∓s)/2, (1∓s)/2), s = 1…5, tienen sus esquinas radiativas en Δ = 1 con J = ±s, el shadow las cambia por reflexión en h = h̄ = ½ (Re s = ½ con s = Δ/2), y la rejilla de Minkowski cae dentro del rombo de Penrose con i0 e i± en sus esquinas:OK T333 el icosaedro (0, ±1, ±φ) visto a lo largo de (1,1,1): radios 2/√3 y 2φ/√3, en razón φ; ninguno es distancia de la red proyectada de Z³:OK T334 lados de las celdas M_PCF φ^σ, σ = 0…5: 68, 110, 178, 287, 465, 752:OK T335 la franja de ancho (1 + φ)/√(1 + φ²): huecos φ/√(1+φ²) y 1/√(1+φ²), y su sucesión es un factor de la palabra de Fibonacci:OK T336 las unidades φⁿ/√5 del supraespacio están en las hipérbolas k k* = ±1/5:OK T337 los doce vértices del icosaedro sobre un eje quíntuple: alturas ±1 y ±1/√5:OK T338 con la tesela larga φ veces la corta, los bordes de cada fila son bordes de la siguiente: las filas se anidan:OK T339 el anillo del nivel σ = 2…7 cruza 5, 10, 10, 20, 30, 60 cúspides y en σ = 7 alcanza las doce clases de cúspides de Γ(5):OK T340 S y T permutan los seis ejes del icosaedro de Klein como los seis puntos de P¹(F₅); el eje del vértice 0 va a ∞:OK T341 las cimas de los niveles distan ½ log φ en la geodésica vertical: ρ_I crece por √φ, z por φ:OK T342 entre los medios niveles b y b + 1 de la esfera hay L_(b−1) picos de la cadena con |k*| < ½, b = 2…12:OK T343 el paralelo del medio nivel m: radios 2/L_m, 2φ^(−m) y 2/(√5 F_m) en las cartas ortográfica, estereográfica y gnomónica; la primera y la última se intercambian si m es impar:OK T344 un nivel lleva φ⁻², φ⁻¹, 1 a 1, φ, φ², sube dos medios niveles y conserva las razones dobles; el paralelo tanh(2n log φ) es |ζ| = φ^(2n):OK T345 la capa Z[ω] ante la esfera de Ewald: 13 haces en k = 1.9 y 37 en k = 1.9φ:OK T346 los seis haces de la primera capa tienen cuerdas 1, √3 y 2; las diferencias de la tríada ½ωᵏ son esos haces girados 30° y por √3/2:OK T347 las intensidades de los tres órdenes más brillantes del anillo tienden a A_j²: dentro del 1 % desde σ = 4:OK T348 un nivel en la esfera: F multiplica ζ por -φ² en su base propia, |ζ| por φ², valor propio de Cat; D_U D_V⁻¹ D_U = S, D_U D_V = Cat, D_U D_V⁻¹ de orden 6:OK
+
+356 comprobaciones; 355 OK; fallas: ['T266']
+
+==================== ÍNDICE EN EL ORDEN DEL ARTÍCULO ====================
+§1.2 The precedents of the object — 2 comprobaciones (2 OK)
+   pruebas: T294 T300
+   figura 1: fig_ewald2d_marco.png  ← figura105
+   figura 2: fig_ewald3d_marco.png  ← figura105
+   figura 3: fig_superspace_marco.png  ← figura105
+§1.3 The object — 2 comprobaciones (2 OK)
+   pruebas: T297 T306
+   figura 4: fig_smith_marco.png  ← figura105
+   figura 5: garganta_disco_modular.png  ← _fig_disco
+§2.1 What is preserved: numbers, symmetries and dualities
+   figura 6: ciclotomia_poligonos.png  ← _fig_poliedros
+   figura 7: cubo_dodecaedro_icosaedro.png  ← _fig_poliedros
+§2.3 Verification — 37 comprobaciones (36 OK; FALLA: T266)
+   pruebas: T36 T139 T140 T141 T142 T143 T144 T145 T146 T180 T181 T182 T183 T184 T185 T186 T187 T188 T189 T215 T216 T217 T218 T219 T220 T221 T222 T266 T288 T289 T299 T302 T303 T310 T311 T330 T331
+§3 The topological demonstration
+   figura 8: demostracion_mapa.png  ← _fig_mapa
+§3.1 The triad and the isometric plane — 2 comprobaciones (2 OK)
+   pruebas: T301 T333
+   figura 9: fig_plate1_h_marco.png  ← sprint149 (lámina 1)
+   figura 10: farish_tres.png  ← _fig_farish_tres
+§3.2 The number and the cell — 35 comprobaciones (35 OK)
+   pruebas: T1 T2 T3 T4 T5 T8 T9 T11 T13 T15 T16 T45 T81 T82 T83 T84 T85 T86 T87 T88 T104 T108 T109 T110 T234 T245 T246 T247 T272 T291 T292 T308 T309 T334 T348
+   figura 11: v3_celda.png  ← _fig_v3
+§3.3 The torus and the string — 30 comprobaciones (30 OK)
+   pruebas: T17 T27 T37 T38 T89 T90 T91 T92 T93 T94 T96 T97 T100 T106 T121 T147 T148 T149 T150 T243 T271 T276 T277 T278 T279 T280 T332 T335 T336 T337
+   figura 12: v3_toro.png  ← _fig_v3
+   figura 13: v3_cuerda_k.png  ← _fig_v3
+   figura 14: diamante_celeste.png  ← _fig_diamante_celeste
+   figura 15: fig_levels_torus_marco.png  ← figura88
+§3.4 The ring — 9 comprobaciones (9 OK)
+   pruebas: T7 T10 T18 T154 T155 T194 T195 T293 T338
+§3.5 The throat
+   figura 16: cadena_cerrada.png  ← _fig_poliedros
+§3.6 The closing in five — 2 comprobaciones (2 OK)
+   pruebas: T339 T340
+   figura 17: garganta_pentagono_triangulo.png  ← _fig_pentagono
+   figura 18: garganta_icosaedro_densifica.png  ← _fig_densifica
+§4.1 The reading from the bulk — 20 comprobaciones (20 OK)
+   pruebas: T127 T193 T209 T210 T211 T212 T213 T214 T223 T224 T225 T253 T254 T257 T258 T259 T312 T313 T314 T341
+   figura 19: monge_esfera.png  ← _fig_monge_farish
+§4.2 The vacuum as the light shows it — 51 comprobaciones (51 OK)
+   pruebas: T12 T19 T20 T21 T22 T23 T24 T25 T26 T28 T29 T30 T98 T99 T101 T102 T103 T107 T111 T112 T113 T114 T115 T116 T117 T118 T119 T120 T122 T123 T124 T125 T126 T129 T131 T132 T133 T134 T135 T136 T137 T177 T192 T204 T205 T226 T227 T228 T298 T342 T347
+§4.3 The sphere and its charts — 31 comprobaciones (31 OK)
+   pruebas: T41 T46 T47 T48 T49 T51 T52 T53 T54 T55 T56 T63 T64 T65 T66 T67 T76 T77 T78 T79 T80 T151 T152 T153 T167 T168 T175 T176 T235 T260 T343
+   figura 20: esfera_fase_fibonacci_K.png  ← _fig_fase
+§4.4 The rays: twistors, the googly and the infinity twistor — 44 comprobaciones (44 OK)
+   pruebas: T6 T39 T40 T43 T44 T159 T160 T161 T162 T163 T164 T165 T166 T190 T191 T196 T197 T198 T206 T207 T208 T237 T238 T248 T249 T250 T251 T252 T255 T256 T261 T262 T264 T265 T273 T281 T282 T283 T284 T285 T286 T287 T305 T344
+   figura 21: k_teclado_grados.png  ← _fig_teclado
+   figura 22: v3_esfera_lineas.png  ← _fig_v3
+   figura 23: fig_dof_marco.png  ← sprint90 (figura90a)
+   figura 24: fig_reading_marco.png  ← sprint90
+§4.5 The particles and the fluid: light diffracted with gravity — 58 comprobaciones (58 OK)
+   pruebas: T14 T31 T32 T33 T34 T35 T42 T50 T57 T58 T59 T60 T61 T62 T68 T69 T70 T71 T72 T73 T74 T75 T95 T169 T170 T171 T172 T173 T174 T178 T179 T199 T200 T201 T202 T203 T229 T230 T231 T236 T239 T240 T241 T244 T267 T268 T269 T270 T275 T290 T295 T296 T304 T307 T315 T316 T345 T346
+   figura 25: capa_varillas.png  ← _fig_capa
+   figura 26: particulas_haces_masa.png  ← _fig_particulas
+   figura 27: v3_fluido.png  ← _fig_v3
+   figura 28: fig_plate4_marco.png  ← sprint149 (lámina 4)
+§4.6 The fifth dimension: what this closes of the de Sitter note — 25 comprobaciones (25 OK)
+   pruebas: T105 T128 T130 T138 T156 T157 T158 T232 T233 T242 T263 T274 T317 T318 T319 T320 T321 T322 T323 T324 T325 T326 T327 T328 T329
+§5.2 The compressed end, in one image
+   figura 29: fig_diamond_marco.png  ← sprint92
+§A.6 State reduction: Penrose's criteria (K1–K8)
+   figura 30: fig_palace_marco.png  ← sprint131
+
+real	16m8.467s
+user	15m33.904s
+sys	0m34.134s

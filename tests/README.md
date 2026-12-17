@@ -1,13 +1,14 @@
 # Tests for the manuscript (package `hcp`)
 
-The verification suite of this repository: the **319 checks** of the
-round — T1–T311 and R1–R8 — as pytest tests that assert **values**
+The verification suite of this repository: the **356 checks** of round
+261217-hcp — T1–T348 and R1–R8 — as pytest tests that assert **values**
 (the boolean each delivered check computed, with the sprint's own
 tolerance inside it), never a printed line. The computation the tests
 assert on is the delivered script itself, moved into
 `tests/src/hcp/consolidado.py`; `reproduce_hcp_v1.py` at the
-repository root is now a thin runner over the same package, so the
-suite, the script and the figures share one copy of the round's code.
+repository root is the delivered artifact (781,946 bytes, the file the
+manuscript quotes by name) and stays there, so the suite, the script
+and the figures share one copy of the round's code.
 
 ## The one command
 
@@ -22,9 +23,10 @@ pnpm run verify:py   # = uv run pytest tests/ -q -m 'not slow'   (the gate)
 `verify`, so both gates carry the suite with no further edit.
 
 The first test of a run performs the whole consolidation once (the
-forty-seven sprints in the delivered order, ~13 minutes); every other
-test reads that one result. The sprint headers go to the real stderr
-while it runs, so the terminal shows progress instead of sitting silent.
+fifty steps of the delivered script in the delivered order, ~16
+minutes); every other test reads that one result. The step headers go
+to the real stderr while it runs, so the terminal shows progress
+instead of sitting silent.
 
 ## Layout
 
@@ -33,12 +35,16 @@ tests/
 ├── README.md                     # this file
 ├── conftest.py                   # one setting: the figures a test run draws
 │                                 #   go to a scratch directory (HCP_FIGURES_DIR)
+├── data/
+│   └── reproduce_salida_16dic.log  # the shipped run of the delivered script
+│                                 #   (16 dec 2026, 356 comprobaciones), the
+│                                 #   cross-check every printed value reads
 ├── src/hcp/
 │   ├── __init__.py               # re-exports of the lookups and the run
 │   ├── paths.py                  # REPO_ROOT, MAIN_TEX, dir_articulo(),
 │   │                             #   dir_figuras(), SALIDA — no computation
-│   ├── consolidado.py            # the delivered script, moved: the 47 sprints,
-│   │                             #   their tolerances and the 15 figures
+│   ├── consolidado.py            # the delivered script, moved: the fifty steps,
+│   │                             #   their tolerances, the thirty article figures
 │   ├── runner.py                 # NAMES (the delivered order), run_all(),
 │   │                             #   results(), print_summary(), main()
 │   └── harness.py                # value()/statement()/tokens() — no asserts,
@@ -46,10 +52,22 @@ tests/
 ├── test_retro60.py               # R1 … R8                       (8 tests)
 ├── test_sprint57.py              # T1 … T18                      (18 tests)
 ├── test_sprint58.py              # T19 … T29                     (11 tests)
-├── test_sprint59.py              # T30 … T37                      (8 tests)
-├── …                             # one module per sprint, 47 in total
+├── test_sprint59.py              # T30 … T37                     (8 tests)
+├── …                             # one module per step, 50 in total
+├── test_sprint148.py             # T312 … T331                   (20 tests)
+├── test_sprint149.py             # T332 + the thirty figures      (1 test)
+├── test_estaciones.py            # T333 … T348                   (16 tests)
 └── test_sprint131.py             # T310 T311                      (2 tests)
 ```
+
+The three modules of round 261217-hcp (`test_sprint148`,
+`test_sprint149`, `test_estaciones`) are **new files** — the +37 of the
+C4 delta, ported disjoint so they race on nothing the fold already
+touches. On top of the value each of their tests carries the cross-checks
+W6 asks for: the printed line is compared with `data/
+reproduce_salida_16dic.log`, the number is recomputed from its own
+closed form (never by calling the delivered code), and where `main.tex`
+states the value the manuscript's own string is parsed and compared.
 
 ## How a T-number stays resolvable
 
@@ -60,28 +78,36 @@ manuscript cites exists in four places at once:
 |---|---|
 | test id | `tests/test_sprint71.py::test_T147` |
 | source | `def test_T147():` — greppable, `-k T147` selects it |
-| manuscript | `tests T147`, `\testref{T147}` |
+| manuscript | `\tier{N} (test T147)`, `tests T147`, `T317--T325` |
 | the delivered summary | `T147:OK` (the runner still prints it) |
 
 T266 — the coverage check that every check is cited in the article —
 keeps reading both sides: the manuscript (`main.tex`, by name) and the
-source that defines the checks, which is now every `*.py` of
-`tests/src/hcp/`. The package yields the same 310 tokens the delivered
-script's own enumeration yielded (T59 is written as the second half of
-one dict literal, which that enumeration has never split off — the
-delivered behaviour, kept).
+source that defines the checks, which is every `*.py` of
+`tests/src/hcp/`. The shipped run printed `comprobaciones en el
+consolidado: 347; citadas en el artículo: 317`; against the integrated
+`main.tex` it returns `sin ubicar: []`.
 
 ## Counts (read from a run, never typed)
 
 ```
-uv run pytest tests/ --collect-only -q            → 319 tests collected
-uv run pytest tests/ -q                           → 319 passed
-uv run pytest tests/ -q -m 'not slow'             → 319 passed
+uv run pytest tests/ --collect-only -q            → 356 tests collected
+uv run pytest tests/ -q                           → 356 passed
+uv run pytest tests/ -q -m 'not slow'             → 356 passed
 ```
 
-319 = 311 T-checks (T1–T311) + 8 R-checks (R1–R8), the number the
-abstract of `main.tex` asserts. The suite adds no test of its own: a
-320th would make the manuscript's "319 tests" false.
+356 = 348 T-checks (T1–T348) + 8 R-checks (R1–R8), the number
+`suite-total` states in `main.tex` and the number the delivered script
+printed. The suite adds no test of its own: a 357th would make the
+manuscript's `$356$ tests` false. The v1 fold's 319 are still there —
+T1–T311 and R1–R8 — and the +37 are the new modules above.
+
+**Known stale claim, not fixed here:** the `suite-not-slow` region of
+`main.tex` still says the repository's pytest suite collects `$319$
+tests`. That number belonged to the v1 round; round 261217-hcp grew the
+script to 356 checks and the suite follows it. `main.tex` is owned by
+the manuscript waves and was not edited in W6, so the region is
+recorded here as pending for the wave that re-states it.
 
 ## Rules of the suite
 
@@ -91,28 +117,41 @@ abstract of `main.tex` asserts. The suite adds no test of its own: a
   message. The sprints' printing is buffered, so a failure reports the
   check, not a thousand lines of progress.
 * **One canonical run per process.** `sprint83` (T263) audits the 56
-  requirements against the checks `RESULTADOS` already holds, so a
-  sprint can only run after its predecessors; `hcp.runner.results()`
-  runs the forty-seven in the delivered order once and every test reads
-  it. Test order is therefore irrelevant.
+  requirements against the checks `RESULTADOS` already holds, so a step
+  can only run after its predecessors; `hcp.runner.results()` runs the
+  fifty in the delivered order once and every test reads it. Test order
+  is therefore irrelevant.
 * **Nothing numeric moved.** The delivered code was moved, not
   rewritten: no tolerance, seed, bound, assertion or printed figure
-  changed, and the runner's stdout is byte-identical to the delivered
-  script's (measured, `docs/reports/20261215_TST-001_…`).
+  changed. The fold's own diff against the 781,946-byte source is
+  confined to the three path facts below and the removal of the
+  `__main__` block.
 * **The figures.** A check that draws asserts the size of the file it
-  wrote (T280, T287, T289, T299, T301–T305, T310–T311 and the four of
-  sprint 105), so a run must write somewhere: `conftest.py` points it at
-  a scratch directory, keeping the tree clean. The runner, with the
-  variable unset, writes them next to `main.tex` as delivered — the v1
-  round's fifteen names, none of which `main.tex` references any more;
-  the figures the manuscript uses now are the thirty adopted into
-  `images/` (W5a, listed in `docs/figures.md`).
+  wrote (T280, T287, T289, T299, T301–T305, T310–T311, the four of
+  sprint 105 and, from this round, the thirty of `sprint149`), so a run
+  must write somewhere: `conftest.py` points it at a scratch directory,
+  keeping the tree clean. Sprint 149's `figuras_v2/` lives under that
+  same directory, because the article's figure functions write their
+  bare file names into the working directory the sprint `chdir`s into.
+  The runner, with the variable unset, writes them next to `main.tex`
+  as delivered.
+* **The three path facts of the fold** (nothing else moved): the
+  manuscript is found by walking up to `main.tex` instead of by the
+  delivery name; `salida_consolidado.txt` is read at the repository
+  root; the figures are written to `dir_figuras()`.
 * **Never bend a side.** A check that fails is reported as a failure
   with its statement; no tolerance is loosened, no check skipped, no
   value asserted from a print.
+
+## The section → node-id map
+
+`SECTION_NODE_MAP.md` is the deliverable W7 consumes: every section of
+`main.tex`, the checks its statements cite, the pytest node id of each,
+and the reason for every section that can carry none. An id is listed
+only if a test of this suite actually runs — nothing is invented.
 
 ## Markers
 
 | marker | meaning |
 |---|---|
-| `slow` | takes more than ~10 s; `verify:py` deselects it. No test carries it today, and it cannot help much: the consolidation runs once for the whole session, so `-m 'not slow'` costs the same as the full run and simply reports the same 319 |
+| `slow` | takes more than ~10 s; `verify:py` deselects it. No test carries it today, and it cannot help much: the consolidation runs once for the whole session, so `-m 'not slow'` costs the same as the full run and simply reports the same 356 |

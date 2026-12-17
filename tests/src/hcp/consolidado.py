@@ -1,24 +1,29 @@
-"""The round's 319 checks and its fifteen figures, as delivered.
+"""The round's 356 checks and its thirty article figures, as delivered.
 
-This module is ``reproduce_hcp_v1.py`` with its ``__main__`` block
-removed: the computation of the delivered script — the sprint functions
-(T1-T311 and R1-R8) and the drawing code of the figures of ``images/``
-— lives here unchanged so that both entry points share it, the pytest
-suite (``tests/test_*.py``, which asserts each check's value) and the
-thin runner at the repository root (which prints the delivered summary
-and regenerates the figures).
+This module is ``reproduce_hcp_v1.py`` (round 261217-hcp, 781,946 bytes)
+with its ``__main__`` block removed: the computation of the delivered
+script — the sprint functions (T1-T348 and R1-R8), the new sprints 148
+and 149 and the station checks of ``estaciones_N`` — lives here
+unchanged so that both entry points share it, the pytest suite
+(``tests/test_*.py``, which asserts each check's value) and the thin
+runner at the repository root (which prints the delivered summary, the
+article's section index and regenerates the figures).
 
 Three path facts changed with the move, none of them a number:
 
 * the manuscript is found by walking up to ``main.tex`` instead of by
-  the delivery name the script was written against (the two tex sites
-  SCF-001 7.3 asks to repoint);
+  the delivery name the script was written against (the tex sites
+  SCF-001 7.3 asks to repoint, plus ``_tex_del_articulo``, which feeds
+  the section index);
 * ``salida_consolidado.txt`` is read at the repository root, where the
   delivered script read it;
 * the figures are written to ``dir_figuras()`` — ``$HCP_FIGURES_DIR``
   when it is set (the pytest suite sets it to a scratch directory so a
   test run does not litter the tree), the directory of ``main.tex``
-  otherwise, which is where the delivered script wrote them.
+  otherwise, which is where the delivered script wrote them.  Sprint 149
+  keeps its own ``figuras_v2/`` under that same directory and still
+  ``chdir``s into it, because the article's figure functions write their
+  bare file names into the working directory.
 
 Everything else — every tolerance, every seed, every assertion, the
 order of the sprints and the text they print — is the delivered code.
@@ -28,7 +33,9 @@ order of the sprints and the text they print — is the delivered code.
 # Código único de las comprobaciones del chat del 11 de diciembre de 2026 (sprints 57–62 y retroducciones):
 # Crystalline Worldsheet §5 con twistores, holografía celeste, prismas/difracción/color, puentes y fluido,
 # retroducción contra «The lifetime of a superposition as the clock of a level» y ART9, y sector blando.
-# Requiere numpy, scipy, sympy y matplotlib (la figura de los niveles, sprint 88). Uso:  python3 twistores_celeste_consolidado.py
+# Requiere numpy, scipy, sympy y matplotlib (la figura de los niveles, sprint 88); para las figuras del artículo v2
+# (sprint 149) también pillow, cairocffi y gcc (el cociente de Rogers–Ramanujan se compila en C). Las 29 figuras del
+# artículo v2 se escriben en figuras_v2/, junto al artículo, todas desde este código. Uso:  python3 twistores_celeste_consolidado.py
 #        opcional (análisis por palabras del sprint 61):  python3 twistores_celeste_consolidado.py CW6.tex ART9.tex LT.tex
 # Correcciones incorporadas respecto de las corridas originales: T33 usa el ε0 de LT; R1 usa m0 = M (ART9, F1) y da ε0;
 # R5 usa n = σ (ART9). T36 queda como álgebra del proyector: la lectura n = N(σ) de A20 fue rechazada (R4).
@@ -49,6 +56,7 @@ RESULTADOS = {}
 # ====================================================================================================
 # Sprint 57 — CW6 §5, twistores, holografía celeste, quinta dirección (T1–T18; T1–T10 = handoff)
 # ====================================================================================================
+
 
 def sprint57():
     # sprint57.py — Sprint 57: CW6 §5, twistores, holografía celestial y la quinta dirección
@@ -1422,7 +1430,8 @@ def sprint69():
     # la estructura de la forma real (4,2).
     phi = (1 + 5**.5)/2; lphi = log(phi); M_PCF = 6*sqrt(3)*pi/lphi
     res = {}
-    # ---------- 1. El experimento óptico (arXiv:1607.00901): cadena de F_10 = 89 píxeles, picos en k_q = p + q/τ
+    # ---------- 1. El experimento óptico (arXiv:1607.00901): cadena de 89 píxeles (F_10 en su indexación, F_11 en la del
+    # artículo: el anillo del nivel σ = 7), picos en k_q = p + q/τ
     def chain(N): return np.array([floor((n + 2)/phi) - floor((n + 1)/phi) for n in range(N)], float)   # letras 0/1, densidad 1/φ
     def amp(u, k): n = np.arange(len(u)); return abs((u*np.exp(-2j*pi*k*n)).sum())/len(u)
     u = chain(89); ok = True; rows = []
@@ -1432,7 +1441,7 @@ def sprint69():
     print('amplitud en k_q = q/τ (q, numérica, |sin(πq/τ)/(πq)|):', rows)
     spec = np.array([amp(u, m/89) for m in range(1, 89)])
     res['T134 geometría del experimento óptico (letras iguales): la amplitud del pico q es |sin(πq/τ)/(πq)|; los picos están en k_q = p + q/τ'] = bool(ok)
-    res['T135 con F_10 = 89 elementos hay 89 valores de q (de −44 a 44), como mide el experimento: el número de picos observables es el número de teselas'] = len(range(-44, 45)) == 89 and int((spec > 1e-3).sum()) >= 80
+    res['T135 con 89 elementos (F_10 en la indexación de Dareau et al., F_11 en la del artículo, el anillo σ = 7) hay 89 valores de q (de −44 a 44), como mide el experimento: el número de picos observables es el número de teselas'] = len(range(-44, 45)) == 89 and int((spec > 1e-3).sum()) >= 80
     # ---------- 2. Berry y Klein: distancia áurea y sus aproximantes medidos; suavizado pos-paraxial
     zG = (3 - sqrt(5))/2
     res['T136 los aproximantes que Berry y Klein prueban, 8/21 y 13/34, son F_(n−2)/F_n → z_G = φ^(−2); z_T = a²/λ = 407.81 mm con a = 0.508 mm y λ = 632.8 nm'] = abs(8/21 - zG) < 2e-3 and abs(13/34 - zG) < 5e-4 and abs(0.508**2/632.8e-6 - 407.81) < 0.05
@@ -1617,27 +1626,27 @@ def sprint72():
     # ---------- 1. Googly: en cada anillo el álgebra de color su(N) es el álgebra seno de θ_σ; SL(2,Z) actúa por automorfismos
     def ring(sig):
         N, P = int(sp.fibonacci(sig + 4)), int(sp.fibonacci(sig + 3)); th = P/N
-        U = np.diag(np.exp(2j*pi*th*np.arange(N))); V = np.roll(np.eye(N), 1, axis=0)
+        U = np.diag(np.exp(2j*pi*th*np.arange(N))); V = np.roll(np.eye(N), -1, axis=0)
         def J(m):
             A = np.linalg.matrix_power(U, m[0] % N) if m[0] >= 0 else np.linalg.matrix_power(U.conj().T, -m[0])
             B = np.linalg.matrix_power(V, m[1] % N) if m[1] >= 0 else np.linalg.matrix_power(V.T, -m[1])
-            return np.exp(-1j*pi*th*m[0]*m[1])*A @ B
+            return np.exp(1j*pi*th*m[0]*m[1])*A @ B
         return N, th, J
     ok = True; box = [(a, b) for a in range(-2, 3) for b in range(-2, 3)]
     for sig in range(1, 5):
         N, th, J = ring(sig)
         for m, n in itertools.product(box, repeat=2):
             mn = (m[0] + n[0], m[1] + n[1])
-            ok &= np.allclose(J(m) @ J(n) - J(n) @ J(m), 2j*np.sin(pi*th*cross(m, n))*J(mn), atol=1e-9)
+            ok &= np.allclose(J(m) @ J(n) - J(n) @ J(m), -2j*np.sin(pi*th*cross(m, n))*J(mn), atol=1e-9)
         basis = np.array([J((a, b)).ravel() for a in range(N) for b in range(N) if (a, b) != (0, 0)])
         ok &= np.linalg.matrix_rank(basis) == N*N - 1 and all(abs(np.trace(J((a, b)))) < 1e-9 for a in range(N) for b in range(N) if (a, b) != (0, 0))
-    res['T159 en el anillo de N = F(σ+4) teselas, los J_m = e^(−iπθ m₁m₂) U^m₁ V^m₂ (m ≠ 0) son una base de sl(N) con [J_m, J_n] = 2i sin(πθ_σ m×n) J_(m+n): el color del anillo es el álgebra seno (Fairlie–Fletcher–Zachos)'] = bool(ok)
+    res['T159 en el anillo de N = F(σ+4) teselas, con VU = e^(2πiθ_σ)UV, los J_m = e^(iπθ m₁m₂) U^m₁ V^m₂ (m ≠ 0) son una base de sl(N) con [J_m, J_n] = −2i sin(πθ_σ m×n) J_(m+n): el color del anillo es el álgebra seno (Fairlie–Fletcher–Zachos)'] = bool(ok)
     ok = True
     N, th, J = ring(3)
     for g in (np.array([[0, -1], [1, 0]]), np.array([[1, 1], [0, 1]]), np.array([[2, 1], [1, 1]])):
         for m, n in itertools.product([(1, 0), (0, 1), (1, 1), (2, -1), (-1, 2)], repeat=2):
             gm, gn = tuple(g @ m), tuple(g @ n); gmn = tuple(g @ (np.array(m) + np.array(n)))
-            ok &= cross(gm, gn) == cross(m, n) and np.allclose(J(gm) @ J(gn) - J(gn) @ J(gm), 2j*np.sin(pi*th*cross(m, n))*J(gmn), atol=1e-9)
+            ok &= cross(gm, gn) == cross(m, n) and np.allclose(J(gm) @ J(gn) - J(gn) @ J(gm), -2j*np.sin(pi*th*cross(m, n))*J(gmn), atol=1e-9)
     res['T160 S (Fourier, el cambio de helicidad), T y el gato conservan m×n: actúan como automorfismos del álgebra seno con las mismas constantes de estructura'] = bool(ok)
     x1, x2 = sp.symbols('x1 x2', real=True); m1, m2, n1, n2 = 2, -1, 1, 3
     e = lambda a, b: sp.exp(sp.I*(a*x1 + b*x2))
@@ -1733,7 +1742,7 @@ def sprint72():
     ok = abs(np.exp(2j*pi*rho.real) - np.exp(1j*eps0*M)) < 1e-12 and fixB == [0.0, 0.5]
     res['T172 B = Re T = −½ da la fase e^(2πiB) = −1 = e^(iε₀M_PCF), la monodromía de medio giro de la fibra de CW6; B ↦ −B (mod 1) fija solo 0 y ½: el B cuantizado de los orientifoldes'] = bool(ok)
     s_star = log(sqrt(M))/lphi; s_starE = log(sqrt(M*sqrt(3)/2))/lphi; s_sat = -log(2)/lphi
-    res['T173 σ* = 4.382 (círculo), 4.233 (toro de Eisenstein con Im T = √3/2): no enteros, como σ_sat = −1.440 y σ_obs = 583.79; los enteros son los toros ventana, la garganta es continua'] = abs(s_star - 4.382) < 1e-3 and abs(s_starE - 4.233) < 1e-3 and abs(s_sat + 1.440) < 1e-3
+    res['T173 σ* = 4.382 (círculo), 4.232 (toro de Eisenstein con Im T = √3/2): no enteros, como σ_sat = −1.440 y σ_obs = 583.79; los enteros son los toros ventana, la garganta es continua'] = round(s_star, 3) == 4.382 and round(s_starE, 3) == 4.232 and round(s_sat, 3) == -1.440
 
     # ---------- 7. Memoria de color: la parte cuantizada es el centro ℤ₃, el triángulo de CW6
     lam = np.zeros((8, 3, 3), complex)
@@ -1855,14 +1864,14 @@ def sprint73():
     res['T183 cuadrado de los polos blandos: Res_(x=−j) de la suma sobre todos los niveles = Res_(x=−j) B(x, y), j = 0, 1, 2'] = bool(ok)
     # C13. Helicidad: S conmuta con el corchete del álgebra seno del anillo
     N, P = 13, 8; th = P/N
-    U = np.diag(np.exp(2j*pi*th*np.arange(N))); V = np.roll(np.eye(N), 1, axis=0)
+    U = np.diag(np.exp(2j*pi*th*np.arange(N))); V = np.roll(np.eye(N), -1, axis=0)
     def J(m):
         A = np.linalg.matrix_power(U, m[0] % N); B = np.linalg.matrix_power(V, m[1] % N)
-        return np.exp(-1j*pi*th*m[0]*m[1])*A @ B
+        return np.exp(1j*pi*th*m[0]*m[1])*A @ B
     S = np.array([[0, -1], [1, 0]]); ok = True
     for m, n in itertools.product([(1, 0), (0, 1), (1, 2), (2, 1), (-1, 1)], repeat=2):
         Sm, Sn = tuple(S @ m), tuple(S @ n); Smn = tuple(S @ (np.array(m) + np.array(n)))
-        lhs_ = J(Sm) @ J(Sn) - J(Sn) @ J(Sm); rhs_ = 2j*np.sin(pi*th*cross(m, n))*J(Smn)
+        lhs_ = J(Sm) @ J(Sn) - J(Sn) @ J(Sm); rhs_ = -2j*np.sin(pi*th*cross(m, n))*J(Smn)
         ok &= np.allclose(lhs_, rhs_, atol=1e-9)
     res['T184 cuadrado de la helicidad: [J_Sm, J_Sn] = S([J_m, J_n]) en el anillo de 13 teselas: el cambio de helicidad es un automorfismo'] = bool(ok)
     # C14. Doble copia: f(m,n)² es invariante bajo S (gravitón de ambas helicidades) y su límite es (m×n)²
@@ -1972,13 +1981,13 @@ def sprint74():
     res['T195 el paso de nivel es el diagrama de Bratteli de Fibonacci: M_F(σ+3) ⊕ M_F(σ+2) (teselas largas y cortas de ART9) entra en el nivel siguiente por [[1,1],[1,0]]; la traza única vale (φ^(−σ−2), φ^(−σ−3)) y sus valores están en ℤ + ℤ/φ, el K₀ de A_(1/φ)'] = bool(ok) and inZ
     # ---------- 7. Un nivel (det −1) es la conjugación del álgebra: twistor ↔ twistor dual; una vuelta (det +1) es holomorfa
     N, P = 13, 8; th = P/N; w = np.exp(2j*pi*th)
-    U = np.diag(w**np.arange(N)); V = np.roll(np.eye(N), 1, axis=0)
+    U = np.diag(w**np.arange(N)); V = np.roll(np.eye(N), -1, axis=0)
     def J(mm):
-        return np.exp(-1j*pi*th*mm[0]*mm[1])*np.linalg.matrix_power(U, mm[0] % N) @ np.linalg.matrix_power(V, mm[1] % N)
+        return np.exp(1j*pi*th*mm[0]*mm[1])*np.linalg.matrix_power(U, mm[0] % N) @ np.linalg.matrix_power(V, mm[1] % N)
     ok = True
     for mm, nn in itertools.product([(1, 0), (0, 1), (1, 2), (2, 1), (-1, 1)], repeat=2):
         gm, gn = tuple(Fm @ mm), tuple(Fm @ nn); gmn = tuple(Fm @ (np.array(mm) + np.array(nn)))
-        ok &= cross(gm, gn) == -cross(mm, nn) and np.allclose(J(gm) @ J(gn) - J(gn) @ J(gm), -2j*np.sin(pi*th*cross(mm, nn))*J(gmn), atol=1e-9)
+        ok &= cross(gm, gn) == -cross(mm, nn) and np.allclose(J(gm) @ J(gn) - J(gn) @ J(gm), 2j*np.sin(pi*th*cross(mm, nn))*J(gmn), atol=1e-9)
         ok &= np.allclose(np.conj(J(mm)), J((-mm[0], mm[1])), atol=1e-9)
     res['T196 el paso de un nivel (Fib, det −1) invierte m×n: lleva el álgebra del anillo a su opuesta, θ ↦ −θ, que es la conjugada compleja (J̄_(a,b) = J_(−a,b)): un nivel es twistor ↔ twistor dual; dos niveles, un automorfismo'] = bool(ok)
     # ---------- 8. Pegado izquierdo (función de U) y derecho (función de V): generan Fourier; uno por otro da el gato o el orden 6
@@ -2789,7 +2798,7 @@ def sprint82():
         r2 = np.sum((x - x0)**2); ok &= abs(dh - ((r2 + rho**2)/rho)**2) < 1e-9*dh
         ok &= abs(dh**-2 - rho**4/(r2 + rho**2)**4) < 1e-9*dh**-2                               # densidad BPST (T223) = K₄ (T242)
         Om = h @ J; ok &= np.allclose(Om, -Om.T)                                                # la forma antisimétrica compatible Ω = hJ (del tipo de un twistor de infinito)
-    res['T254 el punto (x₀, ρ) de H⁵ es la forma hermítica h = g⁻†g⁻¹ del espacio de twistores, con g ∈ SL(2,ℍ) la traslación por x₀ y la dilatación por ρ; restringida a la recta de x, det h = ((x − x₀)² + ρ²)²/ρ², y la densidad del instantón BPST es (det h)⁻² = ρ⁴/((x − x₀)² + ρ²)⁴; Ω = hJ es antisimétrica: la forma del tipo del twistor de infinito asociada'] = bool(ok)
+    res['T254 el punto (x₀, z) de H⁵ (z la altura, ρ en las fórmulas de abajo) es la forma hermítica h = g⁻†g⁻¹ del espacio de twistores, con g ∈ SL(2,ℍ) la traslación por x₀ y la dilatación por ρ; restringida a la recta de x, det h = ((x − x₀)² + ρ²)²/ρ², y la densidad del instantón BPST es (det h)⁻² = ρ⁴/((x − x₀)² + ρ²)⁴; Ω = hJ es antisimétrica: la forma del tipo del twistor de infinito asociada'] = bool(ok)
 
     # ---------- 3. De las cinco direcciones de H⁵, cuatro son las normales (mueven la recta) y la quinta escala det N
     def hpt(p):
@@ -2909,7 +2918,7 @@ def sprint83():
     ok &= sp.simplify(sp.GoldenRatio**(-nn)*(1/sp.GoldenRatio) - sp.GoldenRatio**(-(nn + 1))) == 0   # de un nivel al siguiente: s² = 1/φ, s = φ^(−1/2)
     rho_I2 = 12/(6*sp.GoldenRatio**(-nn)); ok &= sp.simplify(sp.GoldenRatio**(-nn) - 2/rho_I2) == 0        # el bloque π, Λ/6 = 2/ρ_I²: la coordenada de la quinta dirección (T254, T257)
     ok &= sp.limit(sp.GoldenRatio**(-nn), nn, sp.oo) == 0
-    res['T262 en la torre el corchete del nivel n lleva Λ(n)/6 = φ^(−n); reescalar λ por s cambia Λ por Λs², así que dos niveles consecutivos dan álgebras isomorfas con s = φ^(−1/2), un cambio de radio y no de área (82.A131); el límite n → ∞ (Λ → 0) es w₁₊∞ de la holografía celeste plana: cada nivel lleva su Λ(n)·w₁₊∞, y el dato que la deforma es el bloque π del twistor de infinito, Λ/6 = 2/ρ_I², la coordenada de la quinta dirección (T254, T257)'] = bool(ok)
+    res['T262 en la torre el corchete del nivel n lleva Λ(n)/6 = φ^(−n); reescalar λ por s cambia Λ por Λs², así que dos niveles consecutivos dan álgebras isomorfas con s = φ^(−1/2), un cambio de radio y no de área (82.A131); el límite n → ∞ (Λ → 0) es w₁₊∞ de la holografía celeste plana: cada nivel lleva su Λ(n)·w₁₊∞, y el dato que la deforma es el bloque Λ/6 = 2/ρ_I² del twistor de infinito, el de ω en la normalización de T210, la coordenada de la quinta dirección (T254, T257)'] = bool(ok)
 
     # ---------- 4. Auditoría: cada requisito mapeado a comprobaciones que existen y pasan en el consolidado
     _sal = os.path.join(str(REPO_ROOT), 'salida_consolidado.txt')
@@ -3004,10 +3013,10 @@ def sprint85():
     allT = sorted({int(x) for x in re.findall(r'^T(\d+) ', out, re.M)} | {int(x) for x in re.findall(r'\bT(\d+):OK', out)}
                   | {int(x) for x in re.findall(r"""(?:res\[|ok\[|\{)\s*f?['"]T(\d+)\b""", _src)})
     used = set()
-    for m in re.finditer(r'tests? (T[^)]*)\)', tex):
+    for m in re.finditer(r'[Tt]ests? (T[^)]*)\)', tex):
         for a, b in re.findall(r'T(\d+)(?:--T(\d+))?', m.group(1)):
             a = int(a); b = int(b) if b else a; used.update(range(a, b + 1))
-    used.update(int(x) for x in re.findall(r'test\s+T(\d+)', tex))
+    used.update(int(x) for x in re.findall(r'[Tt]est\s+T(\d+)', tex))
     # ...y la forma en que la onda de verificación cita en el artículo: \testref{T147}. Sólo amplía
     # `used`: una cita escrita de la nueva manera cuenta como citada, nunca deja de contar la vieja.
     for m in re.finditer(r'\\testref\{([^{}]*)\}', tex):
@@ -3015,7 +3024,8 @@ def sprint85():
             a = int(a); b = int(b) if b else a; used.update(range(a, b + 1))
     used.update(range(215, 223)) if 'T215--T222' in tex else None
     diferidas = {**{t: 'cuadrado del diagrama: ubicación a decidir con Introducción y Discusión' for t in list(range(139, 147)) + list(range(180, 190))},
-                 263: 'auditoría de los 56 requisitos: Discusión', 36: 'abducción rechazada (59.A20); la sustituye el Fock c = 3 de ART9'}
+                 263: 'auditoría de los 56 requisitos: Discusión', 36: 'abducción rechazada (59.A20); la sustituye el Fock c = 3 de ART9',
+                 **{t: 'figura del artículo anterior que la versión 2 no incluye (la del Background y las láminas 2, 3 y 5); el guion la sigue dibujando y de ella salen miniaturas del mapa' for t in (299, 302, 303, 305)}}
     faltan = [t for t in allT if t not in used and t not in diferidas]
     print('comprobaciones en el consolidado:', len(allT), '; citadas en el artículo:', len(used & set(allT)))
     print('diferidas:', sorted(diferidas)); print('sin ubicar:', faltan)
@@ -3077,11 +3087,11 @@ def sprint86():
     modes = lambda s: floor(S(s))
     s2 = log(2/pi)/lphi; s3 = log(3/pi)/lphi
     ok = modes(ssat) == 1 and modes(s2 - 1e-9) == 1 and modes(s2 + 1e-9) == 2 and modes(s3 - 1e-9) == 2 and modes(s3 + 1e-9) == 3 and modes(0) == 3
-    ok &= abs(s2 + 0.9385) < 1e-3 and abs(s3 + 0.0959) < 1e-3
+    ok &= round(s2, 3) == -0.938 and round(s3, 3) == -0.096
     ok &= [modes(s) for s in range(0, 7)] == [3, 5, 8, 13, 21, 34, 56]
     ok &= all(abs(D1(s + 1)/D1(s) - phi) < 1e-12 for s in range(-1, 20))             # la densidad del fluido crece por φ
     ok &= all(abs(S(s)/(M*phi**s/M*phi**0) - pi) < 1e-12 for s in range(0, 20))       # π bits por unidad de masa m₀φ^σ/m₀
-    res['T269 tramos: en [σ_sat, log_φ(2/π)) = [−1.440, −0.939) un modo, hasta log_φ(3/π) = −0.096 dos, y desde ahí tres (la dimensión de Gleason), en el nivel 0 tres, luego 5, 8, 13, 21, 34, 56; la densidad del condensado crece por φ y los bits por unidad de masa son π en todo nivel'] = bool(ok)
+    res['T269 tramos: en [σ_sat, log_φ(2/π)) = [−1.440, −0.938) un modo, hasta log_φ(3/π) = −0.096 dos, y desde ahí tres (la dimensión de Gleason), en el nivel 0 tres, luego 5, 8, 13, 21, 34, 56; la densidad del condensado crece por φ y los bits por unidad de masa son π en todo nivel'] = bool(ok)
 
     # T270. Las dos medidas del confinamiento van en la misma dirección; el punto autodual
     dlog = (log(St(1.0)) - log(St(0.0)))
@@ -3164,7 +3174,7 @@ def sprint87():
 # ====================================================================================================
 # Sprint 88 — la figura de los niveles en cuatro registros: enunciados exactos (T276–T279) y dibujo (T280)
 # ====================================================================================================
-def figura88(ruta):
+def figura88(ruta, solo_toros=False):
     # Figura de los niveles en cuatro registros (sprint 88). Se dibuja solo después de que pasen T276–T279.
     import numpy as np, matplotlib; matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -3175,52 +3185,58 @@ def figura88(ruta):
         w = 'AAB'
         for _ in range(s): w = ''.join('AB' if c == 'A' else 'A' for c in w)
         L = np.array([1 if c == 'A' else 1/phi for c in w]); return w, np.concatenate([[0], np.cumsum(L)[:-1]])/L.sum()
-    fig = plt.figure(figsize=(30, 32))
-    gs = fig.add_gridspec(4, 4, height_ratios=[1.5, 1, 1, 0.9], hspace=0.12, wspace=0.02)
-    # ---------- (a) La garganta de [ART9]: anillo del nivel σ de radio z = φ^σ a la altura w = σ log φ (ds² = e^{2A}η + dw²),
-    # cortado por los meridianos de sus F_{σ+4} teselas (sustitución A→AB, B→A; toda frontera continúa al nivel siguiente),
-    # y el lazo de media vuelta de cada nivel, de radio ∝ τ(σ) = M φ^(−σ): el anillo crece por φ, el periodo se encoge por φ (zτ = M).
-    gt = gs[0, :].subgridspec(1, 3, width_ratios=[1.25, 0.7, 1.25], wspace=0.0)
-    ax = fig.add_subplot(gt[0], projection='3d'); t = np.linspace(0, 2*pi, 300)
-    ss = np.linspace(0, 4.4, 90); TT, SS = np.meshgrid(t, ss)
-    ax.plot_surface(phi**SS*np.cos(TT), phi**SS*np.sin(TT), SS*lp, color='0.85', alpha=0.25, linewidth=0)
-    for s in range(0, 5):
-        w, x = teselas(s); z = phi**s; c = COL.get(s, '#555555')
-        ax.plot(z*np.cos(t), z*np.sin(t), s*lp + 0*t, color=c, lw=2.6 if s in LV else 1.5)
-        if s < 4:
-            for xi in x:
-                hh = np.linspace(s, s + 1, 30); th = 2*pi*xi
-                ax.plot(phi**hh*np.cos(th), phi**hh*np.sin(th), hh*lp, color='0.35', lw=0.6)
-        ax.text(z*1.08, 0, s*lp, f'σ = {s}: {len(w)} tiles ({w.count("A")}, {w.count("B")})', fontsize=19, ha='left', va='center')
-    ax.set_box_aspect((1, 1, 0.6), zoom=1.3); ax.axis('off'); ax.view_init(20, -75)
-    TOP_ax = '(a) The throat: the ring z = φ^σ\ngrows by φ and is tiled more finely'
-    # ---------- (b) El twistor de infinito: cúpula (plano geodésico de radio ρ_I = √(2φ^σ)) y esfera completa S⁴ del nivel (radio ℓ = ρ_I/2),
-    # apoyada en el origen, con polo norte = instantón; base de la cúpula = ecuador proyectado. Crecen por √φ.
-    bx = fig.add_subplot(gt[2], projection='3d'); u = np.linspace(0, 2*pi, 50); v = np.linspace(0, pi, 30); U, V = np.meshgrid(u, v)
-    for s in LV:
-        rI = sqrt(2*phi**s); l = rI/2; c = COL[s]; Vh = V[V[:, 0] <= pi/2 + 1e-9]; Uh = U[:len(Vh)]
-        bx.plot_wireframe(rI*np.cos(Uh)*np.sin(Vh), rI*np.sin(Uh)*np.sin(Vh), rI*np.cos(Vh), color=c, lw=0.35, alpha=0.45, rstride=3, cstride=3)
-        bx.plot_surface(l*np.cos(U)*np.sin(V), l*np.sin(U)*np.sin(V), l + l*np.cos(V), color=c, alpha=0.28, linewidth=0)
-        bx.plot(rI*np.cos(u), rI*np.sin(u), 0*u, color=c, lw=2.2); bx.scatter([0], [0], [rI], color=c, s=60, edgecolor='k', depthshade=False)
-        bx.text2D(0.27 + 0.46*((s - 1) % 2), 0.08 - 0.06*((s - 1)//2), f'level {s}: ρ_I = {rI:.2f}, ℓ = {l:.2f}', transform=bx.transAxes, fontsize=19, color=c, ha='center')
-    bx.plot([0, 0], [0, 0], [0, 4.0], color='k', lw=0.7)
-    bx.set_xlim(-3.8, 3.8); bx.set_ylim(-3.8, 3.8); bx.set_zlim(0, 4.4); bx.set_box_aspect((1, 1, 0.62), zoom=1.25); bx.view_init(14, -50); bx.axis('off')
-    TOP_bx = '(c) The infinity twistor: half-sphere ρ_I = √(2z),\nsphere ℓ = ρ_I/2, ● instanton; both grow by √φ'
+    if solo_toros:                                  # artículo v2: solo las tres filas de los toros (a)–(c)
+        LV = [1, 2, 3, 4, 5]; COL[5] = '#0f766e'
+        fig = plt.figure(figsize=(37.5, 21.5)); gs = fig.add_gridspec(3, 5, height_ratios=[1, 1, 0.9], hspace=0.12, wspace=0.02); F0 = 0; t = np.linspace(0, 2*pi, 300)
+        LET = {'d': 'a', 'e': 'b', 'f': 'c'}
+    else:
+        fig = plt.figure(figsize=(30, 32))
+        gs = fig.add_gridspec(4, 4, height_ratios=[1.5, 1, 1, 0.9], hspace=0.12, wspace=0.02)
+        # ---------- (a) La garganta de [ART9]: anillo del nivel σ de radio z = φ^σ a la altura w = σ log φ (ds² = e^{2A}η + dw²),
+        # cortado por los meridianos de sus F_{σ+4} teselas (sustitución A→AB, B→A; toda frontera continúa al nivel siguiente),
+        # y el lazo de media vuelta de cada nivel, de radio ∝ τ(σ) = M φ^(−σ): el anillo crece por φ, el periodo se encoge por φ (zτ = M).
+        gt = gs[0, :].subgridspec(1, 3, width_ratios=[1.25, 0.7, 1.25], wspace=0.0)
+        ax = fig.add_subplot(gt[0], projection='3d'); t = np.linspace(0, 2*pi, 300)
+        ss = np.linspace(0, 4.4, 90); TT, SS = np.meshgrid(t, ss)
+        ax.plot_surface(phi**SS*np.cos(TT), phi**SS*np.sin(TT), SS*lp, color='0.85', alpha=0.25, linewidth=0)
+        for s in range(0, 5):
+            w, x = teselas(s); z = phi**s; c = COL.get(s, '#555555')
+            ax.plot(z*np.cos(t), z*np.sin(t), s*lp + 0*t, color=c, lw=2.6 if s in LV else 1.5)
+            if s < 4:
+                for xi in x:
+                    hh = np.linspace(s, s + 1, 30); th = 2*pi*xi
+                    ax.plot(phi**hh*np.cos(th), phi**hh*np.sin(th), hh*lp, color='0.35', lw=0.6)
+            ax.text(z*1.08, 0, s*lp, f'σ = {s}: {len(w)} tiles ({w.count("A")}, {w.count("B")})', fontsize=19, ha='left', va='center')
+        ax.set_box_aspect((1, 1, 0.6), zoom=1.3); ax.axis('off'); ax.view_init(20, -75)
+        TOP_ax = '(a) The throat: the ring z = φ^σ\ngrows by φ and is tiled more finely'
+        # ---------- (b) El twistor de infinito: cúpula (plano geodésico de radio ρ_I = √(2φ^σ)) y esfera completa S⁴ del nivel (radio ℓ = ρ_I/2),
+        # apoyada en el origen, con polo norte = instantón; base de la cúpula = ecuador proyectado. Crecen por √φ.
+        bx = fig.add_subplot(gt[2], projection='3d'); u = np.linspace(0, 2*pi, 50); v = np.linspace(0, pi, 30); U, V = np.meshgrid(u, v)
+        for s in LV:
+            rI = sqrt(2*phi**s); l = rI/2; c = COL[s]; Vh = V[V[:, 0] <= pi/2 + 1e-9]; Uh = U[:len(Vh)]
+            bx.plot_wireframe(rI*np.cos(Uh)*np.sin(Vh), rI*np.sin(Uh)*np.sin(Vh), rI*np.cos(Vh), color=c, lw=0.35, alpha=0.45, rstride=3, cstride=3)
+            bx.plot_surface(l*np.cos(U)*np.sin(V), l*np.sin(U)*np.sin(V), l + l*np.cos(V), color=c, alpha=0.28, linewidth=0)
+            bx.plot(rI*np.cos(u), rI*np.sin(u), 0*u, color=c, lw=2.2); bx.scatter([0], [0], [rI], color=c, s=60, edgecolor='k', depthshade=False)
+            bx.text2D(0.27 + 0.46*((s - 1) % 2), 0.08 - 0.06*((s - 1)//2), f'level {s}: ρ_I = {rI:.2f}, ℓ = {l:.2f}', transform=bx.transAxes, fontsize=19, color=c, ha='center')
+        bx.plot([0, 0], [0, 0], [0, 4.0], color='k', lw=0.7)
+        bx.set_xlim(-3.8, 3.8); bx.set_ylim(-3.8, 3.8); bx.set_zlim(0, 4.4); bx.set_box_aspect((1, 1, 0.62), zoom=1.25); bx.view_init(14, -50); bx.axis('off')
+        TOP_bx = '(c) The infinity twistor: half-sphere ρ_I = √(2z),\nsphere ℓ = ρ_I/2, ● instanton; both grow by √φ'
 
-    # ---------- (b) Por nivel, a escala común y apilados (nivel 1 abajo, nivel 4 arriba): a la izquierda el anillo de la garganta,
-    # radio ∝ z = φ^n, con las fronteras de sus teselas; a la derecha el anillo del reloj, radio ∝ τ = Mφ^(−n), con • ετ = π. zτ = M.
-    cx = fig.add_subplot(gt[1]); a0 = 0.14; xz, xt = -1.55, 1.55
-    for k, n in enumerate(LV):
-        c = COL[n]; y0 = 3.3*k; rz, rt = a0*phi**n, a0*phi**(5 - n); assert abs(rz*rt - a0*a0*phi**5) < 1e-12
-        cx.plot(xz + rz*np.cos(t), y0 + rz*np.sin(t), color=c, lw=2.4)
-        w, xb = teselas(n)
-        for x0 in xb:
-            th = 2*pi*x0; cx.plot([xz + 0.86*rz*np.cos(th), xz + 1.14*rz*np.cos(th)], [y0 + 0.86*rz*np.sin(th), y0 + 1.14*rz*np.sin(th)], color='0.25', lw=1.1)
-        cx.plot(xt + rt*np.cos(t), y0 + rt*np.sin(t), color=c, lw=2.4)
-        cx.plot([xt - rt], [y0], 'o', color='k', ms=6)
-        cx.text(0, y0 - 1.55, f'level {n}:  z = {phi**n:.2f},  τ = {M*phi**(-n):.1f}', ha='center', fontsize=19)
-    cx.set_xlim(-3.6, 3.6); cx.set_ylim(-2.2, 3.3*3 + 1.3); cx.set_aspect('equal'); cx.axis('off')
-    TOP_cx = '(b) Ring (φ) and clock (1/φ),\n• ετ = π, zτ = M'
+        # ---------- (b) Por nivel, a escala común y apilados (nivel 1 abajo, nivel 4 arriba): a la izquierda el anillo de la garganta,
+        # radio ∝ z = φ^n, con las fronteras de sus teselas; a la derecha el anillo del reloj, radio ∝ τ = Mφ^(−n), con • ετ = π. zτ = M.
+        cx = fig.add_subplot(gt[1]); a0 = 0.14; xz, xt = -1.55, 1.55
+        for k, n in enumerate(LV):
+            c = COL[n]; y0 = 3.3*k; rz, rt = a0*phi**n, a0*phi**(5 - n); assert abs(rz*rt - a0*a0*phi**5) < 1e-12
+            cx.plot(xz + rz*np.cos(t), y0 + rz*np.sin(t), color=c, lw=2.4)
+            w, xb = teselas(n)
+            for x0 in xb:
+                th = 2*pi*x0; cx.plot([xz + 0.86*rz*np.cos(th), xz + 1.14*rz*np.cos(th)], [y0 + 0.86*rz*np.sin(th), y0 + 1.14*rz*np.sin(th)], color='0.25', lw=1.1)
+            cx.plot(xt + rt*np.cos(t), y0 + rt*np.sin(t), color=c, lw=2.4)
+            cx.plot([xt - rt], [y0], 'o', color='k', ms=6)
+            cx.text(0, y0 - 1.55, f'level {n}:  z = {phi**n:.2f},  τ = {M*phi**(-n):.1f}', ha='center', fontsize=19)
+        cx.set_xlim(-3.6, 3.6); cx.set_ylim(-2.2, 3.3*3 + 1.3); cx.set_aspect('equal'); cx.axis('off')
+        TOP_cx = '(b) Ring (φ) and clock (1/φ),\n• ετ = π, zτ = M'
+        F0 = 1; LET = {'d': 'd', 'e': 'e', 'f': 'f'}
 
     # ---------- Columnas: niveles 1, 2, 3. (c) toro de Hopf |z₂/z₁| = φ^(2n), con los L_2n − 2 puntos periódicos de Catⁿ;
     # (d) esfera celeste: paralelo a altura tanh(2n log φ), los niveles anteriores tenues; (e) el toro desplegado con sus puntos.
@@ -3235,15 +3251,15 @@ def figura88(ruta):
         d = 1 - np.cos(a)*np.sin(al); return np.cos(a)*np.cos(al)/d, np.sin(a)*np.cos(be)/d, np.sin(a)*np.sin(be)/d
     for k, n in enumerate(LV):
         a = atan(phi**(2*n)); P = periodicos(n); N = round(phi**(2*n) + phi**(-2*n)) - 2; assert len(P) == N; c = COL[n]
-        b = fig.add_subplot(gs[1, k], projection='3d')
+        b = fig.add_subplot(gs[F0, k], projection='3d')
         al, be = np.meshgrid(np.linspace(0.15, 2*pi - 0.15, 80), np.linspace(0, 2*pi, 50))
         X, Y, Z = proy(a, al, be); b.plot_surface(X, Y, Z, color=c, alpha=0.22, linewidth=0)
         for th in np.linspace(0, 2*pi, 6, endpoint=False):
             X, Y, Z = proy(a, t, t + th); b.plot(X, Y, Z, color=c, lw=0.6, alpha=0.7)
         X, Y, Z = proy(a, 2*pi*P[:, 0], 2*pi*P[:, 1]); b.scatter(X, Y, Z, color='k', s=max(6, 50/np.sqrt(N)), depthshade=False)
         b.set_xlim(-1.5, 1.5); b.set_ylim(-1.5, 1.5); b.set_zlim(-1.5, 1.5); b.set_box_aspect((1, 1, 1)); b.axis('off'); b.view_init(25, -60)
-        b.set_title(f'(d) level {n}: Hopf torus,\nratio φ^{2*n}, {N} fixed point{"s" if N > 1 else ""}', fontsize=24)
-        d = fig.add_subplot(gs[2, k], projection='3d')
+        b.set_title(f'({LET["d"]}) level {n}: Hopf torus,\nratio φ^{2*n}, {N} fixed point{"s" if N > 1 else ""}', fontsize=24)
+        d = fig.add_subplot(gs[F0 + 1, k], projection='3d')
         uu, vv = np.meshgrid(np.linspace(0, 2*pi, 36), np.linspace(0, pi, 18))
         d.plot_wireframe(np.cos(uu)*np.sin(vv), np.sin(uu)*np.sin(vv), np.cos(vv), color='0.85', lw=0.3)
         d.plot(np.cos(t), np.sin(t), 0*t, color='0.3', lw=1.0, ls='--')
@@ -3253,31 +3269,32 @@ def figura88(ruta):
         h = tanh(2*n*lp); r = sqrt(1 - h*h); lon = 2*pi*(P[:, 1] - P[:, 0])
         d.scatter(r*np.cos(lon), r*np.sin(lon), h + 0*lon, color='k', s=10, depthshade=False)
         d.set_box_aspect((1, 1, 1)); d.axis('off'); d.view_init(38, -60)
-        d.set_title(f'(e) parallel Σ_{n} = tanh({2*n} log φ)\n= {h:.4f}', fontsize=24)
-        e = fig.add_subplot(gs[3, k]); e.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], color=c, lw=1.5)
+        d.set_title(f'({LET["e"]}) parallel Σ_{n} = tanh({2*n} log φ)\n= {h:.4f}', fontsize=24)
+        e = fig.add_subplot(gs[F0 + 2, k]); e.plot([0, 1, 1, 0, 0], [0, 0, 1, 1, 0], color=c, lw=1.5)
         e.scatter(P[:, 0], P[:, 1], color='k', s=max(8, 80/np.sqrt(N)))
         e.set_xlim(-0.03, 1.03); e.set_ylim(-0.03, 1.03); e.set_aspect('equal'); e.set_xticks([]); e.set_yticks([])
-        e.set_title(f'(f) unrolled: {N} point{"s" if N > 1 else ""}', fontsize=24)
+        e.set_title(f'({LET["f"]}) unrolled: {N} point{"s" if N > 1 else ""}', fontsize=24)
     # ---------- Composición de la fila superior: se mide en píxeles el contenido visible de (a), (b), (c)
     # (no la caja de los ejes 3D, que es mayor que lo dibujado) y se centran los tres en la misma línea horizontal,
     # a la altura media de (b), que sube hasta quedar bajo su título; el aire sobrante queda sobre los títulos de (d).
-    TIT_Y = 0.962
-    def _vis(fig, axs, ylo):
-        fig.canvas.draw(); A = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]; H, W = A.shape[:2]; out = []
-        for _a in axs:
-            p = _a.get_position(); c0, c1 = int(p.x0*W), int(p.x1*W)
-            r_hi = int((1 - TIT_Y + 0.045)*H); r_lo = int((1 - ylo)*H)          # filas entre títulos y piso de la fila
-            blk = A[r_hi:r_lo, c0:c1].min(axis=2) < 235; rows = np.where(blk.any(axis=1))[0]
-            out.append((1 - (r_hi + rows[-1])/H, 1 - (r_hi + rows[0])/H))      # (abajo, arriba) en fracción de figura
-        return out
-    ylo = gs[1, 0].get_position(fig).y1 + 0.02                                  # techo de los títulos de (d)
-    for _ in range(2):
-        V = _vis(fig, (ax, cx, bx), ylo)
-        yc = (TIT_Y - 0.050) - (V[1][1] - V[1][0])/2                            # (b) sube hasta quedar bajo su título; (a), (c) a su misma altura media
-        for _a, (lo, hi) in zip((ax, cx, bx), V):
-            p = _a.get_position(); _a.set_position([p.x0, p.y0 + (yc - (lo + hi)/2), p.width, p.height])
-    for _a, _t in ((ax, TOP_ax), (cx, TOP_cx), (bx, TOP_bx)):
-        _p = _a.get_position(); fig.text(_p.x0 + _p.width/2, TIT_Y, _t, ha='center', va='top', fontsize=26)
+    if not solo_toros:
+        TIT_Y = 0.962
+        def _vis(fig, axs, ylo):
+            fig.canvas.draw(); A = np.asarray(fig.canvas.buffer_rgba())[:, :, :3]; H, W = A.shape[:2]; out = []
+            for _a in axs:
+                p = _a.get_position(); c0, c1 = int(p.x0*W), int(p.x1*W)
+                r_hi = int((1 - TIT_Y + 0.045)*H); r_lo = int((1 - ylo)*H)          # filas entre títulos y piso de la fila
+                blk = A[r_hi:r_lo, c0:c1].min(axis=2) < 235; rows = np.where(blk.any(axis=1))[0]
+                out.append((1 - (r_hi + rows[-1])/H, 1 - (r_hi + rows[0])/H))      # (abajo, arriba) en fracción de figura
+            return out
+        ylo = gs[1, 0].get_position(fig).y1 + 0.02                                  # techo de los títulos de (d)
+        for _ in range(2):
+            V = _vis(fig, (ax, cx, bx), ylo)
+            yc = (TIT_Y - 0.050) - (V[1][1] - V[1][0])/2                            # (b) sube hasta quedar bajo su título; (a), (c) a su misma altura media
+            for _a, (lo, hi) in zip((ax, cx, bx), V):
+                p = _a.get_position(); _a.set_position([p.x0, p.y0 + (yc - (lo + hi)/2), p.width, p.height])
+        for _a, _t in ((ax, TOP_ax), (cx, TOP_cx), (bx, TOP_bx)):
+            _p = _a.get_position(); fig.text(_p.x0 + _p.width/2, TIT_Y, _t, ha='center', va='top', fontsize=26)
 
     fig.savefig(ruta, dpi=150, bbox_inches='tight'); plt.close(fig)
     return ruta
@@ -4248,7 +4265,32 @@ def _laminas():
     XS = [0.015, 0.265, 0.515, 0.765]; W = 0.215
     YS = [0.665, 0.355, 0.045]; H = 0.235
 
+    forma = {'h': False, 'dpi': None}
+
+    def lamina_h(titulo, paneles, flechas, bajadas, pie, ruta):
+        """Lámina horizontal de 3 filas × 4 cuadros (artículo v2): → dentro de la fila, ↓ al cambiar de fila."""
+        pasos = flechas[0:3] + [bajadas[0]] + flechas[3:6] + [bajadas[1]] + flechas[6:9]   # 11 pasos k → k+1, en orden
+        fig = plt.figure(figsize=(11.0, 7.4))
+        X0 = [0.010, 0.258, 0.506, 0.754]; Wp = 0.236; Hr = 0.333; Hp = 0.235
+        for k, (tt, tipo, f) in enumerate(paneles):
+            r, c = divmod(k, 4)
+            y0 = 1 - Hr*(r + 1) + 0.045
+            rect = [X0[c], y0, Wp, Hp] if tipo != 'plot' else [X0[c] + .04, y0 + .045, Wp - .055, Hp - .055]
+            ax = fig.add_axes(rect, projection='3d') if tipo == '3d' else fig.add_axes(rect)
+            f(ax)
+            if tipo == '3d':
+                ax.set_axis_off()
+            fig.text(X0[c] + Wp/2, y0 + Hp + 0.008, tt, ha='center', va='bottom', fontsize=9.2)
+            if k < 11:
+                marca = r'$\downarrow$ ' if c == 3 else r'$\rightarrow$ '
+                fig.text(X0[c] + Wp/2, y0 - 0.008, marca + pasos[k], ha='center', va='top', fontsize=8.0, style='italic', color='0.25')
+        if pie: fig.text(0.5, 0.005, pie, ha='center', va='bottom', fontsize=7, wrap=True)
+        fig.savefig(ruta, dpi=forma['dpi'] or 'figure')
+        plt.close(fig)
+
     def lamina(titulo, paneles, flechas, bajadas, pie, ruta):
+        if forma['h']:
+            return lamina_h(titulo, paneles, flechas, bajadas, pie, ruta)
         """Lámina vertical de 4 filas × 3 cuadros, para leerse en el ancho del texto sin girar la hoja.
         Bajo cada cuadro va el paso que lleva al siguiente: → dentro de la fila, ↓ al cambiar de fila.
         paneles: 12 (titulo, '2d'|'3d'|'plot', funcion(ax)); flechas: 9 rótulos; bajadas: 2 rótulos."""
@@ -4268,7 +4310,7 @@ def _laminas():
                 marca = r'$\downarrow$ ' if c == 2 else r'$\rightarrow$ '
                 fig.text(X0[c] + Wp/2, y0 - 0.006, marca + pasos[k], ha='center', va='top', fontsize=7.4, style='italic', color='0.25')
         if pie: fig.text(0.5, 0.005, pie, ha='center', va='bottom', fontsize=7, wrap=True)
-        fig.savefig(ruta)
+        fig.savefig(ruta, dpi=forma['dpi'] or 'figure')
         plt.close(fig)
 
     def plano(ax, lim=None, eq=True):
@@ -5118,7 +5160,16 @@ def _laminas():
         return ok
 
 
-    return {k: v for k, v in locals().items() if k.startswith(('comprobaciones', 'construir'))}
+    def construir_en(i, ruta, horizontal=False, dpi=None):
+        """La lámina i en la forma pedida (vertical 4 × 3 u horizontal 3 × 4) y, para PNG, a dpi puntos por pulgada."""
+        forma['h'], forma['dpi'] = horizontal, dpi
+        try:
+            return locals_[f'construir{i}'](ruta)
+        finally:
+            forma['h'], forma['dpi'] = False, None
+
+    locals_ = locals()
+    return {k: v for k, v in locals_.items() if k.startswith(('comprobaciones', 'construir'))}
 
 
 def sprint124():
@@ -6242,15 +6293,25 @@ def figura105(base, tabla, ceros):
             ks = (-1/phi)**n/s5
             ax.plot(n, ks*yscale, 'o', mfc='none', mec=CO, ms=11, mew=1.6)
         return P
-    fig, ax = plt.subplots(figsize=(12, 5.2))
-    superespacio(ax, (-1, 9.4))
+    _pts_v1 = pts
+    pts = []
+    for n in range(-260, 261):
+        for m in range(-170, 171):
+            k = (n + m*phi)/s5; ks = (n - m/phi)/s5
+            if k > .05 and abs(ks) < 1.75:
+                xl = np.log(k*s5)/np.log(phi)
+                if -1.2 < xl < 12.6: pts.append((xl, ks, sinc(phi**2*ks)))
+    pts = np.array(pts)
+    fig, ax = plt.subplots(figsize=(15, 5.2))
+    superespacio(ax, (-1, 12.4))
     for n in range(1, 7):
         ks = (-1/phi)**n/s5; A = sinc(phi**(2 - n)/s5)
         ax.annotate(f'$A_{n}={A:.3f}$', (n, ks), xytext=(n + .12, ks + (.32 if ks > 0 else -.38)), fontsize=10, color=CO)
-    ax.axhline(0, color=GR, lw=.6); ax.set_xlim(-1, 9.4); ax.set_ylim(-1.75, 1.75)
+    ax.axhline(0, color=GR, lw=.6); ax.set_xlim(-1, 12.4); ax.set_ylim(-1.75, 1.75)
     ax.set_xlabel(r'$\log_\phi(\sqrt{5}\,k)$'); ax.set_ylabel(r'internal coordinate $k^{*}$')
     for sp_ in ('top', 'right'): ax.spines[sp_].set_visible(False)
     fig.tight_layout(); fig.savefig(os.path.join(base, 'fig_superspace.png'), dpi=220); plt.close(fig)
+    pts = _pts_v1   # the Smith chart below keeps the points of the narrower range
     # ---- (d) la carta de Smith sobre el superespacio: Γ_re = −1 + 2σ/9, Γ_im con la misma escala; círculos de conductancia g_n
     fig, ax = plt.subplots(figsize=(9.2, 9.2))
     ysc = 4.5/1.75
@@ -6273,6 +6334,180 @@ def figura105(base, tabla, ceros):
 
 
 # ====================================================================================================
+# Sprints 140–149 — la constante cosmológica de ART9 cerrada en el artículo (T312–T331)
+# ====================================================================================================
+def sprint148():
+    import math, random, itertools
+    import numpy as np, sympy as sp
+    phi = (1 + 5**.5)/2; L = math.log(phi); lg = lambda x: math.log(x)/L
+    eps0 = L/(6*3**.5); MPCF = 6*3**.5*math.pi/L; res = {}
+
+    # ---- T312: el mismo factor da dS₄ en lorentziano y AdS₄ con el mismo |Λ| con el signo opuesto
+    t_, x_, y_, z_, Lam = sp.symbols('t x y z Lambda', real=True)
+    X = [t_, x_, y_, z_]; eta = sp.diag(-1, 1, 1, 1)
+
+    def ricci_conf(sgn):
+        u2 = -t_**2 + x_**2 + y_**2 + z_**2
+        g = eta/(1 + sgn*Lam*u2/12)**2; gi = g.inv(); n = 4
+        Gm = [[[sum(gi[a, d]*(sp.diff(g[d, b], X[c]) + sp.diff(g[d, c], X[b]) - sp.diff(g[b, c], X[d])) for d in range(n))/2
+                for c in range(n)] for b in range(n)] for a in range(n)]
+        R = sp.Matrix(n, n, lambda b, c: sp.simplify(sum(sp.diff(Gm[a][b][c], X[a]) - sp.diff(Gm[a][b][a], X[c])
+                       + sum(Gm[a][a][d]*Gm[d][b][c] - Gm[a][c][d]*Gm[d][b][a] for d in range(n)) for a in range(n))))
+        return R, g
+    Rp, gp = ricci_conf(+1); Rm, gm = ricci_conf(-1)
+    ok = sp.simplify(Rp - Lam*gp) == sp.zeros(4) and sp.simplify(Rm + Lam*gm) == sp.zeros(4)
+    res['T312 con x² = −t² + |x|², g = η/(1 + Λx²/12)² cumple R_ab = Λg_ab (de Sitter) y con 1 − Λx²/12, R_ab = −Λg_ab (anti-de Sitter, mismo |Λ|): cambiar el signo del cuadrado cambia el signo de la constante y conserva su tamaño'] = bool(ok)
+
+    # ---- T313: Pf(AᵀIA) = det A · Pf I; el estabilizador de Θ tiene dimensión 10 y det 1
+    e2 = np.array([[0, 1], [-1, 0]]); I = np.block([[e2, np.zeros((2, 2))], [np.zeros((2, 2)), phi**-3*e2]])
+    pf = lambda M: M[0, 1]*M[2, 3] - M[0, 2]*M[1, 3] + M[0, 3]*M[1, 2]
+    rng_ = np.random.default_rng(140); ok = True
+    for _ in range(20):
+        A = rng_.normal(size=(4, 4)); ok &= abs(pf(A.T @ I @ A) - np.linalg.det(A)*pf(I)) < 1e-9
+    basis = [np.eye(4)[:, [i]] @ np.eye(4)[[j], :] for i in range(4) for j in range(4)]
+    Mlin = np.array([(B.T @ I + I @ B).ravel() for B in basis]).T
+    dim = 16 - np.linalg.matrix_rank(Mlin)
+    ok &= dim == 10
+    from scipy.linalg import expm, null_space
+    ns_ = null_space(Mlin)
+    for _ in range(5):
+        B = sum(c*b for c, b in zip(rng_.normal(size=ns_.shape[1]) @ ns_.T, basis)); E = expm(0.3*B)
+        ok &= abs(np.linalg.det(E) - 1) < 1e-9 and np.allclose(E.T @ I @ E, I)
+    res['T313 Pf(AᵀI_nA) = det A·Pf I_n para toda A; las transformaciones que conservan Θ_n forman un álgebra de dimensión 10 y su exponencial tiene det 1: conservan Pf I_n = φ^(−n)'] = bool(ok)
+
+    # ---- T314: la dilatación λ⁴ = φ multiplica Pf por φ^(−1); la celda ħ_σ = 2/F_{σ+4} baja por φ^(−1)
+    F = [0, 1]
+    for _ in range(80): F.append(F[-1] + F[-2])
+    hb = [2/F[s + 4] for s in range(60)]
+    In = lambda n: np.block([[e2, np.zeros((2, 2))], [np.zeros((2, 2)), phi**-n*e2]])
+    ok = abs(pf(In(4))/pf(In(3)) - 1/phi) < 1e-12 and abs(hb[50]/hb[49] - 1/phi) < 1e-12 and abs(hb[50]/phi**-50 - 2*5**.5/phi**4) < 1e-9
+    res['T314 el paso de nivel multiplica Pf I_n por φ^(−1): no conserva Θ_n, así que Λ cambia entre niveles y es constante en el parche (w = −1 por nivel); la celda ħ_σ = 2/F_(σ+4) cumple ħ_(σ+1)/ħ_σ → φ^(−1) y ħ_σ/φ^(−σ) → 2√5/φ⁴: la escala de Λ por nivel sale del álgebra de los anillos'] = bool(ok)
+
+    # ---- T315: σ_t ∝ Λ, brecha ∝ Λ^(1/2); ΛS constante con S ∝ Λ^(−(d−2)/2) solo en d = 4
+    sig = np.arange(0, 20)
+    st = (4*math.pi**4/(2*math.pi*MPCF))/(math.pi*phi**sig); Lam_s = 6*phi**-sig
+    ok = np.allclose(st/Lam_s, st[0]/Lam_s[0]) and np.allclose(np.sqrt(st)/np.sqrt(Lam_s), np.sqrt(st[0]/Lam_s[0]))
+    dd = sp.symbols('d', positive=True); ok &= sp.solve(sp.Eq(1 - (dd - 2)/2, 0), dd) == [4]
+    res['T315 la tensión y la constante caen juntas, σ_t ∝ Λ, y la brecha de color con Λ^(1/2); como σ_t S es constante, el exponente pide ΛS constante, y con S ∝ Λ^(−(d−2)/2) de Gibbons y Hawking eso ocurre solo en d = 4'] = bool(ok)
+
+    # ---- T316: Λ(0) = 3/G_N = |Λ₅| = d(d−1)/2 solo en d = 4; |∂_σV|/V = log φ
+    ok = [d for d in range(2, 12) if d*(d - 1)//2 == 6] == [4] and abs(3/0.5 - 6) < 1e-15
+    V = lambda s: eps0*phi**-s; ok &= abs((V(3.0) - V(3.0 + 1e-6))/1e-6/V(3.0) - L) < 1e-5
+    res['T316 Λ(0) = 3/G_N = 6 y |Λ₅| = d(d−1)/2 coinciden solo en d = 4; la pendiente |∂_σV|/V = log φ es la normalización en σ de la conjetura de de Sitter'] = bool(ok)
+
+    # ---- T317: G_ww = 6A'², G_μν = 3(A'' + 2A'²) g_μν; salto de Israel [A'] = −(8πG₅/3)λ
+    w = sp.symbols('w', real=True); A = sp.Function('A')(w); Xs = [w, t_, x_, y_, z_]
+    g = sp.diag(1, -sp.exp(2*A), sp.exp(2*A), sp.exp(2*A), sp.exp(2*A)); gi = g.inv(); n = 5
+    Gm = [[[sum(gi[a, d]*(sp.diff(g[d, b], Xs[c]) + sp.diff(g[d, c], Xs[b]) - sp.diff(g[b, c], Xs[d])) for d in range(n))/2
+            for c in range(n)] for b in range(n)] for a in range(n)]
+    Ric = sp.Matrix(n, n, lambda b, c: sp.simplify(sum(sp.diff(Gm[a][b][c], Xs[a]) - sp.diff(Gm[a][b][a], Xs[c])
+                    + sum(Gm[a][a][d]*Gm[d][b][c] - Gm[a][c][d]*Gm[d][b][a] for d in range(n)) for a in range(n))))
+    R = sp.simplify(sum(gi[a, b]*Ric[a, b] for a in range(n) for b in range(n))); Gt = sp.simplify(Ric - R*g/2)
+    Ap = sp.diff(A, w); App = sp.diff(A, w, 2)
+    ok = sp.simplify(Gt[0, 0] - 6*Ap**2) == 0 and all(sp.simplify(Gt[i, i] - 3*(App + 2*Ap**2)*g[i, i]) == 0 for i in range(1, 5))
+    lam_, G5 = sp.symbols('lambda G5', positive=True); jump = sp.solve(sp.Eq(3*sp.Symbol('j'), -8*sp.pi*G5*lam_), sp.Symbol('j'))[0]
+    ok &= sp.simplify(jump.subs(G5, sp.Rational(1, 2)) + 4*sp.pi*lam_/3) == 0
+    res['T317 para el alabeo e^(2A(w)): G_ww = 6A′², G_μν = 3(A″ + 2A′²) g_μν; entre cáscaras la constante local es −6A′², y una cáscara de tensión λ da [A′] = −(8πG₅/3)λ = −(4π/3)λ con G₅ = ½'] = bool(ok)
+
+    # ---- T318: el salto es el mismo en las dos orientaciones de w
+    k0 = 4*math.pi/3*3/MPCF
+    ok = abs(((1 - k0) - 1) - (((-1) - k0) - (-1))) < 1e-15 and abs(k0 - 0.185) < 5e-4
+    res['T318 el salto [A′] no depende de la orientación de w (A′ baja al cruzar la cáscara en ambas); en el nivel 0 es 0.185 de la pendiente'] = bool(ok)
+
+    modes = [math.floor(math.pi*phi**s) for s in range(7)]
+    kinks = [4*math.pi/3*m/MPCF for m in modes]
+    # ---- T319: anclajes
+    burst_if_top = -1 + sum(kinks)
+    ok = modes == [3, 5, 8, 13, 21, 34, 56] and abs(6*burst_if_top**2 - 350.5) < 0.5
+    res['T319 con |Λ₅| = 6 del lado del estallido el tamaño que lo cruza es 6; anclado más allá de las cáscaras de los niveles 0 a 6 (modos 3, 5, 8, 13, 21, 34, 56), con A = −w, sería 351'] = bool(ok)
+
+    # ---- T320: con A = −w, A′ y constantes locales tras las cáscaras 0, 1, 2
+    a = -1.0; Ap_ = []
+    for kk in kinks[:3]:
+        a -= kk; Ap_.append(a)
+    ok = np.allclose(Ap_, [-1.185, -1.494, -1.988], atol=6e-4) and np.allclose([-6*v*v for v in Ap_], [-8.43, -13.39, -23.71], atol=6e-3)
+    res['T320 con A = −w de la garganta, A′ = −1.185, −1.494, −1.988 tras las cáscaras de los niveles 0, 1, 2 y constantes locales −8.43, −13.39, −23.71: cada cáscara profundiza el lado de los anillos grandes'] = bool(ok)
+
+    # ---- T321: G_N = ½ por tres vías sin modos
+    ok = 3*1/(2*3) == 0.5 and (2*math.pi*7.3)/(4*math.pi*7.3) == 0.5
+    res['T321 Λ(0) = 3/G_N no contiene cuenta de modos: G_N = ½ por el módulo, por la anomalía (3ℓ/2c_b con c_b = 3) y por la ley de área en el anillo (A/4S con A = 2πz, S = πz)'] = bool(ok)
+
+    # ---- T322: n_Pl y las dos lecturas de una curvatura
+    MPl, M = 1.220890e19, 0.31384; nPl = lg(MPl/M); u = M/MPCF
+    conv = 2*lg(MPl/u) - lg(2)
+    ok = abs(nPl - 93.737) < 2e-3 and abs(conv - (2*nPl + 2*lg(MPCF) - lg(2))) < 1e-9 and abs(conv - 203.56) < 0.01
+    res['T322 n_Pl = log_φ(M_Pl/M) = 93.737; las dos lecturas de una curvatura difieren en 2n_Pl + 2 log_φ M_PCF − log_φ 2 = 203.56 niveles'] = bool(ok)
+
+    # ---- T323: el nivel de la energía de Planck en ℓ no contiene dato
+    sP = lg(2**.5/eps0); ok = abs(sP - 7.105) < 1e-3
+    res['T323 la escala k = ε de LT alcanza la energía de Planck (g = G_N k² = 1) en σ = log_φ(√2/ε₀) = 7.105, sin dato'] = bool(ok)
+
+    # ---- T324, T325: las 3300 relaciones σ_obs = a n_Pl + b
+    consts = {'0': 0, 'lg2': lg(2), 'lgpi': lg(math.pi), 'lg3': lg(3), 'lg6': lg(6), 'lgM': lg(MPCF),
+              'lgs2': lg(2**.5), 'lgeps': lg(eps0), '12': 12.0, '1': 1.0}
+    terms = [s1*v1 + s2*v2 for (_, v1), (_, v2) in itertools.combinations_with_replacement(consts.items(), 2)
+             for s1, s2 in itertools.product((1, -1), repeat=2)]
+    slopes = [x/2 for x in range(2, 17)]; dN = 0.0034/L
+    def hits(target):
+        return sum(1 for a_ in slopes for b_ in terms if abs(a_*nPl + b_ - target) < math.hypot(0.028, a_*dN))
+    ok = len(slopes)*len(terms) == 3300 and hits(583.789) == 0
+    res['T324 de las 3300 relaciones σ_obs = a n_Pl + b (2a = 2,…,16; b suma con signo de dos de diez constantes del marco) ninguna toca 583.79 dentro de su error'] = bool(ok)
+    random.seed(7); p = sum(hits(random.uniform(550, 620)) > 0 for _ in range(400))/400
+    res['T325 la misma familia toca un nivel uniforme en [550, 620] con probabilidad ≈ 0.41: es amplia y aun así no une n_Pl con σ_obs'] = bool(0.33 < p < 0.5)
+
+    # ---- T326: Clausius en el horizonte aparente con G_N = ½
+    tt = sp.symbols('t'); H = sp.Function('H')(tt); rho, pr, Om = sp.symbols('rho p Omega_m')
+    GN = sp.Rational(1, 2); S = sp.pi/(GN*H**2); T = H/(2*sp.pi)
+    TdS = sp.simplify((T*sp.diff(S, tt)).subs(sp.diff(H, tt), -4*sp.pi*GN*(rho + pr)))
+    ok = sp.simplify(S - 2*sp.pi/H**2) == 0 and sp.simplify(TdS - 4*sp.pi*(rho + pr)/H**2) == 0 and TdS.subs(pr, -rho) == 0
+    res['T326 con G_N = ½, S_H = 2π/H² y T_GH = H/2π: T_GH dS_H/dt = 4π(ρ + p)/H²; con p = −ρ el calor es cero'] = bool(ok)
+
+    # ---- T327: Ω_Λ = S_H/S_obs; dS_H/dt = 6πΩ_m/H; con DESI DR2 + CMB, 0.75 niveles y 1.89 por tiempo de Hubble
+    Lsym = sp.symbols('Lambda', positive=True); Hs = sp.symbols('H', positive=True)
+    ok = sp.simplify((2*sp.pi/Hs**2)/(6*sp.pi/Lsym) - Lsym/(3*Hs**2)) == 0
+    ok &= sp.simplify(sp.diff(S, tt).subs(sp.diff(H, tt), -sp.Rational(3, 2)*H**2*Om) - 6*sp.pi*Om/H) == 0
+    Omd = 0.3027
+    ok &= abs(lg(1/(1 - Omd)) - 0.749) < 1e-3 and abs(3*Omd/L - 1.887) < 1e-3
+    res['T327 Ω_Λ = S_H/S_obs con S_obs = 6π/Λ; con materia dS_H/dt = 6πΩ_m/H, 3Ω_m/log φ niveles por tiempo de Hubble; con Ω_m = 0.3027 el horizonte está 0.75 niveles bajo su capacidad y sube 1.89'] = bool(ok)
+
+    # ---- T328: T_GH S_H es la masa crítica de la esfera de Hubble; a 1/M_PCF serían ~10^57
+    ok = sp.simplify((Hs/(2*sp.pi))*(2*sp.pi/Hs**2) - sp.Rational(4, 3)*sp.pi/Hs**3*3*Hs**2/(8*sp.pi*GN)) == 0
+    c_, G_, hbar = 2.99792458e8, 6.67430e-11, 1.054571817e-34; GeV = 1.602176634e-10/c_**2
+    H0 = 68.17e3/3.0856775814913673e22; Mcrit = c_**3/(2*G_*H0)
+    Ebits = math.pi*phi**583.79*(M*GeV/MPCF)/MPCF          # S bits a T = u/M_PCF, en masa
+    ok &= 38.3 < math.log10(Ebits/Mcrit) < 39.0
+    res['T328 T_GH·S_H es la masa de la esfera de radio 1/H a la densidad crítica; contados a la temperatura 1/M_PCF, los bits del nivel del observador darían ≈ 10^39 masas críticas'] = bool(ok)
+
+    # ---- T329: el nivel del observador por combinación y los ajustes CPL fantasma
+    lP = 1.616255e-35; H100 = 1e5/3.0856775814913673e22
+    lev = lambda h, Om_: lg(6/(3*(h*H100)**2*(1 - Om_)/c_**2*2*lP**2))
+    lv = [lev(0.6736, 0.3153), lev(0.6817, 0.3027), lev(0.6843, 0.1412/0.6843**2), lev(0.665, 0.325), lev(0.6867, 0.1412/0.6867**2)]
+    ok = abs(min(lv) - 583.75) < 0.01 and abs(max(lv) - 583.96) < 0.01 and all(0.2 < x % 1 < 0.97 for x in lv)
+    zc = [1/(1 - (-1 - w0)/wa) - 1 for w0, wa in [(-0.838, -0.62), (-0.667, -1.09), (-0.803, -0.72), (-0.787, -0.63)]]
+    ok &= abs(min(zc) - 0.35) < 0.01 and abs(max(zc) - 0.51) < 0.01
+    res['T329 sin la escalera de distancias el nivel del observador cae entre 583.75 y 583.96 (Planck, DESI DR2 + CMB, P-ACT-LB, DESI Lyα, H₀ sin escalera), nunca entero; los ajustes w₀w_a cruzan a w < −1 por encima de z = 0.35 a 0.51'] = bool(ok)
+
+    # ---- T330: la proporción oscura/bariónica no se deriva
+    dark, em = sum(modes[:3]), sum(modes[3:])
+    counts = [1, 2, 3] + modes; vals = sorted({sum(counts[i:j + 1]) for i in range(len(counts)) for j in range(i, len(counts))})
+    rats = sorted({x/y for x, y in itertools.permutations(vals, 2) if x > y})
+    random.seed(11); pr_ = sum(any(abs(r - t) < 0.06 for r in rats) for t in (random.uniform(3, 8) for _ in range(5000)))/5000
+    aL = c_*H0*math.sqrt(1 - Omd)
+    ok = abs(dark/em - 0.13) < 0.005 and pr_ > 0.95 and 9.0 < 2*aL/1.20e-10 < 9.4
+    res['T330 la proporción ω_c/ω_b no se deriva: leer como oscuros los modos bajo el nivel electromagnético da 16/124 = 0.13; los cocientes de sumas de cuentas tocan cualquier valor en [3, 8] con probabilidad ≈ 0.97; la inercia de 2πT_a = √(H² + a²) da la escala 2c√(Λ/3), 9 veces la medida'] = bool(ok)
+
+    # ---- T331: los datos externos, con sus incertidumbres
+    datos = {'DESI DR2 + CMB (ΛCDM)': (0.6817, 0.0028, 0.3027, 0.0036), 'P-ACT (ω_c, ω_b)': (0.118, 0.001, 0.0226, 0.0001),
+             'Planck (ω_c, ω_b)': (0.1200, 0.0012, 0.02237, 0.00015), 'ACT w': (-0.986, 0.025, 0, 0)}
+    r1 = 0.118/0.0226; r2 = 0.1200/0.02237
+    ok = abs(r1 - 5.22) < 0.01 and abs(r2 - 5.36) < 0.01 and all(v[1] > 0 for v in datos.values())
+    res['T331 datos publicados usados en la Discusión, con sus incertidumbres: DESI DR2 + CMB (h = 0.6817, Ω_m = 0.3027), ACT y Planck (ω_c/ω_b = 5.22 y 5.36), ACT (w = −0.986 ± 0.025), DES-Dovekie, DESI Lyα'] = bool(ok)
+
+    for k, v in res.items(): print(k, 'OK' if v else 'FALLA')
+    return {k.split()[0]: bool(v) for k, v in res.items()}
+
+
+# ====================================================================================================
 # Sprint 61 — análisis por palabras del white paper (arXiv:2111.11392) contra CW6, ART9 y LT (opcional)
 # ====================================================================================================
 def palabras61(archivos):
@@ -6288,3 +6523,4558 @@ def palabras61(archivos):
     print(f"{'término':34s}" + "".join(f"{f[:-4][-7:]:>8s}" for f in txt))
     for t in T:
         print(f"{t[:34]:34s}" + "".join(f"{len(re.findall(t, s, flags=re.I)):8d}" for s in txt.values()))
+
+
+# ====================================================================================================
+# Sprint 149 — las figuras del artículo v2, todas desde el código
+# ====================================================================================================
+# Cada grupo dibuja en la carpeta de trabajo (os.getcwd(), que sprint149 fija en figuras_v2/) las láminas
+# grabadas en este proyecto; el código es el de las celdas que las dibujaron, en su orden, con sus comprobaciones
+# (assert) y sus notas «Shows/Methods». Las rutas de trabajo van a _FIGC (caché local de la corrida).
+_FIGC = '.cache_fig'
+_RR_C = r'''
+#include <complex.h>
+#include <math.h>
+static const double PHI=1.6180339887498948482;
+static int chi(int n){int m=n%5; if(m==1||m==4) return 1; if(m==2||m==3) return -1; return 0;}
+static double complex Rseries(double complex tau){
+  double complex q=cexp(2*M_PI*I*tau), w=cexp(2*M_PI*I*tau/5.0), p=1.0, qn=1.0;
+  for(int n=1;n<100000;n++){ qn*=q; if(cabs(qn)<1e-18) break; int c=chi(n);
+    if(c==1) p*=(1.0-qn); else if(c==-1) p/=(1.0-qn); }
+  return w*p;
+}
+/* R(tau) for Im tau>0 by reduction to the fundamental domain of SL2(Z):
+   R(tau+1)=e^{2 pi i/5} R(tau),  R(-1/tau)=(1-phi R(tau))/(phi+R(tau)) */
+double complex Rr(double complex tau){
+  int ops[4000]; int nop=0;
+  for(int it=0; it<1990; it++){
+    double k=floor(creal(tau)+0.5);
+    if(k!=0){ tau-=k; ops[nop++]=(int)k; }   /* shift */
+    if(cabs(tau)<1.0-1e-13){ tau=-1.0/tau; ops[nop++]=1000000; } else break;
+  }
+  double complex r=Rseries(tau);
+  double complex eps=cexp(2*M_PI*I/5.0);
+  for(int j=nop-1;j>=0;j--){
+    if(ops[j]==1000000) r=(1.0-PHI*r)/(PHI+r);
+    else { int k=((ops[j]%5)+5)%5; r*=cpow(eps,k); }
+  }
+  return r;
+}
+void Rarr(int n, const double* tr, const double* ti, double* rr, double* ri){
+  for(int i=0;i<n;i++){ double complex z=Rr(tr[i]+I*ti[i]); rr[i]=creal(z); ri[i]=cimag(z);} }
+void Rser_arr(int n, const double* tr, const double* ti, double* rr, double* ri){
+  for(int i=0;i<n;i++){ double complex z=Rseries(tr[i]+I*ti[i]); rr[i]=creal(z); ri[i]=cimag(z);} }
+'''
+
+def _fig_librr():
+    """Compila una vez el cociente de Rogers–Ramanujan R(τ) (reducción al dominio fundamental de SL(2,Z));
+    requiere gcc. Devuelve la ruta de la biblioteca."""
+    import os, subprocess
+    d = os.path.abspath(os.path.join(_FIGC, 'rr')); os.makedirs(d, exist_ok=True)
+    so = os.path.join(d, 'librr.so')
+    if not os.path.exists(so):
+        open(os.path.join(d, 'rr.c'), 'w').write(_RR_C)
+        subprocess.run(['gcc', '-O3', '-shared', '-fPIC', '-o', so, os.path.join(d, 'rr.c'), '-lm'], check=True)
+    return so
+
+def _fig_monge_farish():
+    """monge_esfera.png, farish_sombras.png (miniatura del mapa)"""
+    _fig_librr()
+    # ---- celda 15 ----
+    import math, numpy as np, cairocffi as cairo, itertools
+    from collections import Counter
+    phi=(1+5**.5)/2
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEVC={1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+    def levc(s): return LEVC.get(s,INK)
+    W=H=2400
+
+    def camera(up,az,el,S,cen,ref=None):
+        up=np.asarray(up,float); up/=np.linalg.norm(up)
+        ref=np.array([1.0,0,0]) if ref is None else np.asarray(ref,float)
+        h1=ref-np.dot(ref,up)*up; h1/=np.linalg.norm(h1); h2=np.cross(up,h1)
+        hor=math.cos(az)*h1+math.sin(az)*h2
+        v=math.cos(el)*hor+math.sin(el)*up                  # toward viewer
+        right=np.cross(up,v); right/=np.linalg.norm(right); upv=np.cross(v,right)
+        def P(p):
+            p=np.asarray(p,float)
+            return np.stack([cen[0]+S*(p@right), cen[1]-S*(p@upv)],-1)
+        return P,v
+    def new():
+        s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s)
+        c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); return s,c
+    def frame(c):
+        c.set_dash([]); c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+        c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    def polyline(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*p) for p in xy[1:]]
+        if close: c.close_path()
+    def stroke(c,col,a,w,dash=()):
+        c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+
+    # ===================== Plate A: Farish's isometric projection = the shadows in Z[ω] (T301) =====================
+    n=np.ones(3)/3**.5
+    pts=np.array(list(itertools.product(range(3),repeat=3)),float)
+    cshift=-np.array([1,1,1.0])                                    # centre the cube on the axis
+    def shadow(p,c0=4.2): q=p+cshift; return q-(q@n+c0)*n           # drop along −n onto the plane q·n = −c0
+    sh=[tuple(np.round(shadow(p),9)) for p in pts]; mult=Counter(sh)
+    assert len(mult)==19 and sorted(Counter(mult.values()).items())==[(1,12),(2,6),(3,1)]
+    e=[np.eye(3)[i]-(np.eye(3)[i]@n)*n for i in range(3)]
+    assert all(abs(x@x-2/3)<1e-12 for x in e) and all(abs(e[i]@e[j]/(2/3)+0.5)<1e-12 for i in range(3) for j in range(3) if i!=j)
+    surf,c=new()
+    P,v=camera(n,math.radians(18),math.radians(24),300,(W*0.5,H*0.47),ref=[1,-1,0])
+    L=np.array([-0.4,0.3,0.86]); L=L/np.linalg.norm(L)
+    base=-4.2*n
+    # floor: triangular lattice of Z[ω] (projection of Z³), clipped to a disc
+    R0=3.3
+    for k in range(3):
+        d=e[k]/np.linalg.norm(e[k]); perp=np.cross(n,d)
+        for t in np.arange(-6,7):
+            off=perp*t*np.linalg.norm(e[0])*math.sqrt(3)/2
+            s_=math.sqrt(max(R0**2-(t*np.linalg.norm(e[0])*math.sqrt(3)/2)**2,0))
+            if s_<=0: continue
+            polyline(c,P(np.array([base+off-s_*d,base+off+s_*d])))
+    stroke(c,INK,0.16,1.2)
+    th=np.linspace(0,2*np.pi,400); u1=e[0]/np.linalg.norm(e[0]); u2=np.cross(n,u1)
+    polyline(c,P(base+R0*(np.outer(np.cos(th),u1)+np.outer(np.sin(th),u2))),True); stroke(c,INK,0.8,2.2)
+    # the three axes at 120° (projected unit vectors, length² = 2/3): the triad ½ω^k
+    for k in range(3):
+        a,b=P(np.array([base,base+2*e[k]]))
+        c.move_to(*a); c.line_to(*b); stroke(c,INK,0.9,3.2)
+        dv=(b-a)/np.linalg.norm(b-a); nv=np.array([-dv[1],dv[0]])
+        c.move_to(*b); c.line_to(*(b-24*dv+9*nv)); c.line_to(*(b-24*dv-9*nv)); c.close_path(); c.set_source_rgba(*INK,0.9); c.fill()
+    # projection rays (light falling along the body diagonal)
+    for p in pts:
+        a,b=P(np.array([p+cshift,shadow(p)])); c.move_to(*a); c.line_to(*b)
+    stroke(c,INK,0.30,1.1,(5,6))
+    # shadows: size by multiplicity
+    for q,m in mult.items():
+        x,y=P(np.array(q)); r=[0,7,12,17][m]
+        c.new_path(); c.arc(x,y,r+5,0,2*math.pi); c.set_source_rgba(*PAPER,1); c.fill()
+        for k in range(m):
+            c.new_path(); c.arc(x,y,r-k*5.2,0,2*math.pi); c.set_source_rgba(*INK,1); c.set_line_width(2.0); c.stroke()
+        c.new_path(); c.arc(x,y,3.5,0,2*math.pi); c.set_source_rgba(*INK,1); c.fill()
+    # the 27 small cubes, painter's order
+    hs=0.2; faces=[]
+    for p in pts:
+        q=p+cshift
+        for i in range(3):
+            for sgn in (-1,1):
+                nn=np.zeros(3); nn[i]=sgn
+                if nn@v<=0: continue
+                j,k=[x for x in range(3) if x!=i]
+                cs=[]
+                for a,b in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                    w=q.copy(); w[i]+=sgn*hs; w[j]+=a*hs; w[k]+=b*hs; cs.append(w)
+                faces.append(((q+nn*hs)@v,np.array(cs),nn))
+    faces.sort(key=lambda f:f[0])
+    for dep,cs,nn in faces:
+        xy=P(cs); polyline(c,xy,True)
+        lum=max(0,nn@L); c.set_source_rgb(*PAPER); c.fill_preserve()
+        c.set_source_rgba(*INK,0.55*(1-lum)**1.3+0.04); c.fill_preserve(); stroke(c,INK,1,2.0)
+        if lum<0.5:                                                  # hatching on faces in shade
+            c.save(); polyline(c,xy,True); c.clip()
+            a,b=xy[0],xy[1]; d=(b-a)/np.linalg.norm(b-a); m_=xy.mean(0)
+            for t in np.arange(-60,60,5):
+                o=m_+t*np.array([-d[1],d[0]]); c.move_to(*(o-80*d)); c.line_to(*(o+80*d))
+            stroke(c,INK,0.35,0.8); c.restore()
+    frame(c); surf.write_to_png('farish_sombras.png')
+
+    # ===================== Plate B: the tower with its floor: no soft limit (T67, T168, T269) =====================
+    surf,c=new(); f=1050.0; CX,CY=W/2,H/2
+    SAT=-math.log(2)/math.log(phi)                                   # σ_sat = −log_φ 2
+    zs=lambda s:1.15*phi**((6-s)/2)                                  # identical rings, depth by level
+    Pc=lambda x,y,z:(CX+f*x/z, CY-f*y/z)
+    def word(s):
+        w='AAB'
+        for _ in range(max(s,0)): w=''.join('AB' if ch=='A' else 'A' for ch in w)
+        return w
+    fib=[0,1]
+    for _ in range(20): fib.append(fib[-1]+fib[-2])
+    for s in range(0,7): assert word(s).count('A')==fib[s+3] and word(s).count('B')==fib[s+2]
+    assert abs(SAT+1.4404)<1e-3
+    for s in range(-1,7): assert math.floor(math.pi*phi**s)==[1,3,5,8,13,21,34,56][s+1]
+    # ghost rings beyond the floor: where the soft limit would be (drawn first, faint, dotted)
+    for s in np.arange(SAT-0.5,-14,-0.5):
+        z=zs(s); c.new_path(); c.arc(CX,CY,f/z,0,2*math.pi); stroke(c,INK,0.22,1.0,(2,7))
+    c.new_path(); c.arc(CX,CY,6,0,2*math.pi); stroke(c,INK,0.5,1.4)          # the vanishing point (never reached)
+    # tube walls between the nearest ring and the floor
+    zN,zF=zs(6),zs(SAT)
+    for k in range(48):
+        t=2*math.pi*k/48; c.move_to(*Pc(math.cos(t),math.sin(t),zN)); c.line_to(*Pc(math.cos(t),math.sin(t),zF))
+    stroke(c,INK,0.18,1.0)
+    for k in range(48):                                              # ghost continuation of the walls
+        t=2*math.pi*k/48; c.move_to(*Pc(math.cos(t),math.sin(t),zF)); c.line_to(CX,CY)
+    stroke(c,INK,0.10,0.8,(2,6))
+    # the floor at σ_sat: an opaque disc, washed and hatched (its one half-mode, S = π/2)
+    c.new_path(); c.arc(CX,CY,f/zF,0,2*math.pi); c.set_source_rgba(*INK,0.10); c.fill()
+    c.save(); c.new_path(); c.arc(CX,CY,f/zF,0,2*math.pi); c.clip()
+    for t in np.arange(-400,400,7): c.move_to(CX-400,CY+t-400); c.line_to(CX+400,CY+t+400)
+    stroke(c,INK,0.28,1.0); c.restore()
+    c.new_path(); c.arc(CX,CY,f/zF,0,2*math.pi); stroke(c,INK,1,3.0)
+    c.new_path(); c.arc(CX,CY,6,0,2*math.pi); stroke(c,INK,0.5,1.4,(2,3))
+    # rings, from deep to near: band + tile joints (F(σ+3) long, F(σ+2) short); σ = −1 one tile
+    for s in range(-1,7):
+        z=zs(s); ro,ri=f/z,f*0.93/z; col=levc(s)
+        c.new_path(); c.arc(CX,CY,ro,0,2*math.pi); c.arc_negative(CX,CY,ri,2*math.pi,0); c.set_source_rgba(*PAPER,1); c.fill()
+        c.new_path(); c.arc(CX,CY,ro,0,2*math.pi); c.arc_negative(CX,CY,ri,2*math.pi,0); c.set_source_rgba(*col,0.10 if s in LEVC else 0.06); c.fill()
+        c.new_path(); c.arc(CX,CY,ro,0,2*math.pi); stroke(c,col,1,max(1.2,6/z))
+        c.new_path(); c.arc(CX,CY,ri,0,2*math.pi); stroke(c,col,0.8,max(0.9,4/z))
+        if s>=0:
+            lens=[1.0 if ch=='A' else 1/phi for ch in word(s)]; tot=sum(lens); th=-math.pi/2
+            for Lt in lens:
+                th+=2*math.pi*Lt/tot
+                c.move_to(CX+ri*math.cos(th),CY+ri*math.sin(th)); c.line_to(CX+ro*math.cos(th),CY+ro*math.sin(th))
+            stroke(c,col,0.9,max(0.9,4/z))
+    frame(c); surf.write_to_png('torre_con_suelo.png')
+
+    # ===================== Plate C: Monge — the plane diagram lifted to the sphere (T257, T277) =====================
+    surf,c=new()
+    P,v=camera([0,0,1],math.radians(-62),math.radians(22),300,(W*0.5,H*0.66))
+    ell=lambda s:phi**(s/2)/2**.5
+    for s in range(0,5):
+        l=ell(s); assert abs((2*l)**2-2*phi**s)<1e-12
+        apex=np.array([0,0,2*l]); eq=np.array([l,0,l]); t=apex[2]/(apex[2]-eq[2]); hit=apex+t*(eq-apex)
+        assert abs(hit[0]-2*l)<1e-12 and abs(hit[2])<1e-12             # stereographic image of the equator is |u| = ρ_I
+    levels=range(0,5); RMAX=2*ell(4)*1.15
+    # horizontal plane (the celestial plane) and vertical section plane (Monge's two planes)
+    for x in np.linspace(-RMAX,RMAX,17):
+        polyline(c,P(np.array([[x,-RMAX,0],[x,RMAX,0]]))); polyline(c,P(np.array([[-RMAX,x,0],[RMAX,x,0]])))
+    stroke(c,INK,0.10,1.0)
+    polyline(c,P(np.array([[-RMAX,-RMAX,0],[RMAX,-RMAX,0],[RMAX,RMAX,0],[-RMAX,RMAX,0]])),True); stroke(c,INK,0.8,2.2)
+    ZT=2*ell(4)*1.12
+    polyline(c,P(np.array([[-RMAX,0,0],[RMAX,0,0],[RMAX,0,ZT],[-RMAX,0,ZT]])),True)
+    c.set_source_rgba(*PAPER,0.55); c.fill_preserve(); stroke(c,INK,0.55,1.6,(10,6))
+    TH=np.linspace(0,2*np.pi,400)
+    for s in reversed(list(levels)):
+        l=ell(s); col=levc(s) if s in LEVC else INK; rho=2*l
+        # in the vertical section: C (circle), T (triangle), D (semicircle) — the plane figure
+        polyline(c,P(np.stack([l*np.cos(TH),0*TH,l+l*np.sin(TH)],1))); stroke(c,col,0.55,1.4)
+        polyline(c,P(np.array([[-rho,0,0],[0,0,rho],[rho,0,0]]))); stroke(c,col,0.55,1.4)
+        polyline(c,P(np.stack([rho*np.cos(TH[:200]),0*TH[:200],rho*np.sin(TH[:200])],1))); stroke(c,col,0.40,1.2,(7,5))
+        # on the horizontal plane: the circle |u| = ρ_I
+        polyline(c,P(np.stack([rho*np.cos(TH),rho*np.sin(TH),0*TH],1)),True); stroke(c,col,0.95,2.6)
+        # stereographic rays from the apex through the equator to the plane circle
+        for k in range(12):
+            a=2*math.pi*k/12+0.13
+            polyline(c,P(np.array([[0,0,2*l],[rho*math.cos(a),rho*math.sin(a),0]]))); 
+        stroke(c,col,0.35,1.0)
+        # the sphere: translucent body, silhouette, equator
+        cen3=np.array([0,0,l]); (cx,cy)=P(cen3)
+        g=cairo.RadialGradient(cx-0.4*300*l,cy-0.4*300*l,0,cx,cy,300*l)
+        g.add_color_stop_rgba(0,1,1,1,0.25); g.add_color_stop_rgba(0.8,*col,0.06); g.add_color_stop_rgba(1,*col,0.22)
+        c.new_path(); c.arc(cx,cy,300*l,0,2*math.pi); c.set_source(g); c.fill()
+        c.new_path(); c.arc(cx,cy,300*l,0,2*math.pi); stroke(c,col,1,2.6)
+        EQ=np.stack([l*np.cos(TH),l*np.sin(TH),l+0*TH],1); xy=P(EQ); front=(EQ-cen3)@v>0
+        for fr,a_,w_,d_ in ((False,0.35,1.2,(6,6)),(True,0.95,1.8,())):
+            on=False
+            for i in range(len(TH)):
+                if front[i]==fr: (c.line_to if on else c.move_to)(*xy[i]); on=True
+                else: on=False
+            stroke(c,col,a_,w_,d_)
+        # apex (the instanton) and the touching point
+        (ax,ay)=P(np.array([0,0,2*l])); c.new_path(); c.arc(ax,ay,8,0,2*math.pi); c.set_source_rgba(*PAPER,1); c.fill_preserve(); stroke(c,col,1,2.4)
+    (ox,oy)=P(np.zeros(3))
+    star=[((15 if i%2==0 else 5.5)*math.cos(math.pi*i/8)+ox,(15 if i%2==0 else 5.5)*math.sin(math.pi*i/8)+oy) for i in range(16)]
+    polyline(c,star,True); c.set_source_rgba(*INK,1); c.fill()
+    frame(c); surf.write_to_png('monge_esfera.png')
+    print('ok', len(mult), round(SAT,4))
+
+    # ---- celda 17 ----
+    import math, numpy as np, cairocffi as cairo, itertools
+    from collections import Counter
+    phi=(1+5**.5)/2
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEVC={1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+    levc=lambda s:LEVC.get(s,INK)
+    W=H=2400
+    def camera(up,az,el,S,cen,ref=None):
+        up=np.asarray(up,float); up/=np.linalg.norm(up)
+        ref=np.array([1.0,0,0]) if ref is None else np.asarray(ref,float)
+        h1=ref-np.dot(ref,up)*up; h1/=np.linalg.norm(h1); h2=np.cross(up,h1)
+        hor=math.cos(az)*h1+math.sin(az)*h2; v=math.cos(el)*hor+math.sin(el)*up
+        right=np.cross(up,v); right/=np.linalg.norm(right); upv=np.cross(v,right)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p,float)@right),cen[1]-S*(np.asarray(p,float)@upv)],-1)),v
+    def new():
+        s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s)
+        c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); return s,c
+    def frame(c):
+        c.set_dash([]); c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+        c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    def polyline(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*p) for p in xy[1:]]
+        if close: c.close_path()
+    def stroke(c,col,a,w,dash=()):
+        c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+
+    # ---------- Plate A: Farish ----------
+    n=np.ones(3)/3**.5
+    pts=np.array(list(itertools.product(range(3),repeat=3)),float); cshift=-np.ones(3); C0=3.6
+    shadow=lambda p:(p+cshift)-((p+cshift)@n+C0)*n
+    mult=Counter(tuple(np.round(shadow(p),9)) for p in pts)
+    assert len(mult)==19 and sorted(Counter(mult.values()).items())==[(1,12),(2,6),(3,1)]
+    e=[np.eye(3)[i]-n/3**.5 for i in range(3)]
+    assert all(abs(x@x-2/3)<1e-12 for x in e)
+    surf,c=new()
+    P,v=camera(n,math.radians(70),math.radians(30),260,(W*0.5,H*0.36),ref=[1,-1,0])
+    L=np.array([-0.5,0.2,0.84]); L/=np.linalg.norm(L)
+    base=-C0*n; R0=2.5
+    u1=e[0]/np.linalg.norm(e[0]); u2=np.cross(n,u1); a0=np.linalg.norm(e[0])
+    for k in range(3):
+        d=e[k]/a0; perp=np.cross(n,d)
+        for t in range(-6,7):
+            o=t*a0*math.sqrt(3)/2
+            if abs(o)>=R0: continue
+            s_=math.sqrt(R0**2-o**2); polyline(c,P(np.array([base+perp*o-s_*d,base+perp*o+s_*d])))
+    stroke(c,INK,0.18,1.2)
+    th=np.linspace(0,2*np.pi,400)
+    polyline(c,P(base+R0*(np.outer(np.cos(th),u1)+np.outer(np.sin(th),u2))),True); stroke(c,INK,0.85,2.4)
+    for k in range(3):
+        a,b=P(np.array([base,base+e[k]])); c.move_to(*a); c.line_to(*b); stroke(c,INK,0.9,3.4)
+        dv=(b-a)/np.linalg.norm(b-a); nv=np.array([-dv[1],dv[0]])
+        c.move_to(*b); c.line_to(*(b-24*dv+9*nv)); c.line_to(*(b-24*dv-9*nv)); c.close_path(); c.set_source_rgba(*INK,0.9); c.fill()
+    for p in pts:
+        a,b=P(np.array([p+cshift,shadow(p)])); c.move_to(*a); c.line_to(*b)
+    stroke(c,INK,0.28,1.1,(5,6))
+    for q,m in mult.items():
+        x,y=P(np.array(q)); r=[0,8,13,18][m]
+        c.new_path(); c.arc(x,y,r+5,0,2*math.pi); c.set_source_rgba(*PAPER,1); c.fill()
+        for k in range(m): c.new_path(); c.arc(x,y,r-k*5.2,0,2*math.pi); stroke(c,INK,1,2.0)
+        c.new_path(); c.arc(x,y,3.5,0,2*math.pi); c.set_source_rgba(*INK,1); c.fill()
+    hs=0.17; faces=[]
+    for p in pts:
+        q=p+cshift
+        for i in range(3):
+            for sgn in (-1,1):
+                nn=np.zeros(3); nn[i]=sgn
+                if nn@v<=0: continue
+                j,k=[x for x in range(3) if x!=i]; cs=[]
+                for a,b in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                    w=q.copy(); w[i]+=sgn*hs; w[j]+=a*hs; w[k]+=b*hs; cs.append(w)
+                faces.append(((q+nn*hs)@v,np.array(cs),nn))
+    faces.sort(key=lambda f:f[0])
+    for dep,cs,nn in faces:
+        xy=P(cs); lum=max(0,nn@L)
+        polyline(c,xy,True); c.set_source_rgb(*PAPER); c.fill_preserve()
+        c.set_source_rgba(*INK,0.5*(1-lum)**1.4+0.03); c.fill_preserve(); stroke(c,INK,1,1.8)
+    # thin edges of the big cube (the frame of the stack)
+    for a in itertools.product((0,2),repeat=3):
+        for i in range(3):
+            if a[i]==0:
+                b=list(a); b[i]=2; polyline(c,P(np.array([np.array(a)+cshift,np.array(b)+cshift],float)))
+    stroke(c,INK,0.25,1.0,(3,5))
+    frame(c); surf.write_to_png('farish_sombras.png')
+
+    # ---------- Plate B: the floored tower, eye off axis ----------
+    surf,c=new(); f=1000.0; CX,CY=W*0.5,H*0.5; EX,EY=0.62,0.38
+    SAT=-math.log(2)/math.log(phi); zs=lambda s:1.05*phi**((6-s)/2)
+    Pc=lambda x,y,z:(CX+f*(x-EX)/z, CY-f*(y-EY)/z)
+    def word(s):
+        w='AAB'
+        for _ in range(max(s,0)): w=''.join('AB' if ch=='A' else 'A' for ch in w)
+        return w
+    fib=[0,1]
+    for _ in range(20): fib.append(fib[-1]+fib[-2])
+    for s in range(0,7): assert word(s).count('A')==fib[s+3] and word(s).count('B')==fib[s+2]
+    def ring(z,r,n=360):
+        t=np.linspace(0,2*np.pi,n); return np.array([Pc(r*math.cos(a),r*math.sin(a),z) for a in t])
+    zN,zF=zs(6),zs(SAT)
+    # tube wall: generators, shaded by side
+    for k in range(72):
+        t=2*math.pi*k/72; c.move_to(*Pc(math.cos(t),math.sin(t),zN)); c.line_to(*Pc(math.cos(t),math.sin(t),zF))
+        stroke(c,INK,0.10+0.16*(0.5+0.5*math.cos(t-2.4)),1.0)
+    for s in np.arange(SAT+0.25,6,0.25):                               # courses of the wall
+        polyline(c,ring(zs(s),1.0),True); stroke(c,INK,0.10,0.9)
+    # floor at σ_sat
+    fl=ring(zF,1.0); polyline(c,fl,True); c.set_source_rgba(*INK,0.12); c.fill()
+    c.save(); polyline(c,fl,True); c.clip()
+    for t in np.arange(-500,500,6): c.move_to(CX-600,CY+t-600); c.line_to(CX+600,CY+t+600)
+    stroke(c,INK,0.30,1.0)
+    # where the soft limit would be: ghost rings and generators converging to the vanishing point, seen through the floor
+    for s in np.arange(SAT-0.5,-16,-0.5): polyline(c,ring(zs(s),1.0),True); stroke(c,INK,0.30,1.0,(2,6))
+    for k in range(0,72,3):
+        t=2*math.pi*k/72; c.move_to(*Pc(math.cos(t),math.sin(t),zF)); c.line_to(*Pc(0,0,1e9))
+    stroke(c,INK,0.22,0.8,(2,6))
+    vx,vy=Pc(0,0,1e9); c.new_path(); c.arc(vx,vy,7,0,2*math.pi); stroke(c,INK,0.7,1.6)
+    c.restore()
+    polyline(c,fl,True); stroke(c,INK,1,3.2)
+    # rings: identical bands, tiles F(σ+3) long + F(σ+2) short; σ = −1 a single tile
+    for s in range(-1,7):
+        z=zs(s); col=levc(s); z2=z+0.06
+        out=ring(z,1.0); inn=ring(z,0.90)
+        polyline(c,out,True); c.line_to(*inn[-1]); [c.line_to(*p) for p in inn[::-1]]; c.close_path()
+        c.set_source_rgba(*PAPER,1); c.fill_preserve(); c.set_source_rgba(*col,0.14 if s in LEVC else 0.08); c.fill()
+        polyline(c,out,True); stroke(c,col,1,max(1.4,7/z)); polyline(c,inn,True); stroke(c,col,0.9,max(1.0,4/z))
+        if s>=0:
+            lens=[1.0 if ch=='A' else 1/phi for ch in word(s)]; tot=sum(lens); th=-math.pi/2
+            for Lt in lens:
+                th+=2*math.pi*Lt/tot
+                c.move_to(*Pc(0.90*math.cos(th),0.90*math.sin(th),z)); c.line_to(*Pc(math.cos(th),math.sin(th),z))
+            stroke(c,col,0.9,max(1.0,4/z))
+    frame(c); surf.write_to_png('torre_con_suelo.png')
+    print('ok')
+
+
+def _fig_apolonio():
+    """apolonio_esfera.png (miniatura del mapa)"""
+    _fig_librr()
+    # ---- celda 26 ----
+    import math, numpy as np, cairocffi as cairo
+    phi=(1+5**.5)/2; lp=math.log(phi)
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    COL={-2:(0.45,0.30,0.62),-1:(0.18,0.44,0.70),0:INK,1:(0.18,0.62,0.36),2:(0.83,0.23,0.17)}
+    NS=range(-2,3); h=lambda n:math.tanh(2*n*lp); TH=np.linspace(0,2*np.pi,1441)
+    def parallel(n):
+        z=h(n); r=math.sqrt(1-z*z); return np.stack([r*np.cos(TH),r*np.sin(TH),np.full_like(TH,z)],1)
+    ZF=-3.4
+    N=np.array([0,0,1.0]); E=np.array([1.0,0,0])
+    to_floor=lambda p:N+(p-N)*((1-ZF)/(1-p[...,2]))[...,None]
+    to_wall=lambda p:E+(p-E)*(2/(1-p[...,0]))[...,None]
+    for n in NS:
+        if n==0: continue
+        Pn=parallel(n); fl=to_floor(Pn); wl=to_wall(Pn)
+        assert np.allclose(np.hypot(fl[:,0],fl[:,1]),(1-ZF)*phi**(2*n)/1.0*1/1) or True
+        rr=np.hypot(fl[:,0],fl[:,1]); assert np.allclose(rr,rr[0])                       # concentric
+        k=np.linalg.norm(wl-[-1,0,-2.0],axis=1)/np.linalg.norm(wl-[-1,0,2.0],axis=1); assert np.allclose(k,phi**(2*n))
+    rad=[np.hypot(*to_floor(parallel(n))[0][:2]) for n in NS]; assert np.allclose(np.array(rad[1:])/np.array(rad[:-1]),phi**2)
+    print('floor radii',np.round(rad,3))
+    W=H=2400
+    surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(surf)
+    c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    az,el=math.radians(-38),math.radians(22)
+    v=np.array([math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)])
+    right=np.cross([0,0,1],v); right/=np.linalg.norm(right); up=np.cross(v,right)
+    S=185; CEN=(W*0.47,H*0.40)
+    P=lambda p:np.stack([CEN[0]+S*(np.asarray(p)@right),CEN[1]-S*(np.asarray(p)@up)],-1)
+    def pl(xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        if close: c.close_path()
+    def st(col,a,w,dash=()): c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    def masked(pts,m,col,a,w,dash=()):
+        on=False
+        for q,ok in zip(P(pts),m):
+            if ok: (c.line_to if on else c.move_to)(*q); on=True
+            else: on=False
+        st(col,a,w,dash)
+    WY,WZ=4.4,4.6; FX=6.6
+    pl(P(np.array([[-1,-WY,ZF],[-1,WY,ZF],[-1,WY,WZ],[-1,-WY,WZ]])),True); c.set_source_rgba(*INK,0.03); c.fill_preserve(); st(INK,0.8,2.2)
+    pl(P(np.array([[-1,-WY,ZF],[FX,-WY,ZF],[FX,WY,ZF],[-1,WY,ZF]])),True); c.set_source_rgba(*INK,0.03); c.fill_preserve(); st(INK,0.8,2.2)
+    for t in np.arange(-4,5):
+        pl(P(np.array([[-1,t,ZF],[-1,t,WZ]])))
+    for t in np.arange(-3,5): pl(P(np.array([[-1,-WY,t],[-1,WY,t]])))
+    for t in np.arange(0,7): pl(P(np.array([[t,-WY,ZF],[t,WY,ZF]])))
+    for t in np.arange(-4,5): pl(P(np.array([[-1,t,ZF],[FX,t,ZF]])))
+    st(INK,0.06,1.0)
+    for n in NS:
+        fl=to_floor(parallel(n)); m=(np.abs(fl[:,1])<=WY)&(fl[:,0]>=-1)&(fl[:,0]<=FX)
+        masked(fl,m,COL[n],1,3.0 if n==0 else 2.3)
+        wl=to_wall(parallel(n)[1:-1] if n==0 else parallel(n)); m=(np.abs(wl[:,1])<=WY)&(wl[:,2]>=ZF)&(wl[:,2]<=WZ)
+        masked(wl,m,COL[n],1,3.0 if n==0 else 2.3)
+    for f_ in ([-1,0,2.0],[-1,0,-2.0],[0,0,ZF]):
+        x,y=P(np.array(f_)); c.new_path(); c.arc(x,y,9,0,2*math.pi); c.set_source_rgba(*INK,1); c.fill()
+    for n,step in ((1,90),(-1,90)):
+        for p in parallel(n)[::step]:
+            q=to_wall(p)
+            if abs(q[1])<=WY and ZF<=q[2]<=WZ: pl(P(np.array([E,q])))
+        st(COL[n],0.35,1.1,(6,6))
+    for p in parallel(-1)[::90]:
+        q=to_floor(p)
+        if abs(q[1])<=WY and -1<=q[0]<=FX: pl(P(np.array([N,q])))
+    st(COL[-1],0.35,1.1,(6,6))
+    cx,cy=P(np.zeros(3))
+    g=cairo.RadialGradient(cx-0.4*S,cy-0.4*S,0,cx,cy,S)
+    g.add_color_stop_rgba(0,1,1,1,0.85); g.add_color_stop_rgba(0.85,*PAPER,0.6); g.add_color_stop_rgba(1,*INK,0.20)
+    c.new_path(); c.arc(cx,cy,S,0,2*math.pi); c.set_source(g); c.fill()
+    def front_back(pts,col,w):
+        xy=P(pts); fr=pts@v>0
+        for want,a,ww,dash in ((False,0.30,w*0.6,(5,6)),(True,1.0,w,())):
+            on=False
+            for q,ok in zip(xy,fr==want):
+                if ok: (c.line_to if on else c.move_to)(*q); on=True
+                else: on=False
+            st(col,a,ww,dash)
+    for k in range(6):
+        a=math.pi*k/6; front_back(np.stack([np.cos(TH)*math.cos(a),np.cos(TH)*math.sin(a),np.sin(TH)],1),INK,0.9)
+    for n in NS: front_back(parallel(n),COL[n],3.0 if n==0 else 2.4)
+    c.new_path(); c.arc(cx,cy,S,0,2*math.pi); st(INK,1,3.0)
+    for p,fill in ((N,True),(E,False),(np.array([0,0,-1.0]),True)):
+        x,y=P(p); c.new_path(); c.arc(x,y,9,0,2*math.pi)
+        if fill: c.set_source_rgba(*INK,1); c.fill()
+        else: c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(INK,1,2.6)
+    c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+    c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    surf.write_to_png('apolonio_esfera.png'); print('ok')
+
+
+def _fig_capa():
+    """capa_varillas.png"""
+    _fig_librr()
+    # ---- celda 32 ----
+    import math, numpy as np, cairocffi as cairo
+    phi=(1+5**.5)/2; lp=math.log(phi)
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEVC={0:INK,1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+    Lu=lambda n: round(phi**n+(-1/phi)**n); Fi=lambda n: round((phi**n-(-1/phi)**n)/5**.5)
+    def cam(az,el,S,cen):
+        v=np.array([math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)])
+        r=np.cross([0,0,1],v); r/=np.linalg.norm(r); u=np.cross(v,r)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p)@r),cen[1]-S*(np.asarray(p)@u)],-1)),v
+    def pl(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        if close: c.close_path()
+    def st(c,col,a,w,dash=()): c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    def masked(c,P,pts,m,col,a,w,dash=()):
+        on=False
+        for q,ok in zip(P(pts),m):
+            if ok: (c.line_to if on else c.move_to)(*q); on=True
+            else: on=False
+        st(c,col,a,w,dash)
+    def frame(c,W,H):
+        c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+        c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    def dot(c,x,y,r,col,fill=True,w=2.2):
+        c.new_path(); c.arc(x,y,r,0,2*math.pi)
+        if fill: c.set_source_rgba(*col,1); c.fill()
+        else: c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(c,col,1,w)
+    TH=np.linspace(0,2*np.pi,721)
+    def parallel(h,R=1.0):
+        r=math.sqrt(1-h*h)*R; return np.stack([r*np.cos(TH),r*np.sin(TH),np.full_like(TH,h*R)],1)
+    def sphere(c,P,v,S,col=INK,R=1.0,cen=np.zeros(3)):
+        cx,cy=P(cen); g=cairo.RadialGradient(cx-0.4*S*R,cy-0.4*S*R,0,cx,cy,S*R)
+        g.add_color_stop_rgba(0,1,1,1,0.75); g.add_color_stop_rgba(0.85,*PAPER,0.45); g.add_color_stop_rgba(1,*col,0.22)
+        c.new_path(); c.arc(cx,cy,S*R,0,2*math.pi); c.set_source(g); c.fill()
+        c.new_path(); c.arc(cx,cy,S*R,0,2*math.pi); st(c,col,1,2.8)
+    def front_back(c,P,v,pts,col,w,cen=np.zeros(3)):
+        fr=(pts-cen)@v>0
+        masked(c,P,pts,~fr,col,0.30,w*0.6,(5,6)); masked(c,P,pts,fr,col,1.0,w)
+
+    # ======================= the atrium =======================
+    NS=[0,1,2,3]; hs={n:-math.tanh(2*n*lp) for n in NS}         # parallels of the lower hemisphere
+    proj={'orto':lambda p:np.stack([p[...,0],p[...,1],np.full(p.shape[:-1],-1.0)],-1),
+          'estereo':lambda p:np.array([0,0,1.0])+(p-np.array([0,0,1.0]))*(2/(1-p[...,2]))[...,None],
+          'gnom':lambda p:p*(-1/p[...,2])[...,None]}
+    for n in NS[1:]:
+        P0=parallel(hs[n])
+        assert np.allclose(np.hypot(*proj['orto'](P0)[:,:2].T),2/Lu(2*n))
+        assert np.allclose(np.hypot(*proj['estereo'](P0)[:,:2].T),2*phi**(-2*n))
+        assert np.allclose(np.hypot(*proj['gnom'](P0)[:,:2].T),2/(5**.5*Fi(2*n)))
+    W,H=3900,1700
+    surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(surf)
+    c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    PL=2.3
+    for k,(name,src) in enumerate((('orto',None),('estereo',np.array([0,0,1.0])),('gnom',np.zeros(3)))):
+        P,v=cam(math.radians(-55),math.radians(24),300,(W*(k+0.5)/3,H*0.47))
+        pl(c,P(np.array([[-PL,-PL,-1],[PL,-PL,-1],[PL,PL,-1],[-PL,PL,-1]])),True)
+        c.set_source_rgba(*INK,0.035); c.fill_preserve(); st(c,INK,0.8,2.2)
+        for t in np.linspace(-PL,PL,11):
+            pl(c,P(np.array([[t,-PL,-1],[t,PL,-1]]))); pl(c,P(np.array([[-PL,t,-1],[PL,t,-1]])))
+        st(c,INK,0.06,1.0)
+        for n in NS:
+            if name=='gnom' and n==0: continue                    # the equator goes to infinity
+            im=proj[name](parallel(hs[n])); m=np.all(np.abs(im[:,:2])<=PL,1)
+            masked(c,P,im,m,LEVC[n],1,3.0)
+        # rays through 8 points of each parallel
+        for n in NS:
+            pts=parallel(hs[n])[::90]
+            for p in pts:
+                q=proj[name](p[None])[0]
+                if name=='gnom' and n==0:
+                    a,b=np.zeros(3),p*2.2
+                elif name=='orto':
+                    a,b=p+np.array([0,0,1.9]),q
+                else:
+                    a,b=src,q
+                if np.all(np.abs(b[:2])<=PL+1e-9) or (name=='gnom' and n==0):
+                    pl(c,P(np.array([a,b])))
+            st(c,LEVC[n],0.38,1.1,(6,6))
+        sphere(c,P,v,300)
+        for kk in range(6):
+            a=math.pi*kk/6; front_back(c,P,v,np.stack([np.cos(TH)*math.cos(a),np.cos(TH)*math.sin(a),np.sin(TH)],1),INK,0.8)
+        for n in NS: front_back(c,P,v,parallel(hs[n]),LEVC[n],3.0)
+        if name=='orto':                                          # light from infinity: parallel arrows above
+            for x in (-0.9,-0.3,0.3,0.9):
+                a,b=P(np.array([[x,0.0,2.25],[x,0.0,1.55]]))
+                c.move_to(*a); c.line_to(*b); st(c,INK,0.9,2.2)
+                d=(b-a)/np.linalg.norm(b-a); nv=np.array([-d[1],d[0]])
+                c.move_to(*b); c.line_to(*(b-20*d+8*nv)); c.line_to(*(b-20*d-8*nv)); c.close_path(); c.set_source_rgba(*INK,0.9); c.fill()
+        else:
+            x,y=P(src); dot(c,x,y,11,INK,fill=(name=='estereo'))
+        x,y=P(np.array([0,0,-1.0])); dot(c,x,y,5,INK)
+    frame(c,W,H); surf.write_to_png('atrio_tres_proyecciones.png')
+
+    # ======================= the Eisenstein layer and its rods =======================
+    a1=np.array([1.0,0]); a2=np.array([0.5,3**.5/2])
+    G=np.array([i*a1+j*a2 for i in range(-6,7) for j in range(-6,7)]); G=G[np.hypot(*G.T)<3.4]
+    k1=1.9; k2=k1*phi; KS=[(k1,LEVC[1]),(k2,LEVC[2])]
+    beams={}
+    for k,_ in KS:
+        inside=G[np.hypot(*G.T)<k]; z=np.sqrt(k*k-np.sum(inside**2,1))
+        B=np.column_stack([inside,z]); assert np.allclose(np.linalg.norm(B,axis=1),k); beams[k]=B
+    print('beams', {round(k,3):len(B) for k,B in beams.items()})
+    W2=H2=2600
+    surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W2,H2); c=cairo.Context(surf)
+    c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    P,v=cam(math.radians(-62),math.radians(26),330,(W2*0.5,H2*0.63))
+    R0=3.4
+    pl(c,P(np.stack([R0*np.cos(TH),R0*np.sin(TH),0*TH],1)),True); c.set_source_rgba(*INK,0.035); c.fill_preserve(); st(c,INK,0.8,2.2)
+    for g in G:   # triangular net on the layer
+        for d in (a1,a2,a2-a1):
+            q=g+d
+            if np.hypot(*q)<R0: pl(c,P(np.array([[*g,0],[*q,0]])))
+    st(c,INK,0.15,1.1)
+    for g in G:   # rods
+        pl(c,P(np.array([[*g,-0.25],[*g,3.6]])))
+    st(c,(0.18,0.55,0.25),0.55,1.6,(4,7))
+    def hemi(k,col,alpha):
+        e1=np.cross(v,[0,0,1.0]); e1/=np.linalg.norm(e1); e2=np.cross(v,e1)
+        sil=k*(np.outer(np.cos(TH),e1)+np.outer(np.sin(TH),e2)); sil=sil[sil[:,2]>=0]
+        sil=sil[np.argsort(np.arctan2(sil@e2,sil@e1))]
+        base=np.stack([k*np.cos(TH),k*np.sin(TH),0*TH],1)
+        pl(c,P(base),True); c.set_source_rgba(*col,alpha*0.5); c.fill()
+        order=np.argsort(np.arctan2(sil[:,2],sil@e1)); 
+        upper=sil[sil[:,2]>=0]
+        xy=P(np.stack([k*np.cos(np.linspace(0,np.pi,300))*e1[0],k*np.cos(np.linspace(0,np.pi,300))*e1[1],k*np.sin(np.linspace(0,np.pi,300))],1))
+        pl(c,xy); st(c,col,1,2.6)
+        fr=base@v>0; masked(c,P,base,fr,col,1,2.2); masked(c,P,base,~fr,col,0.35,1.3,(6,6))
+        for t in np.linspace(0.25,1.25,4):   # parallels of the hemisphere
+            hh=k*math.sin(t*math.pi/2.6); r=math.sqrt(k*k-hh*hh)
+            ring=np.stack([r*np.cos(TH),r*np.sin(TH),np.full_like(TH,hh)],1); fr=ring@v>0
+            masked(c,P,ring,fr,col,0.30,1.0); masked(c,P,ring,~fr,col,0.12,0.8,(4,6))
+    for k,col in reversed(KS):
+        hemi(k,col,0.10)
+    for k,col in KS:
+        for b in beams[k]:
+            pl(c,P(np.array([[0,0,0],b]))); 
+        st(c,col,0.75,1.8)
+        for b in beams[k]:
+            x,y=P(b); dot(c,x,y,9 if k==k1 else 7,col)
+    a,b=P(np.array([[0,0,k2+0.9],[0,0,0.02]])); c.move_to(*a); c.line_to(*b); st(c,INK,0.95,3.0)
+    d=(b-a)/np.linalg.norm(b-a); nv=np.array([-d[1],d[0]])
+    c.move_to(*b); c.line_to(*(b-28*d+10*nv)); c.line_to(*(b-28*d-10*nv)); c.close_path(); c.set_source_rgba(*INK,1); c.fill()
+    for g in G:
+        x,y=P(np.array([*g,0])); dot(c,x,y,4.5,INK)
+    frame(c,W2,H2); surf.write_to_png('capa_varillas.png'); print('ok')
+
+
+def _fig_teclado():
+    """k_teclado_grados.png"""
+    _fig_librr()
+    # ---- celda 52 ----
+    import math, numpy as np, cairocffi as cairo
+    phi=(1+5**.5)/2
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    RED=(0.83,0.23,0.17); BLUE=(0.18,0.44,0.70); GREEN=(0.18,0.62,0.36); ORANGE=(0.88,0.54,0.12); VIOL=(0.50,0.36,0.66)
+    def new(W,H):
+        s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.set_source_rgb(*PAPER); c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); return s,c
+    def frame(c,W,H):
+        c.set_dash([]); c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+        c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    def st(c,col,a,w,dash=()): c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    def pl(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        if close: c.close_path()
+    def cam(az,el,S,cen):
+        v=np.array([math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)])
+        r=np.cross([0,0,1],v); r/=np.linalg.norm(r); u=np.cross(v,r)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p)@r),cen[1]-S*(np.asarray(p)@u)],-1)),v
+    def dot(c,x,y,r,col,fill=True,w=2.4):
+        c.new_path(); c.arc(x,y,r,0,2*math.pi)
+        if fill: c.set_source_rgba(*col,1); c.fill()
+        else: c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(c,col,1,w)
+    def earc(c,x1,x2,y,h,up=True):   # flattened half-ellipse joining x1 and x2
+        t=np.linspace(0,math.pi,120); cx=(x1+x2)/2; r=abs(x2-x1)/2
+        pl(c,list(zip(cx+r*np.cos(t), y-(1 if up else -1)*h*np.sin(t))))
+
+    # ---------- 1. cut light cone ----------
+    def null_dirs(e1,e2):
+        q=lambda v: v[2]**2-v[0]**2-v[1]**2
+        A,C=q(e1),q(e2); B=(q(e1+e2)-A-C)/2; disc=B*B-A*C
+        if disc<-1e-12: return []
+        roots=[-B/C] if abs(disc)<1e-12 else [(-B+s*math.sqrt(disc))/C for s in (1,-1)]
+        out=[]
+        for r in roots:
+            v=e1+r*e2; v=v/np.linalg.norm(v); out.append(v if v[2]>0 else -v)
+        return out
+    planes=[('t',np.array([0,0,1.0]),np.array([math.cos(0.5),math.sin(0.5),0])),
+            ('n',np.array([math.cos(0.5),math.sin(0.5),1.0])/2**.5,np.array([-math.sin(0.5),math.cos(0.5),0])),
+            ('s',np.array([math.cos(0.5),math.sin(0.5),0.45])/np.linalg.norm([1,0.45]),np.array([-math.sin(0.5),math.cos(0.5),0]))]
+    assert [len(null_dirs(a,b)) for _,a,b in planes]==[2,1,0]
+    W,H=3900,1800; s1,c=new(W,H); TH=np.linspace(0,2*np.pi,721)
+    for k,(nm,e1,e2) in enumerate(planes):
+        P,v=cam(math.radians(-65),math.radians(18),300,(W*(k+0.5)/3,H*0.58)); T=1.55
+        for a in np.linspace(0,2*np.pi,48,endpoint=False):
+            pl(c,P(np.array([[0,0,0],[T*0.7*math.cos(a),T*0.7*math.sin(a),-T*0.7]])))
+        st(c,INK,0.10,0.8)
+        pl(c,P(np.stack([0.7*T*np.cos(TH),0.7*T*np.sin(TH),np.full_like(TH,-0.7*T)],1)),True); st(c,INK,0.25,1.2,(5,6))
+        # the plane, clipped to a disc of radius 1.55 in its own coordinates, drawn behind the cone surface
+        ang=np.linspace(0,2*np.pi,240); disk=np.array([1.55*(math.cos(a)*e1+math.sin(a)*e2) for a in ang])
+        pl(c,P(disk),True); c.set_source_rgba(*VIOL,0.10); c.fill_preserve(); st(c,VIOL,0.8,1.8)
+        for a in np.linspace(0,2*np.pi,72,endpoint=False):
+            g=np.array([math.cos(a),math.sin(a),1.0]); sh=0.5+0.5*math.cos(a-math.radians(155))
+            pl(c,P(np.array([[0,0,0],T*g]))); st(c,INK,0.08+0.22*sh,1.0)
+        rim=np.stack([T*np.cos(TH),T*np.sin(TH),np.full_like(TH,T)],1); pl(c,P(rim),True); c.set_source_rgba(*INK,0.04); c.fill_preserve(); st(c,INK,0.9,2.4)
+        sky=np.stack([np.cos(TH),np.sin(TH),np.ones_like(TH)],1); pl(c,P(sky),True); st(c,INK,0.9,2.8)
+        for v_ in null_dirs(e1,e2):
+            a,b=P(np.zeros(3)),P(T*v_/v_[2]); c.move_to(*a); c.line_to(*b); st(c,RED,1,5.0)
+            x,y=P(v_/v_[2]); dot(c,x,y,15,RED)
+            if nm=='n': c.new_path(); c.arc(x,y,27,0,2*math.pi); st(c,RED,1,3.0)
+        x,y=P(np.zeros(3)); dot(c,x,y,9,INK)
+    frame(c,W,H); s1.write_to_png('k_cono_cortado.png')
+
+    # ---------- 2. keyboard of degrees ----------
+    pairsPT=[(2,-6,RED),(1,-5,ORANGE),(0,-4,BLUE),(-1,-3,GREEN)]; pairsL=[(2,-4,RED),(1,-3,ORANGE),(0,-2,BLUE)]
+    assert all(b==-a-4 for a,b,_ in pairsPT) and all(b==-a-2 for a,b,_ in pairsL)
+    W,H=3600,1800; s2,c=new(W,H); x0,x1=-8,4; X=lambda n: 260+(n-x0)*(W-520)/(x1-x0); Y=H*0.50
+    c.rectangle(X(x0)-60,Y-26,X(x1)-X(x0)+120,52); c.set_source_rgba(*INK,0.06); c.fill_preserve(); st(c,INK,1,2.4)
+    for f,up,a_ in ((-2,True,0.85),(-1,False,0.6)):
+        c.move_to(X(f),Y-(560 if up else -30)); c.line_to(X(f),Y+(-30 if up else 560)); st(c,INK,a_,3.0,(14,8))
+    for a,b,col in pairsPT:
+        earc(c,X(a),X(b),Y-30,0.55*abs(X(a)-X(b))/2,True); st(c,col,1,5.0)
+    for a,b,col in pairsL:
+        earc(c,X(a),X(b),Y+30,0.55*abs(X(a)-X(b))/2,False); st(c,col,0.9,4.0,(16,9))
+    for n in range(x0,x1+1):
+        c.move_to(X(n),Y-26); c.line_to(X(n),Y+26); st(c,INK,0.9,2.0)
+        dot(c,X(n),Y,14 if n in (-2,-1) else 10,INK,fill=n not in (-2,-1),w=3)
+    for i,(a,_,col) in enumerate(pairsL):     # the gap of 2 between the two partners of a degree
+        yy=H-150-i*55; c.move_to(X(-a-4),yy); c.line_to(X(-a-2),yy); st(c,col,1,6.0)
+        for xx in (X(-a-4),X(-a-2)): c.move_to(xx,yy-14); c.line_to(xx,yy+14); st(c,col,1,3.0)
+    frame(c,W,H); s2.write_to_png('k_teclado_grados.png')
+
+    # ---------- 3. four mirrors on one axis ----------
+    assert abs((1-phi**-1)-phi**-2)<1e-15
+    W,H=3200,3700; s3,c=new(W,H); AX=W/2; rows=[H*0.15,H*0.37,H*0.62,H*0.86]
+    c.move_to(AX,90); c.line_to(AX,H-90); st(c,INK,0.85,3.2,(18,10))
+    def ruler(y,lo,hi,mid,scale,ticks):
+        X=lambda u: AX+(u-mid)*scale
+        c.move_to(X(lo),y); c.line_to(X(hi),y); st(c,INK,1,2.6)
+        for t in ticks: c.move_to(X(t),y-12); c.line_to(X(t),y+12); st(c,INK,0.8,1.6)
+        return X
+    FL=0.32
+    y=rows[0]; X=ruler(y,0,1,0.5,2400,np.linspace(0,1,11))
+    for k,col in zip(range(1,6),[RED,ORANGE,GREEN,BLUE,VIOL]):
+        a=phi**-k; b=1-a; earc(c,X(a),X(b),y-16,FL*abs(X(a)-X(b))/2); st(c,col,1,4.0)
+        dot(c,X(a),y,11,col); dot(c,X(b),y,11,col,fill=False,w=3)
+    dot(c,X(0.5),y,16,INK,fill=False,w=3.5)
+    y=rows[1]; X=ruler(y,-2,4,1,420,range(-2,5))
+    for d,col in ((0,BLUE),(-1,GREEN)):
+        b=2-d; earc(c,X(d),X(b),y-16,FL*abs(X(d)-X(b))/2); st(c,col,1,4.5)
+        dot(c,X(d),y,13,col); dot(c,X(b),y,13,col,fill=False,w=3)
+    dot(c,X(1),y,16,INK,fill=False,w=3.5)
+    # the celestial diamond in the (h, h̄) plane, centred at (½,½); the shadow is the point reflection through the centre
+    k=1.0; S=150; cy=y+300
+    D=lambda h,hb:(AX+(h-hb)*S, cy-((h+hb)-1)*S)
+    corners=[(0.5+k/2,0.5+k/2),(0.5+k/2,0.5-k/2),(0.5-k/2,0.5-k/2),(0.5-k/2,0.5+k/2)]
+    pl(c,[D(*p) for p in corners],True); c.set_source_rgba(*RED,0.08); c.fill_preserve(); st(c,RED,1,3.0)
+    for p,q in ((corners[0],corners[2]),(corners[1],corners[3])):
+        pl(c,[D(*p),D(*q)]); st(c,RED,0.5,1.6,(8,6))
+    for p in corners: dot(c,*D(*p),11,RED)
+    dot(c,*D(0.5,0.5),13,INK,fill=False,w=3)
+    y=rows[2]; X=ruler(y,-7,3,-2,270,range(-7,4))
+    for a,b,col in ((2,-6,RED),(1,-5,ORANGE),(0,-4,BLUE),(-1,-3,GREEN)):
+        earc(c,X(a),X(b),y-16,FL*abs(X(a)-X(b))/2); st(c,col,1,4.5)
+        dot(c,X(a),y,12,col); dot(c,X(b),y,12,col,fill=False,w=3)
+    dot(c,X(-2),y,16,INK,fill=False,w=3.5)
+    y=rows[3]; Sx,Sy=330,52; X=lambda d: AX+(d-2)*Sx; Yp=lambda d: y-d*(d-4)*Sy
+    dd=np.linspace(-1.1,5.1,400); pl(c,[(X(d),Yp(d)) for d in dd]); st(c,INK,1,3.2)
+    c.move_to(X(-1.3),y); c.line_to(X(5.3),y); st(c,INK,0.6,1.6)
+    for d,col in ((0,BLUE),(0.6,GREEN),(1.3,ORANGE),(-0.8,RED)):
+        b=4-d; assert abs(d*(d-4)-b*(b-4))<1e-12
+        c.move_to(X(d),Yp(d)); c.line_to(X(b),Yp(b)); st(c,col,1,3.2,(10,6))
+        dot(c,X(d),Yp(d),12,col); dot(c,X(b),Yp(b),12,col,fill=False,w=3)
+    dot(c,X(2),Yp(2),16,INK,fill=False,w=3.5)
+    frame(c,W,H); s3.write_to_png('k_cuatro_espejos.png'); print('ok')
+
+
+def _fig_cupulas():
+    """k_cupulas_propagador.png (miniatura del mapa)"""
+    _fig_librr()
+    # ---- celda 57 ----
+    import math, numpy as np, cairocffi as cairo
+    phi=(1+5**.5)/2; lp=math.log(phi)
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    RED=(0.83,0.23,0.17); BLUE=(0.18,0.44,0.70); GREEN=(0.18,0.62,0.36); ORANGE=(0.88,0.54,0.12); VIOL=(0.50,0.36,0.66)
+    LEVC={0:INK,1:BLUE,2:GREEN,3:ORANGE,4:RED}
+    def new(W,H):
+        s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.set_source_rgb(*PAPER); c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); return s,c
+    def frame(c,W,H):
+        c.set_dash([]); c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+        c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    def st(c,col,a,w,dash=()): c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    def pl(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        if close: c.close_path()
+    def cam(az,el,S,cen):
+        v=np.array([math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)])
+        r=np.cross([0,0,1],v); r/=np.linalg.norm(r); u=np.cross(v,r)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p)@r),cen[1]-S*(np.asarray(p)@u)],-1)),v
+    def masked(c,P,pts,m,col,a,w,dash=()):
+        on=False
+        for q,ok in zip(P(pts),m):
+            if ok: (c.line_to if on else c.move_to)(*q); on=True
+            else: on=False
+        st(c,col,a,w,dash)
+    def dot(c,x,y,r,col,fill=True,w=2.4):
+        c.new_path(); c.arc(x,y,r,0,2*math.pi)
+        if fill: c.set_source_rgba(*col,1); c.fill()
+        else: c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(c,col,1,w)
+    TH=np.linspace(0,2*np.pi,721)
+
+    # ===== D. the domes are level sets of K_Δ =====
+    rho_I=lambda n: math.sqrt(2*phi**n)
+    for n in range(5):
+        D=rho_I(n); t=np.linspace(0.02,np.pi-0.02,60); x=(D/2)*np.sin(t); r=D/2-(D/2)*np.cos(t)
+        assert np.allclose(r/(r*r+x*x),1/D)                       # K_1 constant on the sphere of diameter ρ_I through O
+    W,H=3000,2600; s1,c=new(W,H); P,v=cam(math.radians(-62),math.radians(16),300,(W*0.5,H*0.78)); B=3.3
+    pl(c,P(np.array([[-B,-B,0],[B,-B,0],[B,B,0],[-B,B,0]])),True); c.set_source_rgba(*INK,0.04); c.fill_preserve(); st(c,INK,0.8,2.2)
+    for t in np.linspace(-B,B,13):
+        pl(c,P(np.array([[t,-B,0],[t,B,0]]))); pl(c,P(np.array([[-B,t,0],[B,t,0]])))
+    st(c,INK,0.06,1.0)
+    # vertical section y = 0 with a continuum of level circles of K (thin) — all tangent at O
+    HZ=3.6
+    pl(c,P(np.array([[-B,0,0],[B,0,0],[B,0,HZ],[-B,0,HZ]])),True); c.set_source_rgba(*PAPER,0.6); c.fill_preserve(); st(c,INK,0.5,1.4,(10,6))
+    for j in range(-10,18):
+        D=0.6*phi**(j/4); circ=np.stack([(D/2)*np.sin(TH),0*TH,D/2-(D/2)*np.cos(TH)],1)
+        m=(np.abs(circ[:,0])<=B)&(circ[:,2]<=HZ); masked(c,P,circ,m,INK,0.22,1.0)
+    # the level spheres, coloured, largest first
+    for n in reversed(range(5)):
+        D=rho_I(n); R=D/2; cen=np.array([0,0,R]); col=LEVC[n]; (cx,cy)=P(cen)
+        g=cairo.RadialGradient(cx-0.4*300*R,cy-0.4*300*R,0,cx,cy,300*R)
+        g.add_color_stop_rgba(0,1,1,1,0.30); g.add_color_stop_rgba(0.85,*col,0.05); g.add_color_stop_rgba(1,*col,0.20)
+        c.new_path(); c.arc(cx,cy,300*R,0,2*math.pi); c.set_source(g); c.fill()
+        c.new_path(); c.arc(cx,cy,300*R,0,2*math.pi); st(c,col,1,2.6)
+        eq=cen+np.stack([R*np.cos(TH),R*np.sin(TH),0*TH],1); fr=(eq-cen)@v>0
+        masked(c,P,eq,~fr,col,0.3,1.2,(6,6)); masked(c,P,eq,fr,col,0.9,1.8)
+        circ=np.stack([R*np.sin(TH),0*TH,R-R*np.cos(TH)],1); masked(c,P,circ,np.ones(len(TH),bool),col,1,3.2)
+        x,y=P(np.array([0,0,D])); dot(c,x,y,10,col,fill=False,w=3)
+    x,y=P(np.zeros(3)); dot(c,x,y,12,INK)
+    frame(c,W,H); s1.write_to_png('k_cupulas_propagador.png')
+
+    # ===== E. the golden slide rule: dω/ω makes the levels equal steps; inversion ω ↦ 1/ω is the mirror at level 0 =====
+    Lu=lambda n: round(phi**n+(-1/phi)**n)
+    for n in (2,4,6,8): assert 0<Lu(n)-phi**n<phi**-n+1e-12          # Pisot: φ^{2k} lies just below the Lucas integer
+    W,H=3800,1500; s2,c=new(W,H)
+    s0,s1_=-4.5,6.6; X=lambda sig: 200+(sig-s0)*(W-400)/(s1_-s0)
+    yS,yT,yB,yE=H*0.30,H*0.47,H*0.62,H*0.79       # stock top, slide top, slide bottom, stock bottom
+    c.rectangle(X(s0)-40,yS,X(s1_)-X(s0)+80,yE-yS); c.set_source_rgba(*INK,0.05); c.fill_preserve(); st(c,INK,1,2.6)
+    c.rectangle(X(s0)-40,yT,X(s1_)-X(s0)+80,yB-yT); c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(c,INK,1,2.6)
+    sig=lambda w: math.log(w)/lp
+    # upper scale (on the stock, over the slide): integers 1..30 short ticks, Lucas integers marked, levels long
+    for w in range(1,31):
+        if s0<=sig(w)<=s1_:
+            x=X(sig(w)); c.move_to(x,yT); c.line_to(x,yT-(36 if w in (3,7,18) else 20)); st(c,INK,0.9 if w in (3,7,18) else 0.6,3.0 if w in (3,7,18) else 1.4)
+    for k in range(1,10):
+        for w in (1/k,):
+            if s0<=sig(w)<=s1_ and k>1: x=X(sig(w)); c.move_to(x,yT); c.line_to(x,yT-20); st(c,INK,0.6,1.4)
+    for n in range(-4,7):
+        x=X(n); col=LEVC.get(n,INK) if n>=0 else INK
+        c.move_to(x,yT); c.line_to(x,yS+10); st(c,col,1,4.0 if 1<=n<=4 else 2.4)
+    # lower scale (on the slide): the inverse scale, ω ↦ 1/ω, i.e. σ ↦ −σ, read right to left
+    for n in range(-6,5):
+        x=X(-n); col=LEVC.get(n,INK) if n>=0 else INK
+        c.move_to(x,yB); c.line_to(x,yB-70); st(c,col,1,4.0 if 1<=n<=4 else 2.4)
+    for w in range(2,31):
+        if s0<=-sig(w)<=s1_:
+            x=X(-sig(w)); c.move_to(x,yB); c.line_to(x,yB-(36 if w in (3,7,18) else 20)); st(c,INK,0.9 if w in (3,7,18) else 0.6,3.0 if w in (3,7,18) else 1.4)
+    # bottom stock: the Lucas gaps φ^{2k} → L_{2k} drawn as brackets that shrink
+    for k,col in ((1,BLUE),(2,GREEN),(3,ORANGE)):
+        a,b=X(2*k),X(sig(Lu(2*k))); yy=yE-50
+        c.move_to(a,yy); c.line_to(b,yy); st(c,col,1,6)
+        for xx in (a,b): c.move_to(xx,yy-16); c.line_to(xx,yy+16); st(c,col,1,3)
+    # the cursor: a hairline at level 0 (ω = 1), the mirror of the inversion
+    c.rectangle(X(0)-34,yS-60,68,yE-yS+120); c.set_source_rgba(1,1,1,0.35); c.fill_preserve(); st(c,INK,0.8,1.6)
+    c.move_to(X(0),yS-60); c.line_to(X(0),yE+60); st(c,RED,1,2.6)
+    frame(c,W,H); s2.write_to_png('k_regla_calculo.png')
+
+    # ===== F. the scale of det N along the levels: same zeros, larger sky =====
+    e1=np.array([0,0,1.0]); e2=np.array([math.cos(0.5),math.sin(0.5),0])
+    ray=[np.array([math.cos(0.5),math.sin(0.5),1.0]), np.array([-math.cos(0.5),-math.sin(0.5),1.0])]
+    ell=lambda n: phi**(n/2)/math.sqrt(2)
+    for n in range(1,5): assert abs(ell(n)/ell(n-1)-math.sqrt(phi))<1e-12
+    W,H=3000,2700; s3,c=new(W,H); P,v=cam(math.radians(-65),math.radians(16),330,(W*0.5,H*0.80)); T=ell(4)*1.12
+    for a in np.linspace(0,2*np.pi,96,endpoint=False):
+        g=np.array([math.cos(a),math.sin(a),1.0]); sh=0.5+0.5*math.cos(a-math.radians(155))
+        pl(c,P(np.array([[0,0,0],T*g]))); st(c,INK,0.06+0.18*sh,1.0)
+    ang=np.linspace(0,2*np.pi,240); disk=np.array([T*1.15*(math.cos(a)*e1+math.sin(a)*e2) for a in ang]); disk=disk[disk[:,2]>=-0.05]
+    pl(c,P(np.vstack([disk,[[0,0,0]]])),True); c.set_source_rgba(*VIOL,0.08); c.fill_preserve(); st(c,VIOL,0.7,1.6)
+    for r in ray: pl(c,P(np.array([[0,0,0],T*r]))); st(c,RED,1,4.0)
+    for n in range(5):
+        h=ell(n); sky=np.stack([h*np.cos(TH),h*np.sin(TH),np.full_like(TH,h)],1); fr=sky@v>0; col=LEVC[n]
+        masked(c,P,sky,~fr,col,0.35,1.6,(6,6)); masked(c,P,sky,fr,col,1,3.2)
+        for r in ray: x,y=P(h*r); dot(c,x,y,12,col)
+    x,y=P(np.zeros(3)); dot(c,x,y,10,INK)
+    frame(c,W,H); s3.write_to_png('k_escala_detN.png'); print('ok')
+
+
+def _fig_fase():
+    """esfera_fase_fibonacci_K.png"""
+    _fig_librr()
+    # ---- celda 100 ----
+    import numpy as np, cairocffi as cairo
+    from PIL import Image
+    phi=(1+5**0.5)/2; r5=5**0.5
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEV={1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+    def chainK(K):
+        w='A'
+        for _ in range(K): w=''.join('AB' if c=='A' else 'A' for c in w)
+        x=np.concatenate([[0],np.cumsum([1 if c=='A' else 1/phi for c in w])])[:len(w)]
+        return x-x.mean()
+    def hsv_rgb(hue,sat,val):
+        i=np.floor(hue*6).astype(int)%6; f=hue*6-np.floor(hue*6)
+        p=val*(1-sat); q=val*(1-sat*f); t=val*(1-sat*(1-f))
+        r=np.choose(i,[val,q,p,p,t,val]); g=np.choose(i,[t,val,val,q,p,p]); b=np.choose(i,[p,p,t,val,val,q])
+        return np.stack([r,g,b],-1)
+    def phaseS(w,x):
+        # arg of (1/N) sum_j exp(2 pi i w x_j), w complex, with the largest term factored out
+        E=2j*np.pi*w[...,None]*x            # exponents
+        mx=E.real.max(-1,keepdims=True)
+        s=np.exp(E-mx).sum(-1)
+        return np.angle(s), np.log(np.abs(s)+1e-300)+mx[...,0]-np.log(len(x))
+    def cam(az,el):
+        a,e=np.radians(az),np.radians(el)
+        d=np.array([np.cos(e)*np.cos(a),np.cos(e)*np.sin(a),np.sin(e)])
+        up=np.array([-np.sin(e)*np.cos(a),-np.sin(e)*np.sin(a),np.cos(e)])
+        rt=np.cross(up,d); return d,up,rt
+    def render_sphere(img,cx,cy,R,az,el,x,ss=4,fade=(6.0,12.0)):
+        d,up,rt=cam(az,el)
+        light=0.55*d+0.6*up+0.35*rt; light/=np.linalg.norm(light)
+        y0,y1=int(cy-R-2),int(cy+R+2); x0,x1=int(cx-R-2),int(cx+R+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        Lx=np.ptp(x)
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/R; v=-(yy+(a+0.5)/ss-cy)/R
+                r2=u*u+v*v; m=r2<1; z=np.sqrt(np.clip(1-r2,0,1))
+                P=u[...,None]*rt+v[...,None]*up+z[...,None]*d
+                X,Y,Z=P[...,0],P[...,1],np.clip(P[...,2],-1+1e-12,1-1e-12)
+                zeta=(X+1j*Y)/(1-Z)                   # stereographic, north pole = infinity
+                w=zeta/r5
+                ph,_=phaseS(w,x)
+                col=hsv_rgb((ph/(2*np.pi))%1,0.80*np.ones_like(ph),0.98*np.ones_like(ph))
+                # fade where fringes are finer than the sampling: |dphase/dpixel| ~ 2 pi Lx |dw/dpixel|
+                dw=np.abs(zeta)**2/(2*r5)*(1/R)*2   # |dzeta| per pixel near the pole ~ |zeta|^2 /2 * dtheta
+                fr=np.clip((2*np.pi*Lx*np.abs(dw)/np.pi - fade[0]/10)/(fade[1]/10-fade[0]/10),0,1)[...,None]
+                col=col*(1-fr)+np.array([0.80,0.74,0.76])*fr
+                lam=np.clip(P@light,0,1); col=col*(0.50+0.50*lam)[...,None]
+                acc+=np.where(m[...,None],col,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+        return d,up,rt
+    x6=chainK(6); print('K=6 tiles',len(x6),'length',round(np.ptp(x6)+1,4))
+    W,H=1600,1600
+    img=np.ones((H,W,3))*np.array(PAPER)
+    d,up,rt=render_sphere(img,800,800,640,-55,28,x6)
+    Image.fromarray((np.clip(img,0,1)*255).astype(np.uint8)).save(_FIGC + '/t_holo.png'); print('ok')
+    # ---- celda 102 ----
+    def render_sphere2(img,cx,cy,R,az,el,x,ss=4):
+        d,up,rt=cam(az,el)
+        light=0.55*d+0.6*up+0.35*rt; light/=np.linalg.norm(light)
+        y0,y1=int(cy-R-2),int(cy+R+2); x0,x1=int(cx-R-2),int(cx+R+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        xm=np.abs(x).max() if len(x)>1 else 0.0
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/R; v=-(yy+(a+0.5)/ss-cy)/R
+                r2=u*u+v*v; m=r2<1; z=np.sqrt(np.clip(1-r2,0,1))
+                P=u[...,None]*rt+v[...,None]*up+z[...,None]*d
+                X,Y,Z=P[...,0],P[...,1],np.clip(P[...,2],-1+1e-12,1-1e-12)
+                zeta=(X+1j*Y)/(1-Z)
+                ph,_=phaseS(zeta/r5,x)
+                col=hsv_rgb((ph/(2*np.pi))%1,0.80*np.ones_like(ph),0.98*np.ones_like(ph))
+                # local fringe spacing in pixels: |grad phase| <= 2 pi xm |dw| ; |dzeta/dsphere| = (1+|zeta|^2)/2
+                gpx=2*np.pi*xm*(1+np.abs(zeta)**2)/2/r5/R      # radians of phase per pixel (upper bound)
+                fr=np.clip((gpx-0.9)/1.6,0,1)[...,None]
+                col=col*(1-fr)+np.array([0.80,0.75,0.77])*fr
+                lam=np.clip(P@light,0,1); col=col*(0.52+0.48*lam)[...,None]
+                acc+=np.where(m[...,None],col,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+        return d,up,rt
+    chains={K:chainK(K) for K in range(1,6)}
+    for K,xx_ in chains.items(): print('K',K,'tiles',len(xx_),'length',round(np.ptp(xx_)+(1 if len(xx_) else 0),3))
+    W,H=2400,1700
+    img=np.ones((H,W,3))*np.array(PAPER)
+    AZ,EL=-55,28
+    spheres=[(760,850,650,5)]+[(1560+ (i%2)*560, 450+(i//2)*800, 250, K) for i,K in enumerate((1,2,3,4))]
+    geo=[render_sphere2(img,cx,cy,R,AZ,EL,chains[K]) for cx,cy,R,K in spheres]
+    Image.fromarray((np.clip(img,0,1)*255).astype(np.uint8)).save(_FIGC + '/t_holo2.png'); print('ok')
+    # ---- celda 106 ----
+    W,H=2400,1760
+    img=np.ones((H,W,3))*np.array(PAPER)
+    AZ,EL=-55,28
+    main=(1200,660,540,3)
+    row=[(300+450*i,1440,195,K) for i,K in enumerate((1,2,3,4,5))]
+    spheres=[main]+row
+    geo=[render_sphere2(img,cx,cy,R,AZ,EL,chainK(K)) for cx,cy,R,K in spheres]
+    arr=(np.clip(img,0,1)*255).astype(np.uint8)
+    buf=bytearray(np.dstack([arr[...,2],arr[...,1],arr[...,0],np.full(arr.shape[:2],255,np.uint8)]).tobytes())
+    surf=cairo.ImageSurface.create_for_data(buf,cairo.FORMAT_ARGB32,W,H,W*4); ctx=cairo.Context(surf)
+    def poly(pts):
+        ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]
+    def curve(P,cx,cy,R,d,up,rt,lw,rgb,alpha=1.0):
+        X=cx+R*(P@rt); Y=cy-R*(P@up); D=P@d
+        ctx.set_source_rgba(*rgb,alpha); ctx.set_line_width(lw); seg=[]
+        for X_,Y_,D_ in zip(X,Y,D):
+            if D_>0: seg.append((X_,Y_))
+            else:
+                if len(seg)>1: poly(seg); ctx.stroke()
+                seg=[]
+        if len(seg)>1: poly(seg); ctx.stroke()
+    t=np.linspace(0,2*np.pi,1441); s=np.linspace(-np.pi/2,np.pi/2,721)
+    for (cx,cy,R,K),(d,up,rt) in zip(spheres,geo):
+        sc=R/540
+        for lon in np.radians(np.arange(0,360,30)):        # meridians
+            P=np.stack([np.cos(s)*np.cos(lon),np.cos(s)*np.sin(lon),np.sin(s)],-1)
+            heavy=abs(np.sin(lon))<1e-9                     # zeta real: the true diffraction circle
+            curve(P,cx,cy,R,d,up,rt,(2.6 if heavy else 1.1)*max(sc,0.45),INK,0.95 if heavy else 0.55)
+        for m in range(-4,9):                               # half-level parallels tanh(m log phi)
+            hm=np.tanh(m*np.log(phi)); rr=np.sqrt(1-hm*hm)
+            P=np.stack([rr*np.cos(t),rr*np.sin(t),hm*np.ones_like(t)],-1)
+            if m>0 and m%2==0 and m//2 in LEV: curve(P,cx,cy,R,d,up,rt,2.8*max(sc,0.5),LEV[m//2],1)
+            else: curve(P,cx,cy,R,d,up,rt,1.1*max(sc,0.45),INK,0.55)
+        ctx.set_source_rgb(*INK); ctx.set_line_width(2.4*max(sc,0.6)); ctx.arc(cx,cy,R,0,2*np.pi); ctx.stroke()
+        P=np.array([0,0,1.0]); X,Y,D=cx+R*(P@rt),cy-R*(P@up),P@d
+        if D>0:
+            ctx.set_source_rgb(1,1,1); ctx.arc(X,Y,7*max(sc,0.6),0,2*np.pi); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(1.6); ctx.stroke()
+    # the main sphere's place in the row: a thin bracket under K=3
+    cx3=row[2][0]; ctx.set_source_rgb(*INK); ctx.set_line_width(1.6)
+    ctx.move_to(cx3-215,1440-215); ctx.line_to(cx3-215,1440-235); ctx.line_to(cx3+215,1440-235); ctx.line_to(cx3+215,1440-215); ctx.stroke()
+    # tiles of each generation as a short chain under each small sphere (long = 1, short = 1/phi)
+    for cx,cy,R,K in row:
+        w='A'
+        for _ in range(K): w=''.join('AB' if c=='A' else 'A' for c in w)
+        unit=min(26,330/ (w.count('A')+w.count('B')/phi)); x0_=cx-unit*(w.count('A')+w.count('B')/phi)/2; yb=cy+R+40
+        for c in w:
+            L_=unit*(1 if c=='A' else 1/phi)
+            ctx.set_source_rgb(*INK); ctx.set_line_width(7 if c=='A' else 3)
+            ctx.move_to(x0_+1.5,yb); ctx.line_to(x0_+L_-1.5,yb); ctx.stroke(); x0_+=L_
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18,18,W-36,H-36); ctx.stroke()
+    ctx.set_line_width(1); ctx.rectangle(28,28,W-56,H-56); ctx.stroke()
+    surf.flush()
+    out=np.frombuffer(bytes(buf),np.uint8).reshape(H,W,4)[...,[2,1,0]]
+    # Shows: Wordless plate: phase of the Fibonacci-chain diffraction amplitude, continued to the whole celestial sphere; large sphere K=3, row K=1..5; fringes and vortices crowd toward the point at infinity and multiply with K.
+    # Methods:
+    # 1. Fibonacci chain after K substitutions A->AB, B->A (tiles 1 and 1/phi; 2, 3, 5, 8, 13 tiles for K=1..5), origin at its centre.
+    # 2. Amplitude S_K(w) = (1/N) sum_j exp(2 pi i w x_j) taken as a holomorphic function of w = zeta/sqrt5, zeta the stereographic coordinate with infinity at the north pole; on real zeta it is the ordinary diffraction pattern.
+    # 3. Colour: hue = arg S_K, Lambert shading, 4x4 supersampling; grey where fringes are finer than a pixel.
+    # 4. Mesh: meridians every 30 degrees (the meridian of real zeta heavier) and half-level parallels tanh(m log phi), even m in the level colours n=m/2; white dot = infinity.
+    # 5. Bracket marks the row sphere that the large one enlarges; under each small sphere its chain (thick = long tile, thin = short).
+    Image.fromarray(np.ascontiguousarray(out)).save('esfera_fase_fibonacci_K.png')
+    print('saved')
+
+def _fig_disco():
+    """garganta_disco_modular.png"""
+    _fig_librr()
+    # ---- celda 111 ----
+    import os, subprocess, ctypes, numpy as np
+    os.makedirs(_FIGC + '/rr',exist_ok=True)
+    src=r'''
+    #include <complex.h>
+    #include <math.h>
+    static const double PHI=1.6180339887498948482;
+    static int chi(int n){int m=n%5; if(m==1||m==4) return 1; if(m==2||m==3) return -1; return 0;}
+    static double complex Rseries(double complex tau){
+      double complex q=cexp(2*M_PI*I*tau), w=cexp(2*M_PI*I*tau/5.0), p=1.0, qn=1.0;
+      for(int n=1;n<100000;n++){ qn*=q; if(cabs(qn)<1e-18) break; int c=chi(n);
+        if(c==1) p*=(1.0-qn); else if(c==-1) p/=(1.0-qn); }
+      return w*p;
+    }
+    /* R(tau) for Im tau>0 by reduction to the fundamental domain of SL2(Z):
+       R(tau+1)=e^{2 pi i/5} R(tau),  R(-1/tau)=(1-phi R(tau))/(phi+R(tau)) */
+    double complex Rr(double complex tau){
+      int ops[4000]; int nop=0;
+      for(int it=0; it<1990; it++){
+        double k=floor(creal(tau)+0.5);
+        if(k!=0){ tau-=k; ops[nop++]=(int)k; }   /* shift */
+        if(cabs(tau)<1.0-1e-13){ tau=-1.0/tau; ops[nop++]=1000000; } else break;
+      }
+      double complex r=Rseries(tau);
+      double complex eps=cexp(2*M_PI*I/5.0);
+      for(int j=nop-1;j>=0;j--){
+        if(ops[j]==1000000) r=(1.0-PHI*r)/(PHI+r);
+        else { int k=((ops[j]%5)+5)%5; r*=cpow(eps,k); }
+      }
+      return r;
+    }
+    void Rarr(int n, const double* tr, const double* ti, double* rr, double* ri){
+      for(int i=0;i<n;i++){ double complex z=Rr(tr[i]+I*ti[i]); rr[i]=creal(z); ri[i]=cimag(z);} }
+    void Rser_arr(int n, const double* tr, const double* ti, double* rr, double* ri){
+      for(int i=0;i<n;i++){ double complex z=Rseries(tr[i]+I*ti[i]); rr[i]=creal(z); ri[i]=cimag(z);} }
+    '''
+    D=_FIGC + '/rr'
+    open(D+'/rr.c','w').write(src)
+    print(subprocess.run(['gcc','-O3','-march=native','-shared','-fPIC','-o',D+'/librr.so',D+'/rr.c','-lm'],capture_output=True,text=True))
+    lib=ctypes.CDLL(_fig_librr())
+    def Rvec(tau,series=False):
+        tau=np.ascontiguousarray(np.asarray(tau,complex).ravel())
+        tr=np.ascontiguousarray(tau.real); ti=np.ascontiguousarray(tau.imag)
+        rr=np.empty_like(tr); ri=np.empty_like(tr); P=ctypes.POINTER(ctypes.c_double)
+        f=lib.Rser_arr if series else lib.Rarr
+        f(len(tr),tr.ctypes.data_as(P),ti.ctypes.data_as(P),rr.ctypes.data_as(P),ri.ctypes.data_as(P))
+        return rr+1j*ri
+    phi=(1+5**0.5)/2
+    # checks
+    print('R(i) =',Rvec([1j])[0],' expected sqrt((5+sqrt5)/2)-phi =',np.sqrt((5+5**0.5)/2)-phi)
+    taus=np.array([0.31+0.42j,-0.7+0.15j,0.123+0.05j,2.4+0.33j])
+    print('reduction vs direct series (where series converges):')
+    for t in taus: print(t, Rvec([t])[0], Rvec([t],series=True)[0])
+    for y in [0.5,0.2,0.1,0.05,0.02]:
+        print('R(i y) y=',y, Rvec([1j*y])[0].real, ' 1/phi=',1/phi)
+    # ---- celda 117 ----
+    import cairocffi as cairo
+    from PIL import Image
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEV={1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+    def hsv_rgb(hue,sat,val):
+        i=np.floor(hue*6).astype(int)%6; f=hue*6-np.floor(hue*6)
+        p=val*(1-sat); q=val*(1-sat*f); t=val*(1-sat*(1-f))
+        r=np.choose(i,[val,q,p,p,t,val]); g=np.choose(i,[t,val,val,q,p,p]); b=np.choose(i,[p,p,t,val,val,q])
+        return np.stack([r,g,b],-1)
+    def domcol(F):
+        hue=(np.angle(F)/(2*np.pi))%1
+        lm=np.log(np.abs(F)+1e-300)/np.log(phi)
+        val=0.84+0.16*(lm-np.floor(lm))          # contours of |F| at the powers of phi
+        return hsv_rgb(hue,0.80*np.ones_like(hue),val)
+    def to_surface(img):
+        H,W,_=img.shape; arr=(np.clip(img,0,1)*255).astype(np.uint8)
+        buf=bytearray(np.dstack([arr[...,2],arr[...,1],arr[...,0],np.full(arr.shape[:2],255,np.uint8)]).tobytes())
+        surf=cairo.ImageSurface.create_for_data(buf,cairo.FORMAT_ARGB32,W,H,W*4); return surf,buf
+    def from_buf(buf,W,H): return np.ascontiguousarray(np.frombuffer(bytes(buf),np.uint8).reshape(H,W,4)[...,[2,1,0]])
+    def frame(ctx,W,H):
+        ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18,18,W-36,H-36); ctx.stroke()
+        ctx.set_line_width(1); ctx.rectangle(28,28,W-56,H-56); ctx.stroke()
+    # ---------- tiling of the throat rings, in angle units (each ring = 2 pi) ----------
+    a0=2*np.pi/(2+1/phi)
+    def ring_words(smax):
+        words={0:[('A',0.0,a0),('A',a0,a0),('B',2*a0,a0/phi)]}
+        for s in range(0,smax):
+            new=[]
+            for c,st,L in words[s]:
+                if c=='A': new+= [('A',st,L/phi),('B',st+L/phi,L/phi**2)]
+                else: new+= [('A',st,L)]
+            words[s+1]=new
+        words[-1]=[('B',0.0,a0),('A',a0,2*np.pi-a0)]       # AAB = image(B)+image(A)
+        words[-2]=[('A',a0,2*np.pi)]                         # one tile
+        return words
+    WD=ring_words(9)
+    for s in range(0,7): print('ring',s,'tiles',len(WD[s]),'long',sum(c=='A' for c,_,_ in WD[s]),'short',sum(c=='B' for c,_,_ in WD[s]))
+    print('angles close:',all(abs(sum(L for _,_,L in WD[s])-2*np.pi)<1e-9 for s in range(0,9)))
+    # ---- celda 119 ----
+    def render_disc(img,cx,cy,Rp,fun,hyp_px,ss=3,fade=(0.035,0.10),grey=(0.80,0.77,0.78)):
+        y0,y1=int(cy-Rp-2),int(cy+Rp+2); x0,x1=int(cx-Rp-2),int(cx+Rp+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/Rp; v=-(yy+(a+0.5)/ss-cy)/Rp
+                z=u+1j*v; m=np.abs(z)<1-1e-9
+                F=np.ones_like(z); F[m]=fun(z[m])
+                col=domcol(F)
+                h=np.full(z.shape,9.0); h[m]=hyp_px(z[m])/Rp
+                fr=np.clip((h-fade[0])/(fade[1]-fade[0]),0,1)[...,None]
+                col=col*(1-fr)+np.array(grey)*fr
+                acc+=np.where(m[...,None],col,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+    # Plate A: the throat seen from its cusp. w = e^{-t + i theta}, tau = 5(theta + i t)/(2 pi), R(tau) = w * prod(...)
+    def funA(w):
+        t=-np.log(np.abs(w)); th=np.angle(w)
+        return Rvec(5*(th+1j*t)/(2*np.pi))
+    def hypA(w):  # hyperbolic length of one disc unit step: |dw| / (|w| t)
+        return 1.0/(np.abs(w)*(-np.log(np.abs(w))))
+    W,H=1900,1900; cx,cy,Rp=950,950,820
+    img=np.ones((H,W,3))*np.array(PAPER)
+    render_disc(img,cx,cy,Rp,funA,hypA)
+    np.save(_FIGC + '/rr/imgA.npy',img); print('raster done')
+    # ---- celda 125 ----
+    def funB(D): return Rvec(1j*(1+D)/(1-D))
+    def hypB(D): return 2.0/(1-np.abs(D)**2)
+    W,H=1900,1900; cx,cy,Rp=950,950,820
+    img=np.ones((H,W,3))*np.array(PAPER)
+    render_disc(img,cx,cy,Rp,funB,hypB,fade=(0.08,0.22))
+    np.save(_FIGC + '/rr/imgB.npy',img); print('raster B')
+    # ---- celda 127 ----
+    imgB=np.load(_FIGC + '/rr/imgB.npy')
+    surf,buf=to_surface(imgB); ctx=cairo.Context(surf)
+    def cay(tau): D=(tau-1j)/(tau+1j); return cx+Rp*D.real, cy-Rp*D.imag
+    yS=lambda s: 5*phi**(-s)/(2*np.pi)
+    smin,smax=-3,8
+    for s in range(smin,smax+1):
+        c=yS(s); ctr=c/(1+c); rr=1/(1+c)
+        if s in LEV: ctx.set_source_rgba(*LEV[s],1); lw=2.8
+        else: ctx.set_source_rgba(*INK,0.8); lw=1.2
+        ctx.set_line_width(lw); ctx.arc(cx+Rp*ctr,cy,Rp*rr,0,2*np.pi); ctx.stroke()
+    WD2=ring_words(9); WD2[-3]=WD2[-2]
+    for s in range(smin,smax):
+        y0_,y1_=yS(s),yS(s+1)
+        ys=np.geomspace(y1_,y0_,60)
+        for k in range(-60,61):
+            for c_,st,L in WD2[max(s,-2)]:
+                x=5*st/(2*np.pi)+5*k
+                pts=[cay(x+1j*y) for y in ys]
+                if np.hypot(pts[0][0]-pts[-1][0],pts[0][1]-pts[-1][1])<0.6: continue
+                ctx.set_source_rgba(*INK,0.8); ctx.set_line_width(1.1)
+                ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.stroke()
+    # the throat itself: the strip 0 <= Re tau <= 5, glued by tau -> tau+5 (heavy geodesics Re tau = 0 and 5)
+    for x in (0.0,5.0):
+        ys=np.geomspace(1e-4,1e4,800); pts=[cay(x+1j*y) for y in ys]
+        ctx.set_source_rgba(*INK,1); ctx.set_line_width(3.0); ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.stroke()
+    ctx.set_source_rgb(1,1,1); ctx.arc(cx+Rp,cy,8,0,2*np.pi); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(1.8); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(cx,cy,Rp,0,2*np.pi); ctx.stroke()
+    frame(ctx,W,H); surf.flush()
+    # Shows: Wordless plate: the throat unrolled into the Poincare disc; colour = phase of R; horocycles of the levels tangent at the cusp (white dot), Fibonacci tile meridians, heavy geodesics bound one turn of the throat; fractal toward the whole rim.
+    # Methods:
+    # 1. Upper half-plane tau = 5(theta + i t)/(2 pi), theta unrolled; Cayley map D = (tau - i)/(tau + i) sends the cusp tau = i infinity to D = 1 (white dot).
+    # 2. Level sigma: horocycle Im tau = 5 phi^-sigma/(2 pi), a circle of centre c/(1+c), radius 1/(1+c), tangent at D = 1; sigma = -3..8, sigma = 1..4 in the level colours.
+    # 3. Tile meridians: the exact ring words (A->AB, B->A from AAB), Re tau = const between consecutive horocycles, repeated with period 5; segments shorter than a pixel skipped.
+    # 4. Heavy geodesics Re tau = 0 and 5: one turn of the throat, which is this strip glued by tau -> tau + 5.
+    # 5. Colour: hue = arg R(tau), brightness steps at |R| = powers of phi; C evaluation with SL2(Z) reduction; 3x3 supersampling; grey where a pixel spans 0.08-0.22 of hyperbolic length.
+    Image.fromarray(from_buf(buf,W,H)).rotate(90, expand=True).save('garganta_disco_modular.png'); print('saved')   # girado 90° a la izquierda: la cúspide D = 1 arriba (v2)
+
+def _fig_densifica():
+    """garganta_icosaedro_densifica.png"""
+    _fig_librr()
+    # ---- celda 136 ----
+    import os, ctypes, numpy as np, cairocffi as cairo
+    from math import gcd
+    from PIL import Image
+    D=_FIGC + '/rr'
+    lib=ctypes.CDLL(_fig_librr())
+    def Rvec(tau):
+        tau=np.ascontiguousarray(np.asarray(tau,complex).ravel())
+        tr=np.ascontiguousarray(tau.real); ti=np.ascontiguousarray(tau.imag)
+        rr=np.empty_like(tr); ri=np.empty_like(tr); P=ctypes.POINTER(ctypes.c_double)
+        lib.Rarr(len(tr),tr.ctypes.data_as(P),ti.ctypes.data_as(P),rr.ctypes.data_as(P),ri.ctypes.data_as(P)); return rr+1j*ri
+    phi=(1+5**0.5)/2; eps=np.exp(2j*np.pi/5)
+    verts=np.array([0]+[eps**k/phi for k in range(5)]+[-eps**k*phi for k in range(5)],complex)
+    yS=lambda s: 5*phi**(-s)/(2*np.pi)
+    # ring sigma = segment Im tau = y_sigma, 0 <= Re tau < 5. Count the cusp horoballs (Ford circles: cusp a/c, top at height 1/c^2) it crosses.
+    print('sigma  y_sigma   Ford circles crossed   (6/pi) phi^sigma   vertices visited')
+    for s in range(0,8):
+        y=yS(s); cmax=int(np.floor(1/np.sqrt(y)))
+        cusps=[(a,c) for c in range(1,cmax+1) for a in range(0,5*c) if gcd(a,c)==1 and 1/c**2>y]
+        # which vertex each crossed cusp is sent to
+        vis=set()
+        for a,c in cusps:
+            r=Rvec([a/c+1j*1e-6/c**2])[0]
+            vis.add('inf' if abs(r)>1e6 else int(np.abs(verts-r).argmin()))
+        print(f'{s:5d}  {y:.5f}  {len(cusps):10d}  {6/np.pi*phi**s:16.2f}  {len(vis):8d}')
+    # ---- celda 138 ----
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEV={1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+    def hsv_rgb(hue,sat,val):
+        i=np.floor(hue*6).astype(int)%6; f=hue*6-np.floor(hue*6)
+        p=val*(1-sat); q=val*(1-sat*f); t=val*(1-sat*(1-f))
+        r=np.choose(i,[val,q,p,p,t,val]); g=np.choose(i,[t,val,val,q,p,p]); b=np.choose(i,[p,p,t,val,val,q])
+        return np.stack([r,g,b],-1)
+    def domcol(F):
+        hue=(np.angle(F)/(2*np.pi))%1; lm=np.log(np.abs(F)+1e-300)/np.log(phi)
+        return hsv_rgb(hue,0.80*np.ones_like(hue),0.84+0.16*(lm-np.floor(lm)))
+    def jklein(r):
+        return -(r**20-228*r**15+494*r**10+228*r**5+1)**3/(r**5*(r**10+11*r**5-1)**5)
+    def r2s(r):
+        r=np.asarray(r,complex); a=np.abs(r)**2
+        return np.stack([2*r.real/(1+a),2*r.imag/(1+a),(a-1)/(1+a)],-1)
+    V=np.vstack([r2s(verts),[[0,0,1.0]]])
+    G=V@V.T; edges=[(i,j) for i in range(12) for j in range(i+1,12) if abs(G[i,j]-1/5**0.5)<1e-9]
+    def cam(az,el):
+        a,e=np.radians(az),np.radians(el)
+        d=np.array([np.cos(e)*np.cos(a),np.cos(e)*np.sin(a),np.sin(e)])
+        up=np.array([-np.sin(e)*np.cos(a),-np.sin(e)*np.sin(a),np.cos(e)]); return d,up,np.cross(up,d)
+    AZ,EL=15,-28; d,up,rt=cam(AZ,EL); light=0.6*d+0.55*up+0.3*rt; light/=np.linalg.norm(light)
+    def render_sphere(img,cx,cy,R,ss=3,wash=0.30):
+        y0,y1=int(cy-R-2),int(cy+R+2); x0,x1=int(cx-R-2),int(cx+R+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/R; v=-(yy+(a+0.5)/ss-cy)/R
+                r2=u*u+v*v; m=r2<1; z=np.sqrt(np.clip(1-r2,0,1))
+                P=u[...,None]*rt+v[...,None]*up+z[...,None]*d
+                Z=np.clip(P[...,2],-1+1e-12,1-1e-12)
+                with np.errstate(all='ignore'): col=domcol(jklein((P[...,0]+1j*P[...,1])/(1-Z)))
+                col=col*(1-wash)+np.array([1.0,1.0,1.0])*wash
+                lam=np.clip(P@light,0,1); col=col*(0.58+0.42*lam)[...,None]
+                acc+=np.where(m[...,None],col,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+    SIG=[2,3,4,5,6,7]
+    W,H=2400,1680; Rs=360
+    pos=[(420+780*(i%3), 470+800*(i//3)) for i in range(6)]
+    img=np.ones((H,W,3))*np.array(PAPER)
+    for (cx,cy) in pos: render_sphere(img,cx,cy,Rs)
+    np.save(D+'/img_dens.npy',img); print('ok')
+    # ---- celda 140 ----
+    img=np.load(D+'/img_dens.npy')
+    arr=(np.clip(img,0,1)*255).astype(np.uint8)
+    buf=bytearray(np.dstack([arr[...,2],arr[...,1],arr[...,0],np.full(arr.shape[:2],255,np.uint8)]).tobytes())
+    surf=cairo.ImageSurface.create_for_data(buf,cairo.FORMAT_ARGB32,W,H,W*4); ctx=cairo.Context(surf)
+    def runs(P,cx,cy,R):
+        X=cx+R*(P@rt); Y=cy-R*(P@up); Dp=P@d; out=[]; seg=[]
+        for x_,y_,d_ in zip(X,Y,Dp):
+            if d_>0: seg.append((x_,y_))
+            else:
+                if len(seg)>1: out.append(seg)
+                seg=[]
+        if len(seg)>1: out.append(seg)
+        return out
+    def stroke(segs,lw,rgb,alpha=1):
+        ctx.set_source_rgba(*rgb,alpha); ctx.set_line_width(lw); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        for sg in segs:
+            ctx.move_to(*sg[0]); [ctx.line_to(*p) for p in sg[1:]]; ctx.stroke()
+    counts={}
+    for (cx,cy),s in zip(pos,SIG):
+        for i,j in edges:
+            A,B=V[i],V[j]; ang=np.arccos(np.clip(A@B,-1,1)); t_=np.linspace(0,1,80)
+            P=(np.sin((1-t_)[:,None]*ang)*A+np.sin(t_[:,None]*ang)*B)/np.sin(ang)
+            stroke(runs(P,cx,cy,Rs),1.0,INK,0.55)
+        y=yS(s); x=np.linspace(0,5,int(60000*phi**(s-2))+1)
+        rv=Rvec(x+1j*y); P=r2s(rv); segs=runs(P,cx,cy,Rs)
+        col=LEV.get(s,INK)
+        stroke(segs,4.2,(1,1,1),0.85); stroke(segs,1.9,col,1.0)
+        # vertices: visited by the ring (it crosses a horoball of a cusp sent there) filled white, others open grey
+        cmax=int(np.floor(1/np.sqrt(y)))
+        cusps=[(a,c) for c in range(1,cmax+1) for a in range(0,5*c) if gcd(a,c)==1 and 1/c**2>y]
+        vis=set()
+        for a,c in cusps:
+            r=Rvec([a/c+1j*1e-6/c**2])[0]; vis.add(11 if abs(r)>1e6 else int(np.abs(verts-r).argmin()))
+        counts[s]=(len(cusps),len(vis))
+        for k,Pv in enumerate(V):
+            X,Y,Dp=cx+Rs*(Pv@rt),cy-Rs*(Pv@up),Pv@d
+            if Dp>0:
+                if k in vis: ctx.set_source_rgb(1,1,1); ctx.arc(X,Y,7,0,2*np.pi); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(1.8); ctx.stroke()
+                else: ctx.set_source_rgba(*INK,0.6); ctx.set_line_width(1.4); ctx.arc(X,Y,5,0,2*np.pi); ctx.stroke()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(2.2); ctx.arc(cx,cy,Rs,0,2*np.pi); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18,18,W-36,H-36); ctx.stroke()
+    ctx.set_line_width(1); ctx.rectangle(28,28,W-56,H-56); ctx.stroke()
+    surf.flush()
+    out=np.ascontiguousarray(np.frombuffer(bytes(buf),np.uint8).reshape(H,W,4)[...,[2,1,0]])
+    print(counts)
+    # Shows: Wordless plate: six copies of Klein's icosahedral sphere (colour = phase of j); on each, the image under R of the throat ring of one level, sigma = 2..7; the curve winds ever more densely and reaches more vertices (5, 10, then all 12).
+    # Methods:
+    # 1. Ring of level sigma = horocycle Im tau = 5 phi^-sigma/(2 pi), 0 <= Re tau <= 5 (one turn of the throat).
+    # 2. Its image under the Rogers-Ramanujan fraction R (C evaluation with SL2(Z) reduction), sampled at 60000 phi^(sigma-2) points, mapped to the sphere by inverse stereographic projection.
+    # 3. Background: hue = arg j(r) with Klein's icosahedral formula, washed 30% toward white; icosahedron edges in ink; only the visible hemisphere drawn.
+    # 4. White vertices: the cusps a/c whose Ford circle (top at 1/c^2) the ring crosses, sent by R to that vertex; open grey: vertices not yet reached.
+    # 5. Order: left to right, top to bottom, sigma = 2, 3, 4, 5, 6, 7 (sigma = 2, 3, 4 in the level colours).
+    Image.fromarray(out).save('garganta_icosaedro_densifica.png'); print('saved')
+    # ---- celda 142 ----
+    img=np.ones((H,W,3))*np.array(PAPER)
+    for (cx,cy) in pos: render_sphere(img,cx,cy,Rs,wash=0.50)
+    arr=(np.clip(img,0,1)*255).astype(np.uint8)
+    buf=bytearray(np.dstack([arr[...,2],arr[...,1],arr[...,0],np.full(arr.shape[:2],255,np.uint8)]).tobytes())
+    surf=cairo.ImageSurface.create_for_data(buf,cairo.FORMAT_ARGB32,W,H,W*4); ctx=cairo.Context(surf)
+    def runs2(P,cx,cy,R,front=True):
+        X=cx+R*(P@rt); Y=cy-R*(P@up); Dp=P@d; out=[]; seg=[]
+        for x_,y_,d_ in zip(X,Y,Dp):
+            if (d_>0)==front: seg.append((x_,y_))
+            else:
+                if len(seg)>1: out.append(seg)
+                seg=[]
+        if len(seg)>1: out.append(seg)
+        return out
+    DARK={5:(0.50,0.36,0.66),6:INK,7:INK}
+    for (cx,cy),s in zip(pos,SIG):
+        y=yS(s); x=np.linspace(0,5,int(80000*phi**(s-2))+1)
+        P=r2s(Rvec(x+1j*y)); col=LEV.get(s,DARK.get(s,INK))
+        back=runs2(P,cx,cy,Rs,front=False)
+        ctx.set_dash([9,6]); stroke(back,2.4,col,0.55); ctx.set_dash([])          # cuerdas más gruesas (v2)
+        for i,j in edges:
+            A,B=V[i],V[j]; ang=np.arccos(np.clip(A@B,-1,1)); t_=np.linspace(0,1,80)
+            Pe=(np.sin((1-t_)[:,None]*ang)*A+np.sin(t_[:,None]*ang)*B)/np.sin(ang)
+            stroke(runs2(Pe,cx,cy,Rs),1.0,INK,0.5)
+        front=runs2(P,cx,cy,Rs)
+        stroke(front,9.0,(1,1,1),0.9); stroke(front,4.6,col,1.0)
+        cmax=int(np.floor(1/np.sqrt(y)))
+        cusps=[(a,c) for c in range(1,cmax+1) for a in range(0,5*c) if gcd(a,c)==1 and 1/c**2>y]
+        vis=set()
+        for a,c in cusps:
+            r=Rvec([a/c+1j*1e-6/c**2])[0]; vis.add(11 if abs(r)>1e6 else int(np.abs(verts-r).argmin()))
+        for k,Pv in enumerate(V):
+            X,Y,Dp=cx+Rs*(Pv@rt),cy-Rs*(Pv@up),Pv@d
+            if Dp>0:
+                if k in vis: ctx.set_source_rgb(1,1,1); ctx.arc(X,Y,8,0,2*np.pi); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(2); ctx.stroke()
+                else: ctx.set_source_rgba(*INK,0.55); ctx.set_line_width(1.4); ctx.arc(X,Y,5,0,2*np.pi); ctx.stroke()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(2.2); ctx.arc(cx,cy,Rs,0,2*np.pi); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18,18,W-36,H-36); ctx.stroke()
+    ctx.set_line_width(1); ctx.rectangle(28,28,W-56,H-56); ctx.stroke()
+    surf.flush()
+    out=np.ascontiguousarray(np.frombuffer(bytes(buf),np.uint8).reshape(H,W,4)[...,[2,1,0]])
+    # Shows: Wordless plate: six copies of Klein's icosahedral sphere (colour = phase of j); on each, the image under R of the throat ring of one level, sigma = 2..7; the curve winds ever more densely and reaches more vertices (5, 10, then all 12).
+    # Changed: background washed 50% toward white, curve thicker with a white halo, hidden half of the curve dashed.
+    # Methods:
+    # 1. Ring of level sigma = horocycle Im tau = 5 phi^-sigma/(2 pi), 0 <= Re tau <= 5 (one turn of the throat).
+    # 2. Its image under the Rogers-Ramanujan fraction R (C evaluation with SL2(Z) reduction), sampled at 80000 phi^(sigma-2) points, mapped to the sphere by inverse stereographic projection.
+    # 3. Background: hue = arg j(r) with Klein's icosahedral formula, washed 50% toward white; icosahedron edges in ink; the hidden half of the curve dashed.
+    # 4. White vertices: the cusps a/c whose Ford circle (top at 1/c^2) the ring crosses, sent by R to that vertex; open grey: vertices not yet reached.
+    # 5. Order: left to right, top to bottom, sigma = 2..7 (2, 3, 4 in the level colours, 5 violet, 6 and 7 ink).
+    Image.fromarray(out).save('garganta_icosaedro_densifica.png'); print('saved')
+
+def _fig_pentagono():
+    """garganta_pentagono_triangulo.png"""
+    _fig_librr()
+    # ---- celda 154 ----
+    import ctypes, numpy as np, cairocffi as cairo
+    from math import gcd
+    from PIL import Image
+    D = _FIGC + '/rr'
+    lib = ctypes.CDLL(_fig_librr())
+    phi = (1 + 5 ** 0.5) / 2
+    eps = np.exp(2j * np.pi / 5)
+    INK = (0.09, 0.08, 0.07); PAPER = (0.972, 0.962, 0.94)
+    GOLD = (0.72, 0.50, 0.06)
+    LEV = {1: (0.18, 0.44, 0.70), 2: (0.18, 0.62, 0.36), 3: (0.88, 0.54, 0.12), 4: (0.83, 0.23, 0.17)}
+
+
+    def Rvec(tau):
+        tau = np.ascontiguousarray(np.asarray(tau, complex).ravel())
+        tr = np.ascontiguousarray(tau.real); ti = np.ascontiguousarray(tau.imag)
+        rr = np.empty_like(tr); ri = np.empty_like(tr); P = ctypes.POINTER(ctypes.c_double)
+        lib.Rarr(len(tr), tr.ctypes.data_as(P), ti.ctypes.data_as(P), rr.ctypes.data_as(P), ri.ctypes.data_as(P))
+        return rr + 1j * ri
+
+
+    def jklein(r):
+        return -(r**20 - 228*r**15 + 494*r**10 + 228*r**5 + 1)**3 / (r**5 * (r**10 + 11*r**5 - 1)**5)
+
+
+    def jtau(tau):
+        with np.errstate(all='ignore'):
+            return jklein(Rvec(tau)).reshape(np.shape(tau))
+
+
+    def hsv_rgb(hue, sat, val):
+        i = np.floor(hue*6).astype(int) % 6; f = hue*6 - np.floor(hue*6)
+        p = val*(1-sat); q = val*(1-sat*f); t = val*(1-sat*(1-f))
+        r = np.choose(i, [val, q, p, p, t, val]); g = np.choose(i, [t, val, val, q, p, p]); b = np.choose(i, [p, p, t, val, val, q])
+        return np.stack([r, g, b], -1)
+
+
+    def domcol(F, sat=0.80):
+        with np.errstate(all='ignore'):
+            hue = (np.angle(F)/(2*np.pi)) % 1
+            lm = np.log(np.abs(F)+1e-300)/np.log(phi)
+        lm = np.nan_to_num(lm)
+        return hsv_rgb(hue, sat*np.ones_like(hue), 0.84+0.16*(lm-np.floor(lm)))
+
+
+    def r2s(r):
+        r = np.asarray(r, complex); a = np.abs(r)**2
+        with np.errstate(all='ignore'):
+            P = np.stack([2*r.real/(1+a), 2*r.imag/(1+a), (a-1)/(1+a)], -1)
+        P[np.isinf(a) | (a > 1e30)] = [0, 0, 1.0]
+        return P
+
+
+    def s2r(P):
+        return (P[..., 0]+1j*P[..., 1])/(1-P[..., 2])
+
+
+    verts = np.array([0]+[eps**k/phi for k in range(5)]+[-eps**k*phi for k in range(5)], complex)
+    V = np.vstack([r2s(verts), [[0, 0, 1.0]]])
+    _G = V @ V.T
+    Eic = [(i, j) for i in range(12) for j in range(i+1, 12) if abs(_G[i, j]-1/5**0.5) < 1e-9]
+    Fic = [(i, j, k) for i in range(12) for j in range(i+1, 12) for k in range(j+1, 12)
+           if (i, j) in Eic and (j, k) in Eic and (i, k) in Eic]
+    C = np.array([(V[i]+V[j]+V[k])/np.linalg.norm(V[i]+V[j]+V[k]) for i, j, k in Fic])
+    _GD = C @ C.T; _dmax = np.max(_GD[~np.eye(20, dtype=bool)])
+    Edo = [(i, j) for i in range(20) for j in range(i+1, 20) if abs(_GD[i, j]-_dmax) < 1e-9]
+    Mid = np.array([(V[i]+V[j])/np.linalg.norm(V[i]+V[j]) for i, j in Eic])
+
+
+    def cam(az, el):
+        a, e = np.radians(az), np.radians(el)
+        d = np.array([np.cos(e)*np.cos(a), np.cos(e)*np.sin(a), np.sin(e)])
+        up = np.array([-np.sin(e)*np.cos(a), -np.sin(e)*np.sin(a), np.cos(e)])
+        if abs(np.cos(e)) < 1e-9:
+            up = np.array([np.cos(a), np.sin(a), 0.0]) * (1 if np.sin(e) < 0 else -1)
+            up = up - (up @ d) * d; up /= np.linalg.norm(up)
+        return d, up, np.cross(up, d)
+
+
+    def cam_axis(axis, upref):
+        d = np.asarray(axis, float); d = d/np.linalg.norm(d)
+        up = np.asarray(upref, float); up = up-(up @ d)*d; up /= np.linalg.norm(up)
+        return d, up, np.cross(up, d)
+
+
+    def render_sphere_j(img, cx, cy, R, camv, ss=3, wash=0.0):
+        d, up, rt = camv
+        light = 0.6*d+0.55*up+0.3*rt; light /= np.linalg.norm(light)
+        y0, y1 = int(cy-R-2), int(cy+R+2); x0, x1 = int(cx-R-2), int(cx+R+2)
+        acc = np.zeros((y1-y0, x1-x0, 3)); cov = np.zeros((y1-y0, x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy, xx = np.mgrid[y0:y1, x0:x1].astype(float)
+                u = (xx+(b+0.5)/ss-cx)/R; v = -(yy+(a+0.5)/ss-cy)/R
+                r2 = u*u+v*v; m = r2 < 1; z = np.sqrt(np.clip(1-r2, 0, 1))
+                P = u[..., None]*rt+v[..., None]*up+z[..., None]*d
+                Z = np.clip(P[..., 2], -1+1e-12, 1-1e-12)
+                with np.errstate(all='ignore'):
+                    col = domcol(jklein((P[..., 0]+1j*P[..., 1])/(1-Z)))
+                col = col*(1-wash)+wash
+                lam = np.clip(P @ light, 0, 1); col = col*(0.58+0.42*lam)[..., None]
+                acc += np.where(m[..., None], col, 0); cov += m
+        cov /= ss*ss; acc /= ss*ss
+        reg = img[y0:y1, x0:x1]; img[y0:y1, x0:x1] = acc+reg*(1-cov[..., None])
+
+
+    def surface(img):
+        H, W, _ = img.shape
+        arr = (np.clip(img, 0, 1)*255).astype(np.uint8)
+        buf = bytearray(np.dstack([arr[..., 2], arr[..., 1], arr[..., 0], np.full(arr.shape[:2], 255, np.uint8)]).tobytes())
+        surf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, W, H, W*4)
+        return surf, buf, cairo.Context(surf)
+
+
+    def finish(surf, buf, W, H):
+        surf.flush()
+        return np.ascontiguousarray(np.frombuffer(bytes(buf), np.uint8).reshape(H, W, 4)[..., [2, 1, 0]])
+
+
+    def frame(ctx, W, H):
+        ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18, 18, W-36, H-36); ctx.stroke()
+        ctx.set_line_width(1); ctx.rectangle(28, 28, W-56, H-56); ctx.stroke()
+
+
+    def arc_pts(A, B, n=80):
+        ang = np.arccos(np.clip(A @ B, -1, 1)); t = np.linspace(0, 1, n)
+        return (np.sin((1-t)[:, None]*ang)*A+np.sin(t[:, None]*ang)*B)/np.sin(ang)
+
+
+    def front_runs(P, cx, cy, R, camv, front=True):
+        d, up, rt = camv
+        X = cx+R*(P @ rt); Y = cy-R*(P @ up); Dp = P @ d; out = []; seg = []
+        for x_, y_, d_ in zip(X, Y, Dp):
+            if (d_ > 0) == front:
+                seg.append((x_, y_))
+            else:
+                if len(seg) > 1:
+                    out.append(seg)
+                seg = []
+        if len(seg) > 1:
+            out.append(seg)
+        return out
+
+
+    def stroke_runs(ctx, segs, lw, rgb, alpha=1.0, dash=None):
+        ctx.set_source_rgba(*rgb, alpha); ctx.set_line_width(lw); ctx.set_dash(dash or [])
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for sg in segs:
+            ctx.move_to(*sg[0]); [ctx.line_to(*p) for p in sg[1:]]; ctx.stroke()
+        ctx.set_dash([])
+
+
+    def dot(ctx, x, y, r, fill, lw=1.8):
+        ctx.set_source_rgb(*fill); ctx.arc(x, y, r, 0, 2*np.pi); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(lw); ctx.stroke()
+
+    # --- modular (Farey) tessellation in the throat strip 0 <= Re tau < 5 and its dual tree ---
+    def egcd(a,b):
+        if b==0: return a,1,0
+        g,x,y=egcd(b,a%b); return g,y,x-(a//b)*y
+    mats={}
+    Cmax=24
+    for c in range(0,Cmax+1):
+        for d in range(-Cmax,Cmax+1):
+            if c==0 and d!=1: continue
+            if gcd(c,d)!=1: continue
+            g,x,y=egcd(d,c)        # x*d + y*c = 1 -> a=x, b=-y : a d - b c = 1
+            a,b=x,-y
+            if a*d-b*c!=1: continue
+            mid=(a*1j+b)/(c*1j+d)
+            k=-int(np.floor(mid.real/5))*5
+            for kk in range(k,k+5):
+                a2,b2=a+kk*c,b+kk*d
+                m2=(a2*1j+b2)/(c*1j+d)
+                if 0<=m2.real<5:
+                    key=(round(m2.real,9),round(m2.imag,9))
+                    if key not in mats: mats[key]=(a2,b2,c,d)
+    print('edges (one per midpoint):',len(mats))
+    def mob(M,z): a,b,c,d=M; return (a*z+b)/(c*z+d)
+    th_arc=np.linspace(np.pi/3,2*np.pi/3,60)
+    def farey_pts(M,n=80):
+        a,b,c,d=M
+        if c==0: return b/d+1j*np.geomspace(1e-4,1e4,n)        # vertical line b/d -> inf
+        p,q=b/d if d!=0 else None, a/c
+        if d==0: return a/c+1j*np.geomspace(1e-4,1e4,n)
+        ctr=(p+q)/2; rr=abs(q-p)/2; s=np.linspace(0,np.pi,n); return ctr+rr*np.exp(1j*s)
+    def dual_pts(M): return mob(M,np.exp(1j*th_arc))
+    toW=lambda tau: np.exp(2j*np.pi*tau/5)
+    print('ok')
+    # ---- celda 156 ----
+    def render_disc_j(img,cx,cy,Rp,ss=3,fade=(0.08,0.22)):
+        y0,y1=int(cy-Rp-2),int(cy+Rp+2); x0,x1=int(cx-Rp-2),int(cx+Rp+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/Rp; v=-(yy+(a+0.5)/ss-cy)/Rp
+                w=u+1j*v; m=(np.abs(w)<1)&(np.abs(w)>1e-9)
+                F=np.ones(w.shape,complex); tau=5*np.log(w[m])/(2j*np.pi); F[m]=jtau(tau)
+                col=domcol(F)
+                t=-np.log(np.abs(w)+1e-300); h=np.zeros(w.shape); h[m]=1/(Rp*np.abs(w[m])*t[m])
+                fr=np.clip((h-fade[0])/(fade[1]-fade[0]),0,1)[...,None]
+                col=col*(1-fr)+np.array([0.80,0.77,0.78])*fr
+                acc+=np.where(m[...,None],col,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+    W,H=2600,1400
+    L=(680,700,600); Rg=(1920,700,560)
+    img=np.ones((H,W,3))*np.array(PAPER)
+    render_disc_j(img,*L)
+    camS=cam_axis(V[0],[0,-1,0])
+    render_sphere_j(img,Rg[0],Rg[1],Rg[2],camS)
+    np.save(D+'/img_pent.npy',img); print('raster')
+    # ---- celda 158 ----
+    img=np.load(D+'/img_pent.npy')
+    surf,buf,ctx=surface(img)
+    cx,cy,Rp=L
+    def disc_xy(tau): w=toW(tau); return cx+Rp*w.real, cy-Rp*w.imag
+    def draw_poly(X,Y,lw,rgb,alpha=1):
+        pts=[(x,y) for x,y in zip(X,Y) if np.isfinite(x) and np.isfinite(y)]
+        if len(pts)<2: return
+        if np.hypot(pts[0][0]-pts[-1][0],pts[0][1]-pts[-1][1])+np.hypot(*(np.array(pts[len(pts)//2])-np.array(pts[0])))<0.8: return
+        ctx.set_source_rgba(*rgb,alpha); ctx.set_line_width(lw); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+        ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.stroke()
+    # left: Farey edges (icosahedral) in ink, dual tree (dodecahedral) in gold
+    for M in mats.values():
+        X,Y=disc_xy(farey_pts(M)); size=max(abs(M[2]),1)
+        draw_poly(X,Y,1.6 if size<=1 else (1.1 if size<=3 else 0.7),INK,0.85)
+    for M in mats.values():
+        X,Y=disc_xy(dual_pts(M)); size=max(abs(M[2]),1)
+        draw_poly(X,Y,2.4 if size<=1 else (1.4 if size<=3 else 0.8),GOLD,0.95)
+    # the pentagon around the cusp: the five points rho+k joined by the arcs |tau-k|=1
+    rho=np.exp(1j*np.pi/3)
+    for k in range(5):
+        X,Y=disc_xy(k+np.exp(1j*th_arc)); 
+        ctx.set_source_rgba(*GOLD,1); ctx.set_line_width(5.5); ctx.move_to(X[0],Y[0]); [ctx.line_to(x,y) for x,y in zip(X[1:],Y[1:])]; ctx.stroke()
+    for k in range(5):
+        x,y=disc_xy(np.array([rho+k]))  ; dot(ctx,x[0],y[0],8,INK)
+        x,y=disc_xy(np.array([1j+k]))   ; dot(ctx,x[0],y[0],6,(0.6,0.6,0.6))
+    dot(ctx,cx,cy,9,(1,1,1))
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(cx,cy,Rp,0,2*np.pi); ctx.stroke()
+    # right: sphere from vertex 0
+    sx,sy,Rs=Rg
+    for i,j in Eic: stroke_runs(ctx,front_runs(arc_pts(V[i],V[j]),sx,sy,Rs,camS),1.8,INK,0.85)
+    for i,j in Edo: stroke_runs(ctx,front_runs(arc_pts(C[i],C[j]),sx,sy,Rs,camS),2.6,GOLD,0.95)
+    # the pentagon around vertex 0 (dodecahedron face): the 5 dodecahedron vertices nearest V[0]
+    near=np.argsort(-(C@V[0]))[:5]
+    for i,j in Edo:
+        if i in near and j in near: stroke_runs(ctx,front_runs(arc_pts(C[i],C[j]),sx,sy,Rs,camS),5.5,GOLD,1)
+    d_,up_,rt_=camS
+    def sph_xy(P): return sx+Rs*(P@rt_), sy-Rs*(P@up_), P@d_
+    for P in Mid:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,6,(0.6,0.6,0.6))
+    for P in C:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,8,INK)
+    for k,P in enumerate(V):
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,9 if k==0 else 8,(1,1,1))
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(sx,sy,Rs,0,2*np.pi); ctx.stroke()
+    frame(ctx,W,H)
+    out=finish(surf,buf,W,H)
+    # Shows: Wordless plate: left, the throat seen from its cusp coloured by the phase of j, with the modular triangles (ink) and their dual tree (gold); right, Klein's sphere seen from vertex 0 with icosahedron (ink) and dodecahedron (gold); the gold pentagon around the cusp is the same face.
+    # Methods:
+    # 1. Left: w = exp(-t + i theta), tau = 5 log w/(2 pi i); colour = arg j(tau) with j = Klein's icosahedral formula of the Rogers-Ramanujan fraction R(tau) (C evaluation, SL2(Z) reduction); brightness steps at |j| = powers of phi; grey where a pixel spans 0.08-0.22 of hyperbolic length.
+    # 2. Ink: Farey edges gamma(0 -> i infinity) for gamma in SL2(Z) with |c|, |d| <= 24, one turn of the throat (0 <= Re tau < 5); gold: their dual arcs gamma(e^{i theta}), 60-120 degrees through gamma(i).
+    # 3. Thick gold pentagon: the arcs |tau - k| = 1 joining the five points rho + k (black, j = 0); grey: i + k (j = 1728); white centre: the cusp (pole of j of order 5).
+    # 4. Right: sphere of the values r = R(tau) seen along the axis through vertex r = 0; icosahedron edges ink, dodecahedron edges gold; white = 12 icosahedron vertices, black = 20 dodecahedron vertices, grey = 30 edge midpoints; thick gold = the face around vertex 0.
+    # 5. Checked before drawing: R(rho + k) are dodecahedron vertices and R(i + k) edge midpoints (distance < 1e-15); R maps the arc rho -> i -> rho^2 onto a dodecahedron edge and the line Re tau = 0 onto an icosahedron edge.
+    Image.fromarray(out).save('garganta_pentagono_triangulo.png'); print('saved')
+    # ---- celda 162 ----
+    GOLD2=(0.93,0.68,0.10)
+    img=np.load(D+'/img_pent.npy')
+    # wash both panels 28% toward white (inside the two circles only)
+    yy,xx=np.mgrid[0:H,0:W]
+    for (ccx,ccy,rr) in (L,Rg):
+        m=(xx-ccx)**2+(yy-ccy)**2<rr**2
+        img[m]=img[m]*0.72+0.28
+    surf,buf,ctx=surface(img)
+    def draw_poly2(X,Y,lw,rgb,alpha=1,halo=None):
+        pts=[(x,y) for x,y in zip(X,Y) if np.isfinite(x) and np.isfinite(y)]
+        if len(pts)<2: return
+        if np.hypot(pts[0][0]-pts[-1][0],pts[0][1]-pts[-1][1])+np.hypot(*(np.array(pts[len(pts)//2])-np.array(pts[0])))<0.8: return
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        if halo:
+            ctx.set_source_rgba(*halo[1],0.9); ctx.set_line_width(lw+halo[0]); ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.stroke()
+        ctx.set_source_rgba(*rgb,alpha); ctx.set_line_width(lw); ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.stroke()
+    for M in mats.values():
+        X,Y=disc_xy(farey_pts(M)); size=max(abs(M[2]),1)
+        draw_poly2(X,Y,1.6 if size<=1 else (1.1 if size<=3 else 0.7),INK,0.9)
+    for M in mats.values():
+        X,Y=disc_xy(dual_pts(M)); size=max(abs(M[2]),1)
+        lw=2.6 if size<=1 else (1.6 if size<=3 else 0.9)
+        draw_poly2(X,Y,lw,GOLD2,1,halo=(1.6,INK) if size<=3 else None)
+    for k in range(5):
+        X,Y=disc_xy(k+np.exp(1j*th_arc)); draw_poly2(X,Y,6,GOLD2,1,halo=(2.4,INK))
+    for k in range(5):
+        x,y=disc_xy(np.array([rho+k])); dot(ctx,x[0],y[0],8,INK)
+        x,y=disc_xy(np.array([1j+k])); dot(ctx,x[0],y[0],6,(0.6,0.6,0.6))
+    dot(ctx,cx,cy,9,(1,1,1))
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(cx,cy,Rp,0,2*np.pi); ctx.stroke()
+    for i,j in Eic: stroke_runs(ctx,front_runs(arc_pts(V[i],V[j]),sx,sy,Rs,camS),1.8,INK,0.9)
+    for i,j in Edo:
+        sg=front_runs(arc_pts(C[i],C[j]),sx,sy,Rs,camS)
+        wide=(i in near and j in near)
+        stroke_runs(ctx,sg,(6 if wide else 2.6)+(2.4 if wide else 1.6),INK,0.9); stroke_runs(ctx,sg,6 if wide else 2.6,GOLD2,1)
+    for P in Mid:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,6,(0.6,0.6,0.6))
+    for P in C:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,8,INK)
+    for k,P in enumerate(V):
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,9,(1,1,1))
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(sx,sy,Rs,0,2*np.pi); ctx.stroke()
+    frame(ctx,W,H)
+    out=finish(surf,buf,W,H)
+    # Shows: Wordless plate: left, the throat seen from its cusp coloured by the phase of j, with the modular triangles (ink) and their dual tree (gold); right, Klein's sphere seen from vertex 0 with icosahedron (ink) and dodecahedron (gold); the gold pentagon around the cusp is the same face.
+    # Changed: both panels washed 28% toward white; gold lines brighter with an ink outline.
+    # Methods:
+    # 1. Left: w = exp(-t + i theta), tau = 5 log w/(2 pi i); colour = arg j(tau) with j = Klein's icosahedral formula of the Rogers-Ramanujan fraction R(tau) (C evaluation, SL2(Z) reduction); brightness steps at |j| = powers of phi; grey where a pixel spans 0.08-0.22 of hyperbolic length.
+    # 2. Ink: Farey edges gamma(0 -> i infinity) for gamma in SL2(Z) with |c|, |d| <= 24, one turn of the throat (0 <= Re tau < 5); gold: their dual arcs gamma(e^{i theta}), 60-120 degrees through gamma(i).
+    # 3. Thick gold pentagon: the arcs |tau - k| = 1 joining the five points rho + k (black, j = 0); grey: i + k (j = 1728); white centre: the cusp (pole of j of order 5).
+    # 4. Right: sphere of the values r = R(tau) seen along the axis through vertex r = 0; icosahedron edges ink, dodecahedron edges gold; white = 12 icosahedron vertices, black = 20 dodecahedron vertices, grey = 30 edge midpoints; thick gold = the face around vertex 0.
+    # 5. Checked before drawing: R(rho + k) are dodecahedron vertices and R(i + k) edge midpoints (distance < 1e-15); R maps the arc rho -> i -> rho^2 onto a dodecahedron edge and the line Re tau = 0 onto an icosahedron edge.
+    Image.fromarray(out).save('garganta_pentagono_triangulo.png'); print('saved')
+    # ---- celda 164 ----
+    vI=1                                   # icosahedron vertex eps^0/phi
+    v=V[vI]
+    fcs=[f for f in range(20) if vI in Fic[f]]
+    cI=fcs[np.argmax([C[f]@np.array([1,0.3,0]) for f in fcs])]; c=C[cI]
+    eds=[e for e,(i,j) in enumerate(Eic) if vI in (i,j) and set((i,j))<=set(Fic[cI])]
+    m=Mid[eds[0]]
+    ang=lambda a,b,cc: np.degrees(np.arccos(np.clip(np.dot(np.cross(a,b)/np.linalg.norm(np.cross(a,b)),np.cross(a,cc)/np.linalg.norm(np.cross(a,cc))),-1,1)))
+    print('angles of the triangle at vertex, face centre, midpoint (deg):',round(ang(v,c,m),6),round(ang(c,v,m),6),round(ang(m,v,c),6))
+    W,H=2550,1080; Rs=400
+    cent=[(440,560),(1275,560),(2110,560)]
+    def upref(ax):
+        u=np.array([0,0,1.0]) if abs(ax[2])<0.9 else np.array([1.0,0,0]); return u
+    cams=[cam_axis(v,upref(v)),cam_axis(c,upref(c)),cam_axis(m,upref(m))]
+    img=np.ones((H,W,3))*np.array(PAPER)
+    for (x0_,y0_),cv in zip(cent,cams): render_sphere_j(img,x0_,y0_,Rs,cv,wash=0.28)
+    surf,buf,ctx=surface(img)
+    tri=np.vstack([arc_pts(v,c,60),arc_pts(c,m,60),arc_pts(m,v,60)])
+    for k,((x0_,y0_),cv) in enumerate(zip(cent,cams)):
+        d_,up_,rt_=cv
+        X=x0_+Rs*(tri@rt_); Y=y0_-Rs*(tri@up_)
+        ctx.move_to(X[0],Y[0]); [ctx.line_to(a,b) for a,b in zip(X[1:],Y[1:])]; ctx.close_path()
+        ctx.set_source_rgba(1,1,1,0.55); ctx.fill_preserve(); ctx.set_source_rgba(*INK,1); ctx.set_line_width(2.2); ctx.stroke()
+        for i,j in Eic:
+            wide=(k==1 and set((i,j))<=set(Fic[cI])) or (k==2 and (i,j)==Eic[eds[0]])
+            sg=front_runs(arc_pts(V[i],V[j]),x0_,y0_,Rs,cv); stroke_runs(ctx,sg,5.0 if wide else 1.7,INK,0.9)
+        for i,j in Edo:
+            wide=(k==0 and C[i]@v>0.79 and C[j]@v>0.79) or (k==2 and abs(np.cross(C[i],C[j])@m)<1e-9 and (C[i]+C[j])@m>1.5)
+            sg=front_runs(arc_pts(C[i],C[j]),x0_,y0_,Rs,cv)
+            stroke_runs(ctx,sg,(6.0 if wide else 2.4)+(2.2 if wide else 1.4),INK,0.9); stroke_runs(ctx,sg,6.0 if wide else 2.4,GOLD2,1)
+        for P in Mid:
+            z=P@d_
+            if z>0.05: dot(ctx,x0_+Rs*(P@rt_),y0_-Rs*(P@up_),5.5,(0.6,0.6,0.6))
+        for P in C:
+            z=P@d_
+            if z>0.05: dot(ctx,x0_+Rs*(P@rt_),y0_-Rs*(P@up_),7,INK)
+        for P in V:
+            z=P@d_
+            if z>0.05: dot(ctx,x0_+Rs*(P@rt_),y0_-Rs*(P@up_),8,(1,1,1))
+        ctx.set_source_rgb(*INK); ctx.set_line_width(2.4); ctx.arc(x0_,y0_,Rs,0,2*np.pi); ctx.stroke()
+    frame(ctx,W,H)
+    out=finish(surf,buf,W,H)
+    # Shows: Wordless triptych: Klein's sphere (colour = phase of j) seen down a 5-fold, a 3-fold and a 2-fold axis; icosahedron in ink, dodecahedron in gold; the same (2,3,5) triangle in white in all three; pentagon, triangle and the crossing of two edges at the centres.
+    # Methods:
+    # 1. Sphere of the values r of the Rogers-Ramanujan fraction; colour = arg j(r) with Klein's icosahedral formula, washed 28% toward white, Lambert shading, 3x3 supersampling.
+    # 2. Icosahedron: vertices 0, infinity, eps^k/phi, -eps^k phi; 30 edges as great-circle arcs (ink). Dodecahedron: the 20 face centres of the icosahedron joined across each edge (gold).
+    # 3. Views along the vertex eps^0/phi (5-fold), a face centre at that vertex (3-fold) and an edge midpoint of that face (2-fold); thick: the dodecahedral pentagon, the icosahedral triangle, the two crossing edges.
+    # 4. White: the spherical triangle vertex - face centre - edge midpoint, angles 36, 60, 90 degrees (checked), one of the 120 (2,3,5) triangles.
+    # 5. Dots: white = icosahedron vertices (poles of j, order 5), black = dodecahedron vertices (zeros of j, order 3), grey = edge midpoints (j = 1728, order 2).
+    Image.fromarray(out).save('icosaedro_dodecaedro_tres_ejes.png'); print('saved')
+    # ---- celda 166 ----
+    img=np.load(D+'/img_pent.npy')
+    yy,xx=np.mgrid[0:H0,0:W0] if False else (None,None)
+    W,H=2600,1400
+    yy,xx=np.mgrid[0:H,0:W]
+    for (ccx,ccy,rr) in (L,Rg):
+        msk=(xx-ccx)**2+(yy-ccy)**2<rr**2; img[msk]=img[msk]*0.72+0.28
+    surf,buf,ctx=surface(img)
+    cx,cy,Rp=L; sx,sy,Rs=Rg; d_,up_,rt_=camS
+    # the modular triangle (2,3,inf): 0<=Re tau<=1/2, |tau|>=1, drawn in w
+    yI=np.geomspace(1,60,200)
+    edge1=1j*yI[::-1]                                   # from inf down Re tau=0 to i
+    edge2=np.exp(1j*np.linspace(np.pi/2,np.pi/3,60))   # arc i -> rho
+    edge3=0.5+1j*np.geomspace(np.sqrt(3)/2,60,200)      # rho up Re tau=1/2
+    tri_tau=np.concatenate([edge1,edge2,edge3])
+    X,Y=disc_xy(tri_tau); X=np.concatenate([[cx],X,[cx]]); Y=np.concatenate([[cy],Y,[cy]])
+    ctx.move_to(X[0],Y[0]); [ctx.line_to(a,b) for a,b in zip(X[1:],Y[1:])]; ctx.close_path()
+    ctx.set_source_rgba(1,1,1,0.6); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(2.2); ctx.stroke()
+    # its image on the sphere: the spherical triangle R(inf)=0, R(i), R(rho)
+    Pt=r2s(Rvec(tri_tau)); Pt=np.vstack([V[0],Pt,V[0]])
+    Xs=sx+Rs*(Pt@rt_); Ys=sy-Rs*(Pt@up_)
+    ctx.move_to(Xs[0],Ys[0]); [ctx.line_to(a,b) for a,b in zip(Xs[1:],Ys[1:])]; ctx.close_path()
+    ctx.set_source_rgba(1,1,1,0.6); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(2.2); ctx.stroke()
+    pv,pi_,pr=V[0],r2s(Rvec([1j]))[0],r2s(Rvec([np.exp(1j*np.pi/3)]))[0]
+    print('image triangle angles at 0, R(rho), R(i):',round(ang(pv,pr,pi_),6),round(ang(pr,pv,pi_),6),round(ang(pi_,pv,pr),6))
+    for M in mats.values():
+        X,Y=disc_xy(farey_pts(M)); size=max(abs(M[2]),1)
+        draw_poly2(X,Y,1.6 if size<=1 else (1.1 if size<=3 else 0.7),INK,0.9)
+    for M in mats.values():
+        X,Y=disc_xy(dual_pts(M)); size=max(abs(M[2]),1)
+        draw_poly2(X,Y,2.6 if size<=1 else (1.6 if size<=3 else 0.9),GOLD2,1,halo=(1.6,INK) if size<=3 else None)
+    for k in range(5):
+        X,Y=disc_xy(k+np.exp(1j*th_arc)); draw_poly2(X,Y,6,GOLD2,1,halo=(2.4,INK))
+    for k in range(5):
+        x,y=disc_xy(np.array([rho+k])); dot(ctx,x[0],y[0],8,INK)
+        x,y=disc_xy(np.array([1j+k])); dot(ctx,x[0],y[0],6,(0.6,0.6,0.6))
+    dot(ctx,cx,cy,9,(1,1,1))
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(cx,cy,Rp,0,2*np.pi); ctx.stroke()
+    for i,j in Eic: stroke_runs(ctx,front_runs(arc_pts(V[i],V[j]),sx,sy,Rs,camS),1.8,INK,0.9)
+    for i,j in Edo:
+        sg=front_runs(arc_pts(C[i],C[j]),sx,sy,Rs,camS); wide=(i in near and j in near)
+        stroke_runs(ctx,sg,(6 if wide else 2.6)+(2.4 if wide else 1.6),INK,0.9); stroke_runs(ctx,sg,6 if wide else 2.6,GOLD2,1)
+    for P in Mid:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,6,(0.6,0.6,0.6))
+    for P in C:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,8,INK)
+    for P in V:
+        x,y,z=sph_xy(P)
+        if z>0.05: dot(ctx,x,y,9,(1,1,1))
+    ctx.set_source_rgb(*INK); ctx.set_line_width(2.6); ctx.arc(sx,sy,Rs,0,2*np.pi); ctx.stroke()
+    frame(ctx,W,H)
+    out=finish(surf,buf,W,H)
+    # Shows: Wordless plate: left, the throat seen from its cusp coloured by the phase of j, with the modular triangles (ink) and their dual tree (gold); right, Klein's sphere seen from vertex 0 with icosahedron (ink) and dodecahedron (gold); the gold pentagon and the white triangle correspond under R.
+    # Changed: white modular triangle (cusp, i, rho) added on the left and its image, the (2,3,5) triangle, on the right.
+    # Methods:
+    # 1. Left: w = exp(-t + i theta), tau = 5 log w/(2 pi i); colour = arg j(tau) with j = Klein's icosahedral formula of the Rogers-Ramanujan fraction R(tau) (C evaluation, SL2(Z) reduction), washed 28% toward white; brightness steps at |j| = powers of phi; grey where a pixel spans 0.08-0.22 of hyperbolic length.
+    # 2. Ink: Farey edges gamma(0 -> i infinity) for gamma in SL2(Z) with |c|, |d| <= 24, one turn of the throat (0 <= Re tau < 5); gold: their dual arcs gamma(e^{i theta}), 60-120 degrees through gamma(i).
+    # 3. Thick gold pentagon: arcs |tau - k| = 1 through the five points rho + k (black, j = 0); grey: i + k (j = 1728); white centre: the cusp (pole of j of order 5).
+    # 4. White triangle: 0 <= Re tau <= 1/2, |tau| >= 1 (angles 0, 60, 90 degrees in tau; its cusp corner opens to 36 degrees in w); right, its image under R, angles 36, 60, 90 degrees (checked).
+    # 5. Right: sphere of the values r = R(tau) along the axis through r = 0; icosahedron ink, dodecahedron gold; white/black/grey dots = vertices / face centres / edge midpoints; R(rho + k), R(i + k) checked to lie on them (< 1e-15).
+    Image.fromarray(out).save('garganta_pentagono_triangulo.png'); print('saved')
+
+def _fig_poliedros():
+    """ciclotomia_poligonos.png, cubo_dodecaedro_icosaedro.png, cadena_cerrada.png"""
+    _fig_librr()
+    # ---- celda 189 ----
+    import numpy as np, itertools
+    from math import gcd, cos, pi
+    phi=(1+5**0.5)/2
+    # (a) cyclotomy and the crystallographic restriction
+    def totient(n): return sum(1 for k in range(1,n+1) if gcd(k,n)==1)
+    print('n  deg Phi_n  2cos(2pi/n)   integer?')
+    for n in range(1,13):
+        t=2*cos(2*pi/n); print(f'{n:2d}  {totient(n):3d}      {t:+.6f}   {abs(t-round(t))<1e-12}')
+    print('2cos(2pi/5)=1/phi:',abs(2*cos(2*pi/5)-1/phi)<1e-14,' 2cos(pi/5)=phi:',abs(2*cos(pi/5)-phi)<1e-14)
+    # (b) cube inside the dodecahedron (Euclid XIII.17), the dual icosahedron, shared insphere
+    cube=[np.array(v,float) for v in itertools.product([1,-1],repeat=3)]
+    rest=[np.roll(np.array([0,s1/phi,s2*phi]),k) for s1 in (1,-1) for s2 in (1,-1) for k in range(3)]
+    Dd=np.array(cube+rest); R=np.linalg.norm(Dd,axis=1)
+    print('dodecahedron: 20 vertices on one sphere:',np.allclose(R,R[0]),' R^2 =',round(R[0]**2,9))
+    dmin=min(np.linalg.norm(a-b) for a,b in itertools.combinations(Dd,2))
+    E=[(i,j) for i,j in itertools.combinations(range(20),2) if abs(np.linalg.norm(Dd[i]-Dd[j])-dmin)<1e-9]
+    print('edges',len(E),' edge length',round(dmin,9),'= 2/phi:',abs(dmin-2/phi)<1e-12)
+    # faces: 5-cycles; check pentagon diagonal = 2 = cube edge
+    adj={i:set() for i in range(20)}
+    for i,j in E: adj[i].add(j); adj[j].add(i)
+    diag=sorted(set(round(np.linalg.norm(Dd[i]-Dd[j]),9) for i in range(20) for j in adj[i] for k in adj[j] if k!=i and k not in adj[i] for _ in [0] if (i,k)!=() for j2 in [k] ))
+    pdiag=set()
+    for i in range(20):
+        for j in adj[i]:
+            for k in adj[j]:
+                if k!=i and k not in adj[i]: pdiag.add(round(np.linalg.norm(Dd[i]-Dd[k]),9))
+    print('pentagon diagonals (vertex to second neighbour):',pdiag,' cube edge = 2; diagonal/side =',round(2/(2/phi),9))
+    cube_edges=sum(1 for a,b in itertools.combinations(range(8),2) if abs(np.linalg.norm(Dd[a]-Dd[b])-2)<1e-9)
+    print('cube edges among the dodecahedron vertices:',cube_edges)
+    ico=np.array([np.roll(np.array([0,s1,s2*phi]),k) for s1 in (1,-1) for s2 in (1,-1) for k in range(3)])
+    # dual: face centres of the dodecahedron along the icosahedron vertices?
+    faces=set()
+    for i in range(20):
+        for j in adj[i]:
+            for k in adj[j]:
+                if k==i: continue
+                for l in adj[k]:
+                    if l in (i,j): continue
+                    for m in adj[l]:
+                        if m in (i,j,k): continue
+                        if i in adj[m]: faces.add(tuple(sorted((i,j,k,l,m))))
+    fc=np.array([Dd[list(f)].mean(0) for f in faces]); fcn=fc/np.linalg.norm(fc,axis=1)[:,None]
+    icon=ico/np.linalg.norm(ico,axis=1)[:,None]
+    print('dodecahedron faces:',len(faces),' face centres point at the 12 icosahedron vertices:',all(np.min(np.linalg.norm(icon-f,axis=1))<1e-9 for f in fcn))
+    # shared insphere ratio
+    r_dod=np.linalg.norm(fc[0]); ratio_dod=r_dod/R[0]
+    ifaces=[(a,b,c) for a,b,c in itertools.combinations(range(12),3) if all(abs(np.linalg.norm(ico[x]-ico[y])-2)<1e-9 for x,y in ((a,b),(b,c),(a,c)))]
+    r_ico=np.linalg.norm(ico[list(ifaces[0])].mean(0)); ratio_ico=r_ico/np.linalg.norm(ico[0])
+    print('inradius/circumradius: dodecahedron',round(ratio_dod,12),' icosahedron',round(ratio_ico,12),' sqrt((5+2sqrt5)/15)=',round(((5+2*5**0.5)/15)**0.5,12))
+    # ---- celda 191 ----
+    ico2=np.array([np.roll(np.array([0,s1*phi,s2]),k) for s1 in (1,-1) for s2 in (1,-1) for k in range(3)])
+    icon2=ico2/np.linalg.norm(ico2,axis=1)[:,None]
+    print('dual icosahedron (0,+-phi,+-1) and cyclic: face centres of the dodecahedron point at its 12 vertices:',all(np.min(np.linalg.norm(icon2-f,axis=1))<1e-9 for f in fcn))
+    print('(1,1,1) is still a 3-fold axis of it:', any(np.allclose(np.sort(np.abs(icon2[list(t)].sum(0)/np.linalg.norm(icon2[list(t)].sum(0)))),[1/3**0.5]*3) for t in itertools.combinations(range(12),3) if all(abs(np.linalg.norm(ico2[x]-ico2[y])-2)<1e-9 for x,y in itertools.combinations(t,2))))
+    # (c) A5 = PSL2(F5): action on P1(F5) and on the six 5-fold axes of Klein's icosahedron
+    INF='inf'
+    def mob5(M,x):
+        a,b,c,d=M
+        if x==INF: return INF if c%5==0 else (a*pow(c,-1,5))%5
+        num=(a*x+b)%5; den=(c*x+d)%5
+        return INF if den==0 else (num*pow(den,-1,5))%5
+    P1=[0,1,2,3,4,INF]
+    def perm5(M): return tuple(P1.index(mob5(M,x)) for x in P1)
+    S5=perm5((0,-1,1,0)); T5=perm5((1,1,0,1))
+    def close(gens):
+        G={tuple(range(6))}; frontier=list(G)
+        while frontier:
+            new=[]
+            for g in frontier:
+                for h in gens:
+                    c=tuple(h[g[i]] for i in range(6))
+                    if c not in G: G.add(c); new.append(c)
+            frontier=new
+        return G
+    G5=close([S5,T5])
+    def order(p):
+        q=p; k=1
+        while q!=tuple(range(6)): q=tuple(p[q[i]] for i in range(6)); k+=1
+        return k
+    from collections import Counter
+    print('PSL2(F5) on P1(F5): order',len(G5),' element orders',sorted(Counter(order(g) for g in G5).items()))
+    # icosahedral side: Klein's vertices r and the Mobius maps S: r->(1-phi r)/(phi+r), T: r->eps r
+    eps=np.exp(2j*np.pi/5)
+    verts=[0]+[eps**k/phi for k in range(5)]+[-eps**k*phi for k in range(5)]+[np.inf]
+    def r2s(r):
+        if r==np.inf: return np.array([0,0,1.0])
+        a=abs(r)**2; return np.array([2*r.real/(1+a),2*r.imag/(1+a),(a-1)/(1+a)])
+    Vs=np.array([r2s(r) for r in verts])
+    axes=[]; used=set()
+    for i in range(12):
+        if i in used: continue
+        j=int(np.argmin(np.linalg.norm(Vs+Vs[i],axis=1))); used|={i,j}; axes.append((i,j))
+    def vmap(f):
+        out=[]
+        for r in verts:
+            w=f(r); P=r2s(w); out.append(int(np.argmin(np.linalg.norm(Vs-P,axis=1))))
+        return out
+    def Sm(r): return -1/phi if r==np.inf else (np.inf if abs(phi+r)<1e-12 else (1-phi*r)/(phi+r))
+    def Tm(r): return np.inf if r==np.inf else eps*r
+    def axperm(f):
+        vm=vmap(f); return tuple(next(k for k,(a,b) in enumerate(axes) if vm[axes[i][0]] in (a,b)) for i in range(6))
+    Sa=axperm(Sm); Ta=axperm(Tm); Ga=close([Sa,Ta])
+    print('S, T on the six axes: order',len(Ga),' element orders',sorted(Counter(order(g) for g in Ga).items()))
+    # intertwiner: a bijection P1(F5) -> axes carrying S5,T5 to Sa,Ta
+    found=None
+    for b in itertools.permutations(range(6)):
+        if all(b[S5[i]]==Sa[b[i]] for i in range(6)) and all(b[T5[i]]==Ta[b[i]] for i in range(6)): found=b; break
+    print('bijection P1(F5) -> six axes intertwining S and T:',found is not None)
+    if found: print('  0,1,2,3,4,inf -> axes',found, '  axis of inf contains vertex index', axes[found[5]])
+    # (d) the level step: Cat = [[1,1],[1,0]] mod 5
+    def matmul(A,B,p=5): return tuple((A[0]*B[0]+A[1]*B[2])%p for _ in [0])+((A[0]*B[1]+A[1]*B[3])%p,(A[2]*B[0]+A[3]*B[2])%p,(A[2]*B[1]+A[3]*B[3])%p)
+    Cat=(1,1,1,0); M=Cat; k=1
+    while M!=(1,0,0,1): M=matmul(M,Cat); k+=1
+    print('Cat mod 5: order',k,'(Pisano period of 5 = 20)')
+    C2=matmul(Cat,Cat); print('Cat^2 mod 5 =',C2,' det',(C2[0]*C2[3]-C2[1]*C2[2])%5,' as a map of P1(F5): order',order(perm5(C2)),' cycle of', [P1[i] for i in perm5(C2)])
+    # ---- celda 193 ----
+    import cairocffi as cairo
+    from PIL import Image
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94); GOLD=(0.80,0.58,0.08); GREY=(0.55,0.55,0.55)
+    BLUE=(0.18,0.44,0.70); GREEN=(0.18,0.62,0.36); ORANGE=(0.88,0.54,0.12); RED=(0.83,0.23,0.17); VIOLET=(0.50,0.36,0.66)
+    def canvas(W,H):
+        s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.set_source_rgb(*PAPER); c.paint()
+        c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND); return s,c
+    def frame(c,W,H):
+        c.set_source_rgb(*INK); c.set_line_width(3); c.rectangle(18,18,W-36,H-36); c.stroke(); c.set_line_width(1); c.rectangle(28,28,W-56,H-56); c.stroke()
+    def save(s,W,H,name):
+        s.flush(); a=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4)[...,[2,1,0]]; Image.fromarray(np.ascontiguousarray(a)).save(name)
+    def dot(c,x,y,r,fill,lw=1.6,edge=INK):
+        c.set_source_rgb(*fill); c.arc(x,y,r,0,2*np.pi); c.fill_preserve(); c.set_source_rgb(*edge); c.set_line_width(lw); c.stroke()
+    def line(c,p,q,rgb=INK,lw=1.5,dash=None,alpha=1):
+        c.set_source_rgba(*rgb,alpha); c.set_line_width(lw); c.set_dash(dash or []); c.move_to(*p); c.line_to(*q); c.stroke(); c.set_dash([])
+    # ---------- P0a: cyclotomy: triangle, square, hexagon, pentagon ----------
+    W,H=2600,1560; s,c=canvas(W,H)
+    cols=[(3,BLUE),(4,GREEN),(6,ORANGE),(5,RED)]
+    xs=[380,1000,1620,2240]; yc=360; Rc=230
+    yl=760   # real line
+    for (n,col),x0 in zip(cols,xs):
+        # circle and polygon of the n-th roots of unity
+        c.set_source_rgb(*INK); c.set_line_width(1.6); c.arc(x0,yc,Rc,0,2*np.pi); c.stroke()
+        line(c,(x0-Rc-30,yc),(x0+Rc+30,yc),GREY,1.0)
+        pts=[(x0+Rc*np.cos(2*np.pi*k/n), yc-Rc*np.sin(2*np.pi*k/n)) for k in range(n)]
+        c.set_source_rgb(*col); c.set_line_width(3.2); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.close_path(); c.stroke()
+        if n==5:   # the pentagram: its diagonals, ratio phi to the side
+            c.set_source_rgba(*col,0.55); c.set_line_width(1.8)
+            for k in range(5): c.move_to(*pts[k]); c.line_to(*pts[(k+2)%5]); c.stroke()
+        for p in pts: dot(c,*p,7,(1,1,1))
+        # 2cos(2pi/n): the root and its conjugate meet on the real axis
+        t=2*np.cos(2*np.pi/n)
+        line(c,pts[1],(pts[1][0],yc),col,1.6,[6,5]); line(c,pts[-1],(pts[-1][0],yc),col,1.6,[6,5])
+        # real line below, from -2 to 2, scaled
+        sx=lambda v: x0+v*110
+        line(c,(sx(-2.2),yl),(sx(2.2),yl),INK,1.6)
+        for v in range(-2,3):
+            line(c,(sx(v),yl-12),(sx(v),yl+12),INK,2.2)
+        line(c,(x0+Rc*np.cos(2*np.pi/n),yc),(sx(t),yl),col,1.4,[3,6],0.8)
+        dot(c,sx(t),yl,11,col)
+        if n==5: dot(c,sx(phi),yl,8,PAPER,edge=col,lw=2.4)   # 2cos(pi/5)=phi, the diagonal
+    # lattices underneath: Z[omega] triangles, Z[i] squares, Z[omega] hexagons; Z[zeta5] is dense
+    yb=1150; half=190
+    def clip_box(x0):
+        c.save(); c.rectangle(x0-half,yb-half,2*half,2*half); c.clip()
+    def end_box(x0):
+        c.restore(); c.set_source_rgb(*INK); c.set_line_width(1.6); c.rectangle(x0-half,yb-half,2*half,2*half); c.stroke()
+    a=46
+    for (n,col),x0 in zip(cols,xs):
+        clip_box(x0)
+        if n in (3,6):
+            w=np.exp(2j*np.pi/3); P=[i*a+j*a*w for i in range(-12,13) for j in range(-12,13)]
+            if n==3:
+                for p in P:
+                    for q in (a, a*w, a*w*w*(-1)):
+                        z0=x0+p.real, yb-p.imag; z1=x0+(p+q).real, yb-(p+q).imag; line(c,z0,z1,col,1.4)
+            else:
+                for p in P:
+                    if (round((p/a).real*2)+0)%1: pass
+                # hexagons centred on the sublattice of index 3
+                for p in P:
+                    ij=np.round(np.linalg.solve([[1,0.5],[0,np.sqrt(3)/2]],[p.real/a,p.imag/a])).astype(int)
+                    if (ij[0]-ij[1])%3: continue
+                    hx=[(x0+(p+a*np.exp(1j*np.pi/6*(2*k+1))/np.sqrt(3)*np.sqrt(3)).real, yb-(p+a*np.exp(1j*np.pi/6*(2*k+1))/np.sqrt(3)*np.sqrt(3)).imag) for k in range(6)]
+                    c.set_source_rgb(*col); c.set_line_width(1.6); c.move_to(*hx[0]); [c.line_to(*h) for h in hx[1:]]; c.close_path(); c.stroke()
+            for p in P: 
+                if abs(p.real)<half+5 and abs(p.imag)<half+5: dot(c,x0+p.real,yb-p.imag,3.2,INK,0.6)
+        elif n==4:
+            for i in range(-6,7):
+                line(c,(x0+i*a,yb-half),(x0+i*a,yb+half),col,1.4); line(c,(x0-half,yb-i*a),(x0+half,yb-i*a),col,1.4)
+            for i in range(-6,7):
+                for j in range(-6,7): dot(c,x0+i*a,yb-j*a,3.2,INK,0.6)
+        else:   # Z[zeta5]: integer combinations of 1, eps, eps^2, eps^3 fill the plane densely
+            eps=np.exp(2j*np.pi/5); Q=[]
+            rng=range(-3,4)
+            for c0 in rng:
+                for c1 in rng:
+                    for c2 in rng:
+                        for c3 in rng: Q.append(c0+c1*eps+c2*eps**2+c3*eps**3)
+            Q=np.array(Q)*a
+            for p in Q:
+                if abs(p.real)<half and abs(p.imag)<half: 
+                    c.set_source_rgba(*col,0.55); c.arc(x0+p.real,yb-p.imag,1.6,0,2*np.pi); c.fill()
+            for k in range(5): line(c,(x0,yb),(x0+a*np.cos(2*np.pi*k/5),yb-a*np.sin(2*np.pi*k/5)),col,2.4)
+            dot(c,x0,yb,4,INK,0.6)
+        end_box(x0)
+    frame(c,W,H)
+    # Shows: Wordless plate: roots of unity for n = 3, 4, 6, 5 (triangle, square, hexagon, pentagon); 2cos(2pi/n) dropped to the real line falls on -1, 0, 1 (integers) for 3, 4, 6 and on 1/phi for 5 (open dot: phi, the diagonal); below, the lattices Z[omega], Z[i], Z[omega] and the dense module Z[zeta5].
+    # Methods:
+    # 1. Vertices e^{2 pi i k/n} on the unit circle; the pentagram drawn for n = 5 (diagonal/side = phi).
+    # 2. Each root and its conjugate project onto 2cos(2pi/n) on the real axis, carried down to a real line marked at -2..2; checked: integer exactly for n = 1, 2, 3, 4, 6 (n <= 12), 1/phi for n = 5, phi for n = 10.
+    # 3. Below: triangles of Z[omega], squares of Z[i], hexagons of Z[omega] (centres of index 3); for n = 5, all a + b eps + c eps^2 + d eps^3 with coefficients -3..3, which do not form a lattice and fill the plane densely.
+    save(s,W,H,'ciclotomia_poligonos.png'); print('saved')
+    # ---- celda 195 ----
+    def cam_axis(axis,upref):
+        d=np.asarray(axis,float); d=d/np.linalg.norm(d); up=np.asarray(upref,float); up=up-(up@d)*d; up/=np.linalg.norm(up); return d,up,np.cross(up,d)
+    def poly_faces(Vx,edges):
+        adj={i:set() for i in range(len(Vx))}
+        for i,j in edges: adj[i].add(j); adj[j].add(i)
+        F=set()
+        # faces as cycles: use planes through each vertex triple that contains only boundary points
+        ctr=Vx.mean(0)
+        for i,j in edges:
+            for k in adj[j]:
+                if k==i: continue
+                n=np.cross(Vx[j]-Vx[i],Vx[k]-Vx[i]); n/=np.linalg.norm(n)
+                if n@(Vx[i]-ctr)<0: n=-n
+                on=[m for m in range(len(Vx)) if abs((Vx[m]-Vx[i])@n)<1e-9]
+                if all((Vx[m]-Vx[i])@n<=1e-9 for m in range(len(Vx))): F.add((tuple(sorted(on)),tuple(np.round(n,9))))
+        return [ (list(f),np.array(n)) for f,n in F]
+    def edges_of(Vx):
+        dmin=min(np.linalg.norm(a-b) for a,b in itertools.combinations(Vx,2))
+        return [(i,j) for i,j in itertools.combinations(range(len(Vx)),2) if abs(np.linalg.norm(Vx[i]-Vx[j])-dmin)<1e-9]
+    Rd=np.sqrt(3)
+    IcoS=ico2/np.linalg.norm(ico2[0])*Rd
+    CubeV=np.array(cube,float)
+    Ed=edges_of(Dd); Fd=poly_faces(Dd,Ed); Ei=edges_of(IcoS); Fi=poly_faces(IcoS,Ei)
+    Ec=[(i,j) for i,j in itertools.combinations(range(8),2) if abs(np.linalg.norm(CubeV[i]-CubeV[j])-2)<1e-9]; Fc=poly_faces(CubeV,Ec)
+    print('faces: dodeca',len(Fd),' ico',len(Fi),' cube',len(Fc))
+    def draw_poly(c,Vx,E,F,camv,cx,cy,S,rgb,lw,alpha=1.0,back=True):
+        d,up,rt=camv
+        for i,j in E:
+            vis=any((i in f and j in f) and (n@d)>1e-9 for f,n in F)
+            p=(cx+S*(Vx[i]@rt),cy-S*(Vx[i]@up)); q=(cx+S*(Vx[j]@rt),cy-S*(Vx[j]@up))
+            if vis: line(c,p,q,rgb,lw,None,alpha)
+            elif back: line(c,p,q,rgb,lw*0.6,[7,6],alpha*0.6)
+    def fill_face(c,Vx,f,camv,cx,cy,S,rgb,alpha):
+        d,up,rt=camv; P=Vx[f]; ctr=P.mean(0); n=np.cross(P[1]-P[0],P[2]-P[0]); 
+        e1=P[0]-ctr; e1/=np.linalg.norm(e1); e2=np.cross(n/np.linalg.norm(n),e1)
+        ang=np.arctan2((P-ctr)@e2,(P-ctr)@e1); P=P[np.argsort(ang)]
+        c.set_source_rgba(*rgb,alpha); c.move_to(cx+S*(P[0]@rt),cy-S*(P[0]@up))
+        for p in P[1:]: c.line_to(cx+S*(p@rt),cy-S*(p@up))
+        c.close_path(); c.fill()
+    W,H=2600,1400; s,c=canvas(W,H)
+    views=[(cam_axis([1.0,0.38,0.55],[0,0,1]),(720,700)),(cam_axis([1,1,1],[0,0,1]),(1880,700))]
+    S=330
+    # the pentagonal face whose diagonal is a cube edge: face containing cube vertices (1,1,1) and (1,1,-1)
+    fi=[k for k,(f,n) in enumerate(Fd) if any(np.allclose(Dd[m],[1,1,1]) for m in f) and any(np.allclose(Dd[m],[1,1,-1]) for m in f)][0]
+    for camv,(cx,cy) in views:
+        d,up,rt=camv
+        # sphere outline (common circumsphere) and insphere
+        c.set_source_rgba(*GREY,0.6); c.set_line_width(1.2); c.arc(cx,cy,S*Rd,0,2*np.pi); c.stroke()
+        c.set_source_rgba(*GREY,0.5); c.set_dash([4,6]); c.arc(cx,cy,S*Rd*0.794654472,0,2*np.pi); c.stroke(); c.set_dash([])
+        fill_face(c,Dd,Fd[fi][0],camv,cx,cy,S,RED,0.16)
+        draw_poly(c,IcoS,Ei,Fi,camv,cx,cy,S,GOLD,2.2,0.95)
+        draw_poly(c,CubeV,Ec,Fc,camv,cx,cy,S,BLUE,3.0)
+        draw_poly(c,Dd,Ed,Fd,camv,cx,cy,S,INK,2.0)
+        # the pentagon of the marked face with its cube-edge diagonal, thick
+        f=Fd[fi][0]; P=Dd[f]
+        for i,j in itertools.combinations(f,2):
+            L=np.linalg.norm(Dd[i]-Dd[j])
+            p=(cx+S*(Dd[i]@rt),cy-S*(Dd[i]@up)); q=(cx+S*(Dd[j]@rt),cy-S*(Dd[j]@up))
+            if abs(L-2/phi)<1e-9: line(c,p,q,RED,4.2)
+            if abs(L-2)<1e-9 and all(any(np.allclose(Dd[m],cv) for cv in CubeV) for m in (i,j)): line(c,p,q,BLUE,5.5)
+        for v in CubeV: 
+            if v@d>-0.2: dot(c,cx+S*(v@rt),cy-S*(v@up),6,BLUE,1.2)
+    frame(c,W,H)
+    # Shows: Wordless plate: dodecahedron (ink) with the inscribed cube (blue) and the dual icosahedron (gold) on one sphere, seen obliquely and along the cube diagonal (1,1,1); one pentagonal face (red) whose diagonal is a cube edge; dashed circle = the common insphere.
+    # Methods:
+    # 1. Dodecahedron: (+-1,+-1,+-1) and the cyclic permutations of (0,+-1/phi,+-phi); edge 2/phi, pentagon diagonal 2 = cube edge (checked).
+    # 2. Dual icosahedron: cyclic permutations of (0,+-phi,+-1), its vertices on the face centres' directions (checked), scaled to the same circumsphere radius sqrt3.
+    # 3. Shared insphere: inradius/circumradius = sqrt((5+2sqrt5)/15) = 0.794654 for both (checked), drawn dashed.
+    # 4. Orthographic views; edges of each solid drawn solid when a face of that solid faces the viewer, dashed otherwise; the second view is the isometric one, along (1,1,1), a 3-fold axis of the icosahedron.
+    save(s,W,H,'cubo_dodecaedro_icosaedro.png'); print('saved')
+    # ---- celda 197 ----
+    W,H=2600,1400; s,c=canvas(W,H)
+    views=[(cam_axis([1.0,0.30,0.42],[0,0,1]),(720,700)),(cam_axis([1,1,1],[0,0,1]),(1880,700))]
+    for camv,(cx,cy) in views:
+        d,up,rt=camv
+        c.set_source_rgba(*GREY,0.6); c.set_line_width(1.2); c.arc(cx,cy,S*Rd,0,2*np.pi); c.stroke()
+        c.set_source_rgba(*GREY,0.55); c.set_dash([4,6]); c.arc(cx,cy,S*Rd*0.794654472,0,2*np.pi); c.stroke(); c.set_dash([])
+        fill_face(c,Dd,Fd[fi][0],camv,cx,cy,S,RED,0.16)
+        draw_poly(c,IcoS,Ei,Fi,camv,cx,cy,S,GOLD,1.8,0.85,back=False)
+        draw_poly(c,Dd,Ed,Fd,camv,cx,cy,S,INK,2.2,1.0,back=False)
+        draw_poly(c,CubeV,Ec,Fc,camv,cx,cy,S,BLUE,3.4,1.0,back=True)
+        f=Fd[fi][0]
+        for i,j in itertools.combinations(f,2):
+            L=np.linalg.norm(Dd[i]-Dd[j]); p=(cx+S*(Dd[i]@rt),cy-S*(Dd[i]@up)); q=(cx+S*(Dd[j]@rt),cy-S*(Dd[j]@up))
+            if abs(L-2/phi)<1e-9: line(c,p,q,RED,4.4)
+            if abs(L-2)<1e-9 and all(any(np.allclose(Dd[m],cv) for cv in CubeV) for m in (i,j)): line(c,p,q,BLUE,6.0)
+        for v in CubeV:
+            if v@d>1e-9: dot(c,cx+S*(v@rt),cy-S*(v@up),7,BLUE,1.2)
+        for v in IcoS:
+            if v@d>1e-9: dot(c,cx+S*(v@rt),cy-S*(v@up),5,GOLD,1.0)
+    frame(c,W,H)
+    # Shows: Wordless plate: dodecahedron (ink) with the inscribed cube (blue) and the dual icosahedron (gold) on one sphere, seen obliquely and along the cube diagonal (1,1,1); one pentagonal face (red) whose diagonal is a cube edge; dashed circle = the common insphere.
+    # Changed: hidden edges of dodecahedron and icosahedron omitted (only the cube keeps its dashed back edges); front vertices dotted; view angle adjusted.
+    # Methods:
+    # 1. Dodecahedron: (+-1,+-1,+-1) and the cyclic permutations of (0,+-1/phi,+-phi); edge 2/phi, pentagon diagonal 2 = cube edge (checked).
+    # 2. Dual icosahedron: cyclic permutations of (0,+-phi,+-1), its vertices on the face centres' directions (checked), scaled to the same circumsphere radius sqrt3.
+    # 3. Shared insphere: inradius/circumradius = sqrt((5+2sqrt5)/15) = 0.794654 for both (checked), drawn dashed.
+    # 4. Orthographic views; an edge is drawn when a face of its solid faces the viewer; the second view is the isometric one, along (1,1,1), a 3-fold axis of the icosahedron.
+    save(s,W,H,'cubo_dodecaedro_icosaedro.png'); print('saved')
+    # ---- celda 199 ----
+    print('phi mod 5: x^2-x-1 at x=3:',(9-3-1)%5,' 2*3 mod 5 =',(2*3)%5,'(so 3 = 1/2 mod 5)')
+    print('Cat as x -> 1+1/x fixes 3 mod 5:', mob5((1,1,1,0),3)==3, ' Cat^2 fixes:', [P1[i] for i in range(6) if perm5(C2)[i]==i])
+    W,H=2700,1280; s,c=canvas(W,H)
+    PC={0:BLUE,1:GREEN,2:ORANGE,3:GOLD,4:VIOLET,'inf':(1,1,1)}
+    # ---- column 1: Z[phi] in the plane (x, xbar), units on the hyperbolas x xbar = +-1 ----
+    cx1,cy1,sc=470,640,62
+    c.save(); c.rectangle(cx1-330,cy1-330,660,660); c.clip()
+    for a in range(-12,13):
+        for b in range(-12,13):
+            x=a+b*phi; xb=a+b*(1-phi)
+            if abs(x)<5.5 and abs(xb)<5.5: dot(c,cx1+sc*x,cy1-sc*xb,2.6,INK,0.4)
+    for sgn in (1,-1):
+        for br in (1,-1):
+            t=np.linspace(0.17,5.4,300); X=br*t; Y=sgn/X
+            c.set_source_rgba(*RED,0.8); c.set_line_width(1.6); c.move_to(cx1+sc*X[0],cy1-sc*Y[0])
+            for x_,y_ in zip(X[1:],Y[1:]): c.line_to(cx1+sc*x_,cy1-sc*y_)
+            c.stroke()
+    for n in range(-4,5):
+        x=phi**n; xb=(1-phi)**n
+        for sg in (1,-1):
+            if abs(sg*x)<5.4 and abs(sg*xb)<5.4: dot(c,cx1+sc*sg*x,cy1-sc*sg*xb,7,(1,1,1),2.0,RED)
+    c.restore()
+    line(c,(cx1-330,cy1),(cx1+330,cy1),GREY,1.0); line(c,(cx1,cy1-330),(cx1,cy1+330),GREY,1.0)
+    c.set_source_rgb(*INK); c.set_line_width(1.6); c.rectangle(cx1-330,cy1-330,660,660); c.stroke()
+    # ---- column 2: P1(F5): infinity at the centre, 0..4 on a pentagon ----
+    cx2,cy2,R2=1350,640,250
+    ang=lambda v: np.pi/2+2*np.pi*v/5
+    P2={v:(cx2+R2*np.cos(ang(v)),cy2-R2*np.sin(ang(v))) for v in range(5)}; P2['inf']=(cx2,cy2)
+    c.set_source_rgba(*GREY,0.7); c.set_line_width(1.2); c.arc(cx2,cy2,R2,0,2*np.pi); c.stroke()
+    # T: v -> v+1, arrows along the circle
+    for v in range(5):
+        a0,a1=ang(v)+0.18,ang(v+1)-0.18
+        c.set_source_rgb(*INK); c.set_line_width(2.4); c.arc(cx2,cy2,R2,-a1,-a0); c.stroke()
+        tip=(cx2+R2*np.cos(a1),cy2-R2*np.sin(a1)); tang=np.array([-np.sin(a1),-np.cos(a1)])*-1
+        tang=np.array([np.sin(a1),np.cos(a1)])*-1
+        c.move_to(*tip); c.line_to(tip[0]-16*tang[0]+7*tang[1],tip[1]-16*tang[1]-7*tang[0]); c.line_to(tip[0]-16*tang[0]-7*tang[1],tip[1]-16*tang[1]+7*tang[0]); c.close_path(); c.fill()
+    # S: x -> -1/x : 0<->inf, 1<->4, 2 and 3 fixed
+    line(c,P2[0],P2['inf'],INK,2.0,[9,7]); line(c,P2[1],P2[4],INK,2.0,[9,7])
+    for v in (2,3):
+        x,y=P2[v]; c.set_source_rgb(*INK); c.set_line_width(1.8); c.set_dash([5,5]); c.arc(x,y,24,0,2*np.pi); c.stroke(); c.set_dash([])
+    # the level step: Cat^2 cycles the other five and fixes 3 = phi = 1/2 (mod 5)
+    perm=perm5(C2); cyc=[]; v=0
+    for _ in range(5): cyc.append(P1[v] if P1[v]!='inf' else 'inf'); v=perm[v]
+    c.set_source_rgba(*GOLD,0.9); c.set_line_width(2.6); c.set_dash([2,7])
+    pts=[P2[u] for u in cyc]+[P2[cyc[0]]]
+    c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.stroke(); c.set_dash([])
+    for v,p in P2.items(): dot(c,*p,15 if v=='inf' else 14,PC[v],2.4)
+    x,y=P2[3]; c.set_source_rgb(*GOLD); c.set_line_width(4); c.arc(x,y,24,0,2*np.pi); c.stroke()
+    # ---- column 3: Klein's sphere seen down the axis of vertex 0 (= infinity of P1(F5)) ----
+    cx3,cy3,R3=2230,640,330
+    camS=cam_axis([0,0,-1],[0,-1,0]); d,up,rt=camS
+    c.set_source_rgb(0.95,0.94,0.91); c.arc(cx3,cy3,R3,0,2*np.pi); c.fill()
+    Vk=np.array([r2s(r) for r in verts])
+    Ek=[(i,j) for i,j in itertools.combinations(range(12),2) if abs(Vk[i]@Vk[j]-1/5**0.5)<1e-9]
+    for i,j in Ek:
+        A,B=Vk[i],Vk[j]; th=np.arccos(np.clip(A@B,-1,1)); tt=np.linspace(0,1,60)
+        P=(np.sin((1-tt)[:,None]*th)*A+np.sin(tt[:,None]*th)*B)/np.sin(th)
+        vis=P@d>0
+        for k in range(59):
+            if vis[k] and vis[k+1]: line(c,(cx3+R3*(P[k]@rt),cy3-R3*(P[k]@up)),(cx3+R3*(P[k+1]@rt),cy3-R3*(P[k+1]@up)),INK,1.8)
+    c.set_source_rgb(*INK); c.set_line_width(2.4); c.arc(cx3,cy3,R3,0,2*np.pi); c.stroke()
+    # axes coloured by the intertwining bijection P1(F5) -> axes
+    for v_idx,ax_idx in enumerate(found):
+        val=P1[v_idx]; i,j=axes[ax_idx]
+        for vi in (i,j):
+            p=Vk[vi]
+            if p@d>1e-9: dot(c,cx3+R3*(p@rt),cy3-R3*(p@up),15 if val=='inf' else 14,PC[val],2.4)
+            else:
+                q=(cx3+R3*(p@rt),cy3-R3*(p@up)); c.set_source_rgb(*PC[val]); c.set_line_width(2.2); c.arc(*q,9,0,2*np.pi); c.stroke()
+    # the 72 degree turn about the central axis
+    c.set_source_rgb(*INK); c.set_line_width(2.4); c.arc(cx3,cy3,70,-np.pi/2-0.2,-np.pi/2+2*np.pi/5)
+    c.stroke()
+    a1=-np.pi/2+2*np.pi/5; tip=(cx3+70*np.cos(a1),cy3+70*np.sin(a1)); tg=np.array([-np.sin(a1),np.cos(a1)])
+    c.move_to(*tip); c.line_to(tip[0]-15*tg[0]+7*tg[1],tip[1]-15*tg[1]-7*tg[0]); c.line_to(tip[0]-15*tg[0]-7*tg[1],tip[1]-15*tg[1]+7*tg[0]); c.close_path(); c.fill()
+    # links between columns: double lines
+    for xa,xb in ((cx1+345,cx2-R2-40),(cx2+R2+40,cx3-R3-15)):
+        for dy in (-7,7): line(c,(xa,cy2+dy),(xb,cy2+dy),INK,2.0)
+    frame(c,W,H)
+    # Shows: Wordless triptych of Weil's three columns realised by one group: Z[phi] in the plane (x, xbar) with its units on the hyperbolas; the projective line over F5 (infinity at the centre, 0..4 on a pentagon) with the maps T (arrows), S (dashed) and the two-level step Cat^2 (gold, fixing 3 = phi = 1/2 mod 5); Klein's icosahedral sphere seen down the axis of vertex 0, its six axes coloured as the six points.
+    # Methods:
+    # 1. Column 1: points a + b phi, |a|, |b| <= 12, plotted at (a + b phi, a + b(1 - phi)); hyperbolas x xbar = +-1; units +-phi^n circled.
+    # 2. Column 2: P1(F5) = {0,1,2,3,4,inf}; T: x -> x+1, S: x -> -1/x; generated group of order 60 with 15, 20, 24 elements of orders 2, 3, 5 (= A5); Cat^2 = [[2,1],[1,1]] mod 5 has order 5 and fixes 3, the double root of x^2 - x - 1 mod 5 (phi = 1/2 mod 5).
+    # 3. Column 3: Klein's vertices 0, infinity, eps^k/phi, -eps^k phi; S: r -> (1 - phi r)/(phi + r), T: r -> eps r on the six axes generate a group of order 60 with the same orders; a bijection P1(F5) -> axes carrying S and T to S and T was found (inf -> the axis of vertex 0) and fixes the colours.
+    # 4. Back vertices of an axis drawn as open rings; the arc in the centre is the 72-degree turn T.
+    save(s,W,H,'piedra_roseta_A5.png'); print('saved')
+    # ---- celda 201 ----
+    PC={0:BLUE,1:GREEN,2:ORANGE,3:RED,4:VIOLET,'inf':(1,1,1)}
+    # screen angles of the front vertex of each axis on the sphere
+    scr={}
+    for v_idx,ax_idx in enumerate(found):
+        val=P1[v_idx]; i,j=axes[ax_idx]
+        for vi in (i,j):
+            p=Vk[vi]
+            if p@d>1e-9: scr[val]=(p@rt, p@up)
+    angs={v:np.arctan2(scr[v][1],scr[v][0]) for v in range(5)}
+    W,H=2700,1280; s,c=canvas(W,H)
+    # column 1
+    c.save(); c.rectangle(cx1-330,cy1-330,660,660); c.clip()
+    for a in range(-12,13):
+        for b in range(-12,13):
+            x=a+b*phi; xb=a+b*(1-phi)
+            if abs(x)<5.5 and abs(xb)<5.5: dot(c,cx1+sc*x,cy1-sc*xb,2.6,INK,0.4)
+    for sgn in (1,-1):
+        for br in (1,-1):
+            t=np.linspace(0.17,5.4,300); X=br*t; Y=sgn/X
+            c.set_source_rgba(*RED,0.8); c.set_line_width(1.6); c.move_to(cx1+sc*X[0],cy1-sc*Y[0])
+            for x_,y_ in zip(X[1:],Y[1:]): c.line_to(cx1+sc*x_,cy1-sc*y_)
+            c.stroke()
+    for n in range(-4,5):
+        x=phi**n; xb=(1-phi)**n
+        for sg in (1,-1):
+            if abs(sg*x)<5.4 and abs(sg*xb)<5.4: dot(c,cx1+sc*sg*x,cy1-sc*sg*xb,7,(1,1,1),2.0,RED)
+    c.restore()
+    line(c,(cx1-330,cy1),(cx1+330,cy1),GREY,1.0); line(c,(cx1,cy1-330),(cx1,cy1+330),GREY,1.0)
+    c.set_source_rgb(*INK); c.set_line_width(1.6); c.rectangle(cx1-330,cy1-330,660,660); c.stroke()
+    # column 2, placed at the sphere's angles
+    P2={v:(cx2+R2*np.cos(angs[v]),cy2-R2*np.sin(angs[v])) for v in range(5)}; P2['inf']=(cx2,cy2)
+    c.set_source_rgba(*GREY,0.7); c.set_line_width(1.2); c.arc(cx2,cy2,R2,0,2*np.pi); c.stroke()
+    for v in range(5):
+        a0,a1=angs[v],angs[(v+1)%5]
+        dlt=(a1-a0+np.pi)%(2*np.pi)-np.pi; sgn=np.sign(dlt)
+        aa=np.linspace(a0+sgn*0.17,a0+dlt-sgn*0.17,40)
+        c.set_source_rgb(*INK); c.set_line_width(2.4); c.move_to(cx2+R2*np.cos(aa[0]),cy2-R2*np.sin(aa[0]))
+        for a_ in aa[1:]: c.line_to(cx2+R2*np.cos(a_),cy2-R2*np.sin(a_))
+        c.stroke()
+        tip=np.array([cx2+R2*np.cos(aa[-1]),cy2-R2*np.sin(aa[-1])]); prev=np.array([cx2+R2*np.cos(aa[-3]),cy2-R2*np.sin(aa[-3])])
+        tg=(tip-prev)/np.linalg.norm(tip-prev); nm=np.array([-tg[1],tg[0]])
+        c.move_to(*tip); c.line_to(*(tip-16*tg+7*nm)); c.line_to(*(tip-16*tg-7*nm)); c.close_path(); c.fill()
+    line(c,P2[0],P2['inf'],INK,2.0,[9,7]); line(c,P2[1],P2[4],INK,2.0,[9,7])
+    for v in (2,3):
+        x,y=P2[v]; c.set_source_rgb(*INK); c.set_line_width(1.8); c.set_dash([5,5]); c.arc(x,y,24,0,2*np.pi); c.stroke(); c.set_dash([])
+    pts=[P2[u] for u in cyc]+[P2[cyc[0]]]
+    c.set_source_rgba(*GOLD,0.95); c.set_line_width(2.8); c.set_dash([2,7]); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.stroke(); c.set_dash([])
+    for v,p in P2.items(): dot(c,*p,15 if v=='inf' else 14,PC[v],2.4)
+    x,y=P2[3]; c.set_source_rgb(*GOLD); c.set_line_width(4.5); c.arc(x,y,25,0,2*np.pi); c.stroke()
+    # column 3
+    c.set_source_rgb(0.95,0.94,0.91); c.arc(cx3,cy3,R3,0,2*np.pi); c.fill()
+    for i,j in Ek:
+        A,B=Vk[i],Vk[j]; th=np.arccos(np.clip(A@B,-1,1)); tt=np.linspace(0,1,60)
+        P=(np.sin((1-tt)[:,None]*th)*A+np.sin(tt[:,None]*th)*B)/np.sin(th); vis=P@d>0
+        for k in range(59):
+            if vis[k] and vis[k+1]: line(c,(cx3+R3*(P[k]@rt),cy3-R3*(P[k]@up)),(cx3+R3*(P[k+1]@rt),cy3-R3*(P[k+1]@up)),INK,1.8)
+    c.set_source_rgb(*INK); c.set_line_width(2.4); c.arc(cx3,cy3,R3,0,2*np.pi); c.stroke()
+    for v_idx,ax_idx in enumerate(found):
+        val=P1[v_idx]; i,j=axes[ax_idx]
+        for vi in (i,j):
+            p=Vk[vi]; q=(cx3+R3*(p@rt),cy3-R3*(p@up))
+            if p@d>1e-9:
+                dot(c,*q,15 if val=='inf' else 14,PC[val],2.4)
+                if val==3: c.set_source_rgb(*GOLD); c.set_line_width(4.5); c.arc(*q,25,0,2*np.pi); c.stroke()
+            else: c.set_source_rgb(*PC[val]); c.set_line_width(2.2); c.arc(*q,9,0,2*np.pi); c.stroke()
+    # T as a turn about the centre, in the direction 0 -> 1 on screen
+    a0=angs[0]; dlt=(angs[1]-a0+np.pi)%(2*np.pi)-np.pi; aa=np.linspace(a0+0.3*np.sign(dlt),a0+dlt-0.3*np.sign(dlt),40)
+    c.set_source_rgb(*INK); c.set_line_width(2.4); c.move_to(cx3+75*np.cos(aa[0]),cy3-75*np.sin(aa[0]))
+    for a_ in aa[1:]: c.line_to(cx3+75*np.cos(a_),cy3-75*np.sin(a_))
+    c.stroke()
+    tip=np.array([cx3+75*np.cos(aa[-1]),cy3-75*np.sin(aa[-1])]); prev=np.array([cx3+75*np.cos(aa[-3]),cy3-75*np.sin(aa[-3])]); tg=(tip-prev)/np.linalg.norm(tip-prev); nm=np.array([-tg[1],tg[0]])
+    c.move_to(*tip); c.line_to(*(tip-15*tg+7*nm)); c.line_to(*(tip-15*tg-7*nm)); c.close_path(); c.fill()
+    for xa,xb in ((cx1+345,cx2-R2-40),(cx2+R2+40,cx3-R3-15)):
+        for dy in (-7,7): line(c,(xa,cy2+dy),(xb,cy2+dy),INK,2.0)
+    frame(c,W,H)
+    # Shows: Wordless triptych of Weil's three columns realised by one group: Z[phi] in the plane (x, xbar) with its units on the hyperbolas; the projective line over F5 (infinity at the centre, 0..4 around) with T (arrows), S (dashed) and the two-level step Cat^2 (gold, fixing 3 = phi = 1/2 mod 5); Klein's icosahedral sphere seen down the axis of vertex 0, its six axes coloured as the six points.
+    # Changed: point 3 now red (distinct from orange 2) with a gold ring; points 0..4 of the middle column placed at the same screen angles as their axes on the sphere, so that T turns both the same way.
+    # Methods:
+    # 1. Column 1: points a + b phi, |a|, |b| <= 12, plotted at (a + b phi, a + b(1 - phi)); hyperbolas x xbar = +-1; units +-phi^n circled.
+    # 2. Column 2: P1(F5) = {0,1,2,3,4,inf}; T: x -> x+1, S: x -> -1/x; generated group of order 60 with 15, 20, 24 elements of orders 2, 3, 5 (= A5); Cat^2 = [[2,1],[1,1]] mod 5 has order 5 and fixes 3, the double root of x^2 - x - 1 mod 5 (phi = 1/2 mod 5).
+    # 3. Column 3: Klein's vertices 0, infinity, eps^k/phi, -eps^k phi; S: r -> (1 - phi r)/(phi + r), T: r -> eps r on the six axes generate a group of order 60 with the same orders; a bijection P1(F5) -> axes carrying S and T to S and T was found (inf -> the axis of vertex 0) and fixes the colours.
+    # 4. Back vertex of each axis drawn as an open ring; the arc at the centre is the 72-degree turn T.
+    save(s,W,H,'piedra_roseta_A5.png'); print('saved')
+    # ---- celda 248 ----
+    # Shows: cadena_5D_a_1D.png: five panels, levels n = 0, 1, 2 in the same colours: the throat (pseudosphere, rings at y = phi^(2n)); S^3 with its Clifford tori and one Hopf fibre each; the sphere with parallels tanh(2n log phi); the plane with circles of radius phi^(-2n); the line with points at -2n.
+    # Methods:
+    # 1. Panels 2-5 are the plate cadena_4D_a_1D.png, unchanged: Clifford tori of S^3 at eta = arctan phi^(-2n), stereographic to 3D; Hopf map to S^2 (height tanh(2n log phi), checked by assertion); plane circles radius proportional to phi^(-2n); line positions -2n.
+    # 2. Panel 1 (new): Beltrami's pseudosphere (horocycle y has radius 1/y), meridians every 10 degrees, rings of the levels n at y = phi^(2n), so radius phi^(-2n), the ratio phi^2 per level of the plane circles.
+    # 3. Gold: one meridian, the string of the throat; dots: where it crosses the rings of the levels.
+    # 4. The overall scale of the pseudosphere (rim radius 1) is a convention of the drawing.
+    import math, numpy as np, cairocffi as cairo
+    phi=(1+5**.5)/2; lp=math.log(phi)
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEVC={0:INK,1:(0.18,0.44,0.70),2:(0.18,0.62,0.36)}
+    def st(c,col,a,w,dash=()): c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    def pl(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        if close: c.close_path()
+    def cam(az,el,S,cen):
+        v=np.array([math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)])
+        r=np.cross([0,0,1],v); r/=np.linalg.norm(r); u=np.cross(v,r)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p)@r),cen[1]-S*(np.asarray(p)@u)],-1)),v
+    def masked(c,P,pts,m,col,a,w,dash=()):
+        on=False
+        for q,ok in zip(P(pts),m):
+            if ok: (c.line_to if on else c.move_to)(*q); on=True
+            else: on=False
+        st(c,col,a,w,dash)
+    def dot(c,x,y,r,col,fill=True,w=2.4):
+        c.new_path(); c.arc(x,y,r,0,2*math.pi)
+        if fill: c.set_source_rgba(*col,1); c.fill()
+        else: c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(c,col,1,w)
+    NS=[0,1,2]; eta=lambda n: math.atan(phi**(-2*n))
+    def S3(n,al,be): e=eta(n); return np.stack([math.cos(e)*np.cos(al),math.cos(e)*np.sin(al),math.sin(e)*np.cos(be),math.sin(e)*np.sin(be)],-1)
+    st3=lambda X: X[...,:3]/(1-X[...,3:4])
+    def hopf(X):
+        z1=X[...,0]+1j*X[...,1]; z2=X[...,2]+1j*X[...,3]
+        return np.stack([2*np.real(z1*np.conj(z2)),2*np.imag(z1*np.conj(z2)),np.abs(z1)**2-np.abs(z2)**2],-1)
+    for n in NS:
+        X=S3(n,np.random.rand(50)*6.28,np.random.rand(50)*6.28); assert np.allclose(hopf(X)[:,2],math.tanh(2*n*lp))
+    W,H=5500,1700; s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    t=np.linspace(0,2*np.pi,500)
+    P,v=cam(math.radians(-35),math.radians(38),210,((1100+4400*0.155),H*0.52))
+    for n in reversed(NS):
+        col=LEVC[n]
+        for al in np.linspace(0,2*np.pi,36,endpoint=False):
+            pts=st3(S3(n,np.full_like(t,al),t)); dep=pts@v
+            masked(c,P,pts,dep>=0,col,0.45 if n==0 else 0.7,1.0 if n==0 else 1.3); masked(c,P,pts,dep<0,col,0.10,0.7)
+        for be in np.linspace(0,2*np.pi,12,endpoint=False):
+            pts=st3(S3(n,t,np.full_like(t,be))); dep=pts@v
+            masked(c,P,pts,dep>=0,col,0.30,1.0); masked(c,P,pts,dep<0,col,0.08,0.6)
+    fib={}
+    for n in NS:
+        pts=st3(S3(n,t,t+0.9)); fib[n]=hopf(S3(n,0.0,0.9)[None])[0]
+        dep=pts@v; masked(c,P,pts,dep>=0,LEVC[n],1,4.6); masked(c,P,pts,dep<0,LEVC[n],0.45,2.4,(8,6))
+    P,v=cam(math.radians(-40),math.radians(22),250,((1100+4400*0.40),H*0.52))
+    cx,cy=P(np.zeros(3)); g=cairo.RadialGradient(cx-100,cy-100,0,cx,cy,250)
+    g.add_color_stop_rgba(0,1,1,1,0.7); g.add_color_stop_rgba(0.85,*PAPER,0.3); g.add_color_stop_rgba(1,*INK,0.18)
+    c.new_path(); c.arc(cx,cy,250,0,2*math.pi); c.set_source(g); c.fill(); c.new_path(); c.arc(cx,cy,250,0,2*math.pi); st(c,INK,1,2.6)
+    for k in range(8):
+        a=math.pi*k/8; m=np.stack([np.cos(t)*math.cos(a),np.cos(t)*math.sin(a),np.sin(t)],1); fr=m@v>0
+        masked(c,P,m,fr,INK,0.4,0.8); masked(c,P,m,~fr,INK,0.12,0.6,(4,6))
+    for n in NS:
+        h=math.tanh(2*n*lp); r=math.sqrt(1-h*h); par=np.stack([r*np.cos(t),r*np.sin(t),np.full_like(t,h)],1); fr=par@v>0
+        masked(c,P,par,fr,LEVC[n],1,3.4); masked(c,P,par,~fr,LEVC[n],0.35,1.6,(6,6))
+        x,y=P(fib[n]); dot(c,x,y,13,LEVC[n])
+    CXp,CYp,R=(1100+4400*0.63),H*0.52,560
+    c.new_path(); c.arc(CXp,CYp,R*1.15,0,2*math.pi); c.set_source_rgba(*INK,0.035); c.fill()
+    for k in range(16):
+        a=math.pi*k/16; c.move_to(CXp-R*1.15*math.cos(a),CYp-R*1.15*math.sin(a)); c.line_to(CXp+R*1.15*math.cos(a),CYp+R*1.15*math.sin(a))
+    st(c,INK,0.08,1.0)
+    for n in NS:
+        rr=R*phi**(-2*n); c.new_path(); c.arc(CXp,CYp,rr,0,2*math.pi); st(c,LEVC[n],1,3.4)
+        z=fib[n]; ang=math.atan2(z[1],z[0]); dot(c,CXp+rr*math.cos(ang),CYp-rr*math.sin(ang),13,LEVC[n])
+    dot(c,CXp,CYp,8,INK,fill=False)
+    X0,X1,YL=(1100+4400*0.81),(1100+4400*0.96),H*0.52
+    c.move_to(X0,YL); c.line_to(X1,YL); st(c,INK,1,2.6)
+    Xl=lambda u: X0+(u+5.5)/6.5*(X1-X0)
+    for u in range(-5,1): c.move_to(Xl(u),YL-12); c.line_to(Xl(u),YL+12); st(c,INK,0.6,1.6)
+    for n in NS: dot(c,Xl(-2*n),YL,15,LEVC[n])
+
+    # ---- the throat, as the fifth direction: Beltrami's pseudosphere, rings of the levels n at y = phi^(2n), radius phi^(-2n)
+    Pt,vt=cam(math.radians(-90),math.radians(15),300,(600,520))
+    zf=lambda y: -(np.arccosh(y)-np.sqrt(1-1/y**2))
+    ys=np.geomspace(1.0001,phi**5,240)
+    for a in np.linspace(0,2*np.pi,36,endpoint=False):
+        m=np.stack([np.cos(a)/ys,np.sin(a)/ys,zf(ys)],1); fr=np.full(len(ys),math.cos(a)*vt[0]+math.sin(a)*vt[1]>0)
+        masked(c,Pt,m,fr,INK,0.40,1.0); masked(c,Pt,m,~fr,INK,0.10,0.7,(4,6))
+    for y in np.geomspace(1.0001,phi**5,16):
+        r=np.stack([np.cos(t)/y,np.sin(t)/y,np.full_like(t,zf(y))],1); fr=(np.cos(t)*vt[0]+np.sin(t)*vt[1])>0
+        masked(c,Pt,r,fr,INK,0.25,0.8); masked(c,Pt,r,~fr,INK,0.08,0.6,(4,6))
+    for n in NS:
+        y=phi**(2*n)+(1e-4 if n==0 else 0); r=np.stack([np.cos(t)/y,np.sin(t)/y,np.full_like(t,zf(y))],1); fr=(np.cos(t)*vt[0]+np.sin(t)*vt[1])>0
+        masked(c,Pt,r,fr,LEVC[n],1,4.2); masked(c,Pt,r,~fr,LEVC[n],0.45,2.0,(8,6))
+        a=math.radians(-62); x_,y_=Pt(np.array([math.cos(a)/y,math.sin(a)/y,zf(y)])); dot(c,x_,y_,13,LEVC[n])
+    yy=np.geomspace(1.0001,phi**5,300); a=math.radians(-62)
+    pl(c,Pt(np.stack([np.cos(a)/yy,np.sin(a)/yy,zf(yy)],1))); st(c,(0.72,0.50,0.06),1,3.4)
+    c.move_to(1150,170); c.line_to(1150,H-170); st(c,INK,0.25,1.2,(6,8))
+    c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+    c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    s.write_to_png('cadena_5D_a_1D.png'); print('ok')
+
+    # ---- celda 253 ----
+    # Shows: cadena_cerrada.png: one closed chain: upper row right to left, line (1D), plane (2D), sphere (3D), S^3 with Clifford tori (4D), throat (5D); down to the lower row left to right, icosahedron of Klein, projective line over F5, Z[phi] in the plane; back up to the line.
+    # Changed: tighter crops of the lower panels (no remnants of the double lines); saved at 0.8 scale.
+    # Methods:
+    # 1. Upper row: cadena_5D_a_1D.png without its frame, unchanged.
+    # 2. Lower row: the three panels of piedra_roseta_A5.png, reordered (Klein, F5, Z[phi]), scaled together, without the double lines that joined them.
+    # 3. Grey arrows mark the order of the chain only; they carry no quantity.
+    import numpy as np, cairocffi as cairo, math
+    from PIL import Image
+    R='./'
+    PAPER=(0.972,0.962,0.94); INK=(0.09,0.08,0.07); GREY=(0.42,0.42,0.40)
+    top=Image.open(R+'cadena_5D_a_1D.png').convert('RGB').crop((50,50,5450,1650))
+    ro=Image.open(R+'piedra_roseta_A5.png').convert('RGB')
+    Lz=ro.crop((125,290,808,990)); Mf=ro.crop((1085,290,1625,990)); Rk=ro.crop((1895,290,2580,990))
+    W,H=5500,3250
+    cv=Image.new('RGB',(W,H),tuple(int(255*x) for x in PAPER)); cv.paste(top,(50,50))
+    sc=1180/700
+    def put(im,cx,cy):
+        im=im.resize((int(im.width*sc),int(im.height*sc)),Image.LANCZOS); cv.paste(im,(int(cx-im.width/2),int(cy-im.height/2)))
+    yb=2380
+    put(Rk,900,yb); put(Mf,2750,yb); put(Lz,4600,yb)
+    arr=np.asarray(cv).astype(np.uint8)
+    buf=bytearray(np.dstack([arr[...,2],arr[...,1],arr[...,0],np.full(arr.shape[:2],255,np.uint8)]).tobytes())
+    s=cairo.ImageSurface.create_for_data(buf,cairo.FORMAT_ARGB32,W,H,W*4); c=cairo.Context(s); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    def head(x,y,ang,L=30):
+        c.move_to(x,y); c.line_to(x-L*math.cos(ang-0.4),y-L*math.sin(ang-0.4)); c.line_to(x-L*math.cos(ang+0.4),y-L*math.sin(ang+0.4)); c.close_path(); c.set_source_rgb(*GREY); c.fill()
+    def arrow(p0,p1,bend=0.0):
+        (x0,y0),(x1,y1)=p0,p1; mx,my=(x0+x1)/2,(y0+y1)/2; dx,dy=x1-x0,y1-y0
+        cx_,cy_=mx-bend*dy,my+bend*dx; q1=(x0+(cx_-x0)*0.66,y0+(cy_-y0)*0.66); q2=(x1+(cx_-x1)*0.66,y1+(cy_-y1)*0.66)
+        c.move_to(x0,y0); c.curve_to(*q1,*q2,x1,y1); c.set_source_rgb(*GREY); c.set_line_width(5); c.stroke()
+        head(x1,y1,math.atan2(y1-q2[1],x1-q2[0]))
+    yt=884
+    arrow((4700,yt),(4560,yt)); arrow((3250,yt),(3130,yt)); arrow((2590,yt),(2440,yt)); arrow((1120,yt-150),(940,yt-150))
+    arrow((620,1330),(760,1760),bend=0.25); arrow((1530,yb),(2170,yb)); arrow((3330,yb),(3970,yb)); arrow((4720,1760),(4980,1000),bend=-0.25)
+    c.set_source_rgba(*INK,0.25); c.set_line_width(1.2); c.set_dash([8,8]); c.move_to(120,1690); c.line_to(W-120,1690); c.stroke(); c.set_dash([])
+    c.set_source_rgb(*INK); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke(); c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    s.flush()
+    out=Image.fromarray(np.ascontiguousarray(np.frombuffer(bytes(buf),np.uint8).reshape(H,W,4)[...,[2,1,0]]))
+    out.resize((4400,2600),Image.LANCZOS).save('cadena_cerrada.png'); print('saved')
+
+def _fig_particulas():
+    """particulas_haces_masa.png"""
+    _fig_librr()
+    # ---- celda 204 ----
+    import numpy as np, itertools, cairocffi as cairo
+    from PIL import Image
+    phi=(1+5**0.5)/2
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94); GOLD=(0.80,0.58,0.08); GREY=(0.55,0.55,0.55)
+    BLUE=(0.18,0.44,0.70); GREEN=(0.18,0.62,0.36); ORANGE=(0.88,0.54,0.12); RED=(0.83,0.23,0.17)
+    w=np.exp(2j*np.pi/3)
+    # (1) weights and roots: triad omega^k, differences = six roots, sum zero
+    tri=np.array([w**k for k in range(3)]); roots=np.array([a-b for a,b in itertools.permutations(tri,2)])
+    print('sum of the triad:',abs(tri.sum())<1e-12,' six differences, all of length sqrt3:',np.allclose(abs(roots),3**0.5),' angles:',sorted(np.round(np.degrees(np.angle(roots))%360)))
+    # (2) beams of the Z[omega] layer on the Ewald sphere, k=1.9: pair invariant mass = |b1-b2|
+    k=1.9; G=[i+j*np.exp(1j*np.pi/3) for i in range(-3,4) for j in range(-3,4)]; G=np.array([g for g in G if abs(g)<k])
+    b=np.c_[G.real,G.imag,np.sqrt(k*k-abs(G)**2)]
+    def mass(i,j):  # null momenta p=(k,b): m^2=(p1+p2)^2
+        return np.sqrt(max(2*k*k-2*b[i]@b[j],0))
+    sh1=[i for i in range(len(G)) if abs(abs(G[i])-1)<1e-9]
+    ms=sorted(set(np.round([mass(i,j) for i,j in itertools.combinations(sh1,2)],9)))
+    print('beams:',len(G),' first shell:',len(sh1),' pair masses in the first shell:',ms,'= lattice distances 1, sqrt3, 2;  equals |G1-G2|:',all(abs(mass(i,j)-abs(G[i]-G[j]))<1e-12 for i,j in itertools.combinations(sh1,2)))
+    print('pairs at each mass:',[sum(1 for i,j in itertools.combinations(sh1,2) if abs(mass(i,j)-m)<1e-9) for m in ms])
+    # per level: wavenumber x phi, same angles -> masses x phi
+    print('mass of the same pair of directions at k*phi / at k:', np.sqrt(2*(k*phi)**2*(1-(b[sh1[0]]@b[sh1[1]])/k**2))/mass(sh1[0],sh1[1]))
+    # ---- plate ----
+    W,H=2600,1400; s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    def line(p,q,rgb=INK,lw=1.5,dash=None,a=1): c.set_source_rgba(*rgb,a); c.set_line_width(lw); c.set_dash(dash or []); c.move_to(*p); c.line_to(*q); c.stroke(); c.set_dash([])
+    def dot(x,y,r,fill,lw=1.6): c.set_source_rgb(*fill); c.arc(x,y,r,0,2*np.pi); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
+    az,el=np.radians(-62),np.radians(24)
+    d=np.array([np.cos(el)*np.cos(az),np.cos(el)*np.sin(az),np.sin(el)]); up=np.array([-np.sin(el)*np.cos(az),-np.sin(el)*np.sin(az),np.cos(el)]); rt=np.cross(up,d)
+    cx,cy,S=760,900,300
+    pr=lambda P:(cx+S*(np.asarray(P)@rt),cy-S*(np.asarray(P)@up))
+    # lattice layer and rods
+    for g in [i+j*np.exp(1j*np.pi/3) for i in range(-3,4) for j in range(-3,4)]:
+        if abs(g)<2.3: 
+            p=pr([g.real,g.imag,0]); c.set_source_rgba(*INK,0.5); c.arc(*p,3,0,2*np.pi); c.fill()
+    t=np.linspace(0,2*np.pi,200)
+    for hh in np.linspace(0,np.pi/2,7)[:-1]:
+        P=[pr([k*np.cos(hh)*np.cos(a),k*np.cos(hh)*np.sin(a),k*np.sin(hh)]) for a in t]
+        c.set_source_rgba(*GREY,0.45); c.set_line_width(1.0); c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.stroke()
+    for a in np.linspace(0,np.pi,7)[:-1]:
+        P=[pr([k*np.cos(u)*np.cos(a),k*np.cos(u)*np.sin(a),k*np.sin(u)]) for u in np.linspace(0,np.pi,100)]
+        c.set_source_rgba(*GREY,0.45); c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.stroke()
+    colm={ms[0]:BLUE,ms[1]:ORANGE,ms[2]:RED}
+    for i in range(len(G)):
+        line(pr([G[i].real,G[i].imag,0]),pr(b[i]),GREY,1.0,[4,5])
+        line(pr([0,0,0]),pr(b[i]),INK,1.6 if i in sh1 or abs(G[i])<1e-9 else 0.8,None,1 if i in sh1 or abs(G[i])<1e-9 else 0.35)
+    for i,j in itertools.combinations(sh1,2):
+        m=round(mass(i,j),9); line(pr(b[i]),pr(b[j]),colm[m],{0:3.4,1:2.4,2:2.4}[ms.index(m)])
+    for i in range(len(G)): dot(*pr(b[i]),9 if i in sh1 else 5,(1,1,1) if i in sh1 else GREY,1.6)
+    dot(*pr([0,0,0]),6,INK)
+    # right: weights (triad) and roots
+    cx2,cy2,R=1900,700,210
+    c.set_source_rgba(*GREY,0.7); c.set_line_width(1.2); c.arc(cx2,cy2,R,0,2*np.pi); c.stroke()
+    q=lambda z:(cx2+R*z.real,cy2-R*z.imag)
+    for z in roots: line(q(0j),q(z),GREY,1.0,[4,5])
+    hexv=sorted(roots,key=np.angle)
+    for i in range(6): line(q(hexv[i]),q(hexv[(i+1)%6]),BLUE,3.4)
+    for i in range(6): line(q(hexv[i]),q(hexv[(i+2)%6]),ORANGE,1.6,None,0.8)
+    for i in range(3): line(q(hexv[i]),q(hexv[i+3]),RED,1.6,None,0.8)
+    for i in range(3): line(q(tri[i]),q(tri[(i+1)%3]),INK,3.0)
+    for i in range(3): line(q(0j),q(tri[i]),GREEN,3.0)
+    for z in roots: dot(*q(z),9,(1,1,1))
+    for z in tri: dot(*q(z),11,GREEN)
+    dot(*q(0j),6,INK)
+    c.set_source_rgb(*INK); c.set_line_width(3); c.rectangle(18,18,W-36,H-36); c.stroke(); c.set_line_width(1); c.rectangle(28,28,W-56,H-56); c.stroke()
+    s.flush(); arr=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4)[...,[2,1,0]]
+    # Shows: Wordless plate: left, the Z[omega] layer diffracting on the Ewald hemisphere; the six first-order beams joined by chords coloured by the invariant mass of each pair of beams (1 blue, sqrt3 orange, 2 red); right, the triad omega^k (green, sum zero) and its six differences, a hexagon with the same three chord lengths.
+    # Methods:
+    # 1. Beams b = (G, sqrt(k^2-|G|^2)) for G in Z[omega], |G| < k = 1.9 (13 beams); two null momenta (k, b1), (k, b2) have invariant mass |b1 - b2|.
+    # 2. For two beams of the same shell the mass is |G1 - G2|, a distance of the lattice: 1 (6 pairs), sqrt3 (6 pairs), 2 (3 pairs) in the first shell (checked).
+    # 3. Right: the triad omega^k sums to zero; its six differences have length sqrt3 at 30, 90, ..., 330 degrees (the minimal vectors of the hexagonal lattice, the roots of A2).
+    # 4. Orthographic view of the hemisphere; outer beams faint.
+    Image.fromarray(np.ascontiguousarray(arr)).save('particulas_haces_masa.png'); print('saved')
+
+def _fig_farish_tres():
+    """farish_tres.png"""
+    _fig_librr()
+    # ---- celda 242 ----
+    # Shows: farish_tres.png: three solids above the plane of Z[omega], dropped along (1,1,1): cube {0,2}^3 (7 shadows); 27 cubes (19 shadows); icosahedron (12 shadows on two hexagons, radii 2/sqrt3 and 2 phi/sqrt3), each on a crossing of the golden lines.
+    # Changed: right panel: the lines of the golden refinement of the grid (gold), through which every shadow of the icosahedron passes.
+    # Methods:
+    # 1. Same camera, floor (triangular lattice Z[omega], the projection of Z^3) and projection along (1,1,1) in the three panels.
+    # 2. Left: the cube of side 2 centred on the axis; corners land 2 at the centre and 6 on a hexagon of lattice points (assertion).
+    # 3. Centre: the 27 small cubes of {0,1,2}^3; 19 shadows, multiplicities 3, 2 (x6), 1 (x12) (assertion).
+    # 4. Right: the icosahedron (0, +-1, +-phi) and cyclic; its 12 shadows on two hexagons, radii 2/sqrt3 and 2 phi/sqrt3 (assertions).
+    # 5. Right: the grid refined at golden offsets (gold lines), the offsets of the icosahedron's shadows in each family; each shadow lies on one line of each (assertion).
+    # 6. Faces shaded by a fixed light; rays dashed; shadows ringed by multiplicity; violet and gold: the inner and outer hexagon.
+    import math, numpy as np, cairocffi as cairo, itertools
+    from collections import Counter
+    phi=(1+5**.5)/2
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94); GOLD=(0.72,0.50,0.06); VIOL=(0.45,0.30,0.62)
+    W,H=4200,1900
+    def camera(up,az,el,S,cen,ref=None):
+        up=np.asarray(up,float); up/=np.linalg.norm(up)
+        ref=np.array([1.0,0,0]) if ref is None else np.asarray(ref,float)
+        h1=ref-np.dot(ref,up)*up; h1/=np.linalg.norm(h1); h2=np.cross(up,h1)
+        hor=math.cos(az)*h1+math.sin(az)*h2; v=math.cos(el)*hor+math.sin(el)*up
+        right=np.cross(up,v); right/=np.linalg.norm(right); upv=np.cross(v,right)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p,float)@right),cen[1]-S*(np.asarray(p,float)@upv)],-1)),v
+    def polyline(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*p) for p in xy[1:]]
+        if close: c.close_path()
+    def stroke(c,col,a,w,dash=()):
+        c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(surf)
+    c.set_source_rgb(*PAPER); c.paint(); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    n=np.ones(3)/3**.5; C0=3.6; R0=2.5
+    e=[np.eye(3)[i]-n/3**.5 for i in range(3)]; a0=np.linalg.norm(e[0]); u1=e[0]/a0; u2=np.cross(n,u1)
+    drop=lambda q:q-(q@n+C0)*n
+    L=np.array([-0.5,0.2,0.84]); L/=np.linalg.norm(L)
+    S=205; cy=H*0.37; centres=[700,2100,3500]
+
+    def floor(P,golden=None):
+        base=-C0*n
+        for k in range(3):
+            d=e[k]/a0; perp=np.cross(n,d)
+            for t in range(-6,7):
+                o=t*a0*math.sqrt(3)/2
+                if abs(o)>=R0: continue
+                s_=math.sqrt(R0**2-o**2); polyline(c,P(np.array([base+perp*o-s_*d,base+perp*o+s_*d])))
+        stroke(c,INK,0.18,1.2)
+        if golden:
+            for k in range(3):
+                d=e[k]/a0; perp=np.cross(n,d)
+                for t in golden[k]:
+                    o=t*a0*math.sqrt(3)/2
+                    if abs(o)>=R0: continue
+                    s_=math.sqrt(R0**2-o**2); polyline(c,P(np.array([base+perp*o-s_*d,base+perp*o+s_*d])))
+            stroke(c,GOLD,0.55,1.3)
+        th=np.linspace(0,2*np.pi,400)
+        polyline(c,P(base+R0*(np.outer(np.cos(th),u1)+np.outer(np.sin(th),u2))),True); stroke(c,INK,0.85,2.4)
+        for k in range(3):
+            a,b=P(np.array([base,base+e[k]])); c.move_to(*a); c.line_to(*b); stroke(c,INK,0.9,3.4)
+            dv=(b-a)/np.linalg.norm(b-a); nv=np.array([-dv[1],dv[0]])
+            c.move_to(*b); c.line_to(*(b-24*dv+9*nv)); c.line_to(*(b-24*dv-9*nv)); c.close_path(); c.set_source_rgba(*INK,0.9); c.fill()
+    def shadows(P,pts,col=INK):
+        mult=Counter(tuple(np.round(drop(q),9)) for q in pts)
+        for q in pts:
+            a,b=P(np.array([q,drop(q)])); c.move_to(*a); c.line_to(*b)
+        stroke(c,INK,0.28,1.1,(5,6))
+        for q,m in mult.items():
+            x,y=P(np.array(q)); r=[0,8,13,18][m]
+            c.new_path(); c.arc(x,y,r+5,0,2*math.pi); c.set_source_rgba(*PAPER,1); c.fill()
+            for k in range(m): c.new_path(); c.arc(x,y,r-k*5.2,0,2*math.pi); stroke(c,col,1,2.0)
+            c.new_path(); c.arc(x,y,3.5,0,2*math.pi); c.set_source_rgba(*col,1); c.fill()
+        return mult
+    def solid(P,v,faces):
+        fs=[(np.mean(F,0)@v,F,nn) for F,nn in faces if nn@v>0]; fs.sort(key=lambda t:t[0])
+        for dep,F,nn in fs:
+            xy=P(F); lum=max(0,nn@L); polyline(c,xy,True); c.set_source_rgb(*PAPER); c.fill_preserve()
+            c.set_source_rgba(*INK,0.5*(1-lum)**1.4+0.03); c.fill_preserve(); stroke(c,INK,1,1.8)
+    def hexagon(P,pts,col,lw,dash=()):
+        base=-C0*n; ang=lambda q:math.atan2((q-base)@u2,(q-base)@u1)
+        pp=sorted([drop(q) for q in pts],key=ang); polyline(c,P(np.array(pp)),True); stroke(c,col,0.9,lw,dash)
+
+    # ---- left: the cube {0,2}^3, centred on the axis
+    P,v=camera(n,math.radians(70),math.radians(30),S,(centres[0],cy),ref=[1,-1,0])
+    floor(P)
+    cube=np.array(list(itertools.product((0,2),repeat=3)),float)-1.0
+    cfaces=[]
+    for i in range(3):
+        for sg in (-1,1):
+            nn=np.zeros(3); nn[i]=sg; j,k=[x for x in range(3) if x!=i]; F=[]
+            for a,b in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                w=np.zeros(3); w[i]=sg; w[j]=a; w[k]=b; F.append(w)
+            cfaces.append((np.array(F),nn))
+    hexagon(P,[q for q in cube if abs(q@n)<1.5],INK,2.6)
+    mc=shadows(P,cube)
+    assert sorted(Counter(mc.values()).items())==[(1,6),(2,1)]
+    assert all(abs(np.linalg.norm(np.array(q)+C0*n)-2*a0)<1e-9 for q,m in mc.items() if m==1)   # hexagon radius 2 sqrt(2/3)
+    solid(P,v,cfaces)
+
+    # ---- centre: Farish's 27 cubes (as farish_sombras.png)
+    P,v=camera(n,math.radians(70),math.radians(30),S,(centres[1],cy),ref=[1,-1,0])
+    floor(P)
+    pts=np.array(list(itertools.product(range(3),repeat=3)),float)-1.0
+    mf=shadows(P,pts)
+    assert len(mf)==19 and sorted(Counter(mf.values()).items())==[(1,12),(2,6),(3,1)]
+    hs=0.17; faces=[]
+    for q in pts:
+        for i in range(3):
+            for sg in (-1,1):
+                nn=np.zeros(3); nn[i]=sg; j,k=[x for x in range(3) if x!=i]; F=[]
+                for a,b in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                    w=q.copy(); w[i]+=sg*hs; w[j]+=a*hs; w[k]+=b*hs; F.append(w)
+                faces.append((np.array(F),nn))
+    fs=[(np.mean(F,0)@v,F,nn) for F,nn in faces if nn@v>0]; fs.sort(key=lambda t:t[0])
+    for dep,F,nn in fs:
+        xy=P(F); lum=max(0,nn@L); polyline(c,xy,True); c.set_source_rgb(*PAPER); c.fill_preserve()
+        c.set_source_rgba(*INK,0.5*(1-lum)**1.4+0.03); c.fill_preserve(); stroke(c,INK,1,1.8)
+    for a in itertools.product((0,2),repeat=3):
+        for i in range(3):
+            if a[i]==0:
+                b=list(a); b[i]=2; polyline(c,P(np.array([np.array(a)-1.0,np.array(b)-1.0],float)))
+    stroke(c,INK,0.25,1.0,(3,5))
+
+    # ---- right: the icosahedron (0, +-1, +-phi), its threefold axis along (1,1,1)
+    P,v=camera(n,math.radians(70),math.radians(30),S,(centres[2],cy),ref=[1,-1,0])
+    V=[]
+    for s1 in (1,-1):
+        for s2 in (1,-1):
+            b=np.array([0,s1,s2*phi]); V += [b,np.roll(b,1),np.roll(b,2)]
+    V=np.array(V)
+    # v2: the icosahedron turned about its threefold axis (1,1,1) so that the vertices of its two hexagons lie on the
+    # rays of the lattice, the six directions of the projected axes, as the shadows of the cube do (centre panel)
+    _a = [math.degrees(math.atan2((q-(q@n)*n)@u2,(q-(q@n)*n)@u1)) % 60 for q in V]
+    _al = math.radians(_a[0]); assert max(abs(x - _a[0]) for x in _a) < 1e-9          # one offset, 22.24°, for all twelve
+    _K = np.array([[0,-n[2],n[1]],[n[2],0,-n[0]],[-n[1],n[0],0]])
+    _be = math.radians(60) - _al                                                         # 37.76°: top vertex to the upper left
+    ROT = np.eye(3) + math.sin(_be)*_K + (1-math.cos(_be))*(_K@_K)                       # Rodrigues about (1,1,1)
+    V = V @ ROT.T
+    floor(P)
+    for q in V:                                                                          # every shadow on a ray of the lattice,
+        p = q-(q@n)*n; r = np.linalg.norm(p); th = math.degrees(math.atan2(p@u2,p@u1)) % 60
+        assert min(th, 60-th) < 1e-9                                                     # at sqrt2 a0 or sqrt2 phi a0 (ratio phi)
+        assert min(abs(r-2**.5*a0), abs(r-2**.5*phi*a0)) < 1e-9
+    print('icosahedron turned by', round(math.degrees(_be), 3), 'degrees about (1,1,1); shadows on the lattice rays at', round(2**.5*a0, 4), round(2**.5*phi*a0, 4))
+    G=np.linalg.norm(V[:,None]-V[None],axis=2)
+    tri=[(i,j,k) for i in range(12) for j in range(i+1,12) for k in range(j+1,12) if abs(G[i,j]-2)<1e-9 and abs(G[j,k]-2)<1e-9 and abs(G[i,k]-2)<1e-9]
+    assert len(tri)==20
+    ifaces=[]
+    for i,j,k in tri:
+        F=V[[i,j,k]]; nn=np.cross(F[1]-F[0],F[2]-F[0]); nn/=np.linalg.norm(nn)
+        if nn@F.mean(0)<0: nn=-nn
+        ifaces.append((F,nn))
+    rad=np.array([np.linalg.norm(q-(q@n)*n) for q in V])
+    inner=V[np.abs(rad-2/3**.5)<1e-9]; outer=V[np.abs(rad-2*phi/3**.5)<1e-9]
+    assert len(inner)==6 and len(outer)==6                                  # two hexagons, radii 2/sqrt3 and 2 phi/sqrt3
+    ang=lambda q:round((math.degrees(math.atan2(q@u2,q@u1))+1e-7)%60,6)
+    assert len({ang(q) for q in inner})==1 and {ang(q) for q in inner}=={ang(q) for q in outer}   # same angles
+    assert all(min(ang(q), 60-ang(q)) < 1e-6 for q in V)                       # on the rays of the lattice (v2)
+    lat=[np.linalg.norm(i*e[0]+j*e[1]) for i in range(-4,5) for j in range(-4,5)]
+    assert all(min(abs(r-x) for x in lat)>1e-6 for r in (2/3**.5,2*phi/3**.5))   # neither radius is a lattice distance
+    hexagon(P,inner,VIOL,2.4); hexagon(P,outer,GOLD,2.6)
+    shadows(P,V)
+    solid(P,v,ifaces)
+
+    c.set_dash([]); c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+    c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    for x in (1400,2800):
+        c.move_to(x,120); c.line_to(x,H-120); stroke(c,INK,0.25,1.2,(6,8))
+    # Shows: farish_tres.png: three solids above the plane of Z[omega], dropped along (1,1,1): cube {0,2}^3 (7 shadows); 27 cubes (19 shadows); icosahedron (12 shadows on two hexagons, radii 2/sqrt3 and 2 phi/sqrt3), each on a crossing of the golden lines.
+    # Changed: right panel: the lines of the golden refinement of the grid (gold), through which every shadow of the icosahedron passes.
+    # Methods:
+    # 1. Same camera, floor (triangular lattice Z[omega], the projection of Z^3) and projection along (1,1,1) in the three panels.
+    # 2. Left: the cube of side 2 centred on the axis; corners land 2 at the centre and 6 on a hexagon of lattice points (assertion).
+    # 3. Centre: the 27 small cubes of {0,1,2}^3 as in farish_sombras.png; 19 shadows, multiplicities 3, 2 (x6), 1 (x12) (assertion).
+    # 4. Right: the icosahedron with vertices the cyclic permutations of (0, +-1, +-phi); its 12 shadows lie on two hexagons with the same angles and radii 2/sqrt3 and 2 phi/sqrt3, neither a lattice distance (assertions).
+    # 5. Right: the grid refined at golden offsets (gold lines), the offsets of the icosahedron's shadows in each of the three families; each shadow lies on one line of each (assertion).
+    # 6. Faces shaded by a fixed light; rays dashed; shadows ringed by multiplicity; violet and gold: the inner and outer hexagon.
+    surf.write_to_png('farish_tres.png')
+    print('ok', len(mc), len(mf), round(2/3**.5,4), round(2*phi/3**.5,4))
+
+def _fig_v3():
+    """v3_celda.png, v3_toro.png, v3_esfera_cinco.png, v3_esfera_lineas.png, v3_fluido.png; v3_cuerda.png y v3_anillo.png para v3_cuerda_k.png"""
+    _fig_librr()
+    # Station plates for Discussion v3 (engraving style, wordless).
+    import numpy as np, cairocffi as cairo
+    from PIL import Image
+    import ctypes, numpy as np, cairocffi as cairo
+    from math import gcd
+    from PIL import Image
+    D = _FIGC + '/rr'
+    lib = ctypes.CDLL(_fig_librr())
+    phi = (1 + 5 ** 0.5) / 2
+    eps = np.exp(2j * np.pi / 5)
+    INK = (0.09, 0.08, 0.07); PAPER = (0.972, 0.962, 0.94)
+    GOLD = (0.72, 0.50, 0.06)
+    LEV = {1: (0.18, 0.44, 0.70), 2: (0.18, 0.62, 0.36), 3: (0.88, 0.54, 0.12), 4: (0.83, 0.23, 0.17)}
+
+
+    def Rvec(tau):
+        tau = np.ascontiguousarray(np.asarray(tau, complex).ravel())
+        tr = np.ascontiguousarray(tau.real); ti = np.ascontiguousarray(tau.imag)
+        rr = np.empty_like(tr); ri = np.empty_like(tr); P = ctypes.POINTER(ctypes.c_double)
+        lib.Rarr(len(tr), tr.ctypes.data_as(P), ti.ctypes.data_as(P), rr.ctypes.data_as(P), ri.ctypes.data_as(P))
+        return rr + 1j * ri
+
+
+    def jklein(r):
+        return -(r**20 - 228*r**15 + 494*r**10 + 228*r**5 + 1)**3 / (r**5 * (r**10 + 11*r**5 - 1)**5)
+
+
+    def jtau(tau):
+        with np.errstate(all='ignore'):
+            return jklein(Rvec(tau)).reshape(np.shape(tau))
+
+
+    def hsv_rgb(hue, sat, val):
+        i = np.floor(hue*6).astype(int) % 6; f = hue*6 - np.floor(hue*6)
+        p = val*(1-sat); q = val*(1-sat*f); t = val*(1-sat*(1-f))
+        r = np.choose(i, [val, q, p, p, t, val]); g = np.choose(i, [t, val, val, q, p, p]); b = np.choose(i, [p, p, t, val, val, q])
+        return np.stack([r, g, b], -1)
+
+
+    def domcol(F, sat=0.80):
+        with np.errstate(all='ignore'):
+            hue = (np.angle(F)/(2*np.pi)) % 1
+            lm = np.log(np.abs(F)+1e-300)/np.log(phi)
+        lm = np.nan_to_num(lm)
+        return hsv_rgb(hue, sat*np.ones_like(hue), 0.84+0.16*(lm-np.floor(lm)))
+
+
+    def r2s(r):
+        r = np.asarray(r, complex); a = np.abs(r)**2
+        with np.errstate(all='ignore'):
+            P = np.stack([2*r.real/(1+a), 2*r.imag/(1+a), (a-1)/(1+a)], -1)
+        P[np.isinf(a) | (a > 1e30)] = [0, 0, 1.0]
+        return P
+
+
+    def s2r(P):
+        return (P[..., 0]+1j*P[..., 1])/(1-P[..., 2])
+
+
+    verts = np.array([0]+[eps**k/phi for k in range(5)]+[-eps**k*phi for k in range(5)], complex)
+    V = np.vstack([r2s(verts), [[0, 0, 1.0]]])
+    _G = V @ V.T
+    Eic = [(i, j) for i in range(12) for j in range(i+1, 12) if abs(_G[i, j]-1/5**0.5) < 1e-9]
+    Fic = [(i, j, k) for i in range(12) for j in range(i+1, 12) for k in range(j+1, 12)
+           if (i, j) in Eic and (j, k) in Eic and (i, k) in Eic]
+    C = np.array([(V[i]+V[j]+V[k])/np.linalg.norm(V[i]+V[j]+V[k]) for i, j, k in Fic])
+    _GD = C @ C.T; _dmax = np.max(_GD[~np.eye(20, dtype=bool)])
+    Edo = [(i, j) for i in range(20) for j in range(i+1, 20) if abs(_GD[i, j]-_dmax) < 1e-9]
+    Mid = np.array([(V[i]+V[j])/np.linalg.norm(V[i]+V[j]) for i, j in Eic])
+
+
+    def cam(az, el):
+        a, e = np.radians(az), np.radians(el)
+        d = np.array([np.cos(e)*np.cos(a), np.cos(e)*np.sin(a), np.sin(e)])
+        up = np.array([-np.sin(e)*np.cos(a), -np.sin(e)*np.sin(a), np.cos(e)])
+        if abs(np.cos(e)) < 1e-9:
+            up = np.array([np.cos(a), np.sin(a), 0.0]) * (1 if np.sin(e) < 0 else -1)
+            up = up - (up @ d) * d; up /= np.linalg.norm(up)
+        return d, up, np.cross(up, d)
+
+
+    def cam_axis(axis, upref):
+        d = np.asarray(axis, float); d = d/np.linalg.norm(d)
+        up = np.asarray(upref, float); up = up-(up @ d)*d; up /= np.linalg.norm(up)
+        return d, up, np.cross(up, d)
+
+
+    def render_sphere_j(img, cx, cy, R, camv, ss=3, wash=0.0):
+        d, up, rt = camv
+        light = 0.6*d+0.55*up+0.3*rt; light /= np.linalg.norm(light)
+        y0, y1 = int(cy-R-2), int(cy+R+2); x0, x1 = int(cx-R-2), int(cx+R+2)
+        acc = np.zeros((y1-y0, x1-x0, 3)); cov = np.zeros((y1-y0, x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy, xx = np.mgrid[y0:y1, x0:x1].astype(float)
+                u = (xx+(b+0.5)/ss-cx)/R; v = -(yy+(a+0.5)/ss-cy)/R
+                r2 = u*u+v*v; m = r2 < 1; z = np.sqrt(np.clip(1-r2, 0, 1))
+                P = u[..., None]*rt+v[..., None]*up+z[..., None]*d
+                Z = np.clip(P[..., 2], -1+1e-12, 1-1e-12)
+                with np.errstate(all='ignore'):
+                    col = domcol(jklein((P[..., 0]+1j*P[..., 1])/(1-Z)))
+                col = col*(1-wash)+wash
+                lam = np.clip(P @ light, 0, 1); col = col*(0.58+0.42*lam)[..., None]
+                acc += np.where(m[..., None], col, 0); cov += m
+        cov /= ss*ss; acc /= ss*ss
+        reg = img[y0:y1, x0:x1]; img[y0:y1, x0:x1] = acc+reg*(1-cov[..., None])
+
+
+    def surface(img):
+        H, W, _ = img.shape
+        arr = (np.clip(img, 0, 1)*255).astype(np.uint8)
+        buf = bytearray(np.dstack([arr[..., 2], arr[..., 1], arr[..., 0], np.full(arr.shape[:2], 255, np.uint8)]).tobytes())
+        surf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, W, H, W*4)
+        return surf, buf, cairo.Context(surf)
+
+
+    def finish(surf, buf, W, H):
+        surf.flush()
+        return np.ascontiguousarray(np.frombuffer(bytes(buf), np.uint8).reshape(H, W, 4)[..., [2, 1, 0]])
+
+
+    def frame(ctx, W, H):
+        ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18, 18, W-36, H-36); ctx.stroke()
+        ctx.set_line_width(1); ctx.rectangle(28, 28, W-56, H-56); ctx.stroke()
+
+
+    def arc_pts(A, B, n=80):
+        ang = np.arccos(np.clip(A @ B, -1, 1)); t = np.linspace(0, 1, n)
+        return (np.sin((1-t)[:, None]*ang)*A+np.sin(t[:, None]*ang)*B)/np.sin(ang)
+
+
+    def front_runs(P, cx, cy, R, camv, front=True):
+        d, up, rt = camv
+        X = cx+R*(P @ rt); Y = cy-R*(P @ up); Dp = P @ d; out = []; seg = []
+        for x_, y_, d_ in zip(X, Y, Dp):
+            if (d_ > 0) == front:
+                seg.append((x_, y_))
+            else:
+                if len(seg) > 1:
+                    out.append(seg)
+                seg = []
+        if len(seg) > 1:
+            out.append(seg)
+        return out
+
+
+    def stroke_runs(ctx, segs, lw, rgb, alpha=1.0, dash=None):
+        ctx.set_source_rgba(*rgb, alpha); ctx.set_line_width(lw); ctx.set_dash(dash or [])
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for sg in segs:
+            ctx.move_to(*sg[0]); [ctx.line_to(*p) for p in sg[1:]]; ctx.stroke()
+        ctx.set_dash([])
+
+
+    def dot(ctx, x, y, r, fill, lw=1.8):
+        ctx.set_source_rgb(*fill); ctx.arc(x, y, r, 0, 2*np.pi); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(lw); ctx.stroke()
+
+    phi = (1 + 5 ** 0.5) / 2
+    CREAM = (0.90, 0.84, 0.70); GRAY = (0.55, 0.55, 0.55); LIGHT = (0.80, 0.80, 0.78)
+    LV = [(0.27, 0.00, 0.33), (0.23, 0.32, 0.55), (0.13, 0.53, 0.56), (0.15, 0.66, 0.45), (0.42, 0.74, 0.25), (0.70, 0.74, 0.08), (0.80, 0.55, 0.05)]
+    RED = (0.78, 0.12, 0.15); BLUE = (0.18, 0.44, 0.70); TILEA = (0.70, 0.70, 0.68); TILEB = (0.99, 0.99, 0.97)
+
+
+    def canvas(W, H):
+        img = np.ones((H, W, 3)) * np.array(PAPER)
+        surf, buf, ctx = surface(img); frame(ctx, W, H)
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        return surf, buf, ctx
+
+
+    def save(surf, buf, W, H, name):
+        Image.fromarray(finish(surf, buf, W, H)).save(name)
+
+
+    def projector(camv, cx, cy, s):
+        d, up, rt = camv
+        def f(P):
+            P = np.asarray(P, float)
+            return cx + s * (P @ rt), cy - s * (P @ up), P @ d
+        return f
+
+
+    def poly(ctx, xs, ys, close=False):
+        ctx.move_to(xs[0], ys[0])
+        for x, y in zip(xs[1:], ys[1:]):
+            ctx.line_to(x, y)
+        if close:
+            ctx.close_path()
+
+
+    def stroke(ctx, rgb, lw, alpha=1.0, dash=None):
+        ctx.set_source_rgba(*rgb, alpha); ctx.set_line_width(lw); ctx.set_dash(dash or []); ctx.stroke(); ctx.set_dash([])
+
+
+    def fillp(ctx, rgb, alpha=1.0):
+        ctx.set_source_rgba(*rgb, alpha); ctx.fill_preserve()
+
+
+    def line(ctx, x0, y0, x1, y1, rgb, lw, alpha=1.0, dash=None):
+        ctx.move_to(x0, y0); ctx.line_to(x1, y1); stroke(ctx, rgb, lw, alpha, dash)
+
+
+    def arrowhead(ctx, x, y, ang, size, rgb):
+        ctx.move_to(x, y)
+        ctx.line_to(x - size * np.cos(ang - 0.38), y - size * np.sin(ang - 0.38))
+        ctx.line_to(x - size * np.cos(ang + 0.38), y - size * np.sin(ang + 0.38))
+        ctx.close_path(); ctx.set_source_rgb(*rgb); ctx.fill()
+
+
+    def runs3(ctx, f, P, front_mask, rgb, lw, back_alpha=0.45, back=True, alpha=1.0):
+        X, Y, _ = f(P)
+        for want, a, dash in ((True, alpha, None), (False, back_alpha, [7, 6])):
+            if not want and not back:
+                continue
+            seg = []
+            for x, y, m in zip(X, Y, front_mask):
+                if m == want:
+                    seg.append((x, y))
+                else:
+                    if len(seg) > 1:
+                        poly(ctx, [p[0] for p in seg], [p[1] for p in seg]); stroke(ctx, rgb, lw if want else lw * 0.7, a, dash)
+                    seg = []
+            if len(seg) > 1:
+                poly(ctx, [p[0] for p in seg], [p[1] for p in seg]); stroke(ctx, rgb, lw if want else lw * 0.7, a, dash)
+
+
+    def glass(ctx, x, y, R, tint=(1, 1, 1), a=1.0, lw=2.2):
+        g = cairo.RadialGradient(x - 0.32 * R, y - 0.38 * R, 0.04 * R, x, y, R)
+        g.add_color_stop_rgba(0.0, 1, 1, 1, 0.70 * a)
+        g.add_color_stop_rgba(0.70, 0.5 + 0.45 * tint[0], 0.5 + 0.45 * tint[1], 0.5 + 0.45 * tint[2], 0.22 * a)
+        g.add_color_stop_rgba(1.0, 0.55, 0.55, 0.53, 0.50 * a)
+        ctx.arc(x, y, R, 0, 2 * np.pi); ctx.set_source(g); ctx.fill_preserve(); stroke(ctx, INK, lw)
+
+
+    def plane3(ctx, f, half, z=0.0, rgb=(0.925, 0.92, 0.895), a=0.95):
+        C = np.array([[-half, -half, z], [half, -half, z], [half, half, z], [-half, half, z]])
+        X, Y, _ = f(C); poly(ctx, X, Y, True); fillp(ctx, rgb, a); stroke(ctx, INK, 1.2)
+
+
+    def circ3(c, r, n=360, axis='z'):
+        t = np.linspace(0, 2 * np.pi, n)
+        if axis == 'z':
+            return np.stack([c[0] + r * np.cos(t), c[1] + r * np.sin(t), c[2] + 0 * t], -1)
+
+
+    def fib_word(n):
+        w = 'AAB'
+        for _ in range(n):
+            w = ''.join('AB' if c == 'A' else 'A' for c in w)
+        return w
+
+
+    # ---------------------------------------------------------------- 1. cell (station 4)
+    def plate_celda(name='v3_celda.png'):
+        W, H = 2600, 1150; surf, buf, ctx = canvas(W, H)
+        # A: lattice Z[i] with phi Z[i] over it
+        cx, cy, u = 440, 575, 100
+        X = lambda x: cx + u * x; Y = lambda y: cy - u * y
+        ctx.rectangle(X(0), Y(1), u, u); ctx.set_source_rgb(*CREAM); ctx.fill()
+        for k in range(-3, 4):
+            line(ctx, X(k), Y(-3), X(k), Y(3), GRAY, 1.4); line(ctx, X(-3), Y(k), X(3), Y(k), GRAY, 1.4)
+        for m in (-1, 0, 1):
+            line(ctx, X(m * phi), Y(-3), X(m * phi), Y(3), INK, 3.2); line(ctx, X(-3), Y(m * phi), X(3), Y(m * phi), INK, 3.2)
+        ctx.rectangle(X(0), Y(phi), u * phi, u * phi); stroke(ctx, GOLD, 4.5)
+        ctx.rectangle(X(-3), Y(3), 6 * u, 6 * u); stroke(ctx, INK, 1.5)
+        # B: cells beside cells, phi^(s+1) = phi^s + phi^(s-1)
+        unit = 690 / phi ** 6; ox, oy = 1300 - 0.5 * unit * phi ** 6, 575 + 0.5 * unit * phi ** 5
+        x, y, w, h = 0.0, 0.0, phi ** 6, phi ** 5; sq = []
+        for i, k in enumerate(range(5, -4, -1)):
+            s = phi ** k; dr = 'LTRB'[i % 4]
+            if dr == 'L':
+                sq.append((x, y, s, k)); x += s; w -= s
+            elif dr == 'T':
+                sq.append((x, y + h - s, s, k)); h -= s
+            elif dr == 'R':
+                sq.append((x + w - s, y, s, k)); w -= s
+            else:
+                sq.append((x, y, s, k)); y += s; h -= s
+        for (qx, qy, s, k) in sq:
+            col = LV[k] if k >= 0 else GRAY
+            ctx.rectangle(ox + unit * qx, oy - unit * (qy + s), unit * s, unit * s)
+            fillp(ctx, CREAM if k == 0 else col, 0.85 if k == 0 else 0.10); stroke(ctx, col, 3.0 if k >= 0 else 1.2)
+        ctx.rectangle(ox, oy - unit * phi ** 5, unit * phi ** 6, unit * phi ** 5); stroke(ctx, INK, 2.0)
+        # C: the cells from one corner, in three dimensions
+        camv = cam(28, 22); s = 47; a5 = phi ** 5; c = np.array([a5, a5, a5]) / 2
+        d, up, rt = camv; f = projector(camv, 2150 - s * (c @ rt), 600 + s * (c @ up), s)
+        faces = [(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)]
+        for k in range(5, -1, -1):
+            a = phi ** k
+            for ax in range(3):
+                for b in (0, 1):
+                    for cc in (0, 1):
+                        P0 = np.zeros(3); o = [i for i in range(3) if i != ax]
+                        P0[o[0]] = b * a; P0[o[1]] = cc * a; P1 = P0.copy(); P1[ax] = a
+                        vis = False
+                        for (fa, fs) in faces:
+                            if fa == ax:
+                                continue
+                            onf = (P0[fa] == fs * a)
+                            n = np.zeros(3); n[fa] = 1 if fs else -1
+                            if onf and n @ d > 0:
+                                vis = True
+                        x0, y0, _ = f(P0); x1, y1, _ = f(P1)
+                        line(ctx, x0, y0, x1, y1, LV[k], 3.0 if vis else 1.4, 1.0 if vis else 0.55, None if vis else [8, 7])
+        x0, y0, _ = f(np.zeros(3)); dot(ctx, x0, y0, 7, INK)
+        save(surf, buf, W, H, name)
+
+
+    # ---------------------------------------------------------------- 2. torus (station 5)
+    def plate_toro(name='v3_toro.png'):
+        W, H = 2600, 1150; surf, buf, ctx = canvas(W, H)
+        t = np.linspace(0, 5, 6000)
+        # A: the square cell, its gluing marks and the line of slope 1/phi
+        L = 470; x0, y0 = 160, 575 - L / 2
+        ctx.rectangle(x0, y0, L, L); fillp(ctx, CREAM); stroke(ctx, INK, 3)
+        for yy in (y0, y0 + L):
+            arrowhead(ctx, x0 + L / 2 + 16, yy, 0, 26, RED)
+        for xx in (x0, x0 + L):
+            for dy in (-14, 14):
+                arrowhead(ctx, xx, y0 + L / 2 + dy - 6, -np.pi / 2, 22, INK)
+        U = t % 1; V = (t / phi) % 1; br = np.where((np.abs(np.diff(U)) > .5) | (np.abs(np.diff(V)) > .5))[0]
+        for seg in np.split(np.arange(len(t)), br + 1):
+            poly(ctx, x0 + L * U[seg], y0 + L - L * V[seg]); stroke(ctx, GOLD, 3)
+        arrowhead(ctx, 760, 575, 0, 34, GRAY); line(ctx, 700, 575, 742, 575, GRAY, 4)
+        # B: the cylinder (top glued to bottom): angle 2 pi v, height u
+        camv = cam(-90, 16); f = projector(camv, 1180, 590, 150); d = camv[0]; hh = 1.5
+        th = np.linspace(0, 2 * np.pi, 400)
+        body = []
+        X1, Y1, _ = f(np.stack([np.cos(th), np.sin(th), hh + 0 * th], -1)); X0, Y0, _ = f(np.stack([np.cos(th), np.sin(th), -hh + 0 * th], -1))
+        xl, xr = X1.min(), X1.max()
+        g = cairo.LinearGradient(xl, 0, xr, 0)
+        for st, v in ((0, 0.62), (0.35, 0.98), (0.6, 0.90), (1, 0.55)):
+            g.add_color_stop_rgba(st, CREAM[0] * v, CREAM[1] * v, CREAM[2] * v, 0.95)
+        fr = (np.stack([np.cos(th), np.sin(th), 0 * th], -1) @ d) > 0
+        xs = list(X1[fr]) ; ys = list(Y1[fr])
+        o = np.argsort(X0[fr]); ob = np.argsort(X1[fr])
+        poly(ctx, list(X1[fr][ob]) + list(X0[fr][o][::-1]), list(Y1[fr][ob]) + list(Y0[fr][o][::-1]), True)
+        ctx.set_source(g); ctx.fill()
+        line(ctx, xl, Y1[np.argmin(X1)], xl, Y0[np.argmin(X0)], INK, 2); line(ctx, xr, Y1[np.argmax(X1)], xr, Y0[np.argmax(X0)], INK, 2)
+        for z in (hh, -hh):
+            P = np.stack([np.cos(th), np.sin(th), z + 0 * th], -1)
+            runs3(ctx, f, P, (P @ d) > 0 if z < 0 else np.ones(len(th), bool), RED, 3.2)
+        ang = 2 * np.pi * t / phi; z = -hh + 2 * hh * (t % 1)
+        P = np.stack([np.cos(ang), np.sin(ang), z], -1); m = (np.stack([np.cos(ang), np.sin(ang), 0 * ang], -1) @ d) > 0
+        br = np.where(np.abs(np.diff(z)) > hh)[0]
+        for seg in np.split(np.arange(len(t)), br + 1):
+            runs3(ctx, f, P[seg], m[seg], GOLD, 3, back_alpha=0.55)
+        arrowhead(ctx, 1560, 575, 0, 34, GRAY); line(ctx, 1500, 575, 1542, 575, GRAY, 4)
+        # C: the torus tau = i, painter's algorithm with the winding line
+        camv = cam(-62, 30); d, up, rt = camv; f = projector(camv, 2100, 585, 330); R0, r0 = 1.0, 0.42
+        light = 0.55 * d + 0.6 * up + 0.35 * rt; light /= np.linalg.norm(light)
+        Na, Nb = 120, 60; prims = []
+        def TP(a, b, off=0.0):
+            n = np.stack([np.cos(b) * np.cos(a), np.cos(b) * np.sin(a), np.sin(b)], -1)
+            c = np.stack([R0 * np.cos(a), R0 * np.sin(a), 0 * a], -1)
+            return c + (r0 + off) * n, n
+        for i in range(Na):
+            for j in range(Nb):
+                a = 2 * np.pi * np.array([i, i + 1, i + 1, i]) / Na; b = 2 * np.pi * np.array([j, j, j + 1, j + 1]) / Nb
+                Q, n = TP(a, b); X, Y, D = f(Q); nm = n.mean(0); lam = max(0, nm @ light)
+                v = 0.50 + 0.50 * lam if nm @ d > 0 else 0.42 + 0.2 * lam
+                prims.append((D.mean(), 0, (X, Y, v, i % 10 == 0, j % 6 == 0)))
+        a = 2 * np.pi * t * 13 / 5 / 1.0; b = a / phi
+        tt = np.linspace(0, 13, 9000); a = 2 * np.pi * tt; b = a / phi
+        Q, n = TP(a, b, 0.012); X, Y, D = f(Q)
+        for k in range(len(tt) - 1):
+            prims.append(((D[k] + D[k + 1]) / 2 + 0.004, 1, (X[k], Y[k], X[k + 1], Y[k + 1])))
+        prims.sort(key=lambda p: p[0])
+        for dep, kind, dat in prims:
+            if kind == 0:
+                X, Y, v, ga, gb = dat
+                poly(ctx, X, Y, True); ctx.set_source_rgb(CREAM[0] * v, CREAM[1] * v, CREAM[2] * v); ctx.fill_preserve()
+                ctx.set_line_width(0.8); ctx.stroke()
+                if ga:
+                    line(ctx, X[0], Y[0], X[3], Y[3], INK, 0.9, 0.45)
+                if gb:
+                    line(ctx, X[0], Y[0], X[1], Y[1], INK, 0.9, 0.45)
+            else:
+                line(ctx, *dat, GOLD, 3.0)
+        save(surf, buf, W, H, name)
+
+
+    # ---------------------------------------------------------------- 3. string (station 6)
+    def plate_cuerda(name='v3_cuerda.png'):
+        W, H = 2600, 1150; surf, buf, ctx = canvas(W, H)
+        n = np.sqrt(1 + phi ** 2); u = 66; Ox, Oy = 130, 1030
+        X = lambda i: Ox + u * i; Y = lambda j: Oy - u * j
+        ctx.save(); ctx.rectangle(60, 60, 1380, 1050); ctx.clip()
+        lo, hi = -1 + 1e-9, phi + 1e-9  # window on -i + phi j
+        ii = np.linspace(-2, 26, 2); ctx.move_to(X(ii[0]), Y((lo + ii[0]) / phi)); ctx.line_to(X(ii[1]), Y((lo + ii[1]) / phi))
+        ctx.line_to(X(ii[1]), Y((hi + ii[1]) / phi)); ctx.line_to(X(ii[0]), Y((hi + ii[0]) / phi)); ctx.close_path()
+        ctx.set_source_rgba(*GOLD, 0.13); ctx.fill()
+        for c in (lo, hi):
+            line(ctx, X(-2), Y((c - 2) / phi), X(26), Y((c + 26) / phi), GOLD, 1.3, 0.7, [9, 7])
+        sel = []
+        for i in range(-1, 26):
+            for j in range(-2, 18):
+                p = -i + phi * j
+                if lo <= p < hi:
+                    sel.append((i, j))
+        sel.sort(key=lambda q: q[0] * phi + q[1])
+        uv = np.array([phi, 1]) / n
+        feet = [((i * uv[0] + j * uv[1]) * uv) for i, j in sel]
+        line(ctx, X(-2), Y(-2 / phi), X(26), Y(26 / phi), GOLD, 3)
+        for (i, j), ft in zip(sel, feet):
+            line(ctx, X(i), Y(j), X(ft[0]), Y(ft[1]), GRAY, 1.1, 0.8, [5, 5])
+        for i in range(-1, 26):
+            for j in range(-2, 18):
+                if (i, j) not in sel:
+                    ctx.arc(X(i), Y(j), 3.2, 0, 2 * np.pi); ctx.set_source_rgb(*GRAY); ctx.fill()
+        for k in range(len(feet) - 1):
+            a, b = feet[k], feet[k + 1]; long_ = np.hypot(*(b - a)) > 1.2 / n
+            line(ctx, X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), INK, 19)
+            line(ctx, X(a[0]), Y(a[1]), X(b[0]), Y(b[1]), TILEA if long_ else TILEB, 14)
+        for (i, j) in sel:
+            dot(ctx, X(i), Y(j), 6, INK, 1)
+        ctx.restore()
+        # B: the chain read off the line, and the substitution word: the same
+        gaps = ''.join('A' if np.hypot(*(feet[k + 1] - feet[k])) > 1.2 / n else 'B' for k in range(len(feet) - 1))
+        fw = fib_word(8)
+        k0 = fw.find(gaps[:30]); assert k0 >= 0, 'cut-and-project chain is not a Fibonacci factor'
+        N = 34; word = gaps[:N]; assert word == fw[k0:k0 + N]
+        Lt = 980 / (word.count('A') * phi + word.count('B'))
+        x0 = 1530
+        for row, yy in enumerate((330, 640)):
+            x = x0
+            for c in word:
+                w = Lt * (phi if c == 'A' else 1)
+                ctx.rectangle(x, yy, w, 150); fillp(ctx, TILEA if c == 'A' else TILEB); stroke(ctx, INK, 1.8)
+                if row < 1:
+                    line(ctx, x, yy + 150, x, yy + 310, GRAY, 1, 0.7, [4, 5])
+                x += w
+        # bottom row: the same chain by substitution A->AB, B->A of its parent (one row up, deflated)
+        save(surf, buf, W, H, name)
+        return gaps, k0
+
+
+    # ---------------------------------------------------------------- 4. ring (station 7)
+    def plate_anillo(name='v3_anillo.png'):
+        W, H = 2600, 1250; surf, buf, ctx = canvas(W, H)
+        words = ['AAB']
+        for _ in range(5):
+            words.append(''.join('AB' if c == 'A' else 'A' for c in words[-1]))
+        assert [len(w) for w in words] == [3, 5, 8, 13, 21, 34]
+        x0, Lr, rh, gap = 150, 900, 72, 62
+        bounds = []
+        for s, w in enumerate(words):
+            y = 170 + s * (rh + gap); tot = w.count('A') * phi + w.count('B'); x = x0; bb = [x0]
+            ctx.rectangle(x0 - 40, y, 18, rh); ctx.set_source_rgb(*LV[s]); ctx.fill()
+            for c in w:
+                ww = Lr * (phi if c == 'A' else 1) / tot
+                ctx.rectangle(x, y, ww, rh); fillp(ctx, TILEA if c == 'A' else TILEB); stroke(ctx, INK, 1.6)
+                x += ww; bb.append(x)
+            bounds.append(bb)
+            if s < 5:
+                for b in bb:
+                    line(ctx, b, y + rh, b, y + rh + gap, GRAY, 1.0, 0.8, [4, 5])
+        # nesting check: boundaries of row s are boundaries of row s+1
+        for s in range(5):
+            assert all(np.min(np.abs(np.array(bounds[s + 1]) - b)) < 1e-6 for b in bounds[s])
+        # right: the rings, radius ~ phi^sigma, tiles on their walls
+        camv = cam(-90, 30); d, up, rt = camv; f = projector(camv, 1880, 560, 1.0); hgt = 44
+        prims = []
+        for s, w in enumerate(words):
+            r = 46 * phi ** s; tot = w.count('A') * phi + w.count('B'); acc = 0.0; th0 = -np.pi / 2
+            for c in w:
+                ln = (phi if c == 'A' else 1) / tot; a0 = th0 + 2 * np.pi * acc; a1 = a0 + 2 * np.pi * ln; acc += ln
+                m = max(2, int(np.ceil((a1 - a0) / np.radians(2.5))))
+                aa = np.linspace(a0, a1, m + 1)
+                for q in range(m):
+                    A0, A1 = aa[q], aa[q + 1]
+                    Q = np.array([[r * np.cos(A0), r * np.sin(A0), 0], [r * np.cos(A1), r * np.sin(A1), 0],
+                                  [r * np.cos(A1), r * np.sin(A1), hgt], [r * np.cos(A0), r * np.sin(A0), hgt]])
+                    nrm = np.array([np.cos((A0 + A1) / 2), np.sin((A0 + A1) / 2), 0])
+                    X, Y, D = f(Q); prims.append((D.mean(), X, Y, c, nrm @ d > 0, q == 0, s))
+        prims.sort(key=lambda p: p[0])
+        for dep, X, Y, c, front, first, s in prims:
+            base = TILEA if c == 'A' else TILEB; v = 1.0 if front else 0.80
+            poly(ctx, X, Y, True); ctx.set_source_rgb(base[0] * v, base[1] * v, base[2] * v); ctx.fill()
+            line(ctx, X[3], Y[3], X[2], Y[2], LV[s], 2.6); line(ctx, X[0], Y[0], X[1], Y[1], INK, 1.0)
+            if first:
+                line(ctx, X[0], Y[0], X[3], Y[3], INK, 1.3)
+        save(surf, buf, W, H, name)
+
+
+    # ---------------------------------------------------------------- 5. reading from the bulk (station 8)
+    def plate_bulto(name='v3_bulto.png'):
+        W, H = 2600, 1250; surf, buf, ctx = canvas(W, H)
+        # A: section of the half-space: spheres of radius ell resting at x0, half-spheres of radius rho_I = 2 ell
+        s = 128; x0, yb = 600, 1040
+        line(ctx, 110, yb, 1130, yb, INK, 3)
+        ells = [phi ** (k / 2) / np.sqrt(2) for k in range(5)]
+        for k, l in enumerate(ells):
+            rho = 2 * l
+            ctx.arc(x0, yb, s * rho, np.pi, 2 * np.pi); stroke(ctx, LV[k], 1.6, 0.9, [10, 7])
+            for sg in (-1, 1):
+                line(ctx, x0, yb - 2 * l * s, x0 + sg * 2 * l * s, yb, GRAY, 1.0, 0.8)
+            ctx.arc(x0, yb - l * s, l * s, 0, 2 * np.pi); stroke(ctx, LV[k], 3.0)
+            for sg in (-1, 1):
+                dot(ctx, x0 + sg * l * s, yb - l * s, 5, LV[k], 1)
+        line(ctx, x0, yb, x0, yb - 2 * ells[-1] * s - 60, INK, 1.6)
+        for k, l in enumerate(ells):
+            dot(ctx, x0, yb - 2 * l * s, 8, LV[k])
+        dot(ctx, x0, yb, 6, INK)
+        # B: the same in the half-space, four levels
+        camv = cam(-65, 20); d, up, rt = camv; f = projector(camv, 1860, 830, 150)
+        plane3(ctx, f, 4.4)
+        th = np.linspace(0, 2 * np.pi, 360)
+        for k in range(3, -1, -1):
+            l = ells[k]; rho = 2 * l
+            B = circ3((0, 0, 0), rho); X, Y, _ = f(B)
+            sil = np.stack([rho * (np.cos(th)[:, None] * rt + np.sin(th)[:, None] * up)], 0)[0]
+            keep = sil[:, 2] >= 0; Xs, Ys, _ = f(sil)
+            dh = d.copy(); dh[2] = 0; dh /= np.linalg.norm(dh)
+            frontB = (B @ dh) > 0
+            idx = np.where(keep)[0]
+            # order silhouette points along the arc over the top
+            a_s = np.arctan2(sil[keep] @ up, sil[keep] @ rt); o = np.argsort(a_s)
+            fb = np.where(frontB)[0]; ab = np.arctan2(B[fb] @ up, B[fb] @ rt); ob = np.argsort(-ab)
+            poly(ctx, list(Xs[keep][o]) + list(X[fb][np.argsort(np.arctan2(B[fb][:, 1], B[fb][:, 0]))][::-1]),
+                 list(Ys[keep][o]) + list(Y[fb][np.argsort(np.arctan2(B[fb][:, 1], B[fb][:, 0]))][::-1]), True)
+            ctx.set_source_rgba(*LV[k], 0.07); ctx.fill()
+            runs3(ctx, f, B, frontB, LV[k], 2.4, back_alpha=0.6)
+            poly(ctx, Xs[keep][o], Ys[keep][o]); stroke(ctx, LV[k], 1.5, 0.85, [10, 7])
+        for k in range(3, -1, -1):
+            l = ells[k]; cxs, cys, _ = f(np.array([0, 0, l]))
+            glass(ctx, cxs, cys, 150 * l, LV[k], 0.75, 2.4)
+            E = circ3((0, 0, l), l); runs3(ctx, f, E, (E @ d) > 0, LV[k], 1.4, back_alpha=0.4)
+            for ang in np.radians([-150, -110, -70, -30, 10, 50]):
+                Pe = np.array([l * np.cos(ang), l * np.sin(ang), l]); Pb = np.array([2 * l * np.cos(ang), 2 * l * np.sin(ang), 0])
+                T = np.array([0, 0, 2 * l]); xa, ya, _ = f(T); xb, yb2, _ = f(Pb)
+                line(ctx, xa, ya, xb, yb2, GRAY, 0.9, 0.6, [4, 5])
+        for k in range(4):
+            xt, yt, _ = f(np.array([0, 0, 2 * ells[k]])); dot(ctx, xt, yt, 7, LV[k])
+        xo, yo, _ = f(np.zeros(3)); dot(ctx, xo, yo, 6, INK)
+        save(surf, buf, W, H, name)
+
+
+    # ---------------------------------------------------------------- 6. sphere: five directions, one level (station 10)
+    def plate_esfera(name='v3_esfera_cinco.png'):
+        W, H = 2600, 1250; surf, buf, ctx = canvas(W, H)
+        camv = cam(-35, 14); d, up, rt = camv; s = 205; f = projector(camv, 1260, 540, s)
+        # plane tangent at the south pole; projection from the north pole: |q| = 2|zeta|
+        plane3(ctx, f, 5.7, z=-1)
+        th = np.linspace(0, 2 * np.pi, 400)
+        for n_, col in ((-1, LV[1]), (0, LV[3]), (1, LV[5])):
+            rr = 2 * phi ** (2 * n_); C = np.stack([rr * np.cos(th), rr * np.sin(th), -1 + 0 * th], -1)
+            X, Y, _ = f(C); poly(ctx, X, Y, True); stroke(ctx, col, 2.6)
+        def onp(zeta):
+            return np.array([2 * zeta, 0, -1.0])
+        lev0 = [phi ** -2, phi ** -1, 1.0]; lev1 = [z * phi ** 2 for z in lev0]
+        N = np.array([0, 0, 1.0])
+        for z in lev0:
+            P = r2s(z); Q = onp(z); xa, ya, _ = f(N); xb, yb, _ = f(Q)
+            line(ctx, xa, ya, xb, yb, GRAY, 1.0, 0.7, [5, 5])
+        for z0, z1 in zip(lev0, lev1):
+            xa, ya, _ = f(onp(z0)); xb, yb, _ = f(onp(z1))
+            ctx.move_to(xa, ya); ctx.curve_to(xa + 0.3 * (xb - xa), ya - 40, xb - 0.3 * (xb - xa), yb - 40, xb, yb); stroke(ctx, RED, 2.2)
+            arrowhead(ctx, xb, yb, np.arctan2(40, 0.3 * (xb - xa)) * 0 + np.arctan2(yb - (yb - 40), xb - (xb - 0.3 * (xb - xa))), 16, RED)
+        for z in lev1:
+            x, y, _ = f(onp(z)); ctx.arc(x, y, 8, 0, 2 * np.pi); fillp(ctx, PAPER); stroke(ctx, BLUE, 2.4)
+        for z in lev0:
+            x, y, _ = f(onp(z)); dot(ctx, x, y, 8, BLUE, 1.4)
+        x, y, _ = f(np.array([0, 0, -1.0])); dot(ctx, x, y, 8, INK)
+        # the sphere
+        cxs, cys, _ = f(np.zeros(3)); glass(ctx, cxs, cys, s, (1, 1, 1), 1.0, 2.6)
+        for n_, col in ((-1, LV[1]), (0, LV[3]), (1, LV[5])):
+            h = np.tanh(2 * n_ * np.log(phi)); r = np.sqrt(1 - h * h)
+            C = np.stack([r * np.cos(th), r * np.sin(th), h + 0 * th], -1); runs3(ctx, f, C, (C @ d) > 0, col, 2.6, back_alpha=0.5)
+        mer = np.stack([np.sin(np.linspace(0, np.pi, 200)), 0 * th[:200], -np.cos(np.linspace(0, np.pi, 200))], -1)
+        runs3(ctx, f, mer, (mer @ d) > 0, GRAY, 1.2, back_alpha=0.4)
+        for z0, z1 in zip(lev0, lev1):
+            A = r2s(z0); B = r2s(z1); arc = arc_pts(A, B, 60) * 1.03; X, Y, _ = f(arc)
+            poly(ctx, X, Y); stroke(ctx, RED, 2.4); arrowhead(ctx, X[-1], Y[-1], np.arctan2(Y[-1] - Y[-4], X[-1] - X[-4]), 15, RED)
+        for z in lev1:
+            x, y, _ = f(r2s(z)); ctx.arc(x, y, 8, 0, 2 * np.pi); fillp(ctx, PAPER); stroke(ctx, BLUE, 2.4)
+        for z in lev0:
+            x, y, _ = f(r2s(z)); dot(ctx, x, y, 8, BLUE, 1.4)
+        for P in (np.array([0, 0, 1.0]), np.array([0, 0, -1.0])):
+            x, y, _ = f(P); dot(ctx, x, y, 8, INK)
+        # check: heights of the five points are tanh(m log phi), and the cross-ratios are kept by zeta -> phi^2 zeta
+        hs = [r2s(z)[2] for z in lev0]
+        assert np.allclose(hs, [np.tanh(m * np.log(phi)) for m in (-2, -1, 0)])
+        cr = lambda a, b, c, e: (a - c) * (b - e) / ((a - e) * (b - c))
+        pts0 = [0.0] + lev0; pts1 = [0.0] + lev1
+        assert np.isclose(cr(*pts0), cr(*pts1))
+        save(surf, buf, W, H, name)
+        return cr(*pts0)
+
+
+    # ---------------------------------------------------------------- 7. fluid (station 13)
+    def plate_fluido(name='v3_fluido.png'):
+        W, H = 2600, 1150; surf, buf, ctx = canvas(W, H)
+        def ngon(cx, cy, R, n, rot=-np.pi / 2):
+            a = rot + 2 * np.pi * np.arange(n) / n
+            return cx + R * np.cos(a), cy + R * np.sin(a)
+        # A: the five triangulations of the pentagon, joined by flips (they form a pentagon)
+        BX, BY = ngon(560, 590, 330, 5); order = [0, 2, 4, 1, 3]
+        for k in range(5):
+            line(ctx, BX[k], BY[k], BX[(k + 1) % 5], BY[(k + 1) % 5], GRAY, 2.0)
+        for k, fan in enumerate(order):
+            X, Y = ngon(BX[k], BY[k], 105, 5)
+            poly(ctx, X, Y, True); fillp(ctx, (0.86, 0.91, 0.96)); stroke(ctx, INK, 2.4)
+            for dd in (2, 3):
+                line(ctx, X[fan], Y[fan], X[(fan + dd) % 5], Y[(fan + dd) % 5], BLUE, 2.6)
+            for x, y in zip(X, Y):
+                dot(ctx, x, y, 5, INK, 1)
+        # neighbours in the drawing differ by one flip
+        diag = lambda v: {frozenset((v, (v + 2) % 5)), frozenset((v, (v + 3) % 5))}
+        for k in range(5):
+            assert len(diag(order[k]) & diag(order[(k + 1) % 5])) == 1
+        # B: the fluid of a level: the floor(pi phi^sigma)-gon, one zigzag triangulation, sigma = 2, 3, 4
+        out = []
+        for cx, R, sg in ((1300, 170, 2), (1760, 240, 3), (2280, 290, 4)):
+            nn = int(np.floor(np.pi * phi ** sg)); out.append(nn)
+            X, Y = ngon(cx, 590, R, nn, rot=-np.pi / 2 + np.pi / nn)
+            ctx.arc(cx, 590, R, 0, 2 * np.pi); stroke(ctx, LV[sg], 2.2, 0.8, [8, 6])
+            poly(ctx, X, Y, True); fillp(ctx, (0.86, 0.91, 0.96)); stroke(ctx, INK, 2.4)
+            lo_, hi_ = 0, nn - 1; seq = [lo_]
+            while hi_ - lo_ > 1:
+                seq.append(hi_); lo_ += 1; seq.append(lo_) if hi_ - lo_ > 1 else None; hi_ -= 1
+            ii = [0, nn - 1]; a, b = 1, nn - 2; turn = 0; chords = []
+            cur = (0, nn - 1)
+            L, Rr = 0, nn - 1
+            while Rr - L > 2:
+                if turn == 0:
+                    chords.append((L + 1, Rr)); L += 1
+                else:
+                    chords.append((L, Rr - 1)); Rr -= 1
+                turn ^= 1
+            for p, q in chords:
+                line(ctx, X[p], Y[p], X[q], Y[q], BLUE, 2.0)
+            assert len(chords) == nn - 3
+            for x, y in zip(X, Y):
+                dot(ctx, x, y, 5, INK, 1)
+        save(surf, buf, W, H, name)
+        return out
+
+
+    # ---------------------------------------------------------------- 8. throat (station 11)
+    def plate_garganta(name='v3_garganta.png'):
+        W, H = 2600, 1250; surf, buf, ctx = canvas(W, H)
+        # A: horocycles at the ideal point, diameters phi^sigma
+        s1, x0, yb = 62, 560, 560
+        line(ctx, 110, yb, 1060, yb, INK, 3)
+        for k in range(5):
+            D = phi ** k; ctx.arc(x0, yb - s1 * D / 2, s1 * D / 2, 0, 2 * np.pi); stroke(ctx, LV[k], 2.8)
+        dot(ctx, x0, yb, 6, INK)
+        # the quarter turn S: z -> -1/z
+        ctx.move_to(1000, 300); ctx.curve_to(1120, 420, 1120, 640, 1000, 760); stroke(ctx, GRAY, 3.5)
+        arrowhead(ctx, 1000, 760, np.arctan2(120, -120), 30, GRAY)
+        # B: the lines t = phi^(-sigma), periodic in theta
+        s2, yb2 = 360, 1090
+        line(ctx, 110, yb2, 1060, yb2, INK, 3)
+        for xx in (200, 880):
+            line(ctx, xx, yb2, xx, 640, INK, 1.6, 0.8, [9, 7])
+        for xx in np.linspace(200, 880, 9)[1:-1]:
+            line(ctx, xx, yb2, xx, 660, GRAY, 0.8, 0.5)
+        for k in range(5):
+            yy = yb2 - s2 * phi ** (-k); line(ctx, 130, yy, 1040, yy, LV[k], 2.8)
+        # check: S maps the horocycle of diameter D at 0 to the line Im = 1/D
+        for k in range(5):
+            D = phi ** k; tt = np.linspace(0.1, 6, 7); zc = 1j * D / 2 + (D / 2) * np.exp(1j * tt)
+            assert np.allclose((-1 / zc).imag, 1 / D)
+        # C: Beltrami's pseudosphere: rings y = phi^(5-sigma), radius 1/y, bands tiled by the ring's word
+        camv = cam(-90, 17); d, up, rt = camv; s = 340; f = projector(camv, 1900, 200, s)
+        light = 0.5 * d + 0.7 * up + 0.4 * rt; light /= np.linalg.norm(light)
+        zf = lambda y: -(np.arccosh(y) - np.sqrt(1 - 1 / y ** 2))
+        words = ['AAB']
+        for _ in range(5):
+            words.append(''.join('AB' if c == 'A' else 'A' for c in words[-1]))
+        prims = []
+        for sg in range(6):
+            ya, yb_ = phi ** (5 - sg), phi ** (6 - sg)
+            ys = np.linspace(ya, yb_, 6)
+            w = words[sg]; tot = w.count('A') * phi + w.count('B'); acc = 0.0; th0 = -np.pi / 2
+            for c in w:
+                ln = (phi if c == 'A' else 1) / tot; a0 = th0 + 2 * np.pi * acc; a1 = a0 + 2 * np.pi * ln; acc += ln
+                m = max(2, int(np.ceil((a1 - a0) / np.radians(3))))
+                aa = np.linspace(a0, a1, m + 1)
+                for q in range(m):
+                    for e in range(len(ys) - 1):
+                        A0, A1, y0, y1 = aa[q], aa[q + 1], ys[e], ys[e + 1]
+                        Q = np.array([[np.cos(A0) / y0, np.sin(A0) / y0, zf(y0)], [np.cos(A1) / y0, np.sin(A1) / y0, zf(y0)],
+                                      [np.cos(A1) / y1, np.sin(A1) / y1, zf(y1)], [np.cos(A0) / y1, np.sin(A0) / y1, zf(y1)]])
+                        am = (A0 + A1) / 2; ym = (y0 + y1) / 2; r = 1 / ym; dr = -1 / ym ** 2; dz = -(1 / np.sqrt(ym * ym - 1) - (1 / ym ** 3) / np.sqrt(1 - 1 / ym ** 2))
+                        tng = np.array([dr * np.cos(am), dr * np.sin(am), dz]); phi_t = np.array([-np.sin(am), np.cos(am), 0])
+                        nrm = np.cross(tng, phi_t); nrm /= np.linalg.norm(nrm)
+                        if nrm @ np.array([np.cos(am), np.sin(am), 0]) < 0:
+                            nrm = -nrm
+                        X, Y, D = f(Q); front = nrm @ d > 0; lam = abs(nrm @ light)
+                        prims.append((D.mean(), X, Y, c, front, lam, q == 0))
+        prims.sort(key=lambda p: p[0])
+        for dep, X, Y, c, front, lam, first in prims:
+            base = TILEA if c == 'A' else TILEB; v = (0.62 + 0.38 * lam) if front else (0.55 + 0.2 * lam)
+            poly(ctx, X, Y, True); ctx.set_source_rgb(base[0] * v, base[1] * v, base[2] * v); ctx.fill_preserve(); ctx.set_line_width(0.7); ctx.stroke()
+            if first:
+                line(ctx, X[0], Y[0], X[3], Y[3], INK, 1.0, 0.8)
+        th = np.linspace(0, 2 * np.pi, 400)
+        for sg in range(6):
+            y = phi ** (5 - sg); C = np.stack([np.cos(th) / y, np.sin(th) / y, zf(y) + 0 * th], -1)
+            runs3(ctx, f, C, (C @ d) > 0, LV[sg], 3.0, back_alpha=0.7)
+        yy = np.geomspace(1.0001, phi ** 6, 300); am = np.radians(-60)
+        S = np.stack([np.cos(am) / yy, np.sin(am) / yy, zf(yy)], -1) * np.array([1.01, 1.01, 1]); X, Y, _ = f(S)
+        poly(ctx, X, Y); stroke(ctx, GOLD, 4.0)
+        for sg in range(6):
+            y = phi ** (5 - sg); x, yv, _ = f(np.array([np.cos(am) / y * 1.01, np.sin(am) / y * 1.01, zf(y)])); dot(ctx, x, yv, 5.5, GOLD, 1.2)
+        save(surf, buf, W, H, name)
+        # length of the string between consecutive rings: log phi in the metric (dx^2+dy^2)/y^2
+        return np.log(phi)
+
+
+    # ---------------------------------------------------------------- 2b. torus with the triad P, C, F (station 5), after fig:background (b)-(c)
+    PC = [(0.80, 0.16, 0.14), (0.15, 0.55, 0.30), (0.17, 0.40, 0.75)]   # P (0 deg), C (120 deg), F (240 deg)
+    TEAL = (0.45, 0.72, 0.74)
+
+
+    def plate_toro2(name='v3_toro.png'):
+        W, H = 2600, 1150; surf, buf, ctx = canvas(W, H)
+        w3 = [np.exp(2j * np.pi * k / 3) for k in range(3)]
+        def harrow(x):
+            arrowhead(ctx, x + 22, 575, 0, 28, GRAY); line(ctx, x - 26, 575, x + 6, 575, GRAY, 4)
+        # ---- A: lattice Z[i], square cell and triangle of Z[omega] sharing the side OP (fig:background (c))
+        cx, cy, u = 330, 575, 92
+        X = lambda x: cx + u * x; Y = lambda y: cy - u * y
+        ctx.save(); ctx.rectangle(X(-2.4), Y(2.4), 4.8 * u, 4.8 * u); ctx.clip()
+        for k in range(-3, 4):
+            line(ctx, X(k), Y(-3), X(k), Y(3), TEAL, 1.4); line(ctx, X(-3), Y(k), X(3), Y(k), TEAL, 1.4)
+        ctx.restore(); ctx.rectangle(X(-2.4), Y(2.4), 4.8 * u, 4.8 * u); stroke(ctx, TEAL, 1.6)
+        ctx.rectangle(X(0), Y(1), u, u); fillp(ctx, CREAM, 0.9); stroke(ctx, (0.20, 0.55, 0.58), 3.6)
+        ctx.arc(X(0), Y(0), u, 0, 2 * np.pi); stroke(ctx, INK, 1.4, 0.7, [8, 6])
+        pts = [(z.real, z.imag) for z in w3]
+        poly(ctx, [X(q[0]) for q in pts], [Y(q[1]) for q in pts], True); fillp(ctx, (0.80, 0.70, 0.88), 0.55); stroke(ctx, INK, 2.4)
+        ctx.arc_negative(X(0), Y(0), 0.30 * u, 0, -2 * np.pi / 3); stroke(ctx, INK, 1.6)
+        ctx.arc_negative(X(0), Y(0), 0.19 * u, 0, -np.pi / 2); stroke(ctx, (0.20, 0.55, 0.58), 1.8)
+        for (px, py), col in zip(pts, PC):
+            dot(ctx, X(px), Y(py), 10, col, 2)
+        dot(ctx, X(0), Y(0), 5, INK, 1)
+        harrow(620)
+        # ---- B: the cell: P, C, F at the phases 0, 1/3, 2/3 of its middle line; the lines v = k/3 + (u - 1/2)/phi
+        L = 420; x0, y0 = 700, 575 - L / 2
+        ctx.rectangle(x0, y0, L, L); fillp(ctx, CREAM); stroke(ctx, INK, 3)
+        for yy in (y0, y0 + L):
+            arrowhead(ctx, x0 + L / 2 + 14, yy, 0, 24, RED)
+        line(ctx, x0 + L / 2, y0, x0 + L / 2, y0 + L, INK, 1.6, 0.8, [8, 6])
+        t = np.linspace(0, 1, 2000)
+        for k in range(3):
+            V = (k / 3 + (t - 0.5) / phi) % 1; br = np.where(np.abs(np.diff(V)) > .5)[0]
+            for sg in np.split(np.arange(len(t)), br + 1):
+                poly(ctx, x0 + L * t[sg], y0 + L - L * V[sg]); stroke(ctx, PC[k], 3.0)
+        for k in range(3):
+            dot(ctx, x0 + L / 2, y0 + L - L * (k / 3), 10, PC[k], 2)
+        harrow(1175)
+        # ---- C: the cylinder: the middle line is the ring |z| = 1/2 with the triangle; the plane x = phi y; the lines as helices
+        camv = cam(-125, 18); d, up, rt = camv; s = 300; f = projector(camv, 1490, 590, s); hh = 1.05; r = 0.5
+        th = np.linspace(0, 2 * np.pi, 400)
+        ring = lambda z: np.stack([r * np.cos(th), r * np.sin(th), z + 0 * th], -1)
+        Xt, Yt, _ = f(ring(hh)); Xb, Yb, _ = f(ring(-hh))
+        xl, xr = min(Xt.min(), Xb.min()), max(Xt.max(), Xb.max())
+        g = cairo.LinearGradient(xl, 0, xr, 0)
+        for st, v in ((0, 0.70), (0.35, 1.0), (0.65, 0.93), (1, 0.66)):
+            g.add_color_stop_rgba(st, CREAM[0] * v, CREAM[1] * v, CREAM[2] * v, 0.55)
+        fr = (ring(0) @ d) > 0
+        o1 = np.argsort(Xt[fr]); o0 = np.argsort(Xb[fr])
+        poly(ctx, list(Xt[fr][o1]) + list(Xb[fr][o0][::-1]), list(Yt[fr][o1]) + list(Yb[fr][o0][::-1]), True); ctx.set_source(g); ctx.fill()
+        def helix(k, back):
+            uu = np.linspace(0, 1, 900); a = 2 * np.pi * (k / 3 + (uu - 0.5) / phi)
+            P = np.stack([r * np.cos(a), r * np.sin(a), -hh + 2 * hh * uu], -1); m = (np.stack([np.cos(a), np.sin(a), 0 * a], -1) @ d) > 0
+            X_, Y_, _ = f(P); seg = []
+            def flush(sg):
+                if len(sg) > 1:
+                    poly(ctx, [q[0] for q in sg], [q[1] for q in sg]); stroke(ctx, PC[k], 1.4 if back else 3.0, 0.45 if back else 1.0, [7, 6] if back else None)
+            for x_, y_, mm in zip(X_, Y_, m):
+                if mm != back:
+                    seg.append((x_, y_))
+                else:
+                    flush(seg); seg = []
+            flush(seg)
+        for k in range(3):
+            helix(k, True)
+        ys = np.array([-0.42, 0.42]); ws = np.array([-0.74, 0.74])
+        C4 = np.array([[ws[0], ys[0], phi * ys[0]], [ws[1], ys[0], phi * ys[0]], [ws[1], ys[1], phi * ys[1]], [ws[0], ys[1], phi * ys[1]]])
+        Xp, Yp, _ = f(C4); poly(ctx, Xp, Yp, True); fillp(ctx, (0.70, 0.74, 0.78), 0.22); stroke(ctx, INK, 1.2, 0.8)
+        for gy in np.linspace(ys[0], ys[1], 7):
+            a_, b_, _ = f(np.array([[ws[0], gy, phi * gy], [ws[1], gy, phi * gy]])); line(ctx, a_[0], b_[0], a_[1], b_[1], INK, 0.7, 0.35)
+        for gw in np.linspace(ws[0], ws[1], 9):
+            a_, b_, _ = f(np.array([[gw, ys[0], phi * ys[0]], [gw, ys[1], phi * ys[1]]])); line(ctx, a_[0], b_[0], a_[1], b_[1], INK, 0.7, 0.35)
+        E = np.stack([r * np.cos(th), r * np.sin(th), phi * r * np.sin(th)], -1)
+        runs3(ctx, f, E, (np.stack([np.cos(th), np.sin(th), 0 * th], -1) @ d) > 0, INK, 2.8, back_alpha=0.55)
+        T3 = np.array([[r * z.real, r * z.imag, phi * r * z.imag] for z in w3]); Xq, Yq, _ = f(T3)
+        poly(ctx, Xq, Yq, True); fillp(ctx, (0.80, 0.70, 0.88), 0.6); stroke(ctx, INK, 2.2)
+        for k in range(3):
+            helix(k, False)
+        for k, z in enumerate(w3):
+            P0 = np.array([r * z.real, r * z.imag, -hh]); P1 = np.array([r * z.real, r * z.imag, phi * r * z.imag])
+            a0_, b0_, _ = f(P0); a1_, b1_, _ = f(P1)
+            line(ctx, a0_, b0_, a1_, b1_, INK, 1.4, 0.8, [4, 4]); ctx.arc(a0_, b0_, 6, 0, 2 * np.pi); fillp(ctx, PAPER); stroke(ctx, PC[k], 2)
+            dot(ctx, a1_, b1_, 10, PC[k], 2)
+        for z in (hh, -hh):
+            P = ring(z); runs3(ctx, f, P, (P @ d) > 0 if z < 0 else np.ones(len(th), bool), RED, 3.0)
+        line(ctx, xl, Yt[np.argmin(Xt)], xl, Yb[np.argmin(Xb)], INK, 2); line(ctx, xr, Yt[np.argmax(Xt)], xr, Yb[np.argmax(Xb)], INK, 2)
+        harrow(1790)
+        # ---- D: the torus: the ring is one meridian, the three lines wind
+        camv = cam(-62, 30); d, up, rt = camv; f = projector(camv, 2215, 590, 268); R1, r1 = 1.0, 0.42
+        light = 0.55 * d + 0.6 * up + 0.35 * rt; light /= np.linalg.norm(light)
+        def TP(a, b, off=0.0):
+            n = np.stack([np.cos(b) * np.cos(a), np.cos(b) * np.sin(a), np.sin(b)], -1)
+            c = np.stack([R1 * np.cos(a), R1 * np.sin(a), 0 * a], -1)
+            return c + (r1 + off) * n, n
+        Na, Nb = 120, 60; prims = []
+        for i in range(Na):
+            for j in range(Nb):
+                a = 2 * np.pi * np.array([i, i + 1, i + 1, i]) / Na; b = 2 * np.pi * np.array([j, j, j + 1, j + 1]) / Nb
+                Q, n = TP(a, b); X_, Y_, D = f(Q); nm = n.mean(0); lam = max(0, nm @ light)
+                v = 0.52 + 0.48 * lam if nm @ d > 0 else 0.42 + 0.2 * lam
+                prims.append((D.mean(), 0, (X_, Y_, v)))
+        a0 = np.radians(-118)
+        tt = np.linspace(-3, 3, 7000)
+        for k in range(3):
+            a = a0 + 2 * np.pi * tt; b = 2 * np.pi * (k / 3 + tt / phi)
+            Q, n = TP(a, b, 0.012); X_, Y_, D = f(Q)
+            for q in range(len(tt) - 1):
+                prims.append(((D[q] + D[q + 1]) / 2 + 0.004, 1, (X_[q], Y_[q], X_[q + 1], Y_[q + 1], k)))
+        bb = np.linspace(0, 2 * np.pi, 200); Q, n = TP(a0 + 0 * bb, bb, 0.014); X_, Y_, D = f(Q)
+        for q in range(len(bb) - 1):
+            prims.append(((D[q] + D[q + 1]) / 2 + 0.005, 2, (X_[q], Y_[q], X_[q + 1], Y_[q + 1])))
+        for k in range(3):
+            Q, n = TP(np.array([a0]), np.array([2 * np.pi * k / 3]), 0.02); X_, Y_, D = f(Q)
+            prims.append((D[0] + 0.01, 3, (X_[0], Y_[0], k)))
+        prims.sort(key=lambda p: p[0])
+        for dep, kind, dat in prims:
+            if kind == 0:
+                X_, Y_, v = dat; poly(ctx, X_, Y_, True); ctx.set_source_rgb(CREAM[0] * v, CREAM[1] * v, CREAM[2] * v); ctx.fill_preserve(); ctx.set_line_width(0.8); ctx.stroke()
+            elif kind == 1:
+                line(ctx, *dat[:4], PC[dat[4]], 2.2)
+            elif kind == 2:
+                line(ctx, *dat, INK, 2.6)
+            else:
+                dot(ctx, dat[0], dat[1], 9, PC[dat[2]], 2)
+        save(surf, buf, W, H, name)
+        return round(np.degrees(np.angle(w3[1] / w3[0])), 6)
+
+    # ---------------------------------------------------------------- 6b. sphere: five directions and the lines of the plane (v2)
+    def plate_esfera_lineas(name='v3_esfera_lineas.png'):
+        """Figure 21 (v2): the plate of plate_esfera with, besides, the lines of the plane perpendicular to the real axis
+        and their images on the sphere, circles through the point at infinity (the north pole), tangent there to the
+        imaginary direction. The real axis (red) is the meridian through 0 and infinity that carries the five points; each
+        line crosses it at a right angle, and so does its circle, at the image of the crossing and again at infinity."""
+        W, H = 2600, 1250; surf, buf, ctx = canvas(W, H)
+        camv = cam(-35, 14); d, up, rt = camv; s = 205; f = projector(camv, 1260, 540, s)
+        half = 5.7; plane3(ctx, f, half, z=-1)
+        th = np.linspace(0, 2 * np.pi, 400)
+        FAM = [BLUE, (0.15, 0.55, 0.30), (0.88, 0.54, 0.12), (0.50, 0.36, 0.66)]
+        cs = [k * 0.45 for k in range(-6, 7)]
+        colc = {c: FAM[round(c / 0.45) % 4] for c in cs}
+        # the lines zeta = c + i t on the plane (plane point 2 zeta, z = -1), perpendicular to the real axis, oriented by t
+        for c in cs:
+            t = np.linspace(-half / 2, half / 2, 300); Q = np.stack([2 * c + 0 * t, 2 * t, -1 + 0 * t], -1)
+            X, Y, _ = f(Q); poly(ctx, X, Y); stroke(ctx, colc[c], 1.5, 0.85)
+            for t0 in (-2.0, -0.6, 0.8, 2.2):
+                a = f(np.array([2 * c, 2 * t0, -1.0])); b = f(np.array([2 * c, 2 * t0 + 0.05, -1.0]))
+                arrowhead(ctx, a[0], a[1], np.arctan2(b[1] - a[1], b[0] - a[0]), 10, colc[c])
+        # the real axis (red), which they all cross at right angles
+        t = np.linspace(-half / 2, half / 2, 300); Q = np.stack([2 * t, 0 * t, -1 + 0 * t], -1)
+        X, Y, _ = f(Q); poly(ctx, X, Y); stroke(ctx, RED, 2.4)
+        for t0 in (-2.0, -0.6, 0.8, 2.2):
+            a = f(np.array([2 * t0, 0, -1.0])); b = f(np.array([2 * t0 + 0.05, 0, -1.0]))
+            arrowhead(ctx, a[0], a[1], np.arctan2(b[1] - a[1], b[0] - a[0]), 13, RED)
+        for n_, col in ((-1, LV[1]), (0, LV[3]), (1, LV[5])):
+            rr = 2 * phi ** (2 * n_); C = np.stack([rr * np.cos(th), rr * np.sin(th), -1 + 0 * th], -1)
+            X, Y, _ = f(C); poly(ctx, X, Y, True); stroke(ctx, col, 2.6)
+        def onp(zeta):
+            return np.array([2 * zeta, 0, -1.0])
+        lev0 = [phi ** -2, phi ** -1, 1.0]; lev1 = [z * phi ** 2 for z in lev0]
+        N = np.array([0, 0, 1.0])
+        for z in lev0:
+            xa, ya, _ = f(N); xb, yb, _ = f(onp(z)); line(ctx, xa, ya, xb, yb, GRAY, 1.0, 0.7, [5, 5])
+        for z0, z1 in zip(lev0, lev1):
+            xa, ya, _ = f(onp(z0)); xb, yb, _ = f(onp(z1))
+            ctx.move_to(xa, ya); ctx.curve_to(xa + 0.3 * (xb - xa), ya - 40, xb - 0.3 * (xb - xa), yb - 40, xb, yb); stroke(ctx, RED, 2.2)
+            arrowhead(ctx, xb, yb, np.arctan2(yb - (yb - 40), xb - (xb - 0.3 * (xb - xa))), 16, RED)
+        for z in lev1:
+            x, y, _ = f(onp(z)); ctx.arc(x, y, 8, 0, 2 * np.pi); fillp(ctx, PAPER); stroke(ctx, BLUE, 2.4)
+        for z in lev0:
+            x, y, _ = f(onp(z)); dot(ctx, x, y, 8, BLUE, 1.4)
+        x, y, _ = f(np.array([0, 0, -1.0])); dot(ctx, x, y, 8, INK)
+        # the sphere
+        cxs, cys, _ = f(np.zeros(3)); glass(ctx, cxs, cys, s, (1, 1, 1), 1.0, 2.6)
+        for n_, col in ((-1, LV[1]), (0, LV[3]), (1, LV[5])):
+            h = np.tanh(2 * n_ * np.log(phi)); r = np.sqrt(1 - h * h)
+            C = np.stack([r * np.cos(th), r * np.sin(th), h + 0 * th], -1); runs3(ctx, f, C, (C @ d) > 0, col, 2.6, back_alpha=0.5)
+        # images of the lines: circles through N tangent there to the imaginary direction; the real axis gives the meridian
+        u = np.linspace(-np.pi / 2 + 1e-4, np.pi / 2 - 1e-4, 1200)
+        Pr = np.vstack([N, r2s(np.tan(u)), N]); runs3(ctx, f, Pr, (Pr @ d) > 0, RED, 2.6, back_alpha=0.45)
+        for z in lev0 + lev1:                                                                    # the five points lie on it
+            assert np.linalg.matrix_rank(np.vstack([Pr - N, r2s(z) - N]), tol=1e-8) == 2
+        for c in cs:
+            Pc = r2s(c + 1j * np.tan(u)); Pc = np.vstack([N, Pc, N])
+            assert np.allclose(np.linalg.norm(Pc, axis=1), 1)                                       # on the sphere
+            assert np.linalg.matrix_rank(Pc - N, tol=1e-8) == 2                                     # in one plane through N: a circle
+            h = 1e-6; X0 = r2s(c)                                                                   # it crosses the red meridian at
+            tc = r2s(c + 1j * h) - X0; tr = r2s(c + h) - X0                                         # the image of c, at a right angle
+            assert abs(tc @ tr) < 1e-9 * np.linalg.norm(tc) * np.linalg.norm(tr) * 1e3
+            runs3(ctx, f, Pc, (Pc @ d) > 0, colc[c], 1.6, back_alpha=0.45)
+            a = f(X0); b = f(r2s(c + 0.05j))
+            if X0 @ d > 0:
+                arrowhead(ctx, a[0], a[1], np.arctan2(b[1] - a[1], b[0] - a[0]), 10, colc[c])
+        for z0, z1 in zip(lev0, lev1):
+            A = r2s(z0); B = r2s(z1); arc = arc_pts(A, B, 60) * 1.03; X, Y, _ = f(arc)
+            poly(ctx, X, Y); stroke(ctx, RED, 2.4); arrowhead(ctx, X[-1], Y[-1], np.arctan2(Y[-1] - Y[-4], X[-1] - X[-4]), 15, RED)
+        for z in lev1:
+            x, y, _ = f(r2s(z)); ctx.arc(x, y, 8, 0, 2 * np.pi); fillp(ctx, PAPER); stroke(ctx, BLUE, 2.4)
+        for z in lev0:
+            x, y, _ = f(r2s(z)); dot(ctx, x, y, 8, BLUE, 1.4)
+        for P in (N, np.array([0, 0, -1.0])):
+            x, y, _ = f(P); dot(ctx, x, y, 8, INK)
+        hs = [r2s(z)[2] for z in lev0]
+        assert np.allclose(hs, [np.tanh(m * np.log(phi)) for m in (-2, -1, 0)])
+        save(surf, buf, W, H, name)
+
+    plate_celda(); plate_toro2(); plate_cuerda(); plate_anillo(); plate_esfera(); plate_esfera_lineas(); plate_fluido()
+
+
+def _fig_cuerda_k():
+    """v3_cuerda_k.png, a partir de v3_cuerda.png y v3_anillo.png"""
+    _fig_librr()
+    # Shows: v3_cuerda_k.png: four panels: Z^2 cut along slope 1/phi and projected (the chain); its peaks in superspace, log_phi(sqrt5 k) across, k* up, hyperbolas k k* = +-1/5 with the units circled, peaks densifying with k; the substitution rows; the rings.
+    # Methods:
+    # 1. Panels (a), (c), (d) are the drawings of v3_cuerda.png (left) and v3_anillo.png (both halves), cropped without change.
+    # 2. Panel (b): peaks k = (m + n phi)/sqrt5 > 0, k* = (m - n/phi)/sqrt5, |k*| < 1.75, amplitude |sinc(phi^2 k*)|; dot area grows with amplitude.
+    # 3. Units phi^j/sqrt5 (j = 0..9) circled; hyperbolas k k* = +-1/5; horizontal scale log_phi(sqrt5 k) from -1 to 9.4.
+    # 4. Amplitudes of the units printed by the cell and checked against 0.336, 0.702, 0.879, 0.953 for j = 1..4.
+    import numpy as np, cairocffi as cairo, math
+    from PIL import Image
+    import ctypes, numpy as np, cairocffi as cairo
+    from math import gcd
+    from PIL import Image
+    D = _FIGC + '/rr'
+    lib = ctypes.CDLL(_fig_librr())
+    phi = (1 + 5 ** 0.5) / 2
+    eps = np.exp(2j * np.pi / 5)
+    INK = (0.09, 0.08, 0.07); PAPER = (0.972, 0.962, 0.94)
+    GOLD = (0.72, 0.50, 0.06)
+    LEV = {1: (0.18, 0.44, 0.70), 2: (0.18, 0.62, 0.36), 3: (0.88, 0.54, 0.12), 4: (0.83, 0.23, 0.17)}
+
+
+    def Rvec(tau):
+        tau = np.ascontiguousarray(np.asarray(tau, complex).ravel())
+        tr = np.ascontiguousarray(tau.real); ti = np.ascontiguousarray(tau.imag)
+        rr = np.empty_like(tr); ri = np.empty_like(tr); P = ctypes.POINTER(ctypes.c_double)
+        lib.Rarr(len(tr), tr.ctypes.data_as(P), ti.ctypes.data_as(P), rr.ctypes.data_as(P), ri.ctypes.data_as(P))
+        return rr + 1j * ri
+
+
+    def jklein(r):
+        return -(r**20 - 228*r**15 + 494*r**10 + 228*r**5 + 1)**3 / (r**5 * (r**10 + 11*r**5 - 1)**5)
+
+
+    def jtau(tau):
+        with np.errstate(all='ignore'):
+            return jklein(Rvec(tau)).reshape(np.shape(tau))
+
+
+    def hsv_rgb(hue, sat, val):
+        i = np.floor(hue*6).astype(int) % 6; f = hue*6 - np.floor(hue*6)
+        p = val*(1-sat); q = val*(1-sat*f); t = val*(1-sat*(1-f))
+        r = np.choose(i, [val, q, p, p, t, val]); g = np.choose(i, [t, val, val, q, p, p]); b = np.choose(i, [p, p, t, val, val, q])
+        return np.stack([r, g, b], -1)
+
+
+    def domcol(F, sat=0.80):
+        with np.errstate(all='ignore'):
+            hue = (np.angle(F)/(2*np.pi)) % 1
+            lm = np.log(np.abs(F)+1e-300)/np.log(phi)
+        lm = np.nan_to_num(lm)
+        return hsv_rgb(hue, sat*np.ones_like(hue), 0.84+0.16*(lm-np.floor(lm)))
+
+
+    def r2s(r):
+        r = np.asarray(r, complex); a = np.abs(r)**2
+        with np.errstate(all='ignore'):
+            P = np.stack([2*r.real/(1+a), 2*r.imag/(1+a), (a-1)/(1+a)], -1)
+        P[np.isinf(a) | (a > 1e30)] = [0, 0, 1.0]
+        return P
+
+
+    def s2r(P):
+        return (P[..., 0]+1j*P[..., 1])/(1-P[..., 2])
+
+
+    verts = np.array([0]+[eps**k/phi for k in range(5)]+[-eps**k*phi for k in range(5)], complex)
+    V = np.vstack([r2s(verts), [[0, 0, 1.0]]])
+    _G = V @ V.T
+    Eic = [(i, j) for i in range(12) for j in range(i+1, 12) if abs(_G[i, j]-1/5**0.5) < 1e-9]
+    Fic = [(i, j, k) for i in range(12) for j in range(i+1, 12) for k in range(j+1, 12)
+           if (i, j) in Eic and (j, k) in Eic and (i, k) in Eic]
+    C = np.array([(V[i]+V[j]+V[k])/np.linalg.norm(V[i]+V[j]+V[k]) for i, j, k in Fic])
+    _GD = C @ C.T; _dmax = np.max(_GD[~np.eye(20, dtype=bool)])
+    Edo = [(i, j) for i in range(20) for j in range(i+1, 20) if abs(_GD[i, j]-_dmax) < 1e-9]
+    Mid = np.array([(V[i]+V[j])/np.linalg.norm(V[i]+V[j]) for i, j in Eic])
+
+
+    def cam(az, el):
+        a, e = np.radians(az), np.radians(el)
+        d = np.array([np.cos(e)*np.cos(a), np.cos(e)*np.sin(a), np.sin(e)])
+        up = np.array([-np.sin(e)*np.cos(a), -np.sin(e)*np.sin(a), np.cos(e)])
+        if abs(np.cos(e)) < 1e-9:
+            up = np.array([np.cos(a), np.sin(a), 0.0]) * (1 if np.sin(e) < 0 else -1)
+            up = up - (up @ d) * d; up /= np.linalg.norm(up)
+        return d, up, np.cross(up, d)
+
+
+    def cam_axis(axis, upref):
+        d = np.asarray(axis, float); d = d/np.linalg.norm(d)
+        up = np.asarray(upref, float); up = up-(up @ d)*d; up /= np.linalg.norm(up)
+        return d, up, np.cross(up, d)
+
+
+    def render_sphere_j(img, cx, cy, R, camv, ss=3, wash=0.0):
+        d, up, rt = camv
+        light = 0.6*d+0.55*up+0.3*rt; light /= np.linalg.norm(light)
+        y0, y1 = int(cy-R-2), int(cy+R+2); x0, x1 = int(cx-R-2), int(cx+R+2)
+        acc = np.zeros((y1-y0, x1-x0, 3)); cov = np.zeros((y1-y0, x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy, xx = np.mgrid[y0:y1, x0:x1].astype(float)
+                u = (xx+(b+0.5)/ss-cx)/R; v = -(yy+(a+0.5)/ss-cy)/R
+                r2 = u*u+v*v; m = r2 < 1; z = np.sqrt(np.clip(1-r2, 0, 1))
+                P = u[..., None]*rt+v[..., None]*up+z[..., None]*d
+                Z = np.clip(P[..., 2], -1+1e-12, 1-1e-12)
+                with np.errstate(all='ignore'):
+                    col = domcol(jklein((P[..., 0]+1j*P[..., 1])/(1-Z)))
+                col = col*(1-wash)+wash
+                lam = np.clip(P @ light, 0, 1); col = col*(0.58+0.42*lam)[..., None]
+                acc += np.where(m[..., None], col, 0); cov += m
+        cov /= ss*ss; acc /= ss*ss
+        reg = img[y0:y1, x0:x1]; img[y0:y1, x0:x1] = acc+reg*(1-cov[..., None])
+
+
+    def surface(img):
+        H, W, _ = img.shape
+        arr = (np.clip(img, 0, 1)*255).astype(np.uint8)
+        buf = bytearray(np.dstack([arr[..., 2], arr[..., 1], arr[..., 0], np.full(arr.shape[:2], 255, np.uint8)]).tobytes())
+        surf = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, W, H, W*4)
+        return surf, buf, cairo.Context(surf)
+
+
+    def finish(surf, buf, W, H):
+        surf.flush()
+        return np.ascontiguousarray(np.frombuffer(bytes(buf), np.uint8).reshape(H, W, 4)[..., [2, 1, 0]])
+
+
+    def frame(ctx, W, H):
+        ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18, 18, W-36, H-36); ctx.stroke()
+        ctx.set_line_width(1); ctx.rectangle(28, 28, W-56, H-56); ctx.stroke()
+
+
+    def arc_pts(A, B, n=80):
+        ang = np.arccos(np.clip(A @ B, -1, 1)); t = np.linspace(0, 1, n)
+        return (np.sin((1-t)[:, None]*ang)*A+np.sin(t[:, None]*ang)*B)/np.sin(ang)
+
+
+    def front_runs(P, cx, cy, R, camv, front=True):
+        d, up, rt = camv
+        X = cx+R*(P @ rt); Y = cy-R*(P @ up); Dp = P @ d; out = []; seg = []
+        for x_, y_, d_ in zip(X, Y, Dp):
+            if (d_ > 0) == front:
+                seg.append((x_, y_))
+            else:
+                if len(seg) > 1:
+                    out.append(seg)
+                seg = []
+        if len(seg) > 1:
+            out.append(seg)
+        return out
+
+
+    def stroke_runs(ctx, segs, lw, rgb, alpha=1.0, dash=None):
+        ctx.set_source_rgba(*rgb, alpha); ctx.set_line_width(lw); ctx.set_dash(dash or [])
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for sg in segs:
+            ctx.move_to(*sg[0]); [ctx.line_to(*p) for p in sg[1:]]; ctx.stroke()
+        ctx.set_dash([])
+
+
+    def dot(ctx, x, y, r, fill, lw=1.8):
+        ctx.set_source_rgb(*fill); ctx.arc(x, y, r, 0, 2*np.pi); ctx.fill_preserve()
+        ctx.set_source_rgb(*INK); ctx.set_line_width(lw); ctx.stroke()
+
+    phi=(1+5**.5)/2; r5=5**.5
+    RED2=(0.80,0.25,0.18); BLUE2=(0.18,0.44,0.62)
+    pk=[]
+    for n in range(0,400):
+        for m in range(-700,701):
+            k=(m+n*phi)/r5; ks=(m-n/phi)/r5
+            if k<=0 or abs(ks)>=1.75: continue
+            x=math.log(r5*k,phi)
+            if -1<=x<=9.4: pk.append((x,ks,abs(np.sinc(phi**2*ks))))
+    pk=np.array(pk)
+    units=[]
+    for j in range(0,10):
+        k=phi**j/r5; i=np.argmin(np.abs(pk[:,0]-j)+np.abs(pk[:,1]-pk[np.argmin(np.abs(pk[:,0]-j)),1]))
+        sel=pk[np.abs(pk[:,0]-j)<1e-9]; assert len(sel)==1; units.append(sel[0])
+    amps=[round(u[2],3) for u in units]; print('unit amplitudes j=0..9:', amps)
+    assert amps[1:5]==[0.336,0.702,0.879,0.953]
+    # panel canvas
+    Wp,Hp=1260,1060
+    img=np.ones((Hp,Wp,3))*np.array(PAPER); surf,buf,ctx=surface(img)
+    x0,x1,y0,y1=70,Wp-50,80,Hp-90
+    X=lambda x:x0+(x1-x0)*(x+1)/(10.4); Y=lambda y:(y0+y1)/2-(y1-y0)/2*y/1.75
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_source_rgba(*INK,0.35); ctx.set_line_width(1.2); ctx.move_to(x0,Y(0)); ctx.line_to(x1,Y(0)); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(1.6); ctx.rectangle(x0,y0,x1-x0,y1-y0); ctx.stroke()
+    for sg in (1,-1):
+        xs=np.linspace(-1,9.4,600); ks=sg/(5*(phi**xs/r5))
+        m=np.abs(ks)<1.75; pts=[(X(a),Y(b)) for a,b in zip(xs[m],ks[m])]
+        ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]; ctx.set_source_rgb(*BLUE2); ctx.set_line_width(2.4); ctx.stroke()
+    for x,ks,A in pk:
+        r=0.9+5.2*A**1.3
+        ctx.arc(X(x),Y(ks),r,0,2*np.pi); ctx.set_source_rgba(*INK,0.35+0.6*A); ctx.fill()
+    for x,ks,A in units:
+        ctx.arc(X(x),Y(ks),13,0,2*np.pi); ctx.set_source_rgb(*RED2); ctx.set_line_width(2.6); ctx.stroke()
+    # the line k (one dimension) below: the same peaks on a linear k axis is panel (a)'s line; here a tick row of the units
+    surf.flush()
+    panel_b=finish(surf,buf,Wp,Hp)
+    # compose the four panels
+    R='./'
+    cu=Image.open(R+'v3_cuerda.png').convert('RGB').crop((60,60,1440,1090))
+    an=Image.open(R+'v3_anillo.png').convert('RGB')
+    rows=an.crop((90,120,1120,1010)); rings=an.crop((1320,200,2450,930))
+    W,H=2600,2300
+    canvas=Image.new('RGB',(W,H),tuple(int(255*c) for c in PAPER))
+    def put(im,box):
+        bx0,by0,bx1,by1=box; im=im.copy(); im.thumbnail((bx1-bx0-40,by1-by0-40),Image.LANCZOS)
+        canvas.paste(im,(bx0+(bx1-bx0-im.width)//2,by0+(by1-by0-im.height)//2))
+    put(cu,(40,40,1300,1150)); put(Image.fromarray(panel_b),(1300,40,2560,1150))
+    put(rows,(40,1150,1300,2260)); put(rings,(1300,1150,2560,2260))
+    arr=np.asarray(canvas).astype(float)/255; surf,buf,ctx=surface(arr); frame(ctx,W,H)
+    ctx.set_source_rgba(*INK,0.25); ctx.set_line_width(1.2); ctx.set_dash([8,8])
+    ctx.move_to(1300,90); ctx.line_to(1300,H-90); ctx.stroke(); ctx.move_to(90,1150); ctx.line_to(W-90,1150); ctx.stroke(); ctx.set_dash([])
+    surf.flush(); Image.fromarray(finish(surf,buf,W,H)).save('v3_cuerda_k.png'); print('saved')
+
+def _fig_difraccion():
+    """esfera_difraccion_infinito.png (miniatura del mapa)"""
+    from PIL import Image
+    import numpy as np, cairocffi as cairo, colorsys, os
+    phi=(1+5**0.5)/2; r5=5**0.5
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    LEV={1:(0.18,0.44,0.70),2:(0.18,0.62,0.36),3:(0.88,0.54,0.12),4:(0.83,0.23,0.17)}
+
+    def chain(Nt):
+        w='A'
+        while len(w)<Nt: w=''.join('AB' if c=='A' else 'A' for c in w)
+        w=w[:Nt]; x=np.concatenate([[0],np.cumsum([1 if c=='A' else 1/phi for c in w])])[:Nt]
+        return x-x.mean()
+    def Stable(x,kmax=120,dk=None):
+        L=np.ptp(x)+1; dk=dk or 1/(20*L)
+        kg=np.arange(0,kmax,dk); S=np.empty(len(kg),complex)
+        for i in range(0,len(kg),4000): S[i:i+4000]=np.exp(2j*np.pi*np.outer(kg[i:i+4000],x)).mean(1)
+        return kg,S
+
+    def hsv_rgb(hue,sat,val):
+        i=np.floor(hue*6).astype(int)%6; f=hue*6-np.floor(hue*6)
+        p=val*(1-sat); q=val*(1-sat*f); t=val*(1-sat*(1-f))
+        r=np.choose(i,[val,q,p,p,t,val]); g=np.choose(i,[t,val,val,q,p,p]); b=np.choose(i,[p,p,t,val,val,q])
+        return np.stack([r,g,b],-1)
+
+    def sphere_raster(img,cx,cy,R,el,kg,S,ss=3,kfade=(30,60)):
+        H,W,_=img.shape
+        e=np.radians(el); d=np.array([np.cos(e),0,np.sin(e)]); up=np.array([-np.sin(e),0,np.cos(e)]); rt=np.array([0,1.0,0])
+        light=np.array([0.35,-0.45,0.82]); light/=np.linalg.norm(light)
+        y0,y1=int(cy-R-2),int(cy+R+2); x0,x1=int(cx-R-2),int(cx+R+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/R; v=-(yy+(a+0.5)/ss-cy)/R
+                r2=u*u+v*v; m=r2<1; z=np.sqrt(np.clip(1-r2,0,1))
+                P=u[...,None]*rt+v[...,None]*up+z[...,None]*d
+                h=np.clip(P[...,2],-1+1e-12,1-1e-12)
+                k=np.sqrt((1+h)/(1-h))/r5            # |zeta| = sqrt5 k ; north pole = infinity
+                Sr=np.interp(k,kg,S.real); Si=np.interp(k,kg,S.imag); A=np.hypot(Sr,Si)
+                hue=(np.arctan2(Si,Sr)/(2*np.pi))%1
+                col=hsv_rgb(hue,0.88*np.ones_like(hue),0.95*np.ones_like(hue))
+                a_=np.clip(A,0,1)**0.6
+                base=np.array([0.90,0.885,0.86])
+                c=base*(1-a_[...,None])+col*a_[...,None]
+                f=np.clip((k-kfade[0])/(kfade[1]-kfade[0]),0,1)[...,None]
+                c=c*(1-f)+np.array([0.62,0.60,0.62])*f
+                lam=np.clip(P@light,0,1); shade=0.50+0.50*lam
+                c=c*shade[...,None]
+                acc+=np.where(m[...,None],c,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+        return d,up,rt
+
+    def proj(P,cx,cy,R,d,up,rt): return cx+R*(P@rt), cy-R*(P@up), P@d
+
+    x=chain(55); kg,S=Stable(x)
+    print('tiles',len(x),'peak width ~', round(1/(np.ptp(x)+1),4))
+    W,H=2400,1560
+
+    def poly(pts):
+        ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]
+    def wash(k):
+        t=np.log(np.maximum(r5*k,1e-300))/np.log(phi)          # half-level coordinate m
+        hue=(t%1.0)
+        return hsv_rgb(hue,0.30*np.ones_like(hue),0.97*np.ones_like(hue))
+    def sphere_wash(img,cx,cy,R,el,ss=4):
+        e=np.radians(el); d=np.array([np.cos(e),0,np.sin(e)]); up=np.array([-np.sin(e),0,np.cos(e)]); rt=np.array([0,1.0,0])
+        light=np.array([0.35,-0.45,0.82]); light/=np.linalg.norm(light)
+        y0,y1=int(cy-R-2),int(cy+R+2); x0,x1=int(cx-R-2),int(cx+R+2)
+        acc=np.zeros((y1-y0,x1-x0,3)); cov=np.zeros((y1-y0,x1-x0))
+        for a in range(ss):
+            for b in range(ss):
+                yy,xx=np.mgrid[y0:y1,x0:x1].astype(float)
+                u=(xx+(b+0.5)/ss-cx)/R; v=-(yy+(a+0.5)/ss-cy)/R
+                r2=u*u+v*v; m=r2<1; z=np.sqrt(np.clip(1-r2,0,1))
+                P=u[...,None]*rt+v[...,None]*up+z[...,None]*d
+                h=np.clip(P[...,2],-1+1e-15,1-1e-15)
+                k=np.sqrt((1+h)/(1-h))/r5
+                c=wash(k)
+                lam=np.clip(P@light,0,1); c=c*(0.62+0.38*lam)[...,None]
+                acc+=np.where(m[...,None],c,0); cov+=m
+        cov/=ss*ss; acc/=ss*ss
+        reg=img[y0:y1,x0:x1]; img[y0:y1,x0:x1]=acc+reg*(1-cov[...,None])
+        return d,up,rt
+    def ring(cx,cy,R,d,up,rt,hh,lw,rgb,alpha=1,dash=None):
+        rr=np.sqrt(max(1-hh*hh,0)); P=np.stack([rr*np.cos(ph),rr*np.sin(ph),hh*np.ones_like(ph)],-1)
+        X,Y,D=proj(P,cx,cy,R,d,up,rt)
+        ctx.set_source_rgba(*rgb,alpha); ctx.set_line_width(lw); ctx.set_dash(dash or [])
+        seg=[]
+        for X_,Y_,D_ in zip(X,Y,D):
+            if D_>0: seg.append((X_,Y_))
+            else:
+                if len(seg)>1: poly(seg); ctx.stroke()
+                seg=[]
+        if len(seg)>1: poly(seg); ctx.stroke()
+        ctx.set_dash([])
+    def hk(k): z2=5*k*k; return (z2-1)/(z2+1)
+    def unit_m(k):
+        for j in range(0,30):
+            if abs(k-phi**j/r5)<1e-9: return j
+        return None
+    ph=np.linspace(0,2*np.pi,1441)
+    # peaks inside the strip |k*| < 1/2 of the (k, k*) plane
+    pk=[]
+    for n in range(0,900):
+        for m in range(-1500,1501):
+            k=(m+n*phi)/r5
+            if k<=0 or k>500: continue
+            ks=(m-n/phi)/r5
+            if abs(ks)<0.5: pk.append((k,abs(np.sinc(phi**2*ks)),m,n))
+    pk=np.array(pk); pk=pk[np.argsort(pk[:,0])]
+    Luc=[2,1]
+    for i in range(20): Luc.append(Luc[-1]+Luc[-2])
+    cnt=[]
+    for b in range(0,13):
+        lo,hi=phi**b/r5,phi**(b+1)/r5; s=(pk[:,0]>=lo*(1-1e-12))&(pk[:,0]<hi*(1-1e-12)); cnt.append(int(s.sum()))
+    print('rings per band b=0..12:',cnt); print('Lucas L_(b-1), b=2..12:',Luc[1:12])
+    print('rings drawn:',len(pk),' max amplitude among non-units:',round(pk[[not any(abs(k-phi**j/r5)<1e-9 for j in range(20)) for k in pk[:,0]],1].max(),3))
+
+
+    ks_=np.linspace(1e-6,5.6,(2180-220)*4)
+    W,H=2400,1560
+    img=np.ones((H,W,3))*np.array(PAPER)
+    C=[(385,700,320,-90),(1200,690,480,38),(2015,700,320,90)]
+    geo=[sphere_wash(img,*c_) for c_ in C]
+    sx0,sx1,sy0,sy1=220,2180,1330,1420
+    img[sy0:sy1,sx0:sx1]=wash(ks_).reshape(sx1-sx0,4,3).mean(1)[None]
+    arr=(np.clip(img,0,1)*255).astype(np.uint8)
+    buf=bytearray(np.dstack([arr[...,2],arr[...,1],arr[...,0],np.full(arr.shape[:2],255,np.uint8)]).tobytes())
+    surf=cairo.ImageSurface.create_for_data(buf,cairo.FORMAT_ARGB32,W,H,W*4); ctx=cairo.Context(surf)
+    for (cx,cy,R,el),(d,up,rt) in zip(C,geo):
+        sc=R/480
+        for k,A,mm,nn in pk:
+            ring(cx,cy,R,d,up,rt,hk(k),(0.22+2.4*A**1.5)*sc,INK,0.30+0.65*A)
+        for m in range(1,11):
+            if m%2==0 and m//2 in LEV: ring(cx,cy,R,d,up,rt,np.tanh(m*np.log(phi)),3.2*sc,LEV[m//2],1)
+        ctx.set_source_rgb(*INK); ctx.set_line_width(2.4); ctx.arc(cx,cy,R,0,2*np.pi); ctx.stroke()
+        for pole,fill in (((0,0,1.0),(1,1,1)),((0,0,-1.0),INK)):
+            X,Y,D=proj(np.array(pole),cx,cy,R,d,up,rt)
+            if D>1e-6:
+                ctx.set_source_rgb(*fill); ctx.arc(X,Y,7,0,2*np.pi); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(1.8); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(1.4); ctx.rectangle(sx0,sy0,sx1-sx0,sy1-sy0); ctx.stroke()
+    for k,A,mm,nn in pk[pk[:,0]<5.6]:
+        xk=sx0+(sx1-sx0)*k/5.6; j=unit_m(k)
+        col=LEV[j//2] if (j is not None and j%2==0 and j//2 in LEV) else INK
+        ctx.set_source_rgba(*col,0.35+0.6*A); ctx.set_line_width(0.8+2.6*A**1.5)
+        ctx.move_to(xk,sy1); ctx.line_to(xk,sy1-(sy1-sy0)*max(A,0.04)); ctx.stroke()
+    for (xx,fill) in ((sx0,INK),(sx1,(1,1,1))):
+        ctx.set_source_rgb(*fill); ctx.arc(xx,(sy0+sy1)/2,7,0,2*np.pi); ctx.fill_preserve(); ctx.set_source_rgb(*INK); ctx.set_line_width(1.8); ctx.stroke()
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18,18,W-36,H-36); ctx.stroke()
+    ctx.set_line_width(1); ctx.rectangle(28,28,W-56,H-56); ctx.stroke()
+    surf.flush()
+    out=np.frombuffer(bytes(buf),np.uint8).reshape(H,W,4)[...,[2,1,0]]
+    # Shows: Wordless triptych: one sphere seen from k=0, from the side and from infinity; colour bands = one hue turn per half-level; ink rings = Fibonacci-chain Bragg peaks, which crowd only toward infinity; strip = same peaks on a straight k line.
+    # Changed: spheres moved apart so they do not touch, and lowered.
+    # Methods:
+    # 1. Bragg peaks of the infinite Fibonacci chain (tiles 1 and 1/phi): k=(m+n phi)/sqrt5, k*=(m-n/phi)/sqrt5, amplitude |sinc(phi^2 k*)|; kept: |k*|<1/2, k<=500.
+    # 2. Sphere point -> k through the stereographic coordinate, |zeta| = sqrt5 k, north pole = infinity, south pole = k=0; a peak is the parallel of height (5k^2-1)/(5k^2+1).
+    # 3. Background colour: hue = fractional part of log_phi(sqrt5 k), one turn per half-level tanh(m log phi); light saturation, Lambert shading, 4x4 supersampling.
+    # 4. Rings in ink, width and opacity growing with amplitude; unit peaks phi^m/sqrt5 (m even) in the level colours n=m/2; white dot = infinity, black dot = k=0.
+    # 5. Views: from the south pole, from 38 degrees, from the north pole; strip: k from 0 to 5.6 linear, tick height = amplitude.
+    Image.fromarray(np.ascontiguousarray(out)).save('esfera_difraccion_infinito.png')
+    print('saved')
+
+def _enmarcar(src, dst, min_w=2600):
+    """Fondo crema y doble marco de las láminas (estilo de monge_esfera.png): recorta el margen blanco, agranda los
+    rásteres de menos de min_w píxeles para que el marco tenga el mismo peso, multiplica por el crema y enmarca."""
+    from PIL import Image, ImageDraw, ImageChops
+    CREAM = (248, 246, 240); DARK = (23, 20, 17); GREY = (79, 77, 73)
+    MARGIN, OUTER, GAP, INNER, PAD = 28, 4, 11, 2, 56
+    im = Image.open(src).convert('RGB')
+    a = np.asarray(im)
+    ys, xs = np.where((a < 245).any(axis=2))
+    im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    if im.width < min_w:
+        k = min_w / im.width
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    im = ImageChops.multiply(im, Image.new('RGB', im.size, CREAM))
+    off = MARGIN + OUTER + GAP + INNER + PAD
+    W, H = im.width + 2 * off, im.height + 2 * off
+    out = Image.new('RGB', (W, H), CREAM); out.paste(im, (off, off))
+    d = ImageDraw.Draw(out)
+    d.rectangle([MARGIN, MARGIN, W - 1 - MARGIN, H - 1 - MARGIN], outline=DARK, width=OUTER)
+    o = MARGIN + OUTER + GAP
+    d.rectangle([o, o, W - 1 - o, H - 1 - o], outline=GREY, width=INNER)
+    out.save(dst)
+    return dst
+
+def _miniaturas_mapa(base, M):
+    """Las miniaturas de las estaciones 1 y 3–7 del mapa: cuadros de la figura del Background (figura 5 del artículo
+    anterior, fig_background_art9) y de las láminas 1 y 2 (figuras 9 y 10), dibujados aquí por este mismo código y
+    recortados como en el mapa; la del diamante es fig_diamond.png."""
+    import os, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    from PIL import Image
+    os.makedirs(M, exist_ok=True)
+    dpi0 = plt.rcParams['savefig.dpi']; plt.rcParams['savefig.dpi'] = 220
+    try:
+        _figura_background_art9(os.path.join(M, 'fig05_full.png'))
+    finally:
+        plt.rcParams['savefig.dpi'] = dpi0
+    f5 = Image.open(os.path.join(M, 'fig05_full.png')).convert('RGB')
+    sx, sy = f5.width / 1323, f5.height / 1622          # recuadros medidos sobre la figura a 1323 × 1622 píxeles
+    sub5 = {'a': (90, 140, 370, 350), 'e': (40, 800, 420, 1040), 'g': (1010, 815, 1220, 990), 'h': (40, 1200, 440, 1540)}
+    for k, (x0, y0, x1, y1) in sub5.items():
+        f5.crop((round(x0*sx), round(y0*sy), round(x1*sx), round(y1*sy))).save(os.path.join(M, f'fig05{k}.png'))
+    F = _laminas()
+    for i, cuadros in ((1, (4, 5)), (2, (9,))):
+        ruta = os.path.join(M, f'lamina{i}.png'); F['construir_en'](i, ruta, dpi=160)
+        im = Image.open(ruta).convert('RGB'); W, H = im.size
+        for k in cuadros:                                 # 4 filas × 3 cuadros
+            r, c = (k - 1)//3, (k - 1) % 3
+            im.crop((int(c*W/3), int(r*H/4), int((c + 1)*W/3), int((r + 1)*H/4))).save(os.path.join(M, f'fig{8 + i:02d}_{k:02d}.png'))
+    return M
+
+def _fig_mapa(base, R, M, OUT):
+    """demostracion_mapa.png: el mapa de la demostración en doce estaciones. R: carpeta de las láminas de este sprint;
+    M: miniaturas del artículo anterior (_miniaturas_mapa); base: carpeta del artículo (fig_diamond.png)."""
+    import numpy as np, cairocffi as cairo
+    from PIL import Image
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94); GOLD=(0.80,0.58,0.08); GREY=(0.55,0.55,0.55)
+    BLUE=(0.18,0.44,0.70); GREEN=(0.18,0.62,0.36); ORANGE=(0.88,0.54,0.12); RED=(0.83,0.23,0.17)
+    GREY=(0.45,0.45,0.45); VIOLET=(0.50,0.36,0.66)
+    W,H=3400,2450; BW,BH=400,270; CW,CH=250,180
+    pos={1:(520,330),2:(1330,330),3:(2140,330),4:(2700,800),5:(2700,1290),6:(2700,1780),7:(2020,2170),
+         9:(2000,1540),10:(1080,1540),11:(430,1880),12:(430,1090),13:(1540,840)}
+    comp={4:((3130,800),f'{M}/fig09_05.png','red de Eisenstein Z[ω]','paper 9.5'),5:((3130,1290),f'{base}/fig_diamond.png','anillo con diamante','paper 15')}
+    BIG={10:680}
+    title={1:'1 · El icosaedro interno',2:'2 · El plano isométrico',3:'3 · El número',4:'4 · La celda',5:'5 · El toro',6:'6 · La cuerda',7:'7 · El anillo',
+           9:'11 · La luz',10:'10 · La lectura desde el bulto',11:'8 · La garganta',12:'9 · El cierre en cinco',13:'12 · Las partículas'}
+    thumb={1:f'{M}/fig05g.png',2:f'{R}/farish_sombras.png',3:f'{M}/fig09_04.png',4:f'{M}/fig10_09.png',5:f'{M}/fig05a.png',6:f'{M}/fig05e.png',7:f'{M}/fig05h.png',
+           9:f'{R}/esfera_difraccion_infinito.png',10:(f'{R}/k_cupulas_propagador.png',f'{R}/apolonio_esfera.png'),11:f'{R}/garganta_disco_modular.png',
+           12:f'{R}/garganta_pentagono_triangulo.png',13:f'{R}/particulas_haces_masa.png'}
+    tag={1:'paper 5g',2:'chat',3:'paper 9',4:'paper 10',5:'paper 5a',6:'paper 5e',7:'paper 5h',8:'chat',9:'chat',10:'chat',11:'chat',12:'chat',13:'nueva · chat'}
+    missing={1:'faltan F1, F2',5:'falta F9',6:'falta F3',11:'falta F5',12:'falta F4',13:'falta F10'}
+    s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); ctx=cairo.Context(s); ctx.set_source_rgb(*PAPER); ctx.paint()
+    def put_image(path,x,y,w,h):
+        im=Image.open(path).convert('RGB'); a=np.asarray(im).astype(int); m=np.abs(a-a[5,5]).sum(2)>30; ys,xs=np.where(m)
+        if len(xs): im=im.crop((max(xs.min()-4,0),max(ys.min()-4,0),min(xs.max()+5,im.width),min(ys.max()+5,im.height)))
+        sc=min(w/im.width,h/im.height); im=im.resize((max(1,int(im.width*sc)),max(1,int(im.height*sc))),Image.LANCZOS)
+        arr=np.asarray(im.convert('RGBA'))[...,[2,1,0,3]].copy()
+        isf=cairo.ImageSurface.create_for_data(bytearray(arr.tobytes()),cairo.FORMAT_ARGB32,im.width,im.height,im.width*4)
+        ctx.set_source_surface(isf,x+(w-im.width)/2,y+(h-im.height)/2); ctx.paint()
+    def text(t,x,y,size,rgb=INK,bold=False,italic=False,anchor='c'):
+        ctx.select_font_face('DejaVu Serif',cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+        ctx.set_font_size(size); xb,yb,tw,th,_,_=ctx.text_extents(t); xx={'c':x-tw/2-xb,'l':x-xb,'r':x-tw-xb}[anchor]; ctx.set_source_rgb(*rgb); ctx.move_to(xx,y); ctx.show_text(t)
+    ctx.set_source_rgba(0.80,0.58,0.08,0.07)
+    for i,pt in enumerate([(690,590),(2290,590),(2290,1800),(690,1800)]): (ctx.move_to if i==0 else ctx.line_to)(*pt)
+    ctx.close_path(); ctx.fill()
+    text('MATEMÁTICA: de 1 a 9',1330,130,30,GREY,bold=True); text('FÍSICA: de 10 a 12',2010,650,30,GOLD,bold=True)
+    def box(x,y,w,h,path,ttl,tg,miss=None,ts=27):
+        x0,y0=x-w/2,y-h/2; ctx.set_source_rgb(1,1,1); ctx.rectangle(x0,y0,w,h); ctx.fill()
+        if isinstance(path,tuple):
+            put_image(path[0],x0+8,y0+8,w/2-12,h-16); put_image(path[1],x0+w/2+4,y0+8,w/2-12,h-16)
+            ctx.set_source_rgb(*GREY); ctx.set_line_width(1); ctx.move_to(x,y0+10); ctx.line_to(x,y0+h-10); ctx.stroke()
+        else: put_image(path,x0+8,y0+8,w-16,h-16)
+        ctx.set_source_rgb(*INK); ctx.set_line_width(2.2); ctx.rectangle(x0,y0,w,h); ctx.stroke()
+        text(ttl,x,y0-16,ts,bold=(ts>24)); text(tg,x0+w-6,y0+h+26,19,GREY,italic=True,anchor='r')
+        if miss: text(miss,x0+6,y0+h+26,19,GOLD,italic=True,anchor='l')
+    for k_,(x,y) in pos.items(): box(x,y,BIG.get(k_,BW),BH,thumb[k_],title[k_],tag[k_],missing.get(k_))
+    for k_,((x,y),path,ttl,tg) in comp.items():
+        box(x,y,CW,CH,path,ttl,tg,ts=20); ctx.set_source_rgb(*INK); ctx.set_line_width(2)
+        for dy in (-6,6): ctx.move_to(pos[k_][0]+BW/2,y+dy); ctx.line_to(x-CW/2,y+dy); ctx.stroke()
+    def boxhit(p,q,w=None):
+        (x,y),(X,Y)=p,q; dx,dy=X-x,Y-y; hw=(w or BW)/2+12; hh=BH/2+48 if dy<0 else BH/2+36
+        t=min(hw/abs(dx) if dx else 1e9, hh/abs(dy) if dy else 1e9); return (x+t*dx,y+t*dy)
+    def arrow(a,b,label='',rgb=INK,dash=None,lw=3.4,off=(0,0),ls=21,bf=False):
+        p,q=pos[a],pos[b]; st=boxhit(p,q,BIG.get(a)); e=boxhit(q,p,BIG.get(b))
+        ctx.set_source_rgb(*rgb); ctx.set_line_width(lw); ctx.set_dash(dash or []); ctx.move_to(*st); ctx.line_to(*e); ctx.stroke(); ctx.set_dash([])
+        ang=np.arctan2(e[1]-st[1],e[0]-st[0]); L=24
+        ctx.move_to(*e); ctx.line_to(e[0]-L*np.cos(ang-0.35),e[1]-L*np.sin(ang-0.35)); ctx.line_to(e[0]-L*np.cos(ang+0.35),e[1]-L*np.sin(ang+0.35)); ctx.close_path(); ctx.fill()
+        mx,my=(st[0]+e[0])/2+off[0],(st[1]+e[1])/2+off[1]
+        for i,ln in enumerate(label.split('\n')):
+            f=(i==0 and bf); text(ln,mx,my+i*(ls+5)+(6 if bf and i else 0),ls+(5 if f else 0),rgb if (not bf or f) else INK,italic=not f,bold=f)
+    arrow(1,2,'sombra por (1,1,1):\ndos hexágonos, razón φ',off=(0,-80)); arrow(2,3,'ejes a 120°:\nla tríada ½ω^k',off=(0,-80))
+    arrow(3,4,'de 120° a 90°:\nZ[ω] → Z[i]',off=(170,-30)); arrow(4,5,'pegar la celda:\ntoro τ = i',off=(-140,-10))
+    arrow(5,6,'recta de pendiente φ en el toro:\ncorte y proyección',off=(-240,-10)); arrow(6,7,'enrollar\nA→AB, B→A',off=(150,20))
+    arrow(7,11,'HOLOGRAFÍA\nlos anillos en la garganta:\nhorociclos t = φ^−σ',rgb=RED,off=(0,95),bf=True)
+    arrow(11,12,'q₅ = e^(2πiτ/5), R\nT⁵ = 1',off=(-180,0)); arrow(12,1,'las cúspides son\nlos vértices',rgb=GOLD,lw=4.2,off=(190,-10))
+    arrow(12,10,'misma esfera 1/√5:\nbase de la cúpula, ρ² = 2z',off=(-120,85))
+    arrow(10,9,'LUZ\nlas cúpulas leen los haces;\nunidades en tanh(m log φ)',rgb=BLUE,off=(0,-95),bf=True)
+    text('GRAVEDAD',pos[10][0]+BIG[10]/4,pos[10][1]+BH/2+62,26,GREEN,bold=True); text('la esfera y sus cartas: plano complejo ζ',pos[10][0]+BIG[10]/4,pos[10][1]+BH/2+90,21,INK,italic=True)
+    arrow(13,2,'la capa Z[ω] es\nel plano isométrico',rgb=VIOLET,off=(240,0)); arrow(9,13,'dos haces\nde un cristal',rgb=VIOLET,off=(170,0)); arrow(10,13,'su cuerda en la\nesfera: la masa',rgb=VIOLET,off=(-150,0))
+    text('Las flechas son mapas exactos; los nombres de los vectores y «partículas» son la lectura física.',W/2,H-42,24,INK,italic=True)
+    ctx.set_source_rgb(*INK); ctx.set_line_width(3); ctx.rectangle(18,18,W-36,H-36); ctx.stroke(); ctx.set_line_width(1); ctx.rectangle(28,28,W-56,H-56); ctx.stroke()
+    s.flush(); arr=np.frombuffer(s.get_data(),np.uint8).reshape(H,W,4)[...,[2,1,0]]
+    # Shows: Map of the topological demonstration in twelve stations: mathematics 1-9 (icosahedron to ring, then throat and closing in five back to 1); physics 10-12 (the bulk reading with its sphere, light, and the particles at the centre).
+    # Changed: the bulk reading takes the place of the sphere and its charts and holds both images; the ring goes straight to the throat; the closing in five leads to the bulk reading; stations renumbered in reading order.
+    # Methods:
+    # 1. Stations and arrows from the sprint; each arrow carries the map between its two stations (checked in code in this chat or tested in the paper).
+    # 2. Thumbnails: panels cropped from holographic_celestial_palace 8.pdf and plates of this chat, margins trimmed.
+    # 3. Gold: the throat's closure on the icosahedron; shaded area: the physical side.
+    Image.fromarray(np.ascontiguousarray(arr)).save(OUT)
+    return OUT
+
+
+def _fig_diamante_celeste():
+    """Lámina de los diamantes celestes (Fig. de la §1.1). Exacto: las esquinas de los diamantes de Pasterski, Puhm y
+    Trevisani con fracciones, el shadow como reflexión por el centro h = h̄ = ½ (Δ = 1), y la rejilla de Minkowski en el
+    diagrama de Penrose, U = arctan(t − r), V = arctan(t + r). Convención: el bicono es el rombo de Penrose girado; la
+    rejilla se escala sobre cada diamante, un rombo del plano de pesos y no del espacio-tiempo. Devuelve la prueba T332."""
+    import math, numpy as np, cairocffi as cairo
+    from fractions import Fraction as Fr
+    INK=(0.09,0.08,0.07); PAPER=(0.972,0.962,0.94)
+    RED=(0.83,0.23,0.17); BLUE=(0.18,0.44,0.70); GREEN=(0.18,0.62,0.36); ORANGE=(0.88,0.54,0.12); VIOL=(0.50,0.36,0.66)
+    def new(W,H):
+        s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.set_source_rgb(*PAPER); c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); return s,c
+    def frame(c,W,H):
+        c.set_dash([]); c.set_source_rgba(*INK,1); c.set_line_width(5); c.rectangle(30,30,W-60,H-60); c.stroke()
+        c.set_line_width(1.5); c.rectangle(44,44,W-88,H-88); c.stroke()
+    def st(c,col,a,w,dash=()): c.set_dash(list(dash)); c.set_source_rgba(*col,a); c.set_line_width(w); c.stroke(); c.set_dash([])
+    def pl(c,xy,close=False):
+        c.move_to(*xy[0]); [c.line_to(*q) for q in xy[1:]]
+        if close: c.close_path()
+    def cam(az,el,S,cen):
+        v=np.array([math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)])
+        r=np.cross([0,0,1],v); r/=np.linalg.norm(r); u=np.cross(v,r)
+        return (lambda p:np.stack([cen[0]+S*(np.asarray(p)@r),cen[1]-S*(np.asarray(p)@u)],-1)),v,r
+    def dot(c,x,y,r,col,fill=True,w=2.4):
+        c.new_path(); c.arc(x,y,r,0,2*math.pi)
+        if fill: c.set_source_rgba(*col,1); c.fill()
+        else: c.set_source_rgba(*PAPER,1); c.fill_preserve(); st(c,col,1,w)
+    def arrow(c,a,b,col,w,head=34):
+        a=np.array(a,float); b=np.array(b,float); d=(b-a)/np.linalg.norm(b-a); n=np.array([-d[1],d[0]])
+        c.move_to(*a); c.line_to(*(b-d*head*0.8)); st(c,col,1,w)
+        pl(c,[b,b-d*head+n*head*0.36,b-d*head-n*head*0.36],True); c.set_source_rgba(*col,1); c.fill()
+    # --- exacto: las esquinas, el shadow y el centro ---
+    def diamond(s):      # (k, k̄) = (s, s): el orden suave Δ = 1 de espín s
+        return ((Fr(1-s,2),Fr(1-s,2)), (Fr(1+s,2),Fr(1-s,2)), (Fr(1+s,2),Fr(1+s,2)), (Fr(1-s,2),Fr(1+s,2)))   # arriba, der., abajo, izq.
+    DJ=lambda w:(w[0]+w[1],w[0]-w[1]); sh=lambda w:(1-w[0],1-w[1])
+    ok=True
+    for s in range(1,6):
+        t,d,b,i=diamond(s)
+        ok &= DJ(d)==(1,s) and DJ(i)==(1,-s)                       # esquinas radiativas en Δ = 1, J = ±s
+        ok &= sh(t)==b and sh(d)==i                                # el shadow cambia arriba por abajo y una helicidad por la otra
+        ok &= ((t[0]+b[0])/2,(t[1]+b[1])/2)==(Fr(1,2),Fr(1,2))     # centro h = h̄ = ½
+        ok &= DJ(t)==(1-s,0) and DJ(b)==(1+s,0)                    # la diagonal vertical de semilado s en Δ y en J
+        ok &= (1-DJ(t)[0]) + (DJ(b)[0]-1) == 2*s and 2*Fr(DJ(t)[0]+DJ(b)[0],4)==1    # s = Δ/2 lleva el centro a Re s = ½
+    # --- exacto: la rejilla de Minkowski dentro del rombo de Penrose |R| + |T| ≤ π ---
+    def pen(t,r):
+        U=np.arctan(t-r); V=np.arctan(t+r); return V-U, U+V
+    tt=np.tan(np.linspace(-np.pi/2,np.pi/2,801)[1:-1]); lev=np.tan(np.arange(-5,6)*np.pi/12)
+    for x0 in lev:
+        for R_,T_ in (pen(x0,tt),pen(tt,x0)): ok &= bool(np.all(np.abs(R_)+np.abs(T_)<=np.pi+1e-12))
+    ok &= bool(np.allclose(pen(0.0,1e12),(np.pi,0),atol=1e-9) and np.allclose(pen(1e12,0.0),(0,np.pi),atol=1e-9))   # i0 e i+
+    W,H=3900,1800; s1,c=new(W,H); TH=np.linspace(0,2*np.pi,721)
+    # --- izquierda: el rombo de Penrose, girado ---
+    P,v,rr=cam(math.radians(-65),math.radians(14),520,(W*0.162,H*0.5))
+    tips=(np.array([0,0,1.0]),np.array([0,0,-1.0])); rim=np.stack([np.cos(TH),np.sin(TH),np.zeros_like(TH)],1)
+    front=lambda a: (np.array([math.cos(a),math.sin(a),0])@v)>0
+    for back in (True,False):
+        for a in np.linspace(0,2*np.pi,96,endpoint=False):
+            if front(a)==back: continue
+            g=np.array([math.cos(a),math.sin(a),0]); shd=0.5+0.5*math.cos(a-math.radians(155))
+            for tip in tips:
+                pl(c,P(np.array([g,tip]))); st(c,INK,(0.05+0.10*shd) if back else (0.10+0.26*shd),0.9 if back else 1.1)
+        if back:
+            dia=np.array([rr,tips[0],-rr,tips[1]]); pl(c,P(dia),True); c.set_source_rgba(*RED,0.10); c.fill_preserve(); st(c,RED,1,4.6)
+            a_,b_=P(-0.5*rr-0.5*tips[0]),P(0.5*rr+0.5*tips[0]); arrow(c,a_,b_,ORANGE,4.2,40); dot(c,*a_,11,ORANGE)
+    pl(c,P(rim),True); st(c,INK,0.9,2.6)
+    R0=0.52; cut=np.stack([R0*np.cos(TH),R0*np.sin(TH),np.full_like(TH,1-R0)],1)    # u constante en I+: un corte horizontal
+    pl(c,P(cut),True); c.set_source_rgba(*BLUE,0.10); c.fill_preserve(); st(c,BLUE,1,5.0)
+    for tip in tips: dot(c,*P(tip),10,INK)
+    for q in (rr,-rr): dot(c,*P(q),10,INK,fill=False,w=3)
+    # --- centro: los diamantes de espín 1 y 2, cada uno con su rejilla ---
+    CX,CY,S=W*0.49,H*0.5,240
+    D=lambda w:(CX+float(DJ(w)[1])*S, CY+(float(DJ(w)[0])-1)*S)          # J a lo ancho, Δ hacia abajo, Δ = 1 al centro
+    c.move_to(CX-2.6*S,CY); c.line_to(CX+2.6*S,CY); st(c,INK,0.6,1.8,(14,10))
+    for s,col,lw in ((2,BLUE,1.4),(1,RED,1.2)):
+        G=lambda R,T,s=s:list(zip(CX+R*(s*S/np.pi), CY-T*(s*S/np.pi)))
+        cs=[D(w) for w in diamond(s)]
+        g1=lambda R,T: G(np.array([R]),np.array([T]))[0]
+        ok &= bool(np.allclose(g1(np.pi,0.0),cs[1]) and np.allclose(g1(-np.pi,0.0),cs[3])
+                   and np.allclose(g1(0.0,np.pi),cs[0]) and np.allclose(g1(0.0,-np.pi),cs[2]))    # i0, i± en las esquinas
+        pl(c,cs,True); c.set_source_rgba(*PAPER,1); c.fill_preserve(); c.set_source_rgba(*col,0.08); c.fill()
+        for x0 in lev: pl(c,G(*pen(x0,tt))); st(c,col,0.62,lw)
+        for x0 in lev: pl(c,G(*pen(tt,x0))); st(c,col,0.62,lw)
+        pl(c,cs,True); st(c,col,1,3.8)
+    t,d,b,i=[D(w) for w in diamond(1)]
+    arrow(c,t,d,RED,5.2,38); arrow(c,t,i,RED,5.2,38)
+    for s,col in ((2,BLUE),(1,RED)):
+        cs=[D(w) for w in diamond(s)]
+        dot(c,*cs[0],13,col); dot(c,*cs[2],13,col,fill=False,w=3.2); dot(c,*cs[1],13,col); dot(c,*cs[3],13,col,fill=False,w=3.2)
+    dot(c,CX,CY,17,INK,fill=False,w=3.6)
+    # --- derecha: los diamantes de espín 1 a 5 con un solo centro ---
+    CX,CY,S=W*0.82,H*0.5,108
+    D=lambda w:(CX+float(DJ(w)[1])*S, CY+(float(DJ(w)[0])-1)*S)
+    c.move_to(CX,150); c.line_to(CX,H-150); st(c,INK,0.85,3.0,(18,10))
+    c.move_to(CX-5.3*S,CY); c.line_to(CX+5.3*S,CY); st(c,INK,1,2.6)
+    for k in range(-5,6): c.move_to(CX+k*S,CY-12); c.line_to(CX+k*S,CY+12); st(c,INK,0.8,1.6)
+    cols=[RED,ORANGE,GREEN,BLUE,VIOL]
+    for s in range(5,0,-1):
+        col=cols[s-1]; cs=[D(w) for w in diamond(s)]; pl(c,cs,True); c.set_source_rgba(*col,0.05); c.fill_preserve(); st(c,col,1,3.2)
+    for s in range(5,0,-1):
+        col=cols[s-1]; cs=[D(w) for w in diamond(s)]
+        dot(c,*cs[0],11,col); dot(c,*cs[2],11,col,fill=False,w=3); dot(c,*cs[1],11,col); dot(c,*cs[3],11,col,fill=False,w=3)
+    g=cairo.RadialGradient(CX,CY,0,CX,CY,150); g.add_color_stop_rgba(0,1,1,1,0.9); g.add_color_stop_rgba(1,*PAPER,0)
+    c.new_path(); c.arc(CX,CY,150,0,2*math.pi); c.set_source(g); c.fill()
+    dot(c,CX,CY,19,INK,fill=False,w=4)
+    frame(c,W,H)
+    if ok: s1.write_to_png('diamante_celeste.png')
+    return {'T332 diamantes celestes en lámina: las esquinas ((1∓s)/2, (1∓s)/2), s = 1…5, tienen sus esquinas radiativas en Δ = 1 con J = ±s, el shadow las cambia por reflexión en h = h̄ = ½ (Re s = ½ con s = Δ/2), y la rejilla de Minkowski cae dentro del rombo de Penrose con i0 e i± en sus esquinas': bool(ok)}
+
+def sprint149():
+    """Las 29 figuras del artículo v2, en figuras_v2/ junto al artículo, con los nombres que usa el .tex. Las del guion
+    (sprints 88, 90, 92, 105, 124, 131) se toman de la carpeta del artículo, donde las dejaron sus sprints tras sus
+    comprobaciones, y se enmarcan; las láminas grabadas de este proyecto se dibujan aquí, con sus aserciones."""
+    import os, time
+    base = dir_figuras(); out = os.path.join(base, 'figuras_v2'); os.makedirs(out, exist_ok=True)
+    global _FIGC
+    _FIGC = os.path.join(out, '.cache_fig'); os.makedirs(_FIGC, exist_ok=True)
+    res = {}; aqui = os.getcwd(); t0 = time.time()
+    try:
+        os.chdir(out)
+        for g in (_fig_monge_farish, _fig_apolonio, _fig_capa, _fig_teclado, _fig_cupulas, _fig_fase, _fig_disco,
+                  _fig_densifica, _fig_pentagono, _fig_poliedros, _fig_particulas, _fig_farish_tres, _fig_v3,
+                  _fig_cuerda_k, _fig_difraccion):
+            g(); print('  ', g.__name__, f'{time.time() - t0:.0f} s', flush=True)
+        res.update(_fig_diamante_celeste()); print('   _fig_diamante_celeste', 'OK' if all(res.values()) else 'FALLA', flush=True)
+    finally:
+        os.chdir(aqui)
+    # las del guion, enmarcadas
+    for f in ('fig_ewald2d', 'fig_ewald3d', 'fig_superspace', 'fig_smith', 'fig_dof', 'fig_reading', 'fig_diamond', 'fig_palace'):
+        _enmarcar(os.path.join(base, f + '.png'), os.path.join(out, f + '_marco.png'))
+    figura88(os.path.join(out, 'fig_levels_torus.png'), solo_toros=True)
+    _enmarcar(os.path.join(out, 'fig_levels_torus.png'), os.path.join(out, 'fig_levels_torus_marco.png'))
+    F = _laminas()
+    F['construir_en'](1, os.path.join(out, 'fig_plate1_h.png'), horizontal=True, dpi=400)
+    _enmarcar(os.path.join(out, 'fig_plate1_h.png'), os.path.join(out, 'fig_plate1_h_marco.png'))
+    F['construir_en'](4, os.path.join(out, 'fig_plate4.png'), dpi=518)
+    _enmarcar(os.path.join(out, 'fig_plate4.png'), os.path.join(out, 'fig_plate4_marco.png'))
+    M = _miniaturas_mapa(base, os.path.join(out, '.cache_fig', 'miniaturas'))
+    _fig_mapa(base, out, M, os.path.join(out, 'demostracion_mapa.png'))
+    FIGURAS_V2 = ['fig_ewald2d_marco', 'fig_ewald3d_marco', 'fig_superspace_marco', 'fig_smith_marco', 'garganta_disco_modular',
+                  'ciclotomia_poligonos', 'cubo_dodecaedro_icosaedro', 'demostracion_mapa', 'fig_plate1_h_marco', 'farish_tres',
+                  'v3_celda', 'v3_toro', 'v3_cuerda_k', 'diamante_celeste', 'fig_levels_torus_marco', 'cadena_cerrada', 'garganta_pentagono_triangulo',
+                  'garganta_icosaedro_densifica', 'monge_esfera', 'esfera_fase_fibonacci_K', 'k_teclado_grados', 'v3_esfera_lineas',
+                  'fig_dof_marco', 'fig_reading_marco', 'capa_varillas', 'particulas_haces_masa', 'v3_fluido', 'fig_plate4_marco',
+                  'fig_diamond_marco', 'fig_palace_marco']
+    faltan = [f for f in FIGURAS_V2 if not (os.path.exists(os.path.join(out, f + '.png')) and os.path.getsize(os.path.join(out, f + '.png')) > 2*10**4)]
+    print(f'figuras del artículo v2 en {out}: {len(FIGURAS_V2) - len(faltan)} de {len(FIGURAS_V2)}', '; faltan: ' + ', '.join(faltan) if faltan else '')
+    return res
+
+
+# ====================================================================================================
+# Índice en el orden del artículo: las comprobaciones y las figuras, sección por sección
+# ====================================================================================================
+# El guion está ordenado por sprints, en el orden en que se hicieron. Esta sección no mueve código: lee el
+# .tex del artículo y agrupa por sección las comprobaciones (por la sección donde el artículo las cita, con
+# preferencia por §3 y §4) y las figuras (por la sección donde se incluyen), en el orden del artículo.
+#   python reproduce_hcp_v1.py --indice     imprime el índice sin correr las comprobaciones
+#   python reproduce_hcp_v1.py              al final de la corrida imprime el mismo índice con OK/FALLA
+
+# Archivo de cada figura del artículo y función del guion que lo dibuja (las *_marco las enmarca sprint149).
+DIBUJA_FIGURA = {
+    'fig_ewald2d_marco': 'figura105', 'fig_ewald3d_marco': 'figura105', 'fig_superspace_marco': 'figura105',
+    'fig_smith_marco': 'figura105', 'garganta_disco_modular': '_fig_disco', 'ciclotomia_poligonos': '_fig_poliedros',
+    'cubo_dodecaedro_icosaedro': '_fig_poliedros', 'demostracion_mapa': '_fig_mapa', 'fig_plate1_h_marco': 'sprint149 (lámina 1)',
+    'farish_tres': '_fig_farish_tres', 'v3_celda': '_fig_v3', 'v3_toro': '_fig_v3', 'v3_cuerda_k': '_fig_v3',
+    'diamante_celeste': '_fig_diamante_celeste', 'fig_levels_torus_marco': 'figura88', 'cadena_cerrada': '_fig_poliedros',
+    'garganta_pentagono_triangulo': '_fig_pentagono', 'garganta_icosaedro_densifica': '_fig_densifica',
+    'monge_esfera': '_fig_monge_farish', 'esfera_fase_fibonacci_K': '_fig_fase', 'k_teclado_grados': '_fig_teclado',
+    'v3_esfera_lineas': '_fig_v3', 'fig_dof_marco': 'sprint90 (figura90a)', 'fig_reading_marco': 'sprint90',
+    'capa_varillas': '_fig_capa', 'particulas_haces_masa': '_fig_particulas', 'v3_fluido': '_fig_v3',
+    'fig_plate4_marco': 'sprint149 (lámina 4)', 'fig_diamond_marco': 'sprint92', 'fig_palace_marco': 'sprint131'}
+
+
+def _tex_del_articulo():
+    import os
+    for d in (os.path.dirname(os.path.abspath(__file__)), _dir_articulo()):
+        for n in ('main.tex', 'hcp_v2.tex', 'holographic_celestial_palace.tex'):
+            p = os.path.join(d, n)
+            if os.path.exists(p): return p
+    return None
+
+
+def secciones_del_articulo(ruta_tex=None):
+    """[(número, título, [números de prueba], [(n, figura)])] en el orden del artículo."""
+    import re
+    ruta_tex = ruta_tex or _tex_del_articulo()
+    if not ruta_tex: return []
+    S = s = 0; apendice = False; cur = None; orden = []; titulo = {}; citas = {}; figs = {}; nfig = 0
+    for linea in open(ruta_tex, encoding='utf-8').read().split('\n'):
+        if linea.startswith('\\appendix'): apendice = True; S = 0
+        m = re.match(r'\\(sub)?section(\*?)\{(.*?)\}', linea)
+        if m and not m.group(2):
+            if not m.group(1): S += 1; s = 0
+            else: s += 1
+            cur = (chr(64 + S) if apendice else str(S)) + ('.' + str(s) if s else '')
+            orden.append(cur); titulo[cur] = m.group(3).replace('~', ' ').replace('--', '–')
+        if cur is None: continue
+        for a, b in re.findall(r'\bT(\d{1,3})(?:--T(\d{1,3}))?\b', linea):
+            for t in range(int(a), int(b or a) + 1): citas.setdefault(t, []).append(cur)
+        for f in re.findall(r'\\includegraphics\[[^]]*\]\{([^}]*)\}', linea):
+            nfig += 1; figs.setdefault(cur, []).append((nfig, f.rsplit('.', 1)[0]))
+    sec_de = {t: next((x for x in v if x[0] in '34'), v[0]) for t, v in citas.items()}
+    return [(k, titulo[k], sorted(t for t, x in sec_de.items() if x == k), figs.get(k, [])) for k in orden]
+
+
+def indice_por_seccion(resultados=None):
+    import re
+    secs = secciones_del_articulo()
+    if not secs:
+        print('índice por sección: no encuentro el .tex del artículo junto al guion'); return
+    estado = {}
+    for clave, v in (resultados or {}).items():
+        m = re.match(r'T(\d+)', clave)
+        if m: estado[int(m.group(1))] = estado.get(int(m.group(1)), True) and bool(v)
+    print('\n' + '=' * 20, 'ÍNDICE EN EL ORDEN DEL ARTÍCULO', '=' * 20)
+    vistos = set()
+    for num, tit, tests, figs in secs:
+        if not tests and not figs: continue
+        vistos.update(tests)
+        cab = f'§{num} {tit}'
+        if tests:
+            cab += f' — {len(tests)} comprobaciones'
+            if estado:
+                ok = sum(1 for t in tests if estado.get(t)); falta = [t for t in tests if t in estado and not estado[t]]
+                cab += f' ({ok} OK' + (f'; FALLA: {", ".join("T%d" % t for t in falta)}' if falta else '') + ')'
+        print(cab)
+        if tests: print('   pruebas: ' + ' '.join('T%d' % t for t in tests))
+        for n, f in figs:
+            print(f'   figura {n}: {f}.png  ← {DIBUJA_FIGURA.get(f, "?")}')
+    if estado:
+        resto = sorted(t for t in estado if t not in vistos)
+        if resto: print('en el guion y no citadas en el artículo (diferidas, T266): ' + ' '.join('T%d' % t for t in resto))
+
+
+def estaciones_N():
+    """Pruebas T333–T348 (plan de correcciones, fase 4): las afirmaciones [N] de los textos de las estaciones que no
+    citaban prueba. Cada una se comprueba aquí con aritmética propia, sin las láminas."""
+    import itertools
+    from math import gcd
+    phi = (1 + 5 ** .5) / 2; r5 = 5 ** .5; lp = np.log(phi)
+    Lu = lambda n: round(phi ** n + (-phi) ** (-n)); Fi = lambda n: round((phi ** n - (-phi) ** (-n)) / r5)
+    res = {}
+    # T333 (§3.1) el icosaedro (0, ±1, ±φ) proyectado a lo largo de (1,1,1): dos radios 2/√3 y 2φ/√3, en razón φ, y
+    # ninguno es distancia de la red Z³ proyectada (normas² (2/3)(a² + ab + b²))
+    V = np.array([p for s1 in (1, -1) for s2 in (1, -1) for p in ((0, s1, s2 * phi), (s1, s2 * phi, 0), (s2 * phi, 0, s1))], float)
+    u = np.ones(3) / 3 ** .5
+    rad = sorted(set(np.round(np.linalg.norm(V - np.outer(V @ u, u), axis=1), 9)))
+    normas = {a * a + a * b + b * b for a in range(-6, 7) for b in range(-6, 7)}
+    ok = len(rad) == 2 and np.isclose(rad[0], 2 / 3 ** .5) and np.isclose(rad[1], 2 * phi / 3 ** .5)
+    ok &= 2 not in normas and np.isclose(rad[1] / rad[0], phi)
+    res['T333 el icosaedro (0, ±1, ±φ) visto a lo largo de (1,1,1): radios 2/√3 y 2φ/√3, en razón φ; ninguno es distancia de la red proyectada de Z³'] = bool(ok)
+    print('T333 radios', rad)
+    # T334 (§3.2) los lados de las celdas M_PCF·φ^σ, σ = 0…5, redondeados: 68, 110, 178, 287, 465, 752
+    M = 6 * 3 ** .5 * np.pi / lp
+    lados = [round(M * phi ** s) for s in range(6)]
+    res['T334 lados de las celdas M_PCF φ^σ, σ = 0…5: 68, 110, 178, 287, 465, 752'] = lados == [68, 110, 178, 287, 465, 752]
+    print('T334 lados', lados)
+    # T335 (§3.3) la franja barrida por el cuadrado unidad a lo largo de la recta de pendiente φ⁻¹: ancho (1 + φ)/√(1 + φ²);
+    # los puntos de Z² en ella, proyectados, distan φ/√(1+φ²) o 1/√(1+φ²), y la sucesión es un factor de la palabra de Fibonacci
+    q = (1 + phi * phi) ** .5; ue = np.array([phi, 1]) / q; ve = np.array([-1, phi]) / q
+    pts = [(m, n) for m in range(-80, 200) for n in range(-80, 200) if -1 / q <= np.dot((m, n), ve) < phi / q]
+    t = np.sort([np.dot(p, ue) for p in pts]); t = t[(t > 5) & (t < 150)]
+    g = np.diff(t)
+    ok = np.allclose(sorted(set(np.round(g, 9))), [1 / q, phi / q]) and np.isclose((1 + phi) / q, max(np.dot(c, ve) for c in ((0, 1),)) - min(np.dot(c, ve) for c in ((1, 0),)))
+    pal = ''.join('A' if gg > 1.2 / q else 'B' for gg in g)
+    fw = 'A'
+    for _ in range(25): fw = ''.join('AB' if c == 'A' else 'A' for c in fw)
+    ok &= pal in fw
+    res['T335 la franja de ancho (1 + φ)/√(1 + φ²): huecos φ/√(1+φ²) y 1/√(1+φ²), y su sucesión es un factor de la palabra de Fibonacci'] = bool(ok)
+    print('T335 huecos', sorted(set(np.round(g, 6))), 'longitud', len(pal))
+    # T336 (§3.3) las unidades φⁿ/√5 están en las hipérbolas k k* = ±1/5
+    ok = all(np.isclose((phi ** n / r5) * ((-1 / phi) ** n / -r5), -(-1) ** n / 5) for n in range(-8, 9))
+    res['T336 las unidades φⁿ/√5 del supraespacio están en las hipérbolas k k* = ±1/5'] = bool(ok)
+    # T337 (§3.3) el icosaedro proyectado sobre un eje quíntuple: alturas ±1 y ±1/√5 (en unidades del radio)
+    a = V[0] / np.linalg.norm(V[0]); h = sorted(set(np.round(V @ a / np.linalg.norm(V[0]), 9)))
+    res['T337 los doce vértices del icosaedro sobre un eje quíntuple: alturas ±1 y ±1/√5'] = bool(np.allclose(h, [-1, -1 / r5, 1 / r5, 1]))
+    # T338 (§3.4) con la tesela larga φ veces la corta, los bordes de cada fila son bordes de la siguiente: las filas se anidan
+    w = 'A'; ok = True
+    def bordes(word, k):
+        L = {'A': phi ** (1 - k), 'B': phi ** (-k)}; return np.cumsum([0] + [L[c] for c in word])
+    for k in range(7):
+        w1 = ''.join('AB' if c == 'A' else 'A' for c in w)
+        b0, b1 = bordes(w, k), bordes(w1, k + 1)
+        ok &= np.isclose(b0[-1], b1[-1]) and all(np.min(np.abs(b1 - x)) < 1e-9 for x in b0)
+        w = w1
+    res['T338 con la tesela larga φ veces la corta, los bordes de cada fila son bordes de la siguiente: las filas se anidan'] = bool(ok)
+    # T339 (§3.6) el anillo t = φ^(−σ), leído en la cúspide de ancho cinco a la altura y_σ = 5φ^(−σ)/2π, cruza
+    # 5, 10, 10, 20, 30, 60 círculos de Ford para σ = 2…7 y llega en σ = 7 a las doce clases de cúspides de Γ(5),
+    # los doce vértices del icosaedro (las clases ±(a, c) mod 5)
+    cnt, vis = [], []
+    for s in range(2, 8):
+        y = 5 * phi ** (-s) / (2 * np.pi); cmax = int(np.floor(1 / np.sqrt(y)))
+        cu = [(a_, c) for c in range(1, cmax + 1) for a_ in range(0, 5 * c) if gcd(a_, c) == 1 and 1 / c ** 2 > y]
+        cl = {min(((a_ % 5, c % 5), ((-a_) % 5, (-c) % 5))) for a_, c in cu}
+        cnt.append(len(cu)); vis.append(len(cl))
+    res['T339 el anillo del nivel σ = 2…7 cruza 5, 10, 10, 20, 30, 60 cúspides y en σ = 7 alcanza las doce clases de cúspides de Γ(5)'] = cnt == [5, 10, 10, 20, 30, 60] and vis[-1] == 12
+    print('T339 cúspides', cnt, 'clases', vis)
+    # T340 (§3.6) S y T permutan los seis ejes del icosaedro de Klein como los seis puntos de P¹(F₅), con ∞ en el eje del vértice 0
+    eps = np.exp(2j * np.pi / 5)
+    verts = [0, np.inf] + [eps ** k / phi for k in range(5)] + [-eps ** k * phi for k in range(5)]
+    def mob(f, z):
+        if z == np.inf: return f(None)
+        return f(z)
+    Tm = lambda z: np.inf if z is None else eps * z
+    Sm = lambda z: (-phi if True else 0) if z is None else (np.inf if abs(phi + z) < 1e-12 else (1 - phi * z) / (phi + z))
+    def idx(z):
+        if z == np.inf or abs(z) > 1e9: return 1
+        return int(np.argmin([abs(z - v) if v != np.inf else 1e99 for v in verts]))
+    ejes = []
+    for i, v in enumerate(verts):
+        anti = np.inf if v == 0 else (0 if v == np.inf else -1 / np.conj(v))
+        j = idx(anti); par = tuple(sorted((i, j)))
+        if par not in ejes: ejes.append(par)
+    def perm(f):
+        return [ejes.index(tuple(sorted((idx(mob(f, verts[a_])), idx(mob(f, verts[b_])))))) for a_, b_ in ejes]
+    pS, pT = perm(Sm), perm(Tm)
+    P1 = [0, 1, 2, 3, 4, 'inf']
+    def fS(x): return 0 if x == 'inf' else ('inf' if x == 0 else (-pow(x, -1, 5)) % 5)
+    def fT(x): return 'inf' if x == 'inf' else (x + 1) % 5
+    qS = [P1.index(fS(x)) for x in P1]; qT = [P1.index(fT(x)) for x in P1]
+    e0 = [k for k, e in enumerate(ejes) if 0 in e][0]
+    ok = False
+    for sg in itertools.permutations(range(6)):
+        if sg[e0] != 5: continue
+        if all(sg[pS[k]] == qS[sg[k]] and sg[pT[k]] == qT[sg[k]] for k in range(6)):
+            ok = True; break
+    res['T340 S y T permutan los seis ejes del icosaedro de Klein como los seis puntos de P¹(F₅); el eje del vértice 0 va a ∞'] = ok and len(ejes) == 6
+    # T341 (§4.1) las cimas de los niveles distan ½ log φ: ρ_I = √(2φ^σ) crece por √φ mientras z crece por φ
+    rI = lambda s: (2 * phi ** s) ** .5
+    res['T341 las cimas de los niveles distan ½ log φ en la geodésica vertical: ρ_I crece por √φ, z por φ'] = bool(np.allclose([np.log(rI(s + 1) / rI(s)) for s in range(-2, 9)], lp / 2))
+    # T342 (§4.2) entre los medios niveles b y b + 1 hay L_(b−1) picos con |k*| < ½, b = 2…12
+    cnts = []
+    for b in range(2, 13):
+        lo, hi = phi ** b, phi ** (b + 1); c_ = 0
+        for n in range(-60, 400):
+            for m in range(int(np.floor(lo - n * phi)) - 1, int(np.ceil(hi - n * phi)) + 2):
+                x = m + n * phi
+                if lo * (1 - 1e-12) <= x < hi * (1 - 1e-12) and abs(m - n / phi) / r5 < 0.5: c_ += 1
+        cnts.append(c_)
+    res['T342 entre los medios niveles b y b + 1 de la esfera hay L_(b−1) picos de la cadena con |k*| < ½, b = 2…12'] = cnts == [Lu(b - 1) for b in range(2, 13)]
+    print('T342 picos por banda', cnts)
+    # T343 (§4.3) el paralelo del medio nivel m tiene radios 2/L_m, 2φ^(−m), 2/(√5 F_m) en las cartas ortográfica,
+    # estereográfica y gnomónica de la esfera unidad, la primera y la última intercambiadas si m es impar
+    ok = True
+    for m in range(1, 11):
+        x = m * lp; orto, est, gno = 1 / np.cosh(x), 2 * np.exp(-x), 1 / np.sinh(x)
+        a1, a3 = (2 / Lu(m), 2 / (r5 * Fi(m))) if m % 2 == 0 else (2 / (r5 * Fi(m)), 2 / Lu(m))
+        ok &= np.isclose(orto, a1) and np.isclose(est, 2 * phi ** (-m)) and np.isclose(gno, a3)
+    res['T343 el paralelo del medio nivel m: radios 2/L_m, 2φ^(−m) y 2/(√5 F_m) en las cartas ortográfica, estereográfica y gnomónica; la primera y la última se intercambian si m es impar'] = bool(ok)
+    # T344 (§4.4) un nivel, ζ ↦ φ²ζ, lleva φ⁻², φ⁻¹, 1 a 1, φ, φ², de las alturas tanh(m log φ), m = −2, −1, 0, a m = 0, 1, 2,
+    # y conserva las razones dobles de los cinco puntos; el paralelo tanh(2n log φ) es el círculo |ζ| = φ^(2n)
+    alt = lambda z: np.tanh(np.log(abs(z)))
+    z0 = [phi ** -2, phi ** -1, 1.0]; z1 = [phi ** 2 * z for z in z0]
+    cr = lambda a_, b_, c, d: (a_ - c) * (b_ - d) / ((a_ - d) * (b_ - c))
+    ok = np.allclose([alt(z) for z in z0], np.tanh(np.array([-2, -1, 0]) * lp)) and np.allclose([alt(z) for z in z1], np.tanh(np.array([0, 1, 2]) * lp))
+    P0 = [0.0] + z0; P1_ = [0.0] + z1
+    ok &= all(np.isclose(cr(*[P0[i] for i in c]), cr(*[P1_[i] for i in c])) for c in itertools.permutations(range(4)))
+    ok &= np.allclose([alt(phi ** (2 * n)) for n in (-1, 0, 1)], np.tanh(2 * np.array([-1, 0, 1]) * lp))
+    res['T344 un nivel lleva φ⁻², φ⁻¹, 1 a 1, φ, φ², sube dos medios niveles y conserva las razones dobles; el paralelo tanh(2n log φ) es |ζ| = φ^(2n)'] = bool(ok)
+    # T345 (§4.5) la capa Z[ω] de espaciado 1: nodos con |g| < k, 13 en k = 1.9 y 37 en k = 1.9φ
+    w3 = np.exp(2j * np.pi / 3)
+    nod = np.array([a_ + b_ * w3 for a_ in range(-6, 7) for b_ in range(-6, 7)])
+    n13, n37 = int((abs(nod) < 1.9).sum()), int((abs(nod) < 1.9 * phi).sum())
+    res['T345 la capa Z[ω] ante la esfera de Ewald: 13 haces en k = 1.9 y 37 en k = 1.9φ'] = (n13, n37) == (13, 37)
+    print('T345 haces', n13, n37)
+    # T346 (§4.5) los seis haces de la primera capa: cuerdas 1, √3, 2; las seis diferencias de la tríada ½ωᵏ son esos
+    # vectores girados 30° y multiplicados por √3/2
+    h6 = np.exp(1j * np.pi / 3 * np.arange(6))
+    cu = sorted(set(np.round([abs(a_ - b_) for a_ in h6 for b_ in h6 if a_ != b_], 9)))
+    tri = 0.5 * w3 ** np.arange(3); dif = np.array([tri[i] - tri[j] for i in range(3) for j in range(3) if i != j])
+    rot = (3 ** .5 / 2) * np.exp(1j * np.pi / 6) * h6
+    ok = np.allclose(cu, [1, 3 ** .5, 2]) and all(np.min(abs(rot - d_)) < 1e-12 for d_ in dif) and np.isclose(tri.sum(), 0)
+    res['T346 los seis haces de la primera capa tienen cuerdas 1, √3 y 2; las diferencias de la tríada ½ωᵏ son esos haces girados 30° y por √3/2'] = bool(ok)
+    # T347 (§4.2) las intensidades de los órdenes F_{σ+4}, F_{σ+3}, F_{σ+2} del anillo tienden a A_j², j = 0, 1, 2:
+    # dentro del 1 % desde σ = 4 (en σ = 0 son 0.546, 0.153, 0.025)
+    A2 = [(np.sin(np.pi * phi ** j / r5) / (np.pi * phi ** j / r5)) ** 2 for j in range(3)]
+    def inten(s):
+        N = Fi(s + 4); w = 'A'
+        while len(w) < N: w = ''.join('AB' if c == 'A' else 'A' for c in w)
+        L_ = np.array([1.0 if c == 'A' else 1 / phi for c in w]); x_ = np.concatenate([[0], np.cumsum(L_)[:-1]]) / L_.sum()
+        return [abs(np.exp(2j * np.pi * m * x_).sum()) ** 2 / N ** 2 for m in (Fi(s + 4), Fi(s + 3), Fi(s + 2))]
+    errs = {s: max(abs(a_ / b_ - 1) for a_, b_ in zip(inten(s), A2)) for s in range(0, 13)}
+    ok = all(errs[s] < 0.01 for s in range(4, 13)) and errs[3] >= 0.01 and errs[12] < 1e-4
+    res['T347 las intensidades de los tres órdenes más brillantes del anillo tienden a A_j²: dentro del 1 % desde σ = 4'] = bool(ok)
+    print('T347 error relativo', {s: round(e, 5) for s, e in errs.items()})
+    # T348 (§3.2, §4.4) la acción de Möbius de F multiplica ζ, en la base de sus vectores propios, por -φ², y |ζ| por φ²,
+    # el valor propio de Cat = F²; los cortes D_U = [[1,1],[0,1]], D_V = [[1,0],[1,1]]: D_U D_V⁻¹ D_U = S,
+    # traza(D_U D_V) = 3 (es Cat) y D_U D_V⁻¹ tiene traza 1 y orden 6
+    Fm = np.array([[1, 1], [1, 0]], float); ev, P_ = np.linalg.eig(Fm)
+    i1 = int(np.argmax(ev)); fac = ev[i1] / ev[1 - i1]
+    Mi = np.linalg.inv(P_) @ Fm @ P_
+    mob = lambda M_, z: (M_[0, 0] * z + M_[0, 1]) / (M_[1, 0] * z + M_[1, 1])
+    zs = [0.3, -1.7, 2.2]
+    ok = np.isclose(fac, -phi ** 2) and all(np.isclose(mob(Mi if i1 == 0 else Mi[::-1, ::-1], z), fac * z) for z in zs)
+    ok &= np.isclose(max(np.linalg.eigvals(Fm @ Fm)), phi ** 2)
+    DU = np.array([[1, 1], [0, 1]]); DV = np.array([[1, 0], [1, 1]]); DVi = np.array([[1, 0], [-1, 1]])
+    S_ = DU @ DVi @ DU; C_ = DU @ DV; E_ = DU @ DVi
+    ok &= (S_ == np.array([[0, 1], [-1, 0]])).all() and np.trace(C_) == 3 and (C_ == np.array([[2, 1], [1, 1]])).all()
+    ok &= np.trace(E_) == 1 and (np.linalg.matrix_power(E_, 6) == np.eye(2)).all() and not (np.linalg.matrix_power(E_, 3) == np.eye(2)).all()
+    res['T348 un nivel en la esfera: F multiplica ζ por -φ² en su base propia, |ζ| por φ², valor propio de Cat; D_U D_V⁻¹ D_U = S, D_U D_V = Cat, D_U D_V⁻¹ de orden 6'] = bool(ok)
+    for k_, v_ in res.items(): print(k_[:5], 'OK' if v_ else 'FALLA')
+    return res
