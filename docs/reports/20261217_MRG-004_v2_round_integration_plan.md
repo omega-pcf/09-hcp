@@ -117,3 +117,17 @@ Do-not-port list: his date/version block (the build regenerates it); the script'
 
 - **After the merge**: D1 (Δ=0/−1 source), D2 (double copy + cohomology), D3 (Hodges), D4 (contract §6.2 iff), D5 (05-granularity's six marks — excluded by the operator), D6 (`\subjclass`/MSC codes).
 - **Release condition**: no `P*` exists in this round (measured: 0) — nothing of that class blocks v1.0.0.
+
+---
+
+## Wave W1 — applied (2026-12-17, `9fe99f7`)
+
+`feat!: add author round 261217-hcp sources as received`. The round's bytes swapped in unedited: `main.tex` equals the probe's `hcp_v2.tex` (sha256 `5e7f62515b720aaa`), the script equals the delivered 781,946-byte file (md5 `507be4a3198da6cf`), `figuras/` carried all 58 delivered figures. The build is red between W1 and W2 by design (counts regions absent); the wave gates were the sha and the status, per plan.
+
+## Wave W3a — applied (2026-12-17, `549c2cd`)
+
+`feat(citation): author the 17 records of round 261217-hcp by hand`. All 17 records hand-written from the bibitem text and verified: 14 Crossref DOIs, 3 arXiv DOIs via DataCite + doi.org, 2 honestly DOI-less (`Manin2010` — no Crossref deposit for the chapter; `Tao2019` — a blog post with none assigned), both annotated UNVERIFIABLE in the note. Key-vs-venue mismatches documented, not smoothed: `Manin2014` (key 2014, venue 2013), `Weil1940` (letter 1940, collected volume 1979). Gate: `csl:check` → 194 items, 0 errors, 0 warnings, no duplicate ids. **Carried to W3b**: the author keeps and cites BOTH Broglie bibitems; the record set holds only `dB25`, so `\cite{deBroglie1925}` needs the retarget at the swap (its own `fix(citation)`). Also measured: 195 bibitems, 192 distinct cited keys, 3 uncited (`Bhaskar1975`, `Heisenberg1971`, `IUCr1992`).
+
+## Wave W5a — applied (2026-12-17, `8604d07`)
+
+`feat(figures): adopt the 30 figures of round 261217-hcp`. The 30 referenced files adopted into `images/` (byte-checked against the delivered package), the 15 v1 figures removed, the 28 unreferenced delivered files removed with `figuras/`; delivered bytes remain in history at `9fe99f7`. Rename verdicts by OCR text extract: four frame-only (`fig_diamond`, `fig_dof`, `fig_ewald2d`, `fig_superspace`), five drawing-changed (`fig_ewald3d` +K-point sampling/k_out legend, `fig_palace` +the (d) Slab entry, `fig_reading`/`fig_smith` +colorbars, `fig_levels` → the torus variant). Gates: `counts:check` 30/30, `manifest:check`, includegraphics coverage 30/30, 0 orphans. **Correction to the wave's own report**: this repository has no `FIGURE_MD5` pins (architecture row 7 — no generators registered yet); the claimed pin update was not applicable and no test file was touched. De-embed audit re-run over the correct set (the first pass measured a phantom name set): OCR of the 30 PNGs against their captions → 17 overlapping tokens total, concentrated in `fig_plate4_marco` (6) and `fig_levels_torus_marco` (4); reported, not acted on (regeneration needs the author's generators and the consent to run them). Generator wiring (`laminas_code/` → `scripts/figures/`) deferred: it needs the operator's consent to execute the author's code and a pin-mechanism decision (his renderer is not byte-deterministic).
