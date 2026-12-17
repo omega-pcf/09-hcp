@@ -103,8 +103,10 @@ abstract of `main.tex` asserts. The suite adds no test of its own: a
   wrote (T280, T287, T289, T299, T301–T305, T310–T311 and the four of
   sprint 105), so a run must write somewhere: `conftest.py` points it at
   a scratch directory, keeping the tree clean. The runner, with the
-  variable unset, writes them next to `main.tex` as delivered — that is
-  the documented way to regenerate the assets of `images/`.
+  variable unset, writes them next to `main.tex` as delivered — the v1
+  round's fifteen names, none of which `main.tex` references any more;
+  the figures the manuscript uses now are the thirty adopted into
+  `images/` (W5a, listed in `docs/figures.md`).
 * **Never bend a side.** A check that fails is reported as a failure
   with its statement; no tolerance is loosened, no check skipped, no
   value asserted from a print.
