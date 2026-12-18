@@ -1,0 +1,1604 @@
+{
+ "sites": [
+  {
+   "line": 3391,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " preserving $\\Theta$ yields an Einstein metric (\\S\\ref{ssec:d-open}). The physical\nidentifications are readings, marked \\tier{R}. The contact with measurement is the diffraction of Fibonacci\nchains: the positions of the peaks and their windings are those measured by Dareau et al.~\\cite{Dareau2017},\nand the amplitudes are predi",
+   "after": " preserving $\\Theta$ yields an Einstein metric (\\S\\ref{ssec:d-open}). The physical\nidentifications are readings. The contact with measurement is the diffraction of Fibonacci\nchains: the positions of the peaks and their windings are those measured by Dareau et al.~\\cite{Dareau2017},\nand the amplitudes are predi"
+  },
+  {
+   "line": 3276,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "k just stated: the light is the first, the polytope cut in the stone the\nsecond, and the tree that leaves it the third. \\tier{R}.\n\n\\begin{figure}[!htbp]\n\\begin{minipage}[c]{0.30\\textwidth}\\centering\n\\includegraphics[width=\\linewidth]{fig_diamond_marco.png}\n\\end{minipage}\\hfill\n\\begin{minipage}[c]{0.66\\textwidth}\n\\caption{The c",
+   "after": "k just stated: the light is the first, the polytope cut in the stone the\nsecond, and the tree that leaves it the third.\n\n\\begin{figure}[!htbp]\n\\begin{minipage}[c]{0.30\\textwidth}\\centering\n\\includegraphics[width=\\linewidth]{fig_diamond_marco.png}\n\\end{minipage}\\hfill\n\\begin{minipage}[c]{0.66\\textwidth}\n\\caption{The c"
+  },
+  {
+   "line": 3227,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "\\_after\\_shells, local\\_constants, two\\_readings, curvature\\_levels\\_value}; \\tier{N} for its count (tests T317--T325); \\tier{L} for the\njunction condition~\\cite{Israel66}.\n\\end{proposition}\n\n\\section{Discussion}\\label{sec:discussion}\n\n\\subsection{The lines of future work of the de Sitter note}\\label{ssec:d-prior}\n\nThe note on",
+   "after": "\\_after\\_shells, local\\_constants, two\\_readings, curvature\\_levels\\_value}; \\tier{N} for its count (tests T317--T325); the junction condition is that of~\\cite{Israel66}.\n\\end{proposition}\n\n\\section{Discussion}\\label{sec:discussion}\n\n\\subsection{The lines of future work of the de Sitter note}\\label{ssec:d-prior}\n\nThe note on"
+  },
+  {
+   "line": 3204,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " for the dark energy alone asks that each component, and not only their sum, carry no heat or raise the level,\nwhich is \\tier{R}. The heat is counted at the\ntemperature of the horizon, not at the temperature $1/\\Mpcf$ at which a level counts its bits as an energy\n(Proposition~\\ref{prop:r7-flat}); the two are kept apart as in~\\",
+   "after": " for the dark energy alone asks that each component, and not only their sum, carry no heat or raise the level. The heat is counted at the\ntemperature of the horizon, not at the temperature $1/\\Mpcf$ at which a level counts its bits as an energy\n(Proposition~\\ref{prop:r7-flat}); the two are kept apart as in~\\"
+  },
+  {
+   "line": 3194,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "tical\\_mass}; that the entropy of the apparent horizon is that of a level, $S_H=S(\\sigma_H)$, and the\nreading below are \\tier{R}.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} Item~1 is the Clausius relation of~\\cite{LT} on the horizon of the observer, and\nwith the history~\\eqref{eq:m-history} it says what becomes. The ",
+   "after": "tical\\_mass}; that the entropy of the apparent horizon is that of a level, $S_H=S(\\sigma_H)$, and the\nreading below are readings.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} Item~1 is the Clausius relation of~\\cite{LT} on the horizon of the observer, and\nwith the history~\\eqref{eq:m-history} it says what becomes. The "
+  },
+  {
+   "line": 3179,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "arter is $-B_2(\\tfrac14)/4=1/192$.\n\\tier{P} (tests T105, T242) \\Lean{kernel\\_mass, twisted\\_vacuum, kernel\\_laplacian}; \\tier{L} for the dictionary.\n\\end{proposition}\n\n\\begin{proposition}[The constant as a capacity and matter as the heat of accumulation]\\label{prop:r7-capacity}\nIn a spatially flat universe of Hubble rate $H$, ",
+   "after": "arter is $-B_2(\\tfrac14)/4=1/192$.\n\\tier{P} (tests T105, T242) \\Lean{kernel\\_mass, twisted\\_vacuum, kernel\\_laplacian}; the dictionary is from the literature.\n\\end{proposition}\n\n\\begin{proposition}[The constant as a capacity and matter as the heat of accumulation]\\label{prop:r7-capacity}\nIn a spatially flat universe of Hubble rate $H$, "
+  },
+  {
+   "line": 3146,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "f~\\cite{CW6}\nwhose base has $\\chi(\\CP^{2})=3$, the value of the arity of~\\eqref{eq:m-modulus}, an equality that is read \\tier{R}. On the real form of signature $(4,2)$ each point\n$X$ gives $J=XH\\bar{\\cdot}$ with $J^{2}$ proportional to the identity, quaternionic ($J^{2}<0$) for one sign of $X^{2}$\nand real ($J^{2}>0$) for the ",
+   "after": "f~\\cite{CW6}\nwhose base has $\\chi(\\CP^{2})=3$, the value of the arity of~\\eqref{eq:m-modulus}, an equality that is read. On the real form of signature $(4,2)$ each point\n$X$ gives $J=XH\\bar{\\cdot}$ with $J^{2}$ proportional to the identity, quaternionic ($J^{2}<0$) for one sign of $X^{2}$\nand real ($J^{2}>0$) for the "
+  },
+  {
+   "line": 3067,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "G_5}{3}\\lambda_\\sigma$ with $G_5=\\tfrac12$, the throat being exact anti-de~Sitter space between\nshells~\\cite{Israel66}. \\tier{R} for the history; \\tier{P} for the tension and \\tier{L} for the junction condition,\nin~\\cite{CW6}.\n\n\\subsubsection*{The station}\n\nIn this station $\\rho$ and $p$ are a density and a pressure, $\\lambda_",
+   "after": "G_5}{3}\\lambda_\\sigma$ with $G_5=\\tfrac12$, the throat being exact anti-de~Sitter space between\nshells~\\cite{Israel66}. For the history; \\tier{P} for the tension and \\tier{L} for the junction condition,\nin~\\cite{CW6}.\n\n\\subsubsection*{The station}\n\nIn this station $\\rho$ and $p$ are a density and a pressure, $\\lambda_"
+  },
+  {
+   "line": 3067,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "e throat being exact anti-de~Sitter space between\nshells~\\cite{Israel66}. For the history; \\tier{P} for the tension and \\tier{L} for the junction condition,\nin~\\cite{CW6}.\n\n\\subsubsection*{The station}\n\nIn this station $\\rho$ and $p$ are a density and a pressure, $\\lambda_\\sigma$ the tension of a shell, $T$ a temperature, $H$ ",
+   "after": "e throat being exact anti-de~Sitter space between\nshells~\\cite{Israel66}. For the history; \\tier{P} for the tension and the junction condition is that of~\\cite{CW6}.\n\n\\subsubsection*{The station}\n\nIn this station $\\rho$ and $p$ are a density and a pressure, $\\lambda_\\sigma$ the tension of a shell, $T$ a temperature, $H$ "
+  },
+  {
+   "line": 3049,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": ",\nacceleration lowers it, and the flat sphere of celestial holography is what is seen as the level rises\nwithout bound. \\tier{R}.\n\n\\subsection{The fifth dimension: what this closes of the de Sitter note}\\label{ssec:d-closes}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{The history and the shells.} Two sta",
+   "after": ",\nacceleration lowers it, and the flat sphere of celestial holography is what is seen as the level rises\nwithout bound.\n\n\\subsection{The fifth dimension: what this closes of the de Sitter note}\\label{ssec:d-closes}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{The history and the shells.} Two sta"
+  },
+  {
+   "line": 3037,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "_of\\_fall, accelerated\\_level, acceleration\\_lowers\\_level, entropy\\_period, transport\\_groupoid, earth\\_level\\_value}; \\tier{R} for the register model as the outcome and for reading the temperature of an accelerated observer as a level.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The particle is one accumulator, half",
+   "after": "_of\\_fall, accelerated\\_level, acceleration\\_lowers\\_level, entropy\\_period, transport\\_groupoid, earth\\_level\\_value}; it is a reading for the register model as the outcome and for reading the temperature of an accelerated observer as a level.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The particle is one accumulator, half"
+  },
+  {
+   "line": 3009,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "_planes, bridge\\_groupoid, clock\\_ratio, modulus\\_half, fragments, page\\_value}; that the global state is the bridge is \\tier{R}; the reduction\nas a relation of scale is that of~\\cite{LT}.\n\\end{proposition}\n\n\\begin{proposition}[Observers on the tower]\\label{prop:r7-observers}\n\\begin{enumerate}\n\\item Let two observers have diam",
+   "after": "_planes, bridge\\_groupoid, clock\\_ratio, modulus\\_half, fragments, page\\_value}; that the global state is the bridge is a reading; the reduction\nas a relation of scale is that of~\\cite{LT}.\n\\end{proposition}\n\n\\begin{proposition}[Observers on the tower]\\label{prop:r7-observers}\n\\begin{enumerate}\n\\item Let two observers have diam"
+  },
+  {
+   "line": 3001,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " half of a single bridge is entangled with its complement only (item~1), so that argument is not\nposed for it, which is \\tier{R}.\n\\item The $\\tfrac12$ of the reduced state of item~1 is the threshold of the record of~\\S\\ref{ssec:m-clock}: the\nfragment of the half, $f=\\tfrac12$, acquires the record exactly at the decoherence tim",
+   "after": " half of a single bridge is entangled with its complement only (item~1), so that argument is not\nposed for it.\n\\item The $\\tfrac12$ of the reduced state of item~1 is the threshold of the record of~\\S\\ref{ssec:m-clock}: the\nfragment of the half, $f=\\tfrac12$, acquires the record exactly at the decoherence tim"
+  },
+  {
+   "line": 2981,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "liton is the fluid of the level, and the correspondence of item~4 with the entropic gravity\nof~\\cite{Bianconi2025}, are \\tier{R}.\n\\end{proposition}\n\n\\begin{proposition}[The bridge, the record and the reduction]\\label{prop:r7-bridges}\n\\begin{enumerate}\n\\item The reduced state of a pure state of $\\C^{2}\\otimes\\C^{m}$ and the pro",
+   "after": "liton is the fluid of the level, and the correspondence of item~4 with the entropic gravity\nof~\\cite{Bianconi2025}, are readings.\n\\end{proposition}\n\n\\begin{proposition}[The bridge, the record and the reduction]\\label{prop:r7-bridges}\n\\begin{enumerate}\n\\item The reduced state of a pure state of $\\C^{2}\\otimes\\C^{m}$ and the pro"
+  },
+  {
+   "line": 2979,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "{mode\\_is\\_cell, gleason\\_dimension, saturation, catalan\\_patterns, dim\\_Gr2, log\\_floor, modulus\\_half, kp\\_tau\\_pos}; \\tier{L} for Kodama--Williams and the boson--fermion\ncorrespondence; that the soliton is the fluid of the level, and the correspondence of item~4 with the entropic gravity\nof~\\cite{Bianconi2025}, are readings",
+   "after": "{mode\\_is\\_cell, gleason\\_dimension, saturation, catalan\\_patterns, dim\\_Gr2, log\\_floor, modulus\\_half, kp\\_tau\\_pos}; Kodama--Williams and the boson--fermion correspondence are from the literature; that the soliton is the fluid of the level, and the correspondence of item~4 with the entropic gravity\nof~\\cite{Bianconi2025}, are readings"
+  },
+  {
+   "line": 2945,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "76}); that the compression of the levels, the history of~\\cite[axiom~(F10)]{ART9}, is the\ncondensation that confines is \\tier{R}. The level at which colour becomes active, $\\sigma=5$\nin~\\cite{CW6}, and the absolute scale of confinement are not derived here.\n\\end{proposition}\n\n\\begin{proposition}[Modes, registers and the fluid ",
+   "after": "76}); that the compression of the levels, the history of~\\cite[axiom~(F10)]{ART9}, is the\ncondensation that confines is a reading. The level at which colour becomes active, $\\sigma=5$\nin~\\cite{CW6}, and the absolute scale of confinement are not derived here.\n\\end{proposition}\n\n\\begin{proposition}[Modes, registers and the fluid "
+  },
+  {
+   "line": 2943,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "saturation, sigmaSat\\_bounds, modes\\_below\\_zero, modes\\_eq, alpha3\\_per\\_level, count\\_thresholds, sigma\\_sat\\_value}; \\tier{L} for the dual-superconductor mechanism ('t~Hooft and\nMandelstam~\\cite{tHooft1981,Mandelstam1976}); that the compression of the levels, the history of~\\cite[axiom~(F10)]{ART9}, is the\ncondensation that",
+   "after": "saturation, sigmaSat\\_bounds, modes\\_below\\_zero, modes\\_eq, alpha3\\_per\\_level, count\\_thresholds, sigma\\_sat\\_value}; the dual-superconductor mechanism ('t~Hooft and Mandelstam~\\cite{tHooft1981,Mandelstam1976}) is from the literature; that the compression of the levels, the history of~\\cite[axiom~(F10)]{ART9}, is the\ncondensation that"
+  },
+  {
+   "line": 2919,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " tense and the ring is short; the emergence is where the same string, on\na long ring, has many windings of low tension. \\tier{R}.\n\n\\begin{proposition}[Tension and coupling at the compressed end]\\label{prop:r7-confinement}\n\\begin{enumerate}\n\\item With the conjugate profiles of Proposition~\\ref{prop:r7-tension}, the condensate o",
+   "after": " tense and the ring is short; the emergence is where the same string, on\na long ring, has many windings of low tension.\n\n\\begin{proposition}[Tension and coupling at the compressed end]\\label{prop:r7-confinement}\n\\begin{enumerate}\n\\item With the conjugate profiles of Proposition~\\ref{prop:r7-tension}, the condensate o"
+  },
+  {
+   "line": 2909,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " ``The confining spectrum is $\\zeta$''), and that this closed bridge is the winding of the\nclosed string of the ring is \\tier{R}.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} On the tower the radius of the ring and the energy of the level grow together\n(Table~\\ref{tab:level}), so the end of small rings is also the end ",
+   "after": " ``The confining spectrum is $\\zeta$''), and that this closed bridge is the winding of the\nclosed string of the ring is a reading.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} On the tower the radius of the ring and the energy of the level grow together\n(Table~\\ref{tab:level}), so the end of small rings is also the end "
+  },
+  {
+   "line": 2888,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "a\\_SM, beta\\_partners, tension\\_prop\\_Lam, lambda\\_S\\_exponent}; the identification of the partners with the bridges is \\tier{R}\nin~\\cite{CW6}.\n\\end{proposition}\n\n\\begin{proposition}[A tube of flux wound on the ring]\\label{prop:r7-winding}\n\\begin{enumerate}\n\\item The two profiles of the level are the two radii of its ring, tho",
+   "after": "a\\_SM, beta\\_partners, tension\\_prop\\_Lam, lambda\\_S\\_exponent}; the identification of the partners with the bridges\nin~\\cite{CW6}.\n\\end{proposition}\n\n\\begin{proposition}[A tube of flux wound on the ring]\\label{prop:r7-winding}\n\\begin{enumerate}\n\\item The two profiles of the level are the two radii of its ring, tho"
+  },
+  {
+   "line": 2877,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ls $0$ and $2$,\n$\\lfloor\\pi\\rfloor/\\lfloor\\pi\\golden^{2}\\rfloor=3/8$, an equality of two counts whose identification is \\tier{R}.\n\\item The one-loop coefficients computed from the representations are $(41/10,-19/6,-7)$ for the\nStandard Model and $(33/5,1,-3)$ when each field has a partner of opposite statistics in the same\nrep",
+   "after": "ls $0$ and $2$,\n$\\lfloor\\pi\\rfloor/\\lfloor\\pi\\golden^{2}\\rfloor=3/8$, an equality of two counts whose identification is a reading.\n\\item The one-loop coefficients computed from the representations are $(41/10,-19/6,-7)$ for the\nStandard Model and $(33/5,1,-3)$ when each field has a partner of opposite statistics in the same\nrep"
+  },
+  {
+   "line": 2860,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "exagonal face is the other elliptic point of the modular\ngroup; that the Eisenstein face is the colour of the object is \\tier{R}.\n\\end{proposition}\n\n\\begin{proposition}[Tension, couplings and the rate of the horizon]\\label{prop:r7-tension}\n\\begin{enumerate}\n\\item The condensate of~\\cite{CW6}, $D(\\sigma)-1=\\varepsilon_0\\golden^",
+   "after": "exagonal face is the other elliptic point of the modular\ngroup; that the Eisenstein face is the colour of the object is a reading.\n\\end{proposition}\n\n\\begin{proposition}[Tension, couplings and the rate of the horizon]\\label{prop:r7-tension}\n\\begin{enumerate}\n\\item The condensate of~\\cite{CW6}, $D(\\sigma)-1=\\varepsilon_0\\golden^"
+  },
+  {
+   "line": 2858,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "k\\_jacobi, killing\\_nondegenerate, fk\\_cartan, plaquette\\_gauge, su3\\_centre, colour\\_kicks, B\\_fixed, B\\_half\\_phase}; \\tier{L} for Frenkel--Kac, for the lattice gauge facts of item~2 and for the linear\nmemory; the torus of the levels stays square, $\\tau=i$, and the hexagonal face is the other elliptic point of the modular\ngr",
+   "after": "k\\_jacobi, killing\\_nondegenerate, fk\\_cartan, plaquette\\_gauge, su3\\_centre, colour\\_kicks, B\\_fixed, B\\_half\\_phase}; Frenkel--Kac, the lattice gauge facts of item~2 and the linear memory are from the literature; the torus of the levels stays square, $\\tau=i$, and the hexagonal face is the other elliptic point of the modular\ngr"
+  },
+  {
+   "line": 2761,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "id},\n\\ref{prop:r7-confinement} and~\\ref{prop:r5-colour}). The image is an analogy carried by the positive\nGrassmannian, \\tier{R}; whether confinement occurs in the compression is left open in~\\cite{ART9}. \n\nThe readings of the previous stations can be drawn in one plate. The cells of \\S\\ref{ssec:d-cell}, stacked level by level",
+   "after": "id},\n\\ref{prop:r7-confinement} and~\\ref{prop:r5-colour}). The image is an analogy carried by the positive\nGrassmannian; whether confinement occurs in the compression is left open in~\\cite{ART9}. \n\nThe readings of the previous stations can be drawn in one plate. The cells of \\S\\ref{ssec:d-cell}, stacked level by level"
+  },
+  {
+   "line": 2717,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "beams are the particles, and that the closed\ntriangle is the neutral combination which confinement leaves, is a reading \\tier{R}.\\label{at:fig:d-particles}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=0.9\\textwidth]{particulas_haces_masa.png}\n\\caption{Left: the layer $\\Z[\\omega]$ diffracting on the hemisphere of Ew",
+   "after": "beams are the particles, and that the closed\ntriangle is the neutral combination which confinement leaves, is a reading.\\label{at:fig:d-particles}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=0.9\\textwidth]{particulas_haces_masa.png}\n\\caption{Left: the layer $\\Z[\\omega]$ diffracting on the hemisphere of Ew"
+  },
+  {
+   "line": 2675,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "numerate}\n\\tier{P} (tests T6, T39, T40, T43, T44) \\Lean{translation\\_shift, energy\\_per\\_bit, flat\\_limit, tau\\_fixed}; \\tier{R} for the reading of the boundary condition.\n\\end{proposition}\n\n\\begin{figure}[!htb]\n\\centering\n\\includegraphics[width=\\textwidth]{fig_reading_marco.png}\n\\caption{The level reads the distances, not the",
+   "after": "numerate}\n\\tier{P} (tests T6, T39, T40, T43, T44) \\Lean{translation\\_shift, energy\\_per\\_bit, flat\\_limit, tau\\_fixed}; the reading of the boundary condition.\n\\end{proposition}\n\n\\begin{figure}[!htb]\n\\centering\n\\includegraphics[width=\\textwidth]{fig_reading_marco.png}\n\\caption{The level reads the distances, not the"
+  },
+  {
+   "line": 2658,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "y level above a floor; whether that floor, read through $I_n$,\nmakes the amplitude of a level finite is not shown here. \\tier{R}.\\label{at:fig:reading}\n\n\\begin{proposition}[Translations, the flat limit and the boundary]\\label{prop:r7-flat}\n\\begin{enumerate}\n\\item A translation multiplies by the energy and shifts $\\Delta$ by on",
+   "after": "y level above a floor; whether that floor, read through $I_n$,\nmakes the amplitude of a level finite is not shown here.\\label{at:fig:reading}\n\n\\begin{proposition}[Translations, the flat limit and the boundary]\\label{prop:r7-flat}\n\\begin{enumerate}\n\\item A translation multiplies by the energy and shifts $\\Delta$ by on"
+  },
+  {
+   "line": 2641,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "er{P} (tests T281, T282, T283, T284) \\Lean{level\\_free\\_coordinates, chord\\_sq, reading\\_is\\_chord, reading\\_monotone}; \\tier{L} for~\\eqref{eq:m-hodges}.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The celestial sphere of flat holography lacks one piece to see the googly,\nthe scale of $\\det N$; de~Sitter holography la",
+   "after": "er{P} (tests T281, T282, T283, T284) \\Lean{level\\_free\\_coordinates, chord\\_sq, reading\\_is\\_chord, reading\\_monotone}; the flat distance is that of~\\eqref{eq:m-hodges}.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The celestial sphere of flat holography lacks one piece to see the googly,\nthe scale of $\\det N$; de~Sitter holography la"
+  },
+  {
+   "line": 2617,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "it of\nthe palatial relations of the level, whose $\\Lambda$ enters through the infinity\ntwistor~\\cite{Lukierski2021}, is \\tier{R}.\n\\end{corollary}\n\\begin{proof}\n(1) and (3) are the statements of Propositions~\\ref{prop:r6-bracket} and~\\ref{prop:r6-area} at\n$\\Lambda=\\Lambda(\\sigma)$. For (2), \\eqref{eq:r6-In} gives $\\operatorname",
+   "after": "it of\nthe palatial relations of the level, whose $\\Lambda$ enters through the infinity\ntwistor~\\cite{Lukierski2021}, is a reading.\n\\end{corollary}\n\\begin{proof}\n(1) and (3) are the statements of Propositions~\\ref{prop:r6-bracket} and~\\ref{prop:r6-area} at\n$\\Lambda=\\Lambda(\\sigma)$. For (2), \\eqref{eq:r6-In} gives $\\operatorname"
+  },
+  {
+   "line": 2602,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "T262, T264 on $18\\,225$ pairs of Hamiltonians, T265) \\Lean{wLambda\\_jacobi, wLambda\\_flat, ten\\_quadratics, rescaling};\n\\tier{L} for the algebra of~\\cite{TaylorZhu2024,BBHKMS2024}.\n\\end{proposition}\n\n\\begin{corollary}[One datum, three readings]\\label{cor:r6-one}\nThe block $\\Lambda(\\sigma)/6=\\golden^{-\\sigma}$ of the infinity t",
+   "after": "T262, T264 on $18\\,225$ pairs of Hamiltonians, T265) \\Lean{wLambda\\_jacobi, wLambda\\_flat, ten\\_quadratics, rescaling}; the algebra is that of~\\cite{TaylorZhu2024,BBHKMS2024}.\n\\end{proposition}\n\n\\begin{corollary}[One datum, three readings]\\label{cor:r6-one}\nThe block $\\Lambda(\\sigma)/6=\\golden^{-\\sigma}$ of the infinity t"
+  },
+  {
+   "line": 2565,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " as the level rises the cell of non-commutativity of each level tends to a\nfixed multiple of its cosmological constant. \\tier{R}.\n\n\\begin{proposition}[The fifth direction is the scale of $\\det N$]\\label{prop:r6-detN}\nThe five directions of $H^{5}$ at $(x_0,z)$ are independent. Four move the celestial line by\n$\\delta\\omega=i\\,\\",
+   "after": " as the level rises the cell of non-commutativity of each level tends to a\nfixed multiple of its cosmological constant.\n\n\\begin{proposition}[The fifth direction is the scale of $\\det N$]\\label{prop:r6-detN}\nThe five directions of $H^{5}$ at $(x_0,z)$ are independent. Four move the celestial line by\n$\\delta\\omega=i\\,\\"
+  },
+  {
+   "line": 2554,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "tropy\\_response}; \\tier{L} for the double copy and the cohomology; that the\nentropy response carries both helicities is \\tier{R}.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The googly asks for both helicities with one machinery. The tower gives three\nanswers to three parts of it: the Fourier transform and one level e",
+   "after": "tropy\\_response}; \\tier{L} for the double copy and the cohomology; that the\nentropy response carries both helicities is a reading.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The googly asks for both helicities with one machinery. The tower gives three\nanswers to three parts of it: the Fourier transform and one level e"
+  },
+  {
+   "line": 2553,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "e for $\\pm2$.\n\\end{enumerate}\n\\tier{P} (tests T162, T163, T238, T248--T252) \\Lean{helicity\\_degree, entropy\\_response}; \\tier{L} for the double copy and the cohomology; that the\nentropy response carries both helicities is a reading.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The googly asks for both helicities with o",
+   "after": "e for $\\pm2$.\n\\end{enumerate}\n\\tier{P} (tests T162, T163, T238, T248--T252) \\Lean{helicity\\_degree, entropy\\_response}; the double copy and the cohomology are from the literature; that the\nentropy response carries both helicities is a reading.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The googly asks for both helicities with o"
+  },
+  {
+   "line": 2527,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "ean{cross\\_product, cross\\_product\\_level, Jw\\_mul, Jw\\_commutator, sine\\_structure\\_constant, sine\\_classical\\_limit}; \\tier{L} for the kinematic algebra.\n\\end{proposition}\n\n\\begin{proposition}[Both helicities of the graviton]\\label{prop:r5-googly}\n\\begin{enumerate}\n\\item The graviton of~\\S\\ref{ssec:m-amplitude} is Yang--Mill",
+   "after": "ean{cross\\_product, cross\\_product\\_level, Jw\\_mul, Jw\\_commutator, sine\\_structure\\_constant, sine\\_classical\\_limit}; the kinematic algebra is from the literature.\n\\end{proposition}\n\n\\begin{proposition}[Both helicities of the graviton]\\label{prop:r5-googly}\n\\begin{enumerate}\n\\item The graviton of~\\S\\ref{ssec:m-amplitude} is Yang--Mill"
+  },
+  {
+   "line": 2488,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "e algebra; that these two conjugations of one pair are the two gluings\nof~\\cite{Penrose2015} restricted to that pair is \\tier{R}; with $D_U$ and $D_V$ the conjugations by quadratic phases of $U$ and of\n$V$, which act on the exponents of $U^{a}V^{b}$ as the shears $\\bigl(\\begin{smallmatrix}1&1\\\\0&1\\end{smallmatrix}\\bigr)$ and\n$",
+   "after": "e algebra; that these two conjugations of one pair are the two gluings\nof~\\cite{Penrose2015} restricted to that pair is a reading; with $D_U$ and $D_V$ the conjugations by quadratic phases of $U$ and of\n$V$, which act on the exponents of $U^{a}V^{b}$ as the shears $\\bigl(\\begin{smallmatrix}1&1\\\\0&1\\end{smallmatrix}\\bigr)$ and\n$"
+  },
+  {
+   "line": 2458,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "hose facets are the coordinates of the six-particle amplitude, and not\nwith the level. Figure~\\ref{fig:dof} draws both. \\tier{R}.\\label{at:fig:dof}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\textwidth]{fig_dof_marco.png}\n\\caption{The geometry of the degrees of freedom (Proposition~\\ref{prop:r4-dof}). (a) The pos",
+   "after": "hose facets are the coordinates of the six-particle amplitude, and not\nwith the level. Figure~\\ref{fig:dof} draws both.\\label{at:fig:dof}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\textwidth]{fig_dof_marco.png}\n\\caption{The geometry of the degrees of freedom (Proposition~\\ref{prop:r4-dof}). (a) The pos"
+  },
+  {
+   "line": 2448,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "~\\eqref{eq:m-tower}.\n\\end{enumerate}\n\\tier{P} (tests T285, T286) \\Lean{associahedron\\_K5, u\\_centre, u\\_centre\\_radii}; \\tier{L} for the associahedron and the $u$-equations.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} Each $u_{ij}$ measures how far the kinematics is from the pole of the\nchannel of its chord: at $u_{ij",
+   "after": "~\\eqref{eq:m-tower}.\n\\end{enumerate}\n\\tier{P} (tests T285, T286) \\Lean{associahedron\\_K5, u\\_centre, u\\_centre\\_radii}; the associahedron and the $u$-equations are from the literature.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} Each $u_{ij}$ measures how far the kinematics is from the pole of the\nchannel of its chord: at $u_{ij"
+  },
+  {
+   "line": 2431,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " first (Proposition~\\ref{prop:r2-readings}); as the information of the observer grows, the level rises on both at once. \\tier{R}.\n\n\\begin{proposition}[The geometry of the degrees of freedom and its centre]\\label{prop:r4-dof}\n\\begin{enumerate}\n\\item The positive geometry of the kinematic space of $n$ particles~\\cite{ABHY2018} h",
+   "after": " first (Proposition~\\ref{prop:r2-readings}); as the information of the observer grows, the level rises on both at once.\n\n\\begin{proposition}[The geometry of the degrees of freedom and its centre]\\label{prop:r4-dof}\n\\begin{enumerate}\n\\item The positive geometry of the kinematic space of $n$ particles~\\cite{ABHY2018} h"
+  },
+  {
+   "line": 2423,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "ctors, and $\\dim\\mathfrak g=\\text{minimal vectors}+\\text{rank}\n=8,28,78,248$. \\tier{P} (test T237) \\Lean{root\\_ladder}; \\tier{L} for the classification and the amplitudes.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} Penrose accumulates information by adding twistors: more particles, more\ncolumns of the frame. On the t",
+   "after": "ctors, and $\\dim\\mathfrak g=\\text{minimal vectors}+\\text{rank}\n=8,28,78,248$. \\tier{P} (test T237) \\Lean{root\\_ladder}; the classification and the amplitudes are from the literature.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} Penrose accumulates information by adding twistors: more particles, more\ncolumns of the frame. On the t"
+  },
+  {
+   "line": 2392,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "gle\nstring the degree $F_\\sigma$ of the level $\\sigma$ would then carry $F_\\sigma+1$ negative-helicity gluons, which is \\tier{R}. \\tier{L} for the rule of~\\cite{Witten2004};\n\\tier{P} for (1)--(3) (tests T164, T165, T166) \\Lean{state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono}.\n\\end{proposition}\n",
+   "after": "gle\nstring the degree $F_\\sigma$ of the level $\\sigma$ would then carry $F_\\sigma+1$ negative-helicity gluons. \\tier{L} for the rule of~\\cite{Witten2004};\n\\tier{P} for (1)--(3) (tests T164, T165, T166) \\Lean{state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono}.\n\\end{proposition}\n"
+  },
+  {
+   "line": 2392,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "g the single\nstring the degree $F_\\sigma$ of the level $\\sigma$ would then carry $F_\\sigma+1$ negative-helicity gluons. \\tier{L} for the rule of~\\cite{Witten2004};\n\\tier{P} for (1)--(3) (tests T164, T165, T166) \\Lean{state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono}.\n\\end{proposition}\n\\begin{pro",
+   "after": "g the single\nstring the degree $F_\\sigma$ of the level $\\sigma$ would then carry $F_\\sigma+1$ negative-helicity gluons. For the rule of~\\cite{Witten2004};\n\\tier{P} for (1)--(3) (tests T164, T165, T166) \\Lean{state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono}.\n\\end{proposition}\n\\begin{pro"
+  },
+  {
+   "line": 2308,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "$ and its cyclic images, and when one $u$ tends to $0$ the\n$u$ of the chords that cross it tend to $1$~\\cite{AHLT2019}. \\tier{L}.\n\n\\paragraph{Where the two lines meet: the infinity twistor with $\\Lambda$.}\\label{ssec:bg-meet} The two lines have already\nmet at one datum, the infinity twistor with $\\Lambda\\neq0$. On the palatial",
+   "after": "$ and its cyclic images, and when one $u$ tends to $0$ the\n$u$ of the chords that cross it tend to $1$~\\cite{AHLT2019}.\n\n\\paragraph{Where the two lines meet: the infinity twistor with $\\Lambda$.}\\label{ssec:bg-meet} The two lines have already\nmet at one datum, the infinity twistor with $\\Lambda\\neq0$. On the palatial"
+  },
+  {
+   "line": 2284,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ber of bits at\nthe temperature $1/\\Mpcf$, and the infrared is cut where the area law stops holding the bits of a level.\n\\tier{R}.\n\n\\subsection{The rays: twistors, the googly and the infinity twistor}\\label{ssec:d-rays}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{Momentum twistors and positive geometries.",
+   "after": "ber of bits at\nthe temperature $1/\\Mpcf$, and the infrared is cut where the area law stops holding the bits of a level.\n\n\\subsection{The rays: twistors, the googly and the infinity twistor}\\label{ssec:d-rays}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{Momentum twistors and positive geometries."
+  },
+  {
+   "line": 2274,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "m{Cat}=F^{2}$, two steps of\nlevel~\\eqref{eq:r1-step}, acting on the plane $(\\mu^{0},\\mu^{1})$ of the twistor, a reading \\tier{R} of the step of the string, is the time-one flow of one of them: $\\log\\mathrm{Cat}$ is traceless with\neigenvalues $\\pm2\\log\\golden$, two levels of the tower. The flow of the tower lies in $w_{1+\\infty",
+   "after": "m{Cat}=F^{2}$, two steps of\nlevel~\\eqref{eq:r1-step}, acting on the plane $(\\mu^{0},\\mu^{1})$ of the twistor, a reading of the step of the string, is the time-one flow of one of them: $\\log\\mathrm{Cat}$ is traceless with\neigenvalues $\\pm2\\log\\golden$, two levels of the tower. The flow of the tower lies in $w_{1+\\infty"
+  },
+  {
+   "line": 2246,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "1$.\n\\tier{P} (tests T51, T52, T55, T76, T77, T175, T176) \\Lean{witt\\_coefficient, bms\\_coefficient, klt\\_double\\_copy};\n\\tier{L} for the soft theorems.\n\\end{proposition}\n\n\\begin{proposition}[The celestial OPE on the tower]\\label{prop:r2-ope}\nThe Mellin transform of a collinear factor gives the Euler beta function,\n\\begin{equat",
+   "after": "1$.\n\\tier{P} (tests T51, T52, T55, T76, T77, T175, T176) \\Lean{witt\\_coefficient, bms\\_coefficient, klt\\_double\\_copy}; the soft theorems are from the literature.\n\\end{proposition}\n\n\\begin{proposition}[The celestial OPE on the tower]\\label{prop:r2-ope}\nThe Mellin transform of a collinear factor gives the Euler beta function,\n\\begin{equat"
+  },
+  {
+   "line": 2227,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "_level, soft\\_floor, soft\\_energy, temperature\\_value}; that the floor of the tower is the physical infrared cut-off is \\tier{R}.\n\\end{proposition}\n\n\\begin{proposition}[Superrotations, supertranslations and Ward identities]\\label{prop:r2-bms}\nThe superrotations $l_m=-z^{m+1}\\partial_z-\\tfrac12(m+1)z^{m}u\\,\\partial_u$ satisfy t",
+   "after": "_level, soft\\_floor, soft\\_energy, temperature\\_value}; that the floor of the tower is the physical infrared cut-off is a reading.\n\\end{proposition}\n\n\\begin{proposition}[Superrotations, supertranslations and Ward identities]\\label{prop:r2-bms}\nThe superrotations $l_m=-z^{m+1}\\partial_z-\\tfrac12(m+1)z^{m}u\\,\\partial_u$ satisfy t"
+  },
+  {
+   "line": 2162,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "to the sign of $\\Lambda$~\\cite{TaylorZhu2024}; on twistor\nspace these are the quadratic Hamiltonians~\\cite{BBHKMS2024}. \\tier{L}.\n\n\\subsubsection*{The station}\n\nThe second side is the sphere read as a complex plane. Projected from the top of its dome, the equator of\nthe sphere of a level of \\S\\ref{ssec:d-bulk} falls on the cir",
+   "after": "to the sign of $\\Lambda$~\\cite{TaylorZhu2024}; on twistor\nspace these are the quadratic Hamiltonians~\\cite{BBHKMS2024}.\n\n\\subsubsection*{The station}\n\nThe second side is the sphere read as a complex plane. Projected from the top of its dome, the equator of\nthe sphere of a level of \\S\\ref{ssec:d-bulk} falls on the cir"
+  },
+  {
+   "line": 2129,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "cite{CW6}. \\tier{P} in~\\cite{CW6} \\Lean{entropy\\_response\\_hasDerivAt, entropy\\_response\\_per\\_bit}; the double copy is \\tier{L}.\n\n\\paragraph{Celestial holography.} Of the dictionary of celestial holography the article also uses the following. The asymptotic symmetries of asymptotically flat spacetimes\ncontain, besides the Lor",
+   "after": "cite{CW6}. \\tier{P} in~\\cite{CW6} \\Lean{entropy\\_response\\_hasDerivAt, entropy\\_response\\_per\\_bit}; the double copy is from the literature.\n\n\\paragraph{Celestial holography.} Of the dictionary of celestial holography the article also uses the following. The asymptotic symmetries of asymptotically flat spacetimes\ncontain, besides the Lor"
+  },
+  {
+   "line": 2107,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "onstructions that give the same function of the ratio $\\lvert b\\rvert/\\lvert a\\rvert$, and that they are one\nreading is \\tier{R}; the split of Sch\\\"ucking between positive and\nnegative frequency (\\S\\ref{ssec:bg-twistors}) is, on the tower, the split between levels above and below\nthe Clifford level. \\tier{P} (tests T129, T192,",
+   "after": "onstructions that give the same function of the ratio $\\lvert b\\rvert/\\lvert a\\rvert$, and that they are one\nreading is a reading; the split of Sch\\\"ucking between positive and\nnegative frequency (\\S\\ref{ssec:bg-twistors}) is, on the tower, the split between levels above and below\nthe Clifford level. \\tier{P} (tests T129, T192,"
+  },
+  {
+   "line": 2090,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "mass\\_dilation, dof\\_per\\_mass, mass\\_lagrange, stokes\\_dot, mass\\_angle}; that the mass of a level is this dilation is \\tier{R}.\n\\end{proposition}\n\n\\begin{proposition}[The height of a level]\\label{prop:r4-height}\nIn a basis in which $\\Sigma=\\lvert a\\rvert^{2}-\\lvert b\\rvert^{2}$, $a,b\\in\\C^{2}$, a normalised twistor lies on\n$",
+   "after": "mass\\_dilation, dof\\_per\\_mass, mass\\_lagrange, stokes\\_dot, mass\\_angle}; that the mass of a level is this dilation is a reading.\n\\end{proposition}\n\n\\begin{proposition}[The height of a level]\\label{prop:r4-height}\nIn a basis in which $\\Sigma=\\lvert a\\rvert^{2}-\\lvert b\\rvert^{2}$, $a,b\\in\\C^{2}$, a normalised twistor lies on\n$"
+  },
+  {
+   "line": 2069,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "jector of rank $2$ divided by $2$, and that this $\\tfrac12$ is\nthe modulus $\\lvert\\Om\\rvert$ of~\\eqref{eq:m-modulus} is \\tier{R}. \\tier{P} (test T12) \\Lean{klein\\_relation, pf\\_simple, plucker\\_frame, state\\_of\\_projector, pf\\_zero\\_simple, projector\\_frame}.\n\\end{proposition}\n\n\\begin{proposition}[A massive particle is two ray",
+   "after": "jector of rank $2$ divided by $2$, and that this $\\tfrac12$ is\nthe modulus $\\lvert\\Om\\rvert$ of~\\eqref{eq:m-modulus} is a reading. \\tier{P} (test T12) \\Lean{klein\\_relation, pf\\_simple, plucker\\_frame, state\\_of\\_projector, pf\\_zero\\_simple, projector\\_frame}.\n\\end{proposition}\n\n\\begin{proposition}[A massive particle is two ray"
+  },
+  {
+   "line": 2053,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "towards the\nboundary of the sphere: the growth of information of the observer is a growth of diffraction and of\ncolour. \\tier{R}.\n\n\\begin{proposition}[A point of spacetime is a density matrix of modulus $\\tfrac12$]\\label{prop:r4-point}\nLet $C\\in\\C^{2\\times4}$ be a full-rank frame of a plane of $\\C^{4}$, that is, two twistors s",
+   "after": "towards the\nboundary of the sphere: the growth of information of the observer is a growth of diffraction and of\ncolour.\n\n\\begin{proposition}[A point of spacetime is a density matrix of modulus $\\tfrac12$]\\label{prop:r4-point}\nLet $C\\in\\C^{2\\times4}$ be a full-rank frame of a plane of $\\C^{4}$, that is, two twistors s"
+  },
+  {
+   "line": 2044,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": ") .\n\\end{equation}\n \\tier{P} (tests T22, T25, T120) \\Lean{hopf\\_map, hopf\\_phase, height\\_of\\_level, bits\\_per\\_level}; \\tier{L} for the\ndescription of colour.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The low rings, of few tiles, are the roots of a tree and the high ones\nits canopy. From one to the next the light g",
+   "after": ") .\n\\end{equation}\n \\tier{P} (tests T22, T25, T120) \\Lean{hopf\\_map, hopf\\_phase, height\\_of\\_level, bits\\_per\\_level}; the description of colour is from the literature.\n\\end{proposition}\n\n\\noindent\\emph{Physical reading.} The low rings, of few tiles, are the roots of a tree and the high ones\nits canopy. From one to the next the light g"
+  },
+  {
+   "line": 2018,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "rvert^{2}$ in\nitem~2 of Proposition~\\ref{prop:r3-experiment}, whose sites take two values. \\tier{P} (tests T226--T228); \\tier{L} for the law of\nthe zeros, the conjecture of Montgomery checked by Odlyzko~\\cite{Montgomery73,Odlyzko87}.\n\nA point of the positive Grassmannian (\\S\\ref{ssec:d-triad}) is a state. For a full-rank frame",
+   "after": "rvert^{2}$ in\nitem~2 of Proposition~\\ref{prop:r3-experiment}, whose sites take two values. \\tier{P} (tests T226--T228); the law of the zeros, the conjecture of Montgomery checked by Odlyzko~\\cite{Montgomery73,Odlyzko87}, is from the literature.\n\nA point of the positive Grassmannian (\\S\\ref{ssec:d-triad}) is a state. For a full-rank frame"
+  },
+  {
+   "line": 1985,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "s that instability, and the\ngrowth by $\\golden^{2}$ measures that propagation and the Fourier transform do not commute. \\tier{R}.\n\n\\begin{proposition}[The diffraction of a chain of $89$ tiles]\\label{prop:r3-experiment}\nDareau et al.~\\cite{Dareau2017} diffract light on Fibonacci chains of $89$ sites, $F_{10}$ in their indexing ",
+   "after": "s that instability, and the\ngrowth by $\\golden^{2}$ measures that propagation and the Fourier transform do not commute.\n\n\\begin{proposition}[The diffraction of a chain of $89$ tiles]\\label{prop:r3-experiment}\nDareau et al.~\\cite{Dareau2017} diffract light on Fibonacci chains of $89$ sites, $F_{10}$ in their indexing "
+  },
+  {
+   "line": 1948,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "v\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value}; \\tier{L} for the Talbot effect; the identification of\n$\\lambda/a$ is \\tier{R}.\n\\end{proposition}\n\n\\begin{proposition}[Three optical systems, one of which grows]\\label{prop:r3-abcd}\nIn paraxial optics a system acts on the beam parameter by its ray matrix, $q\\mapsto(Aq+B)/(Cq+D)",
+   "after": "v\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value}; \\tier{L} for the Talbot effect; the identification of\n$\\lambda/a$.\n\\end{proposition}\n\n\\begin{proposition}[Three optical systems, one of which grows]\\label{prop:r3-abcd}\nIn paraxial optics a system acts on the beam parameter by its ray matrix, $q\\mapsto(Aq+B)/(Cq+D)"
+  },
+  {
+   "line": 1947,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "den$ per\nlevel. \\tier{P} (tests T115, T133, T136, T137) \\Lean{phi\\_inv\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value}; \\tier{L} for the Talbot effect; the identification of\n$\\lambda/a$.\n\\end{proposition}\n\n\\begin{proposition}[Three optical systems, one of which grows]\\label{prop:r3-abcd}\nIn paraxial optics a system acts on the",
+   "after": "den$ per\nlevel. \\tier{P} (tests T115, T133, T136, T137) \\Lean{phi\\_inv\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value}; the Talbot effect is from the literature; the identification of\n$\\lambda/a$.\n\\end{proposition}\n\n\\begin{proposition}[Three optical systems, one of which grows]\\label{prop:r3-abcd}\nIn paraxial optics a system acts on the"
+  },
+  {
+   "line": 1932,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "dinate through~\\eqref{eq:r3-sinc}. The geometry of the light saturates: finer and fainter orders at fixed total energy. \\tier{R}.\n\n\\begin{proposition}[Talbot images and the golden distance]\\label{prop:r3-talbot}\nBehind a grating of period $a$ lit at wavelength $\\lambda$, at the distance $(p/q)\\,z_T$, $z_T=a^{2}/\\lambda$,\n$q$ o",
+   "after": "dinate through~\\eqref{eq:r3-sinc}. The geometry of the light saturates: finer and fainter orders at fixed total energy.\n\n\\begin{proposition}[Talbot images and the golden distance]\\label{prop:r3-talbot}\nBehind a grating of period $a$ lit at wavelength $\\lambda$, at the distance $(p/q)\\,z_T$, $z_T=a^{2}/\\lambda$,\n$q$ o"
+  },
+  {
+   "line": 1897,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "p\\equiv\\pm2\\bmod5),\n\\end{equation}\nso that the prime of clock $n$ is read as seeing the tower as a grating of $n$ slits \\tier{R}. Above the clock $n_0$ of a prime\nthe depth grows by one with each digit, $v_p(\\golden^{n_0p^{j}}-1)=v_p(\\golden^{n_0}-1)+j$, and the order of\n$\\golden$ modulo $p^{k}$ is $n_0p^{k-1}$: the image of t",
+   "after": "p\\equiv\\pm2\\bmod5),\n\\end{equation}\nso that the prime of clock $n$ is read as seeing the tower as a grating of $n$ slits. Above the clock $n_0$ of a prime\nthe depth grows by one with each digit, $v_p(\\golden^{n_0p^{j}}-1)=v_p(\\golden^{n_0}-1)+j$, and the order of\n$\\golden$ modulo $p^{k}$ is $n_0p^{k-1}$: the image of t"
+  },
+  {
+   "line": 1885,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "zeta_5^{2}+\\zeta_5^{3})$. \\tier{P} (tests T19--T21, T111) \\Lean{grating, grating\\_maximum, grating\\_tree, five\\_slits}; \\tier{L} for the prism.\n\\end{proposition}\n\n\\begin{proposition}[The grating evaluated on the tower]\\label{prop:r3-prism}\nThe amplitude~\\eqref{eq:r3-grating} evaluated at $q=\\golden$ instead of $q=e^{ikd}$, a f",
+   "after": "zeta_5^{2}+\\zeta_5^{3})$. \\tier{P} (tests T19--T21, T111) \\Lean{grating, grating\\_maximum, grating\\_tree, five\\_slits}; the prism is from the literature.\n\\end{proposition}\n\n\\begin{proposition}[The grating evaluated on the tower]\\label{prop:r3-prism}\nThe amplitude~\\eqref{eq:r3-grating} evaluated at $q=\\golden$ instead of $q=e^{ikd}$, a f"
+  },
+  {
+   "line": 1869,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "nt\\emph{Reading.} The ring of a level, with its tiles\n(\\S\\ref{ssec:m-tower}), is read as a grating: each tile is a slit \\tier{R}.\n\n\\begin{proposition}[The grating is a $q$-integer]\\label{prop:r3-grating}\nThe far-field amplitude of $N$ equal slits of spacing $d$ at transverse wavenumber $k$ is, with $q=e^{ikd}$,\n\\begin{equation",
+   "after": "nt\\emph{Reading.} The ring of a level, with its tiles\n(\\S\\ref{ssec:m-tower}), is read as a grating: each tile is a slit.\n\n\\begin{proposition}[The grating is a $q$-integer]\\label{prop:r3-grating}\nThe far-field amplitude of $N$ equal slits of spacing $d$ at transverse wavenumber $k$ is, with $q=e^{ikd}$,\n\\begin{equation"
+  },
+  {
+   "line": 1828,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " chain of\n\\S\\ref{ssec:d-vector} diffracts, and with its wavenumber read on the sphere as $|\\zeta|=\\sqrt5\\,k$, a reading \\tier{R}, its unit peaks $\\golden^{m}/\\sqrt5$ fall on the\nhalf levels $\\tanh(m\\log\\golden)$ of the celestial sphere; the first of them, at the height $1/\\sqrt5$, is the parallel of the vertices of the icosahe",
+   "after": " chain of\n\\S\\ref{ssec:d-vector} diffracts, and with its wavenumber read on the sphere as $|\\zeta|=\\sqrt5\\,k$, a reading, its unit peaks $\\golden^{m}/\\sqrt5$ fall on the\nhalf levels $\\tanh(m\\log\\golden)$ of the celestial sphere; the first of them, at the height $1/\\sqrt5$, is the parallel of the vertices of the icosahe"
+  },
+  {
+   "line": 1755,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "test T225) \\Lean{pf\\_Iinf, Lam\\_eq\\_three\\_Hub\\_sq, Lam\\_mul\\_S, pf\\_congr, stabiliser\\_det\\_one, stabiliser\\_algebra}; \\tier{L} for Eguchi--Hanson. That every gluing of the\npalace preserving $\\Theta$ gives an Einstein metric, Penrose's proposal~\\cite{Penrose2015,MarcolliPenrose2021},\nis not established by these statements: wh",
+   "after": "test T225) \\Lean{pf\\_Iinf, Lam\\_eq\\_three\\_Hub\\_sq, Lam\\_mul\\_S, pf\\_congr, stabiliser\\_det\\_one, stabiliser\\_algebra}; Eguchi--Hanson is from the literature. That every gluing of the\npalace preserving $\\Theta$ gives an Einstein metric, Penrose's proposal~\\cite{Penrose2015,MarcolliPenrose2021},\nis not established by these statements: wh"
+  },
+  {
+   "line": 1703,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ne level~\\cite{LT}. \\tier{P} for the identities in~\\cite{LT};\nthe reading of the orbits and of the levels as patches is \\tier{R}. With these statements~\\cite{LT} meets the eight criteria K1--K8 that it takes from Penrose's analysis of state reduction (Table~\\ref{tab:K}).\n\n\\paragraph{The throat as thermodynamics.} The first sta",
+   "after": "ne level~\\cite{LT}. \\tier{P} for the identities in~\\cite{LT};\nthe reading of the orbits and of the levels as patches. With these statements~\\cite{LT} meets the eight criteria K1--K8 that it takes from Penrose's analysis of state reduction (Table~\\ref{tab:K}).\n\n\\paragraph{The throat as thermodynamics.} The first sta"
+  },
+  {
+   "line": 1660,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ich~\\cite{ART9} left as a comparison of form, has here a counterpart \\tier{N} (test T340); its reading on the throat is\n\\tier{R}.\n\n$S\\colon\\tau\\mapsto-1/\\tau$ and $T\\colon\\tau\\mapsto\\tau+1$ are also the two dualities of the torus of a level:\n$S$ fixes $\\tau=i$, the square torus of every level, and $T$ is the step\nof the throat",
+   "after": "ich~\\cite{ART9} left as a comparison of form, has here a counterpart \\tier{N} (test T340); its reading on the throat.\n\n$S\\colon\\tau\\mapsto-1/\\tau$ and $T\\colon\\tau\\mapsto\\tau+1$ are also the two dualities of the torus of a level:\n$S$ fixes $\\tau=i$, the square torus of every level, and $T$ is the step\nof the throat"
+  },
+  {
+   "line": 1641,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "elve vertices \\tier{N} (test T339); that the cusp of the throat is the cusp of $\\Gamma(5)$, of width five,\nis a reading \\tier{R}, and the closing of this station rests on it (Figure~\\ref{fig:d-dense}).\\label{at:fig:d-dense}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\textwidth,height=0.44\\textheight,keepaspectrat",
+   "after": "elve vertices \\tier{N} (test T339); that the cusp of the throat is the cusp of $\\Gamma(5)$, of width five,\nis a reading, and the closing of this station rests on it (Figure~\\ref{fig:d-dense}).\\label{at:fig:d-dense}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\textwidth,height=0.44\\textheight,keepaspectrat"
+  },
+  {
+   "line": 1638,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "rom which the\norder began, now as the celestial sphere, the sphere of the values of $R$ being read as the celestial one \\tier{R}, and the parallel at the height $1/\\sqrt5$ is reached by two routes, through the solid and through the throat. The ring of the level $\\sigma$ crosses\n$5,10,10,20,30,60$ cusps for $\\sigma=2,\\dots,7$, ",
+   "after": "rom which the\norder began, now as the celestial sphere, the sphere of the values of $R$ being read as the celestial one, and the parallel at the height $1/\\sqrt5$ is reached by two routes, through the solid and through the throat. The ring of the level $\\sigma$ crosses\n$5,10,10,20,30,60$ cusps for $\\sigma=2,\\dots,7$, "
+  },
+  {
+   "line": 1604,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "heta\\_coprime, morita\\_fixed, morita\\_step, hbar\\_limit, bratteli\\_trace, clock\\_shift\\_N, dft\\_shift, cell\\_of\\_ring}; \\tier{L} for the AF and Morita statements.\n\\end{proposition}\n\n\\subsection{The throat}\\label{ssec:d-throat}\n\nStacked, the rings of the levels are the horocycles of a cusp, and the cusp is the throat. The inver",
+   "after": "heta\\_coprime, morita\\_fixed, morita\\_step, hbar\\_limit, bratteli\\_trace, clock\\_shift\\_N, dft\\_shift, cell\\_of\\_ring}; the AF and Morita statements are from the literature.\n\\end{proposition}\n\n\\subsection{The throat}\\label{ssec:d-throat}\n\nStacked, the rings of the levels are the horocycles of a cusp, and the cusp is the throat. The inver"
+  },
+  {
+   "line": 1572,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "98}. \\tier{P} for the representations (test T309); \\tier{L} for the sources; the\nreading of the levels as one object is \\tier{R}.\n\n\\begin{proposition}[The golden quantum torus as a palatial algebra]\\label{prop:r5-palace}\nThe relation~\\eqref{eq:m-qtorus} is the exponential form of~\\eqref{eq:palatial} for one conjugate pair: wit",
+   "after": "98}. \\tier{P} for the representations (test T309); \\tier{L} for the sources; the\nreading of the levels as one object.\n\n\\begin{proposition}[The golden quantum torus as a palatial algebra]\\label{prop:r5-palace}\nThe relation~\\eqref{eq:m-qtorus} is the exponential form of~\\eqref{eq:palatial} for one conjugate pair: wit"
+  },
+  {
+   "line": 1571,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "ta-equivalent tori are physically\nequivalent~\\cite{connes98,Schwarz1998}. \\tier{P} for the representations (test T309); \\tier{L} for the sources; the\nreading of the levels as one object.\n\n\\begin{proposition}[The golden quantum torus as a palatial algebra]\\label{prop:r5-palace}\nThe relation~\\eqref{eq:m-qtorus} is the exponentia",
+   "after": "ta-equivalent tori are physically\nequivalent~\\cite{connes98,Schwarz1998}. \\tier{P} for the representations (test T309); the sources are those cited; the\nreading of the levels as one object.\n\n\\begin{proposition}[The golden quantum torus as a palatial algebra]\\label{prop:r5-palace}\nThe relation~\\eqref{eq:m-qtorus} is the exponentia"
+  },
+  {
+   "line": 1537,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "n whose self-equivalences are the\nlevels (Proposition~\\ref{prop:r5-palace}). That the three clocks are one is a reading \\tier{R}.\n\n\\subsubsection*{Statements}\n\nThe palatial proposal does not come with a list of axioms. From its sources we take four conditions, and in\nthis article call \\emph{palatial} an algebra that meets them",
+   "after": "n whose self-equivalences are the\nlevels (Proposition~\\ref{prop:r5-palace}). That the three clocks are one is a reading.\n\n\\subsubsection*{Statements}\n\nThe palatial proposal does not come with a list of axioms. From its sources we take four conditions, and in\nthis article call \\emph{palatial} an algebra that meets them"
+  },
+  {
+   "line": 1377,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "nit circle, is the equator, the base\nof the Clifford torus, when the plane of the Li map is read as the celestial plane \\tier{R} (tests T89, T271). Each ring carries its own arithmetic:\n\\begin{equation}\\label{eq:r2-ring}\n  L_{2n}-2=\\bigl\\lvert N\\bigl(\\golden^{2n}-1\\bigr)\\bigr\\rvert=\\prod_{d\\mid2n}\\bigl\\lvert N\\bigl(\\Phi_d(\\gol",
+   "after": "nit circle, is the equator, the base\nof the Clifford torus, when the plane of the Li map is read as the celestial plane (tests T89, T271). Each ring carries its own arithmetic:\n\\begin{equation}\\label{eq:r2-ring}\n  L_{2n}-2=\\bigl\\lvert N\\bigl(\\golden^{2n}-1\\bigr)\\bigr\\rvert=\\prod_{d\\mid2n}\\bigl\\lvert N\\bigl(\\Phi_d(\\gol"
+  },
+  {
+   "line": 1341,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ons. \\tier{P} (test T38) \\Lean{shadow}; that the conformal theory of the object\nis the one with this shadow symmetry is \\tier{R}.\n\\end{proposition}\n\n\\noindent Figure~\\ref{fig:celestial-diamonds} draws the proposition on the celestial diamonds of\n\\S\\ref{ssec:intro-precedents} and beside the Penrose diagram of Minkowski space, w",
+   "after": "ons. \\tier{P} (test T38) \\Lean{shadow}; that the conformal theory of the object\nis the one with this shadow symmetry is a reading.\n\\end{proposition}\n\n\\noindent Figure~\\ref{fig:celestial-diamonds} draws the proposition on the celestial diamonds of\n\\S\\ref{ssec:intro-precedents} and beside the Penrose diagram of Minkowski space, w"
+  },
+  {
+   "line": 1334,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "unction of\nthe worldsheet~\\eqref{eq:r1-covers}. The string that fills the throat plays the part of the sum over curves. \\tier{R}.\n\n\\begin{proposition}[The shadow and the functional equation]\\label{prop:r2-shadow}\nThe shadow transform $\\Delta\\mapsto2-\\Delta$, which exchanges a conformal primary with its dual, fixes the line\n$\\R",
+   "after": "unction of\nthe worldsheet~\\eqref{eq:r1-covers}. The string that fills the throat plays the part of the sum over curves.\n\n\\begin{proposition}[The shadow and the functional equation]\\label{prop:r2-shadow}\nThe shadow transform $\\Delta\\mapsto2-\\Delta$, which exchanges a conformal primary with its dual, fixes the line\n$\\R"
+  },
+  {
+   "line": 1259,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "e torus with its\nsphere and on $S^{3}\\subset\\C^{2}$, the two faces of the object are read as one point in two registers \\tier{R}.\n\\end{proposition}\n\n\\begin{proposition}[One string, all levels]\\label{prop:one-string}\nLet the closed string on the ring of a level have momentum $n$ and winding $w$. The step from one level to\nthe n",
+   "after": "e torus with its\nsphere and on $S^{3}\\subset\\C^{2}$, the two faces of the object are read as one point in two registers.\n\\end{proposition}\n\n\\begin{proposition}[One string, all levels]\\label{prop:one-string}\nLet the closed string on the ring of a level have momentum $n$ and winding $w$. The step from one level to\nthe n"
+  },
+  {
+   "line": 1257,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "} (tests T27, T37, T121) \\Lean{icosahedron\\_height, height\\_odd, cos\\_two\\_pi\\_div\\_five, eps\\_sum, icosahedron\\_axes}; \\tier{L} for\nthe icosahedron. Since the same numbers, the circles $\\golden^{2n}$ and the heights $\\pm1/\\sqrt5$, appear on the torus with its\nsphere and on $S^{3}\\subset\\C^{2}$, the two faces of the object are",
+   "after": "} (tests T27, T37, T121) \\Lean{icosahedron\\_height, height\\_odd, cos\\_two\\_pi\\_div\\_five, eps\\_sum, icosahedron\\_axes}; the icosahedron is from the literature. Since the same numbers, the circles $\\golden^{2n}$ and the heights $\\pm1/\\sqrt5$, appear on the torus with its\nsphere and on $S^{3}\\subset\\C^{2}$, the two faces of the object are"
+  },
+  {
+   "line": 1170,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "three, pisano\\_five, pisano\\_eleven, pisano\\_minimal, lcm\\_clocks, arity\\_three}; the reading of the trees as fibres is \\tier{R}.\n\\end{proposition}\n\n\\subsection{The torus and the string}\\label{ssec:d-vector}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{The amplitude and $\\zeta$.}\\label{ssec:m-amplitude} T",
+   "after": "three, pisano\\_five, pisano\\_eleven, pisano\\_minimal, lcm\\_clocks, arity\\_three}; the reading of the trees as fibres.\n\\end{proposition}\n\n\\subsection{The torus and the string}\\label{ssec:d-vector}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{The amplitude and $\\zeta$.}\\label{ssec:m-amplitude} T"
+  },
+  {
+   "line": 1060,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": " as the rate of the clock of a level, $\\omega=\\varepsilon(\\sigma)=\\varepsilon_0\\golden^{\\sigma}$\n(\\S\\ref{ssec:m-tower}) \\tier{R}; with it the basis of the levels is the basis of the boosts.\n\n\\begin{proposition}[Mellin in the energy is Fourier in the level]\\label{prop:mellin-level}\nWith $\\omega=\\varepsilon_0\\golden^{\\sigma}$, $",
+   "after": " as the rate of the clock of a level, $\\omega=\\varepsilon(\\sigma)=\\varepsilon_0\\golden^{\\sigma}$\n(\\S\\ref{ssec:m-tower}); with it the basis of the levels is the basis of the boosts.\n\n\\begin{proposition}[Mellin in the energy is Fourier in the level]\\label{prop:mellin-level}\nWith $\\omega=\\varepsilon_0\\golden^{\\sigma}$, $"
+  },
+  {
+   "line": 950,
+   "class": "L",
+   "kind": "retire-L (mark deleted, clause completed, citation kept)",
+   "before": "ta_\\sigma$, and $\\golden^{-1}$, the limit of the rings, is a\npolygon that never closes. \\tier{P} (tests T308 and T309); \\tier{L} for the conjugacy of Jacobi.\n\nThe radius of the patch of the level $\\sigma$ and its Hubble rate are~\\cite{LT}\n\\begin{equation}\\label{eq:m-radius}\n  \\varrho(\\sigma)=\\golden^{\\sigma/2}/\\sqrt2,\\qquad H(",
+   "after": "ta_\\sigma$, and $\\golden^{-1}$, the limit of the rings, is a\npolygon that never closes. \\tier{P} (tests T308 and T309); the conjugacy of Jacobi is from the literature.\n\nThe radius of the patch of the level $\\sigma$ and its Hubble rate are~\\cite{LT}\n\\begin{equation}\\label{eq:m-radius}\n  \\varrho(\\sigma)=\\golden^{\\sigma/2}/\\sqrt2,\\qquad H("
+  },
+  {
+   "line": 934,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "mbda, lambda\\_times\\_entropy,\ncardy\\_is\\_tower\\_entropy, throat\\_einstein\\_space}; the reading of a level as a patch is\n\\tier{R}.\n\nThat every ring closes and their limit does not has a classical geometric form, the porism of Poncelet~\\cite{Poncelet1822}: a polygon\ninscribed in one conic and circumscribed about another closes a",
+   "after": "mbda, lambda\\_times\\_entropy,\ncardy\\_is\\_tower\\_entropy, throat\\_einstein\\_space}; the reading of a level as a patch.\n\nThat every ring closes and their limit does not has a classical geometric form, the porism of Poncelet~\\cite{Poncelet1822}: a polygon\ninscribed in one conic and circumscribed about another closes a"
+  },
+  {
+   "line": 875,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ect}); (10)--(12) the turn of the view from the\ndiagonal to the face, the golden coupling $z=\\golden y$ read as a turn, \\tier{R}. Every statement drawn is checked\nbefore the plate is drawn (test T301).}\n\\label{fig:plate1}\n\\end{figure}\n\nFigure~\\ref{fig:d-iso} draws the same projection in space and carries it to the two solids o",
+   "after": "ect}); (10)--(12) the turn of the view from the\ndiagonal to the face, the golden coupling $z=\\golden y$ read as a turn. Every statement drawn is checked\nbefore the plate is drawn (test T301).}\n\\label{fig:plate1}\n\\end{figure}\n\nFigure~\\ref{fig:d-iso} draws the same projection in space and carries it to the two solids o"
+  },
+  {
+   "line": 866,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "w from the diagonal to a face, from the triangle to the square, and read the golden coupling $z=\\golden y$ as that turn \\tier{R}.\\label{at:fig:plate1}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\textwidth,height=0.80\\textheight,keepaspectratio]{fig_plate1_h_marco.png}\n\\caption{From the modulus $\\tfrac12$ to the s",
+   "after": "w from the diagonal to a face, from the triangle to the square, and read the golden coupling $z=\\golden y$ as that turn.\\label{at:fig:plate1}\n\n\\begin{figure}[!htbp]\n\\centering\n\\includegraphics[width=\\textwidth,height=0.80\\textheight,keepaspectratio]{fig_plate1_h_marco.png}\n\\caption{From the modulus $\\tfrac12$ to the s"
+  },
+  {
+   "line": 861,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "d in~\\cite{CW6}, and in this article \\Lean{cube\\_axes}; that the turn from\nthe diagonal to the face is that coupling is \\tier{R}.\n\n\\subsubsection*{The station}\n\nThe demonstration begins with the triad and climbs back the chain of \\S\\ref{ssec:d-preserved}, which went from the icosahedron\nto the isometric plane and to the triad.",
+   "after": "d in~\\cite{CW6}, and in this article \\Lean{cube\\_axes}; that the turn from\nthe diagonal to the face is that coupling is a reading.\n\n\\subsubsection*{The station}\n\nThe demonstration begins with the triad and climbs back the chain of \\S\\ref{ssec:d-preserved}, which went from the icosahedron\nto the isometric plane and to the triad."
+  },
+  {
+   "line": 818,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "t is the map that carries one piece onto the next. The names of the three directions and of the particles are readings, \\tier{R}.}\n\\label{fig:d-map}\n\\end{figure}\n\n\\subsection{The triad and the isometric plane}\\label{ssec:d-triad}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{The object: the microstate on t",
+   "after": "t is the map that carries one piece onto the next. The names of the three directions and of the particles are readings.}\n\\label{fig:d-map}\n\\end{figure}\n\n\\subsection{The triad and the isometric plane}\\label{ssec:d-triad}\n\n\\subsubsection*{Definitions and prior work used here}\n\n\\paragraph{The object: the microstate on t"
+  },
+  {
+   "line": 721,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "light and gravity, with the particles between them. The names of the three directions and of the particles are readings \\tier{R}; the joints are statements proved in Sections~\\ref{sec:methods} and~\\ref{sec:results} or in the work they import, and Section~\\ref{sec:methods} draws and reads them one by one, beginning with the tri",
+   "after": "light and gravity, with the particles between them. The names of the three directions and of the particles are readings; the joints are statements proved in Sections~\\ref{sec:methods} and~\\ref{sec:results} or in the work they import, and Section~\\ref{sec:methods} draws and reads them one by one, beginning with the tri"
+  },
+  {
+   "line": 719,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "orus, the ring, and the volume from which the rings are read. That the three dualities form this one chain is a\nreading \\tier{R}; the statements that carry each joint are proved at their stations.\n\nRead in these terms, and also in those of physics, which has dualities of the same kind, the proposal of this article is a puzzle ",
+   "after": "orus, the ring, and the volume from which the rings are read. That the three dualities form this one chain is a\nreading; the statements that carry each joint are proved at their stations.\n\nRead in these terms, and also in those of physics, which has dualities of the same kind, the proposal of this article is a puzzle "
+  },
+  {
+   "line": 672,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ranslation of that kind was asked to be invertible on what is counted, the same at every level, and exact at\neach level \\tier{R}.\n\nThe first obstruction is elementary. A rotation of order $n$ preserves a lattice of the plane only if its\ntrace $2\\cos(2\\pi/n)$ is an integer, which happens for $n=1,2,3,4,6$ and for no other $n$: ",
+   "after": "ranslation of that kind was asked to be invertible on what is counted, the same at every level, and exact at\neach level.\n\nThe first obstruction is elementary. A rotation of order $n$ preserves a lattice of the plane only if its\ntrace $2\\cos(2\\pi/n)$ is an integer, which happens for $n=1,2,3,4,6$ and for no other $n$: "
+  },
+  {
+   "line": 591,
+   "class": "R",
+   "kind": "retire-R (mark deleted, prose kept)",
+   "before": "ightness where $\\lvert R\\rvert$ is a power of $\\golden$. The width $5$ of the cusp is the normalisation\nof the drawing, \\tier{R}.}\n\\label{fig:throat-disc}\n\\end{figure}\n\nThe throat differs from the Smith chart in what it charts. The chart reads one impedance on a line; in the throat the ring of each level is cut into the tiles ",
+   "after": "ightness where $\\lvert R\\rvert$ is a power of $\\golden$. The width $5$ of the cusp is the normalisation\nof the drawing.}\n\\label{fig:throat-disc}\n\\end{figure}\n\nThe throat differs from the Smith chart in what it charts. The chart reads one impedance on a line; in the throat the ring of each level is cut into the tiles "
+  },
+  {
+   "line": 729,
+   "class": "LEGEND (ssec:m-units)",
+   "before": "Each claim carries one of four tiers:\n\\tier{P} proved, in the article or in the cited source; \\tier{N} checked numerically; \\tier{L} taken from\nthe literature, with its source; \\tier{R} a reading, an identification of a mathematical object with a\nphysical one. A statement imported from~\\cite{CW6} or~\\cite{ART9} and tagged \\tier{P} is proved there and\nformalised in the Lean~4 development of that paper, whose declarations are named in brackets; brackets after a\nstatement proved in this article name the declarations of its own Lean~4 file that formalise it, in whole or in part.",
+   "after": "Each claim carries one of the two marks\ndefined above. A statement imported from~\\cite{CW6} or~\\cite{ART9} and tagged\n\\witness{P} is proved there and formalised in the Lean~4 development of that\npaper, whose declarations are named in brackets; brackets after a\nstatement proved in this article name the declarations of its own Lean~4 file that formalise it, in whole or in part."
+  },
+  {
+   "line": 846,
+   "class": "P + Lean (two sources)",
+   "before": "\\tier{P} in~\\cite{ART9} \\Lean{cube\\_diagonal\\_kernel} and in~\\cite{CW6}, and in this article \\Lean{cube\\_axes};",
+   "after": "\\witness[cube\\_diagonal\\_kernel]{P} in~\\cite{ART9} and in~\\cite{CW6}, and in this article \\witness[cube\\_axes]{P};"
+  },
+  {
+   "line": 914,
+   "class": "P + Lean (two sources)",
+   "before": "\\tier{P} for the identities, in~\\cite{CW6} \\Lean{eps0\\_Mpcf\\_pi,\ntower\\_first\\_law, energy\\_per\\_bit\\_constant, S\\_tower, towerHam\\_isHermitian, towerHam\\_bounded\\_below,\nR\\_AB\\_einstein, Lambda5\\_pcf, Tdual\\_selfdual, wick\\_squares\\_flip\\_sign, dS\\_hubble\\_from\\_Lambda,\n} and in~\\cite{ART9} \\Lean{level\\_step\\_is\\_exchange\\_shift,\ntwo\\_tile\\_entropy, lattice\\_tower\\_tau, cusp\\_metric, ring\\_ratio, pseudosphere\\_unit\\_speed, dual\\_radius\\_is\\_loop, closed\\_string\\_invariance, hubble\\_lambda, lambda\\_times\\_entropy,\ncardy\\_is\\_tower\\_entropy, throat\\_einstein\\_space};",
+   "after": "\\witness[eps0\\_Mpcf\\_pi, tower\\_first\\_law, energy\\_per\\_bit\\_constant, S\\_tower, towerHam\\_isHermitian, towerHam\\_bounded\\_below, R\\_AB\\_einstein, Lambda5\\_pcf, Tdual\\_selfdual, wick\\_squares\\_flip\\_sign, dS\\_hubble\\_from\\_Lambda]{P} for the identities, in~\\cite{CW6} and \\witness[level\\_step\\_is\\_exchange\\_shift, two\\_tile\\_entropy, lattice\\_tower\\_tau, cusp\\_metric, ring\\_ratio, pseudosphere\\_unit\\_speed, dual\\_radius\\_is\\_loop, closed\\_string\\_invariance, hubble\\_lambda, lambda\\_times\\_entropy, cardy\\_is\\_tower\\_entropy, throat\\_einstein\\_space]{P} in~\\cite{ART9};"
+  },
+  {
+   "line": 2483,
+   "class": "P (tests + Lean)",
+   "before": "\\tier{P} (tests T206--T208), with\n\\Lean{det\\_herm} for the Minkowski norm.",
+   "after": "\\witness[\\testref{T206--T208}, det\\_herm]{P} for the Minkowski norm."
+  },
+  {
+   "line": 666,
+   "class": "P",
+   "before": "\\tier{P}",
+   "after": "\\witness{P}"
+  },
+  {
+   "line": 683,
+   "class": "N",
+   "before": "\\tier{N}",
+   "after": "\\witness{N}"
+  },
+  {
+   "line": 683,
+   "class": "N",
+   "before": "\\tier{N}",
+   "after": "\\witness{N}"
+  },
+  {
+   "line": 742,
+   "class": "P",
+   "before": "\\tier{P} or \\tier{N} is checked by a numbered test of the\nreproduction script, which runs all of them in one pass and reports each as passed or failed",
+   "after": "\\witness{P}"
+  },
+  {
+   "line": 742,
+   "class": "N",
+   "before": "\\tier{N} is checked by a numbered test of the\nreproduction script, which runs all of them in one pass and reports each as passed or failed",
+   "after": "\\witness{N}"
+  },
+  {
+   "line": 839,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{eps0\\_Mpcf\\_pi, faceInv\\_apex, Omega\\_eigenvalues, phi\\_sq\\_plus\\_inv\\_sq\\_eq\\_n,\narity\\_control\\_three, phi\\_sq}",
+   "after": "ids moved into the tag of the \\tier{P} at line 839"
+  },
+  {
+   "line": 839,
+   "class": "P",
+   "before": "\\tier{P} in~\\cite{CW6} \\Lean{eps0\\_Mpcf\\_pi, faceInv\\_apex, Omega\\_eigenvalues, phi\\_sq\\_plus\\_inv\\_sq\\_eq\\_n,\narity\\_control\\_three, phi\\_sq}",
+   "after": "\\witness[eps0\\_Mpcf\\_pi, faceInv\\_apex, Omega\\_eigenvalues, phi\\_sq\\_plus\\_inv\\_sq\\_eq\\_n, arity\\_control\\_three, phi\\_sq]{P}"
+  },
+  {
+   "line": 867,
+   "class": "N",
+   "before": "\\tier{N} (test T333)",
+   "after": "\\witness[\\testref{T333}]{N}"
+  },
+  {
+   "line": 930,
+   "class": "P",
+   "before": "\\tier{P} (tests T308 and T309)",
+   "after": "\\witness[\\testref{T308}, \\testref{T309}]{P}"
+  },
+  {
+   "line": 951,
+   "class": "P",
+   "before": "\\tier{P} in~\\cite{F1}",
+   "after": "\\witness{P}"
+  },
+  {
+   "line": 1027,
+   "class": "N",
+   "before": "\\tier{N} (test T334)",
+   "after": "\\witness[\\testref{T334}]{N}"
+  },
+  {
+   "line": 1058,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{log\\_eps, boost\\_is\\_translation, mellin\\_level, weights\\_flow, boost\\_level, replica\\_period\\_value, phase\\_never\\_closes}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1058"
+  },
+  {
+   "line": 1058,
+   "class": "P",
+   "before": "\\tier{P} (tests T8, T11, T15, T16, T45) \\Lean{log\\_eps, boost\\_is\\_translation, mellin\\_level, weights\\_flow, boost\\_level, replica\\_period\\_value, phase\\_never",
+   "after": "\\witness[\\testref{T8}, \\testref{T11}, \\testref{T15}, \\testref{T16}, \\testref{T45}, log\\_eps, boost\\_is\\_translation, mellin\\_level, weights\\_flow, boost\\_level, replica\\_period\\_value, phase\\_never\\_closes]{P}"
+  },
+  {
+   "line": 1079,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{height\\_of\\_level, height\\_odd, pisot, cat\\_eigen}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1079"
+  },
+  {
+   "line": 1079,
+   "class": "P",
+   "before": "\\tier{P} (tests T1--T5, T9, T16, T87, T88, T110) \\Lean{height\\_of\\_level, height\\_odd, pisot, cat\\_eigen}",
+   "after": "\\witness[\\testref{T1--T5}, \\testref{T9}, \\testref{T16}, \\testref{T87}, \\testref{T88}, \\testref{T110}, height\\_of\\_level, height\\_odd, pisot, cat\\_eigen]{P}"
+  },
+  {
+   "line": 1126,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{replica\\_period, level\\_sum, level\\_sum\\_poles, dft\\_three, cell\\_eigenvalues, arity\\_three, dft3\\_unitary}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1126"
+  },
+  {
+   "line": 1126,
+   "class": "P",
+   "before": "\\tier{P} (tests T13, T234, T245, T246, T247) \\Lean{replica\\_period, level\\_sum, level\\_sum\\_poles, dft\\_three, cell\\_eigenvalues, arity\\_three, dft3\\_unitary}",
+   "after": "\\witness[\\testref{T13}, \\testref{T234}, \\testref{T245}, \\testref{T246}, \\testref{T247}, replica\\_period, level\\_sum, level\\_sum\\_poles, dft\\_three, cell\\_eigenvalues, arity\\_three, dft3\\_unitary]{P}"
+  },
+  {
+   "line": 1150,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{clock\\_two, clock\\_three, clock\\_eleven, pisano\\_two, pisano\\_three, pisano\\_five, pisano\\_eleven, pisano\\_minimal, lcm\\_clocks, arity\\_three}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1150"
+  },
+  {
+   "line": 1150,
+   "class": "P",
+   "before": "\\tier{P} (tests T81--T86, T104, T108, T109, T272, T291, T292) \\Lean{clock\\_two, clock\\_three, clock\\_eleven, pisano\\_two, pisano\\_three, pisano\\_five, pisano\\_e",
+   "after": "\\witness[\\testref{T81--T86}, \\testref{T104}, \\testref{T108}, \\testref{T109}, \\testref{T272}, \\testref{T291}, \\testref{T292}, clock\\_two, clock\\_three, clock\\_eleven, pisano\\_two, pisano\\_three, pisano\\_five, pisano\\_eleven, pisano\\_minimal, lcm\\_clocks, arity\\_three]{P}"
+  },
+  {
+   "line": 1169,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{veneziano\\_eq\\_gamma\\_ratio, regge\\_tower\\_is\\_euler\\_product,\nregge\\_residue\\_degree}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1169"
+  },
+  {
+   "line": 1169,
+   "class": "P",
+   "before": "\\tier{P} in~\\cite{CW6} \\Lean{veneziano\\_eq\\_gamma\\_ratio, regge\\_tower\\_is\\_euler\\_product,\nregge\\_residue\\_degree}, with the value of $\\eta(i)$\ntaken there fro",
+   "after": "\\witness[veneziano\\_eq\\_gamma\\_ratio, regge\\_tower\\_is\\_euler\\_product, regge\\_residue\\_degree]{P}"
+  },
+  {
+   "line": 1175,
+   "class": "P",
+   "before": "\\tier{P}",
+   "after": "\\witness{P}"
+  },
+  {
+   "line": 1195,
+   "class": "N",
+   "before": "\\tier{N} (test T337)",
+   "after": "\\witness[\\testref{T337}]{N}"
+  },
+  {
+   "line": 1197,
+   "class": "N",
+   "before": "\\tier{N} (test T335)",
+   "after": "\\witness[\\testref{T335}]{N}"
+  },
+  {
+   "line": 1202,
+   "class": "N",
+   "before": "\\tier{N} (test T336)",
+   "after": "\\witness[\\testref{T336}]{N}"
+  },
+  {
+   "line": 1237,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{icosahedron\\_height, height\\_odd, cos\\_two\\_pi\\_div\\_five, eps\\_sum, icosahedron\\_axes}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1237"
+  },
+  {
+   "line": 1237,
+   "class": "P",
+   "before": "\\tier{P} (tests T27, T37, T121) \\Lean{icosahedron\\_height, height\\_odd, cos\\_two\\_pi\\_div\\_five, eps\\_sum, icosahedron\\_axes}",
+   "after": "\\witness[\\testref{T27}, \\testref{T37}, \\testref{T121}, icosahedron\\_height, height\\_odd, cos\\_two\\_pi\\_div\\_five, eps\\_sum, icosahedron\\_axes]{P}"
+  },
+  {
+   "line": 1252,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{step\\_factorisation, det\\_FibM, winding\\_degree}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1252"
+  },
+  {
+   "line": 1252,
+   "class": "P",
+   "before": "\\tier{P} (test T147) \\Lean{step\\_factorisation, det\\_FibM, winding\\_degree}",
+   "after": "\\witness[\\testref{T147}, step\\_factorisation, det\\_FibM, winding\\_degree]{P}"
+  },
+  {
+   "line": 1270,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{frobenius\\_lift, frobenius\\_compose}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1270"
+  },
+  {
+   "line": 1270,
+   "class": "P",
+   "before": "\\tier{P} (test T148) \\Lean{frobenius\\_lift, frobenius\\_compose}",
+   "after": "\\witness[\\testref{T148}, frobenius\\_lift, frobenius\\_compose]{P}"
+  },
+  {
+   "line": 1285,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{sublattices\\_count, p3\\_recurrence, sublattices\\_count\\_all, covers\\_coefficient, covers\\_dirichlet, covers\\_dirichlet\\_three}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1285"
+  },
+  {
+   "line": 1285,
+   "class": "P",
+   "before": "\\tier{P} (tests T149, T150) \\Lean{sublattices\\_count, p3\\_recurrence, sublattices\\_count\\_all, covers\\_coefficient, covers\\_dirichlet, covers\\_dirichlet\\_three}",
+   "after": "\\witness[\\testref{T149}, \\testref{T150}, sublattices\\_count, p3\\_recurrence, sublattices\\_count\\_all, covers\\_coefficient, covers\\_dirichlet, covers\\_dirichlet\\_three]{P}"
+  },
+  {
+   "line": 1307,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{adelic\\_amplitude}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1307"
+  },
+  {
+   "line": 1307,
+   "class": "P",
+   "before": "\\tier{P} (tests T93, T94) \\Lean{adelic\\_amplitude}",
+   "after": "\\witness[\\testref{T93}, \\testref{T94}, adelic\\_amplitude]{P}"
+  },
+  {
+   "line": 1319,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{shadow}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1319"
+  },
+  {
+   "line": 1319,
+   "class": "P",
+   "before": "\\tier{P} (test T38) \\Lean{shadow}",
+   "after": "\\witness[\\testref{T38}, shadow]{P}"
+  },
+  {
+   "line": 1376,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{ring\\_norms, fixed\\_points\\_Cat, trace\\_Cat\\_pow, lucas\\_even\\_values, smith\\_chart, li\\_cube, li\\_fixed, critical\\_line\\_to\\_circle, golden\\_angle, modes\\_eq, trace\\_Cat\\_pow\\_all, fixed\\_points\\_Cat\\_all, ring\\_norm\\_all}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1376"
+  },
+  {
+   "line": 1376,
+   "class": "P",
+   "before": "\\tier{P}, each statement with the test named beside it \\Lean{ring\\_norms, fixed\\_points\\_Cat, trace\\_Cat\\_pow, lucas\\_even\\_values, smith\\_chart, li\\_cube, li\\_",
+   "after": "\\witness[ring\\_norms, fixed\\_points\\_Cat, trace\\_Cat\\_pow, lucas\\_even\\_values, smith\\_chart, li\\_cube, li\\_fixed, critical\\_line\\_to\\_circle, golden\\_angle, modes\\_eq, trace\\_Cat\\_pow\\_all, fixed\\_points\\_Cat\\_all, ring\\_norm\\_all]{P}"
+  },
+  {
+   "line": 1509,
+   "class": "N",
+   "before": "\\tier{N} (test T338)",
+   "after": "\\witness[\\testref{T338}]{N}"
+  },
+  {
+   "line": 1550,
+   "class": "P",
+   "before": "\\tier{P} for the representations (test T309)",
+   "after": "\\witness[\\testref{T309}]{P}"
+  },
+  {
+   "line": 1583,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{clock\\_shift\\_three, theta\\_coprime, morita\\_fixed, morita\\_step, hbar\\_limit, bratteli\\_trace, clock\\_shift\\_N, dft\\_shift, cell\\_of\\_ring}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1583"
+  },
+  {
+   "line": 1583,
+   "class": "P",
+   "before": "\\tier{P} (tests T7, T10, T18, T154, T155, T194, T195, T293) \\Lean{clock\\_shift\\_three, theta\\_coprime, morita\\_fixed, morita\\_step, hbar\\_limit, bratteli\\_trace",
+   "after": "\\witness[\\testref{T7}, \\testref{T10}, \\testref{T18}, \\testref{T154}, \\testref{T155}, \\testref{T194}, \\testref{T195}, \\testref{T293}, clock\\_shift\\_three, theta\\_coprime, morita\\_fixed, morita\\_step, hbar\\_limit, bratteli\\_trace, clock\\_shift\\_N, dft\\_shift, cell\\_of\\_ring]{P}"
+  },
+  {
+   "line": 1619,
+   "class": "N",
+   "before": "\\tier{N} (test T339)",
+   "after": "\\witness[\\testref{T339}]{N}"
+  },
+  {
+   "line": 1638,
+   "class": "N",
+   "before": "\\tier{N} (test T340)",
+   "after": "\\witness[\\testref{T340}]{N}"
+  },
+  {
+   "line": 1680,
+   "class": "P",
+   "before": "\\tier{P} for the identities in~\\cite{LT}",
+   "after": "\\witness{P}"
+  },
+  {
+   "line": 1689,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{worldline\\_modulus\\_is\\_GN, modular\\_generator\\_is\\_tower}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1689"
+  },
+  {
+   "line": 1689,
+   "class": "P",
+   "before": "\\tier{P} in~\\cite{LT} for the Clausius relation \\Lean{worldline\\_modulus\\_is\\_GN, modular\\_generator\\_is\\_tower}",
+   "after": "\\witness[worldline\\_modulus\\_is\\_GN, modular\\_generator\\_is\\_tower]{P}"
+  },
+  {
+   "line": 1698,
+   "class": "N",
+   "before": "\\tier{N} (test T341)",
+   "after": "\\witness[\\testref{T341}]{N}"
+  },
+  {
+   "line": 1733,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{pf\\_Iinf, Lam\\_eq\\_three\\_Hub\\_sq, Lam\\_mul\\_S, pf\\_congr, stabiliser\\_det\\_one, stabiliser\\_algebra}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1731"
+  },
+  {
+   "line": 1731,
+   "class": "P",
+   "before": "\\tier{P}: the interval (test T209), the metric (test T210), the assignment of $\\Lambda(n)$ (test T211), the\nstabiliser (tests T212, T313), the signs in Lorentzi",
+   "after": "\\witness[\\testref{T209}, \\testref{T210}, \\testref{T211}, \\testref{T212}, \\testref{T313}, \\testref{T312}, \\testref{T213}, \\testref{T214}, \\testref{T225}, pf\\_Iinf, Lam\\_eq\\_three\\_Hub\\_sq, Lam\\_mul\\_S, pf\\_congr, stabiliser\\_det\\_one, stabiliser\\_algebra]{P}"
+  },
+  {
+   "line": 1768,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{ell\\_sq, rhoI\\_sq, area\\_law, pf\\_Iinf, Iinf\\_nondegenerate, dilation\\_raises\\_level, level\\_step\\_changes\\_pf, Lam\\_zero, flat\\_limit, stereographic\\_factor, stereographic\\_sphere, stereographic\\_equator, kms\\_period}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1768"
+  },
+  {
+   "line": 1768,
+   "class": "P",
+   "before": "\\tier{P} (tests T193, T257--T259, T277, T314) \\Lean{ell\\_sq, rhoI\\_sq, area\\_law, pf\\_Iinf, Iinf\\_nondegenerate, dilation\\_raises\\_level, level\\_step\\_changes\\_",
+   "after": "\\witness[\\testref{T193}, \\testref{T257--T259}, \\testref{T277}, \\testref{T314}, ell\\_sq, rhoI\\_sq, area\\_law, pf\\_Iinf, Iinf\\_nondegenerate, dilation\\_raises\\_level, level\\_step\\_changes\\_pf, Lam\\_zero, flat\\_limit, stereographic\\_factor, stereographic\\_sphere, stereographic\\_equator, kms\\_period]{P}"
+  },
+  {
+   "line": 1793,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{throat\\_point, inversion\\_conformal, inversion\\_isometry}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1793"
+  },
+  {
+   "line": 1793,
+   "class": "P",
+   "before": "\\tier{P} (tests T127, T223, T224, T253, T254) \\Lean{throat\\_point, inversion\\_conformal, inversion\\_isometry}",
+   "after": "\\witness[\\testref{T127}, \\testref{T223}, \\testref{T224}, \\testref{T253}, \\testref{T254}, throat\\_point, inversion\\_conformal, inversion\\_isometry]{P}"
+  },
+  {
+   "line": 1808,
+   "class": "N",
+   "before": "\\tier{N} (test T342)",
+   "after": "\\witness[\\testref{T342}]{N}"
+  },
+  {
+   "line": 1863,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{grating, grating\\_maximum, grating\\_tree, five\\_slits}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1863"
+  },
+  {
+   "line": 1863,
+   "class": "P",
+   "before": "\\tier{P} (tests T19--T21, T111) \\Lean{grating, grating\\_maximum, grating\\_tree, five\\_slits}",
+   "after": "\\witness[\\testref{T19--T21}, \\testref{T111}, grating, grating\\_maximum, grating\\_tree, five\\_slits]{P}"
+  },
+  {
+   "line": 1880,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{grating\\_golden, cyclotomic\\_at\\_phi, cyclotomic\\_norms, nrm\\_units, depth\\_digits, depth\\_exact}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1880"
+  },
+  {
+   "line": 1880,
+   "class": "P",
+   "before": "\\tier{P} (tests T26, T28, T98, T99; the density for $p\\le31$, $k\\le3$) \\Lean{grating\\_golden, cyclotomic\\_at\\_phi, cyclotomic\\_norms, nrm\\_units, depth\\_digits,",
+   "after": "\\witness[\\testref{T26}, \\testref{T28}, \\testref{T98}, \\testref{T99}, grating\\_golden, cyclotomic\\_at\\_phi, cyclotomic\\_norms, nrm\\_units, depth\\_digits, depth\\_exact]{P} (the density for $p\\le31$, $k\\le3$)"
+  },
+  {
+   "line": 1904,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{window\\_amplitudes, window\\_half}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1904"
+  },
+  {
+   "line": 1904,
+   "class": "P",
+   "before": "\\tier{P} (tests T22, T23, T112--T114, T123, T132) \\Lean{window\\_amplitudes, window\\_half}",
+   "after": "\\witness[\\testref{T22}, \\testref{T23}, \\testref{T112--T114}, \\testref{T123}, \\testref{T132}, window\\_amplitudes, window\\_half]{P}"
+  },
+  {
+   "line": 1925,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{phi\\_inv\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1925"
+  },
+  {
+   "line": 1925,
+   "class": "P",
+   "before": "\\tier{P} (tests T115, T133, T136, T137) \\Lean{phi\\_inv\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value}",
+   "after": "\\witness[\\testref{T115}, \\testref{T133}, \\testref{T136}, \\testref{T137}, phi\\_inv\\_sq, li\\_orbit, self\\_dual, sigma\\_star\\_value]{P}"
+  },
+  {
+   "line": 1958,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{two\\_f\\_system, S\\_sq, order\\_six, Cat\\_eq\\_TL, optical\\_fixed\\_points, cat\\_eigen, golden\\_words, Cat\\_commutator, cat\\_mod\\_two, li\\_S3, tau\\_fixed, lens\\_prop\\_lens, golden\\_words\\_all, bits\\_per\\_level}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1958"
+  },
+  {
+   "line": 1958,
+   "class": "P",
+   "before": "\\tier{P} (tests T101--T103, T107, T116--T119, T122, T124--T126, T298) \\Lean{two\\_f\\_system, S\\_sq, order\\_six, Cat\\_eq\\_TL, optical\\_fixed\\_points, cat\\_eigen, ",
+   "after": "\\witness[\\testref{T101--T103}, \\testref{T107}, \\testref{T116--T119}, \\testref{T122}, \\testref{T124--T126}, \\testref{T298}, two\\_f\\_system, S\\_sq, order\\_six, Cat\\_eq\\_TL, optical\\_fixed\\_points, cat\\_eigen, golden\\_words, Cat\\_commutator, cat\\_mod\\_two, li\\_S3, tau\\_fixed, lens\\_prop\\_lens, golden\\_words\\_all, bits\\_per\\_level]{P}"
+  },
+  {
+   "line": 1980,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{dareau\\_ratio}",
+   "after": "ids moved into the tag of the \\tier{P} at line 1980"
+  },
+  {
+   "line": 1980,
+   "class": "P",
+   "before": "\\tier{P} (tests T134, T135, T177, T204, T205) \\Lean{dareau\\_ratio}",
+   "after": "\\witness[\\testref{T134}, \\testref{T135}, \\testref{T177}, \\testref{T204}, \\testref{T205}, dareau\\_ratio]{P}"
+  },
+  {
+   "line": 1996,
+   "class": "P",
+   "before": "\\tier{P} (tests T226--T228)",
+   "after": "\\witness[\\testref{T226--T228}]{P}"
+  },
+  {
+   "line": 2006,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{projector\\_idem, projector\\_trace\\_eq\\_rank,\nrho\\_is\\_state, rho\\_k2\\_eq\\_half\\_projector, projector\\_frame\\_invariant, positroid\\_from\\_kp}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2006"
+  },
+  {
+   "line": 2006,
+   "class": "P",
+   "before": "\\tier{P} in~\\cite{CW6} \\Lean{projector\\_idem, projector\\_trace\\_eq\\_rank,\nrho\\_is\\_state, rho\\_k2\\_eq\\_half\\_projector, projector\\_frame\\_invariant, positroid\\_",
+   "after": "\\witness[projector\\_idem, projector\\_trace\\_eq\\_rank, rho\\_is\\_state, rho\\_k2\\_eq\\_half\\_projector, projector\\_frame\\_invariant, positroid\\_from\\_kp]{P}"
+  },
+  {
+   "line": 2021,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{hopf\\_map, hopf\\_phase, height\\_of\\_level, bits\\_per\\_level}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2021"
+  },
+  {
+   "line": 2021,
+   "class": "P",
+   "before": "\\tier{P} (tests T22, T25, T120) \\Lean{hopf\\_map, hopf\\_phase, height\\_of\\_level, bits\\_per\\_level}",
+   "after": "\\witness[\\testref{T22}, \\testref{T25}, \\testref{T120}, hopf\\_map, hopf\\_phase, height\\_of\\_level, bits\\_per\\_level]{P}"
+  },
+  {
+   "line": 2045,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{klein\\_relation, pf\\_simple, plucker\\_frame, state\\_of\\_projector, pf\\_zero\\_simple, projector\\_frame}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2045"
+  },
+  {
+   "line": 2045,
+   "class": "P",
+   "before": "\\tier{P} (test T12) \\Lean{klein\\_relation, pf\\_simple, plucker\\_frame, state\\_of\\_projector, pf\\_zero\\_simple, projector\\_frame}",
+   "after": "\\witness[\\testref{T12}, klein\\_relation, pf\\_simple, plucker\\_frame, state\\_of\\_projector, pf\\_zero\\_simple, projector\\_frame]{P}"
+  },
+  {
+   "line": 2066,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{mass\\_two\\_rays, mass\\_sq\\_nonneg, mass\\_dilation, dof\\_per\\_mass, mass\\_lagrange, stokes\\_dot, mass\\_angle}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2065"
+  },
+  {
+   "line": 2065,
+   "class": "P",
+   "before": "\\tier{P} (tests T24, T29,\nT30) \\Lean{mass\\_two\\_rays, mass\\_sq\\_nonneg, mass\\_dilation, dof\\_per\\_mass, mass\\_lagrange, stokes\\_dot, mass\\_angle}",
+   "after": "\\witness[\\testref{T24}, \\testref{T29}, \\testref{T30}, mass\\_two\\_rays, mass\\_sq\\_nonneg, mass\\_dilation, dof\\_per\\_mass, mass\\_lagrange, stokes\\_dot, mass\\_angle]{P}"
+  },
+  {
+   "line": 2085,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{height\\_of\\_level, height\\_complement, height\\_odd}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2085"
+  },
+  {
+   "line": 2085,
+   "class": "P",
+   "before": "\\tier{P} (tests T129, T192, T279) \\Lean{height\\_of\\_level, height\\_complement, height\\_odd}",
+   "after": "\\witness[\\testref{T129}, \\testref{T192}, \\testref{T279}, height\\_of\\_level, height\\_complement, height\\_odd]{P}"
+  },
+  {
+   "line": 2094,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{lie\\_dimensions}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2093"
+  },
+  {
+   "line": 2093,
+   "class": "P",
+   "before": "\\tier{P}\n(test T131) \\Lean{lie\\_dimensions}",
+   "after": "\\witness[\\testref{T131}, lie\\_dimensions]{P}"
+  },
+  {
+   "line": 2105,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{entropy\\_response\\_hasDerivAt, entropy\\_response\\_per\\_bit}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2105"
+  },
+  {
+   "line": 2105,
+   "class": "P",
+   "before": "\\tier{P} in~\\cite{CW6} \\Lean{entropy\\_response\\_hasDerivAt, entropy\\_response\\_per\\_bit}",
+   "after": "\\witness[entropy\\_response\\_hasDerivAt, entropy\\_response\\_per\\_bit]{P}"
+  },
+  {
+   "line": 2147,
+   "class": "N",
+   "before": "\\tier{N} (test T343)",
+   "after": "\\witness[\\testref{T343}]{N}"
+  },
+  {
+   "line": 2150,
+   "class": "N",
+   "before": "\\tier{N}: off the real meridian the wavenumber is complex and is given no physical reading here, and the figure shows only\nwhere the zeros of the amplitude, its",
+   "after": "\\witness{N}"
+  },
+  {
+   "line": 2183,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{pisot, replica\\_period, poisson\\_tower, regge\\_gap}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2183"
+  },
+  {
+   "line": 2183,
+   "class": "P",
+   "before": "\\tier{P} (tests T41, T63--T67, T78--T80) \\Lean{pisot, replica\\_period, poisson\\_tower, regge\\_gap}",
+   "after": "\\witness[\\testref{T41}, \\testref{T63--T67}, \\testref{T78--T80}, pisot, replica\\_period, poisson\\_tower, regge\\_gap]{P}"
+  },
+  {
+   "line": 2199,
+   "class": "N",
+   "before": "\\tier{N}, for a body at rest that splits into two masses of $1\\,M_\\odot$ leaving at $\\pm0.1c$ along an axis, seen from\n$10$\\,kpc on a perpendicular axis, the li",
+   "after": "\\witness{N}"
+  },
+  {
+   "line": 2203,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{soft\\_quanta\\_per\\_level, soft\\_floor, soft\\_energy, temperature\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2203"
+  },
+  {
+   "line": 2203,
+   "class": "P",
+   "before": "\\tier{P} (tests T46--T49, T56, T235) \\Lean{soft\\_quanta\\_per\\_level, soft\\_floor, soft\\_energy, temperature\\_value}",
+   "after": "\\witness[\\testref{T46--T49}, \\testref{T56}, \\testref{T235}, soft\\_quanta\\_per\\_level, soft\\_floor, soft\\_energy, temperature\\_value]{P}"
+  },
+  {
+   "line": 2221,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{witt\\_coefficient, bms\\_coefficient, klt\\_double\\_copy}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2221"
+  },
+  {
+   "line": 2221,
+   "class": "P",
+   "before": "\\tier{P} (tests T51, T52, T55, T76, T77, T175, T176) \\Lean{witt\\_coefficient, bms\\_coefficient, klt\\_double\\_copy}",
+   "after": "\\witness[\\testref{T51}, \\testref{T52}, \\testref{T55}, \\testref{T76}, \\testref{T77}, \\testref{T175}, \\testref{T176}, witt\\_coefficient, bms\\_coefficient, klt\\_double\\_copy]{P}"
+  },
+  {
+   "line": 2238,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{ope\\_split\\_int, collinear\\_cut}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2238"
+  },
+  {
+   "line": 2238,
+   "class": "P",
+   "before": "\\tier{P} (tests T151--T153, T167, T168) \\Lean{ope\\_split\\_int, collinear\\_cut}",
+   "after": "\\witness[\\testref{T151--T153}, \\testref{T167}, \\testref{T168}, ope\\_split\\_int, collinear\\_cut]{P}"
+  },
+  {
+   "line": 2252,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{w\\_bracket\\_coefficient, wC\\_jacobi, w\\_sl2, FibM\\_sq, cat\\_eigen}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2251"
+  },
+  {
+   "line": 2251,
+   "class": "P",
+   "before": "\\tier{P} (tests T53, T54,\nT260) \\Lean{w\\_bracket\\_coefficient, wC\\_jacobi, w\\_sl2, FibM\\_sq, cat\\_eigen}",
+   "after": "\\witness[\\testref{T53}, \\testref{T54}, \\testref{T260}, w\\_bracket\\_coefficient, wC\\_jacobi, w\\_sl2, FibM\\_sq, cat\\_eigen]{P}"
+  },
+  {
+   "line": 2296,
+   "class": "P",
+   "before": "\\tier{P} (test T248)",
+   "after": "\\witness[\\testref{T248}]{P}"
+  },
+  {
+   "line": 2307,
+   "class": "N",
+   "before": "\\tier{N} (tests T305, T344)",
+   "after": "\\witness[\\testref{T305}, \\testref{T344}]{N}"
+  },
+  {
+   "line": 2367,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2367"
+  },
+  {
+   "line": 2367,
+   "class": "P",
+   "before": "\\tier{P} for (1)--(3) (tests T164, T165, T166) \\Lean{state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono}",
+   "after": "\\witness[\\testref{T164}, \\testref{T165}, \\testref{T166}, state\\_of\\_projector, mhv\\_brackets, vandermonde\\_pos, tower\\_points\\_strictMono]{P}"
+  },
+  {
+   "line": 2380,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{parity\\_complement, complementary\\_planes}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2380"
+  },
+  {
+   "line": 2380,
+   "class": "P",
+   "before": "\\tier{P} (test T198) \\Lean{parity\\_complement, complementary\\_planes}",
+   "after": "\\witness[\\testref{T198}, parity\\_complement, complementary\\_planes]{P}"
+  },
+  {
+   "line": 2397,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{root\\_ladder}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2397"
+  },
+  {
+   "line": 2397,
+   "class": "P",
+   "before": "\\tier{P} (test T237) \\Lean{root\\_ladder}",
+   "after": "\\witness[\\testref{T237}, root\\_ladder]{P}"
+  },
+  {
+   "line": 2422,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{associahedron\\_K5, u\\_centre, u\\_centre\\_radii}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2422"
+  },
+  {
+   "line": 2422,
+   "class": "P",
+   "before": "\\tier{P} (tests T285, T286) \\Lean{associahedron\\_K5, u\\_centre, u\\_centre\\_radii}",
+   "after": "\\witness[\\testref{T285}, \\testref{T286}, associahedron\\_K5, u\\_centre, u\\_centre\\_radii]{P}"
+  },
+  {
+   "line": 2469,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{helicity\\_degree, cross\\_product\\_level, gluings\\_trace, sum\\_pderiv\\_X\\_mul, helicity\\_symmetrised, euler\\_fourier, fourier\\_commutator}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2468"
+  },
+  {
+   "line": 2468,
+   "class": "P",
+   "before": "\\tier{P} (tests T190, T191, T196,\nT197) \\Lean{helicity\\_degree, cross\\_product\\_level, gluings\\_trace, sum\\_pderiv\\_X\\_mul, helicity\\_symmetrised, euler\\_fourie",
+   "after": "\\witness[\\testref{T190}, \\testref{T191}, \\testref{T196}, \\testref{T197}, helicity\\_degree, cross\\_product\\_level, gluings\\_trace, sum\\_pderiv\\_X\\_mul, helicity\\_symmetrised, euler\\_fourier, fourier\\_commutator]{P}"
+  },
+  {
+   "line": 2500,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{cross\\_product, cross\\_product\\_level, Jw\\_mul, Jw\\_commutator, sine\\_structure\\_constant, sine\\_classical\\_limit}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2500"
+  },
+  {
+   "line": 2500,
+   "class": "P",
+   "before": "\\tier{P} (tests T159--T161) \\Lean{cross\\_product, cross\\_product\\_level, Jw\\_mul, Jw\\_commutator, sine\\_structure\\_constant, sine\\_classical\\_limit}",
+   "after": "\\witness[\\testref{T159--T161}, cross\\_product, cross\\_product\\_level, Jw\\_mul, Jw\\_commutator, sine\\_structure\\_constant, sine\\_classical\\_limit]{P}"
+  },
+  {
+   "line": 2526,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{helicity\\_degree, entropy\\_response}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2526"
+  },
+  {
+   "line": 2526,
+   "class": "P",
+   "before": "\\tier{P} (tests T162, T163, T238, T248--T252) \\Lean{helicity\\_degree, entropy\\_response}",
+   "after": "\\witness[\\testref{T162}, \\testref{T163}, \\testref{T238}, \\testref{T248--T252}, helicity\\_degree, entropy\\_response]{P}"
+  },
+  {
+   "line": 2553,
+   "class": "P",
+   "before": "\\tier{P}\n(tests T255, T256)",
+   "after": "\\witness[\\testref{T255}, \\testref{T256}]{P}"
+  },
+  {
+   "line": 2574,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{wLambda\\_jacobi, wLambda\\_flat, ten\\_quadratics, rescaling}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2574"
+  },
+  {
+   "line": 2574,
+   "class": "P",
+   "before": "\\tier{P} (tests T260--T262, T264 on $18\\,225$ pairs of Hamiltonians, T265) \\Lean{wLambda\\_jacobi, wLambda\\_flat, ten\\_quadratics, rescaling}",
+   "after": "\\witness[\\testref{T260--T262}, \\testref{T264}, \\testref{T265}, wLambda\\_jacobi, wLambda\\_flat, ten\\_quadratics, rescaling]{P} (T264 on $18\\,225$ pairs of Hamiltonians)"
+  },
+  {
+   "line": 2587,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{one\\_number, hbar\\_limit}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2586"
+  },
+  {
+   "line": 2586,
+   "class": "P",
+   "before": "\\tier{P} for the three identities (test T273), which hold at every $\\Lambda$ once the level is given $\\Lambda(\\sigma)$\nof~\\eqref{eq:m-lambda} \\Lean{one\\_number,",
+   "after": "\\witness[\\testref{T273}, one\\_number, hbar\\_limit]{P}"
+  },
+  {
+   "line": 2613,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{level\\_free\\_coordinates, chord\\_sq, reading\\_is\\_chord, reading\\_monotone}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2613"
+  },
+  {
+   "line": 2613,
+   "class": "P",
+   "before": "\\tier{P} (tests T281, T282, T283, T284) \\Lean{level\\_free\\_coordinates, chord\\_sq, reading\\_is\\_chord, reading\\_monotone}",
+   "after": "\\witness[\\testref{T281}, \\testref{T282}, \\testref{T283}, \\testref{T284}, level\\_free\\_coordinates, chord\\_sq, reading\\_is\\_chord, reading\\_monotone]{P}"
+  },
+  {
+   "line": 2647,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{translation\\_shift, energy\\_per\\_bit, flat\\_limit, tau\\_fixed}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2647"
+  },
+  {
+   "line": 2647,
+   "class": "P",
+   "before": "\\tier{P} (tests T6, T39, T40, T43, T44) \\Lean{translation\\_shift, energy\\_per\\_bit, flat\\_limit, tau\\_fixed}",
+   "after": "\\witness[\\testref{T6}, \\testref{T39}, \\testref{T40}, \\testref{T43}, \\testref{T44}, translation\\_shift, energy\\_per\\_bit, flat\\_limit, tau\\_fixed]{P}"
+  },
+  {
+   "line": 2669,
+   "class": "N",
+   "before": "\\tier{N} (test T345)",
+   "after": "\\witness[\\testref{T345}]{N}"
+  },
+  {
+   "line": 2688,
+   "class": "N",
+   "before": "\\tier{N} (test T346)",
+   "after": "\\witness[\\testref{T346}]{N}"
+  },
+  {
+   "line": 2713,
+   "class": "N",
+   "before": "\\tier{N} (test T35)",
+   "after": "\\witness[\\testref{T35}]{N}"
+  },
+  {
+   "line": 2801,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{states\\_level\\_three, p3\\_recurrence, global\\_conformal, sugawara, self\\_dual, narain\\_counts, sigmaSat\\_bounds, g3\\_square\\_zero, g2\\_hexagonal\\_zero, mu4\\_inter\\_mu6, sigma\\_star\\_value, sigma\\_eisenstein\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2801"
+  },
+  {
+   "line": 2801,
+   "class": "P",
+   "before": "\\tier{P} (tests T58--T62, T68--T71, T95, T173) \\Lean{states\\_level\\_three, p3\\_recurrence, global\\_conformal, sugawara, self\\_dual, narain\\_counts, sigmaSat\\_bo",
+   "after": "\\witness[\\testref{T58--T62}, \\testref{T68--T71}, \\testref{T95}, \\testref{T173}, states\\_level\\_three, p3\\_recurrence, global\\_conformal, sugawara, self\\_dual, narain\\_counts, sigmaSat\\_bounds, g3\\_square\\_zero, g2\\_hexagonal\\_zero, mu4\\_inter\\_mu6, sigma\\_star\\_value, sigma\\_eisenstein\\_value]{P}"
+  },
+  {
+   "line": 2830,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{sugawara, casimir, dimensional\\_transmutation, bridge\\_groupoid, running\\_per\\_level, alpha3\\_per\\_level, fk\\_antisymm, fk\\_jacobi, killing\\_nondegenerate, fk\\_cartan, plaquette\\_gauge, su3\\_centre, colour\\_kicks, B\\_fixed, B\\_half\\_phase}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2830"
+  },
+  {
+   "line": 2830,
+   "class": "P",
+   "before": "\\tier{P} (tests T57, T72--T75, T172, T174, T203, T235, T236, T244) \\Lean{sugawara, casimir, dimensional\\_transmutation, bridge\\_groupoid, running\\_per\\_level, a",
+   "after": "\\witness[\\testref{T57}, \\testref{T72--T75}, \\testref{T172}, \\testref{T174}, \\testref{T203}, \\testref{T235}, \\testref{T236}, \\testref{T244}, sugawara, casimir, dimensional\\_transmutation, bridge\\_groupoid, running\\_per\\_level, alpha3\\_per\\_level, fk\\_antisymm, fk\\_jacobi, killing\\_nondegenerate, fk\\_cartan, plaquette\\_gauge, su3\\_centre, colour\\_kicks, B\\_fixed, B\\_half\\_phase]{P}"
+  },
+  {
+   "line": 2859,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{profiles\\_conjugate, potential\\_response, tension\\_mul\\_S, Lam\\_eq\\_three\\_Hub\\_sq, anomaly\\_grav, anomaly\\_cubic, anomaly\\_SU3, anomaly\\_SU2, weinberg\\_angle, modes\\_ratio, beta\\_SM, beta\\_partners, tension\\_prop\\_Lam, lambda\\_S\\_exponent}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2859"
+  },
+  {
+   "line": 2859,
+   "class": "P",
+   "before": "\\tier{P} (tests T239--T241, T315, T316) \\Lean{profiles\\_conjugate, potential\\_response, tension\\_mul\\_S, Lam\\_eq\\_three\\_Hub\\_sq, anomaly\\_grav, anomaly\\_cubic,",
+   "after": "\\witness[\\testref{T239--T241}, \\testref{T315}, \\testref{T316}, profiles\\_conjugate, potential\\_response, tension\\_mul\\_S, Lam\\_eq\\_three\\_Hub\\_sq, anomaly\\_grav, anomaly\\_cubic, anomaly\\_SU3, anomaly\\_SU2, weinberg\\_angle, modes\\_ratio, beta\\_SM, beta\\_partners, tension\\_prop\\_Lam, lambda\\_S\\_exponent]{P}"
+  },
+  {
+   "line": 2878,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{profiles\\_are\\_radii, t\\_duality, winding\\_energy, winding\\_self\\_dual, winding\\_fibonacci}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2878"
+  },
+  {
+   "line": 2878,
+   "class": "P",
+   "before": "\\tier{P} (test T290) \\Lean{profiles\\_are\\_radii, t\\_duality, winding\\_energy, winding\\_self\\_dual, winding\\_fibonacci}",
+   "after": "\\witness[\\testref{T290}, profiles\\_are\\_radii, t\\_duality, winding\\_energy, winding\\_self\\_dual, winding\\_fibonacci]{P}"
+  },
+  {
+   "line": 2914,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{profiles\\_conjugate, potential\\_response, tension\\_saturation, gap\\_saturation, capacity\\_iff, saturation, sigmaSat\\_bounds, modes\\_below\\_zero, modes\\_eq, alpha3\\_per\\_level, count\\_thresholds, sigma\\_sat\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2914"
+  },
+  {
+   "line": 2914,
+   "class": "P",
+   "before": "\\tier{P} (tests T267--T270) \\Lean{profiles\\_conjugate, potential\\_response, tension\\_saturation, gap\\_saturation, capacity\\_iff, saturation, sigmaSat\\_bounds, m",
+   "after": "\\witness[\\testref{T267--T270}, profiles\\_conjugate, potential\\_response, tension\\_saturation, gap\\_saturation, capacity\\_iff, saturation, sigmaSat\\_bounds, modes\\_below\\_zero, modes\\_eq, alpha3\\_per\\_level, count\\_thresholds, sigma\\_sat\\_value]{P}"
+  },
+  {
+   "line": 2949,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{mode\\_is\\_cell, gleason\\_dimension, saturation, catalan\\_patterns, dim\\_Gr2, log\\_floor, modulus\\_half, kp\\_tau\\_pos}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2949"
+  },
+  {
+   "line": 2949,
+   "class": "P",
+   "before": "\\tier{P} (tests T34, T35, T169--T171, T178, T231) \\Lean{mode\\_is\\_cell, gleason\\_dimension, saturation, catalan\\_patterns, dim\\_Gr2, log\\_floor, modulus\\_half, ",
+   "after": "\\witness[\\testref{T34}, \\testref{T35}, \\testref{T169--T171}, \\testref{T178}, \\testref{T231}, mode\\_is\\_cell, gleason\\_dimension, saturation, catalan\\_patterns, dim\\_Gr2, log\\_floor, modulus\\_half, kp\\_tau\\_pos]{P}"
+  },
+  {
+   "line": 2978,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{complementary\\_planes, bridge\\_groupoid, clock\\_ratio, modulus\\_half, fragments, page\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 2978"
+  },
+  {
+   "line": 2978,
+   "class": "P",
+   "before": "\\tier{P} (tests T14, T31--T33, T42, T50, T275) \\Lean{complementary\\_planes, bridge\\_groupoid, clock\\_ratio, modulus\\_half, fragments, page\\_value}",
+   "after": "\\witness[\\testref{T14}, \\testref{T31--T33}, \\testref{T42}, \\testref{T50}, \\testref{T275}, complementary\\_planes, bridge\\_groupoid, clock\\_ratio, modulus\\_half, fragments, page\\_value]{P}"
+  },
+  {
+   "line": 3006,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{floor\\_of\\_fall, accelerated\\_level, acceleration\\_lowers\\_level, entropy\\_period, transport\\_groupoid, earth\\_level\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 3006"
+  },
+  {
+   "line": 3006,
+   "class": "P",
+   "before": "\\tier{P} (tests T179, T199--T202, T229, T230) \\Lean{floor\\_of\\_fall, accelerated\\_level, acceleration\\_lowers\\_level, entropy\\_period, transport\\_groupoid, eart",
+   "after": "\\witness[\\testref{T179}, \\testref{T199--T202}, \\testref{T229}, \\testref{T230}, floor\\_of\\_fall, accelerated\\_level, acceleration\\_lowers\\_level, entropy\\_period, transport\\_groupoid, earth\\_level\\_value]{P}"
+  },
+  {
+   "line": 3036,
+   "class": "P",
+   "before": "\\tier{P} for the tension and the junction condition is that of~\\cite{CW6}",
+   "after": "\\witness{P}"
+  },
+  {
+   "line": 3116,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{pf\\_simple, ray\\_dimensions, pf\\_sphereBivector, sphereBivector\\_quaternionic, sphereBivector\\_J\\_sq}",
+   "after": "ids moved into the tag of the \\tier{P} at line 3116"
+  },
+  {
+   "line": 3116,
+   "class": "P",
+   "before": "\\tier{P} (tests T128, T130, T138) \\Lean{pf\\_simple, ray\\_dimensions, pf\\_sphereBivector, sphereBivector\\_quaternionic, sphereBivector\\_J\\_sq}",
+   "after": "\\witness[\\testref{T128}, \\testref{T130}, \\testref{T138}, pf\\_simple, ray\\_dimensions, pf\\_sphereBivector, sphereBivector\\_quaternionic, sphereBivector\\_J\\_sq]{P}"
+  },
+  {
+   "line": 3134,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{pf\\_signature, cat\\_totally\\_positive, total\\_positivity, reflection\\_positivity, transfer\\_gap}",
+   "after": "ids moved into the tag of the \\tier{P} at line 3134"
+  },
+  {
+   "line": 3134,
+   "class": "P",
+   "before": "\\tier{P} (tests T156--T158, T232, T233) \\Lean{pf\\_signature, cat\\_totally\\_positive, total\\_positivity, reflection\\_positivity, transfer\\_gap}",
+   "after": "\\witness[\\testref{T156--T158}, \\testref{T232}, \\testref{T233}, pf\\_signature, cat\\_totally\\_positive, total\\_positivity, reflection\\_positivity, transfer\\_gap]{P}"
+  },
+  {
+   "line": 3147,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{kernel\\_mass, twisted\\_vacuum, kernel\\_laplacian}",
+   "after": "ids moved into the tag of the \\tier{P} at line 3147"
+  },
+  {
+   "line": 3147,
+   "class": "P",
+   "before": "\\tier{P} (tests T105, T242) \\Lean{kernel\\_mass, twisted\\_vacuum, kernel\\_laplacian}",
+   "after": "\\witness[\\testref{T105}, \\testref{T242}, kernel\\_mass, twisted\\_vacuum, kernel\\_laplacian]{P}"
+  },
+  {
+   "line": 3161,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{clausius\\_horizon, heat\\_sign, omega\\_lambda, horizon\\_growth, levels\\_per\\_hubble\\_time, critical\\_mass}",
+   "after": "ids moved into the tag of the \\tier{P} at line 3161"
+  },
+  {
+   "line": 3161,
+   "class": "P",
+   "before": "\\tier{P} (tests T326--T328) \\Lean{clausius\\_horizon, heat\\_sign, omega\\_lambda, horizon\\_growth, levels\\_per\\_hubble\\_time, critical\\_mass}",
+   "after": "\\witness[\\testref{T326--T328}, clausius\\_horizon, heat\\_sign, omega\\_lambda, horizon\\_growth, levels\\_per\\_hubble\\_time, critical\\_mass]{P}"
+  },
+  {
+   "line": 3194,
+   "class": "Lean (folded into the tag)",
+   "before": "\\Lean{israel\\_jump, Lam\\_zero, burst\\_if\\_anchored\\_beyond, kink\\_eq, slopes\\_after\\_shells, local\\_constants, two\\_readings, curvature\\_levels\\_value}",
+   "after": "ids moved into the tag of the \\tier{P} at line 3194"
+  },
+  {
+   "line": 3194,
+   "class": "P",
+   "before": "\\tier{P} for items 1--3 and the identities of item~4 \\Lean{israel\\_jump, Lam\\_zero, burst\\_if\\_anchored\\_beyond, kink\\_eq, slopes\\_after\\_shells, local\\_constan",
+   "after": "\\witness[israel\\_jump, Lam\\_zero, burst\\_if\\_anchored\\_beyond, kink\\_eq, slopes\\_after\\_shells, local\\_constants, two\\_readings, curvature\\_levels\\_value]{P}"
+  },
+  {
+   "line": 3194,
+   "class": "N",
+   "before": "\\tier{N} for its count (tests T317--T325)",
+   "after": "\\witness[\\testref{T317--T325}]{N}"
+  },
+  {
+   "line": 3504,
+   "class": "Lean (standalone)",
+   "before": "\\Lean{complementary\\_planes}",
+   "after": "\\witness[complementary\\_planes]{P}"
+  }
+ ],
+ "notes": [
+  "R: 62 sites, token deleted; 47 needed a grammar repair (verb dropped, comma/whitespace)",
+  "L: 26 sites, mark deleted and citation kept; the scope phrase completed into a clause (MRG-003 §4.2 route)",
+  "notation-box four-tier row deleted (was line 308)",
+  "ssec:m-units four-tier legend retired: L/R rows gone, P/N rows superseded by the gloss (pointer kept); the import sentence and the own-file bracket clause are prose, not legend, and are kept as they stand (the mark inside the import sentence converted to \\witness{P})",
+  "the two compatibility shims (and their @-scope block) dropped: their call sites reach 0",
+  "suite-not-slow region: 319 -> 356 (the measured total: 348 T + 8 R)",
+  "the gloss head comment re-stated: W7 has now placed it",
+  "gloss moved from before \\section{Introduction} (364 lines before the first mark) to immediately before the paragraph that carries the first mark",
+  "site 860: two tags, each name set beside the citation that carries it (contract §6.5 rule 1; the same sentence in MRG-003)",
+  "sites 928/931: two tags, each external name set beside its own citation",
+  "grammar after the token cuts: 8 sites (7 retired R lost their predicate, 1 retired L broke the list at 3067) repaired with the class word only; the wording around them is the author's, byte for byte"
+ ],
+ "residues": [
+  [
+   "space before period",
+   1248,
+   "_{\\sigma},\\qquad w(\\sigma+1)=w(\\sigma)+w(\\sigma-1) . \\end{equation} \\witness[\\te"
+  ],
+  [
+   "space before period",
+   2016,
+   "on}\\label{eq:r3-stokes}   S_1=\\tanh(2n\\log\\golden) . \\end{equation}  \\witness[\\t"
+  ]
+ ],
+ "census": {
+  "tier_marks_left": 0,
+  "lean_calls_left": 0,
+  "witness_marks": 105,
+  "testref_occurrences": 210,
+  "testref_distinct": 204,
+  "by_class": {
+   "P": 71,
+   "N": 21,
+   "Lean_standalone": 1,
+   "Lean_folded": 60,
+   "bare": 11,
+   "with_ids": 81
+  },
+  "sites_reported": 245,
+  "residues": 2
+ }
+}
