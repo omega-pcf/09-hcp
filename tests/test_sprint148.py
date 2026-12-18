@@ -146,7 +146,7 @@ def _T327():
 def _T328():
     """The manuscript states the 10³⁹ the check brackets."""
     assert "$10^{39}$ times the critical mass" in _tex()
-    assert "(tests T326--T328)" in _tex()
+    assert "\\testref{T326--T328}" in _tex()
 
 
 def _T329():
@@ -182,23 +182,26 @@ def _T331():
 def test_T312():
     """T312 — sprint148 (dS y AdS con el mismo |Λ|)."""
     assert value("T312"), statement("T312")
-    assert "Lorentzian signature (test T312)" in _tex()
+    # W7 folded the parenthetical ids into the mark's bracket: the id and the
+    # claim now share the sentence through the tag and the prose list.
+    assert "\\testref{T312}" in _tex()
+    assert "the signs in Lorentzian signature" in _tex()
 
 def test_T313():
     """T313 — sprint148 (estabilizador de Θ de dimensión 10)."""
     assert value("T313"), statement("T313")
-    assert "(tests T212, T313)" in _tex()
+    assert "\\testref{T212}, \\testref{T313}" in _tex()
 
 def test_T314():
     """T314 — sprint148 (la celda ħ_σ = 2/F_(σ+4))."""
     assert value("T314"), statement("T314")
-    assert "(tests T193, T257--T259, T277, T314)" in _tex()
+    assert "\\testref{T193}, \\testref{T257--T259}, \\testref{T277}, \\testref{T314}" in _tex()
     assert _enunciado("T314").startswith("T314 ")
 
 def test_T315():
     """T315 — sprint148 (σ_t ∝ Λ, solo d = 4 cierra ΛS)."""
     assert value("T315"), statement("T315")
-    assert "(tests T239--T241, T315, T316)" in _tex()
+    assert "\\testref{T239--T241}, \\testref{T315}, \\testref{T316}" in _tex()
     assert _enunciado("T315").startswith("T315 ")
 
 def test_T316():
@@ -257,7 +260,7 @@ def test_T325():
 def test_T326():
     """T326 — sprint148 (Clausius con p = −ρ da cero)."""
     assert value("T326"), statement("T326")
-    assert "(tests T326--T328)" in _tex()
+    assert "\\testref{T326--T328}" in _tex()
 
 def test_T327():
     """T327 — sprint148 (0.75 niveles bajo su capacidad, 1.89 por tiempo de Hubble)."""

@@ -8,7 +8,7 @@ On top of the value each test carries the W6 cross-checks of the check it names,
 * the value is recomputed here from first principles (its own closed form — the recurrence that defines Lucas, the gcd that defines a Ford circle, the count of the `Z[ω]` nodes — never by calling the delivered code);
 * where `main.tex` states the value, the manuscript's own string is parsed and compared with it.
 
-The token in the test name is the id the manuscript cites (`\tier{N} (test T333)`, `\tier{N} (test T342)`) and the id T266's coverage check reads.
+The token in the test name is the id the manuscript cites (`\witness[\testref{T333}]{N}`, `\witness[\testref{T342}]{N}` since W7 folded the flat mentions into the mark's brackets) and the id T266's coverage check reads.
 """
 from __future__ import annotations
 
@@ -89,7 +89,7 @@ def _T333():
     assert _floats(_line("T333 radios")) == esperado, _line("T333 radios")
     # the manuscript asserts the claim qualitatively at the T333 sentence
     # (it does not restate 2/√3 as a decimal), so the sentence is what is parsed
-    assert "the icosahedron the golden step on the same rays \\tier{N} (test T333)" in _tex()
+    assert "the icosahedron the golden step on the same rays \\witness[\\testref{T333}]{N}" in _tex()
 
 
 def _T334():
@@ -146,7 +146,7 @@ def _T339():
     assert _line("T339 cúspides") == "T339 cúspides [5, 10, 10, 20, 30, 60] clases [5, 10, 10, 10, 10, 12]"
     # the manuscript asserts the twelve classes at the T339 sentence
     tex = _tex()
-    i = tex.index("(test T339)")
+    i = tex.index("\\testref{T339}")  # W7: the flat mention now lives in the mark's bracket
     assert "twelve vertices" in tex[max(0, i - 400):i]
 
 
@@ -193,7 +193,7 @@ def _T345():
     assert (n13, n37) == (13, 37), (n13, n37)
     assert _line("T345 haces") == "T345 haces 13 37"
     tex = _tex()
-    i = tex.index("(test T345)")
+    i = tex.index("\\testref{T345}")  # W7: the flat mention now lives in the mark's bracket
     cerca = tex[max(0, i - 500):i]
     assert "$13$ beams" in cerca and "there are $37$" in cerca
 
