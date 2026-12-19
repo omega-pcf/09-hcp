@@ -4494,7 +4494,7 @@ export interface PackageMetadata {
   /**
    * Exact body of \keywords{...} in main.tex (parity-gated by keywords-parity.test.ts).
    */
-  keywordsPrinted: string;
+  keywordsPrinted?: string;
   /**
    * Optional Zenodo-flavoured description (may carry HTML); overrides `abstract` in .zenodo.json.
    */
@@ -4503,6 +4503,14 @@ export interface PackageMetadata {
    * ISO 639 code of the work (e.g. `eng`). Feeds .zenodo.json `language`.
    */
   language: string;
+  /**
+   * The UTC calendar date of the release instant, written ONCE by the release path (scripts/tasks/release-date.ts, from the SOURCE_DATE_EPOCH stamp of scripts/release.ts) and PROJECTED by every build into CITATION.cff `date-released` and .zenodo.json `publication_date` - never computed from the wall clock (DEC-002 Option A). Before the next release it holds the date of the last release.
+   */
+  dateReleased: string;
+  /**
+   * Static Received date of page 1 - the publication_date of the first Zenodo deposit (records 25225158/25255534). Projected into the id="received" region of main.tex by selfcitations.ts; `pnpm run validate` fails when the printed value and this field disagree (DEC-002). Never updated by a build.
+   */
+  receivedDate: string;
   /**
    * Canonical deposit type of the work. Each adapter maps it to its own vocabulary (Zenodo: upload_type=publication + publication_type=preprint). The enum is schema-gated on purpose: extending it is a deliberate two-file edit (schema + adapter map), never an accident — the 2026-07 Zenodo type flip-flop (SPEC-006 §10.1).
    */
@@ -4606,6 +4614,35 @@ export interface PackageMetadata {
 }
 
 
+// --- package.json artifacts (multi-artifact build spec §2) ---
+
+/**
+ * One entry of package.json's top-level `artifacts` array (multi-artifact build spec §2). The array is the single declaration of what this repository renders: no script may name a tex file or a PDF path literal again. Absent/empty resolves to the transition default (one artifact, source main.tex, spec §5).
+ */
+export interface ArtifactConfig {
+  /**
+   * Stable slug for logs, tests, error messages and docs. Unique within the array.
+   */
+  id: string;
+  /**
+   * Root-relative tex path. Exactly one artifact may be main.tex (the family's manuscript anchor); it is also the default source when artifacts is absent (spec §5).
+   */
+  source: string;
+  /**
+   * Build filename stem: the artifact renders to build/<output>-v<version>.pdf. `document` preserves the historical build/document-v*.pdf name for the primary.
+   */
+  output: string;
+  /**
+   * Verbatim body of this document's \keywords{...} line; the two documents print DIFFERENT keyword lines, so this is per artifact, not per work (gate: keywords-parity.test.ts iterates the list).
+   */
+  keywordsPrinted: string;
+  /**
+   * OPTIONAL: the image files THIS artifact consumes (paths under images/). Absent/empty = the artifact uses no figure. A gate proves each listed file exists, every \includegraphics of the artifact resolves inside its list, and no file is claimed by two artifacts (spec §8 T10).
+   */
+  figures?: string[];
+}
+
+
 // --- Manual Extensions & Citestyle Integration ---
 
 import type { CslItem } from '@citestyle/types';
@@ -4622,7 +4659,7 @@ export interface CitationMetadataState {
 export interface ReleaseConfig {
   version: string;
   buildDir: string;
-  sourceTex: string;
-  outputPdf: string;
   checksumsFile: string;
+  /** Resolved, ordered artifact list (package.json `artifacts`, or the `main.tex` default). */
+  artifacts: ArtifactConfig[];
 }
