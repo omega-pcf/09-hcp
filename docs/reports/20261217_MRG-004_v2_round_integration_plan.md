@@ -1,7 +1,7 @@
 # MRG-004 — Plan for integrating author round 261217-hcp (manuscript v2)
 
 - Date: 2026-12-17
-- Status: plan (waves not yet applied)
+- Status: **applied** — all eight waves landed; the close is recorded in the Wave W8 section below
 - Provenance: `~/Downloads/261217-hcp/` — five artifacts, sha256 recorded in the intake probe (below); extracted to scratch `round261217/` (`paper/`, `laminas/`, `full/`, `probe/`).
 - Baseline for the three-way: `a165662 chore: add manuscript sources as received` (the v1 received tex `holographic_celestial_palace.tex`, 480,939-byte script) against the integrated `main.tex` at HEAD (`488a2c4`).
 
