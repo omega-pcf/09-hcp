@@ -1,5 +1,6 @@
 cff-version: 1.2.0
-message: If you use this software, please cite it using these metadata.
+message: For the manuscript, cite the preferred-citation entry below; for this
+  software, cite the metadata in this file.
 title: "The holographic celestial palace: Between Palatial Twistor Theory,
   Celestial Holography and the 𝔽₁ Programme"
 type: software
@@ -3406,3 +3407,27 @@ references:
     type: article
     volume: "2011"
 doi: 10.5281/zenodo.25304931
+preferred-citation:
+  type: article
+  title: "The holographic celestial palace: Between Palatial Twistor Theory,
+    Celestial Holography and the 𝔽₁ Programme"
+  authors:
+    - family-names: González García
+      given-names: Jorge Armando
+      orcid: https://orcid.org/0009-0000-2845-5486
+      affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+        Division, Naucalpan de Juárez, State of Mexico, Mexico
+    - family-names: González García
+      given-names: Víctor Manuel
+      orcid: https://orcid.org/0009-0009-0935-2954
+      affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+        Division, Naucalpan de Juárez, State of Mexico, Mexico
+    - family-names: Dressler Pérez
+      given-names: Itzel Marion
+      affiliation: Independent Researcher
+    - family-names: García Ordóñez
+      given-names: Luz María
+      affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+        Division, Naucalpan de Juárez, State of Mexico, Mexico
+  year: 2026
+  doi: 10.5281/zenodo.25304931
