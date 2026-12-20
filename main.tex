@@ -147,7 +147,7 @@
 % Colour is ONE branch for the whole mark (S6), the letter and the ids in
 % the class colour; the sizes are the family rule 13/15 (CVR-001 TYP-4):
 % the letter in \footnotesize, the ids in \small tt, upright.
-\def\witness@inside#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[\tierids{#1}]}}
+\def\witness@inside#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[{\upshape\small\ttfamily\tierids{#1}}]}}
 % raw internal names: the bracket is set in tt, with breakable underscores
 \def\witness@names#1#2{{\normalfont\footnotesize\bfseries\markcol{#2}#2[{\upshape\small\ttfamily\tierids{#1}}]}}
 \newcommand{\witness}[2][]{%
