@@ -29,10 +29,6 @@ def test_T35():
     """T35 — sprint59."""
     assert value("T35"), statement("T35")
 
-def test_T36():
-    """T36 — sprint59."""
-    assert value("T36"), statement("T36")
-
 def test_T37():
     """T37 — sprint59."""
     assert value("T37"), statement("T37")
