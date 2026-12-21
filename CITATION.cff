@@ -88,6 +88,7 @@ references:
     year: 1959
     issue: "4"
     journal: Physical Review
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "1041"
     end: "1045"
     type: article
@@ -104,6 +105,7 @@ references:
     year: 1960
     issue: "2"
     journal: Annals of Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "171"
     end: "201"
     type: article
@@ -121,6 +123,7 @@ references:
       Fields"
     date-published: 1984-01-01
     year: 1984
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     publisher:
       name: Cambridge University Press
     type: book
@@ -137,6 +140,7 @@ references:
       Geometry"
     date-published: 1986-01-01
     year: 1986
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     publisher:
       name: Cambridge University Press
     type: book
@@ -154,7 +158,8 @@ references:
     journal: Gravitation and Geometry
     notes: "No DOI for this chapter: Crossref's bibliographic search returns no
       match, and OpenAlex (record W7248953588, sourced from zbMATH 4071799)
-      lists it as a 1987 book part without a DOI."
+      lists it as a 1987 book part without a DOI. Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     publisher:
       name: Bibliopolis
     type: generic
@@ -170,6 +175,7 @@ references:
     year: 1961
     issue: "3"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "290"
     end: "291"
     type: article
@@ -186,6 +192,7 @@ references:
     year: 1967
     issue: "2"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "345"
     end: "366"
     type: article
@@ -204,6 +211,7 @@ references:
     year: 1973
     issue: "4"
     journal: Physics Reports
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "241"
     end: "315"
     type: article
@@ -220,6 +228,7 @@ references:
     year: 1931
     issue: "1"
     journal: Mathematische Annalen
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "637"
     end: "665"
     type: article
@@ -236,6 +245,7 @@ references:
     year: 1969
     issue: "1"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "38"
     end: "39"
     type: article
@@ -252,6 +262,7 @@ references:
     year: 1976
     issue: "1"
     journal: General Relativity and Gravitation
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "31"
     end: "52"
     type: article
@@ -273,6 +284,7 @@ references:
     issue: "2206"
     journal: "Proceedings of the Royal Society A: Mathematical, Physical and
       Engineering Sciences"
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "20170530"
     type: article
     volume: "473"
@@ -288,6 +300,7 @@ references:
     year: 1977
     issue: "2"
     journal: Physics Letters A
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "81"
     end: "82"
     type: article
@@ -310,6 +323,7 @@ references:
     year: 1978
     issue: "3"
     journal: Physics Letters A
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "185"
     end: "187"
     type: article
@@ -332,6 +346,7 @@ references:
     year: 1975
     issue: "1"
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "85"
     end: "87"
     type: article
@@ -349,6 +364,7 @@ references:
     issue: "2047"
     journal: "Philosophical Transactions of the Royal Society A: Mathematical,
       Physical and Engineering Sciences"
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "20140237"
     type: article
     volume: "373"
@@ -366,7 +382,7 @@ references:
     year: 2021
     issue: 1-2
     journal: The Quarterly Journal of Mathematics
-    notes: arXiv:2012.02823
+    notes: "arXiv:2012.02823. Registry check: Crossref, 2026-12-21; fields match."
     start: "417"
     end: "454"
     type: article
@@ -386,7 +402,8 @@ references:
     date-published: 2021-01-01
     year: 2021
     journal: arXiv
-    notes: Preprint; arXiv:2104.14306
+    notes: "Preprint; arXiv:2104.14306. Registry check: DataCite, 2026-12-21; fields
+      match."
     type: article
   - authors:
       - family-names: González García
@@ -406,7 +423,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint
+    notes: "Preprint. Registry check: DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: González García
@@ -428,8 +445,9 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: In preparation (2026) as cited in the manuscript; deposited on Zenodo on
-      2026-12-04 as a preprint.
+    notes: "In preparation (2026) as cited in the manuscript; deposited on Zenodo on
+      2026-12-04 as a preprint. Registry check: DataCite, 2026-12-21; fields
+      match."
     type: article
   - authors:
       - family-names: González García
@@ -449,8 +467,9 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: In preparation (2026) as cited in the manuscript; deposited on Zenodo on
-      2026-12-15 as a preprint.
+    notes: "In preparation (2026) as cited in the manuscript; deposited on Zenodo on
+      2026-12-15 as a preprint. Registry check: DataCite, 2026-12-21; fields
+      match."
     type: article
   - authors:
       - family-names: González García
@@ -470,7 +489,7 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint
+    notes: "Preprint. Registry check: DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Manin
@@ -487,8 +506,9 @@ references:
     year: 2013
     issue: "4"
     journal: P-Adic Numbers, Ultrametric Analysis, and Applications
-    notes: Cite key Manin2014; the venue published the article in 2013 (issue 4);
-      preprint arXiv:1312.5160.
+    notes: "Cite key Manin2014; the venue published the article in 2013 (issue 4);
+      preprint arXiv:1312.5160. Registry check: Crossref, 2026-12-21; fields
+      match."
     start: "313"
     end: "325"
     type: article
@@ -503,7 +523,8 @@ references:
     journal: Quanta of Maths
     notes: "No DOI for the chapter in Crossref — DOI: UNVERIFIABLE (Crossref has no
       DOI deposit for this chapter, so no DOI could be verified and none is
-      recorded); preprint version arXiv:0809.1564."
+      recorded); preprint version arXiv:0809.1564. Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     publisher:
       name: American Mathematical Society
     start: "385"
@@ -520,6 +541,7 @@ references:
     date-published: 2004-01-01
     year: 2004
     journal: The Legacy of Niels Henrik Abel
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     publisher:
       name: Springer
     start: "685"
@@ -541,6 +563,7 @@ references:
     year: 1998
     issue: "02"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "003"
     type: article
     volume: "1998"
@@ -556,6 +579,7 @@ references:
     year: 1995
     issue: "7"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "1260"
     type: article
     volume: "75"
@@ -573,7 +597,8 @@ references:
     date-published: 2001-01-01
     year: 2001
     journal: arXiv
-    notes: Preprint; arXiv:hep-th/0106109
+    notes: "Preprint; arXiv:hep-th/0106109. Registry check: DataCite, 2026-12-21;
+      fields match."
     type: article
   - authors:
       - family-names: Chandrasekaran
@@ -593,6 +618,7 @@ references:
     year: 2023
     issue: "2"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "082"
     type: article
     volume: "2023"
@@ -610,6 +636,7 @@ references:
     year: 1977
     issue: "10"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "2738"
     type: article
     volume: "15"
@@ -626,8 +653,9 @@ references:
     year: 1968
     issue: "1"
     journal: Il Nuovo Cimento A
-    notes: SpringerLink's 14 January 2016 date marks the digitization; the landing
-      page cites Volume 57, pages 190-197 (1968), the cited edition.
+    notes: "SpringerLink's 14 January 2016 date marks the digitization; the landing
+      page cites Volume 57, pages 190-197 (1968), the cited edition. Registry
+      check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "190"
     end: "197"
     type: article
@@ -643,6 +671,7 @@ references:
     date-published: 1973-01-01
     year: 1973
     journal: Proceedings of Symposia in Pure Mathematics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     publisher:
       name: American Mathematical Society
       city: Providence
@@ -662,6 +691,7 @@ references:
     year: 1987
     issue: "177"
     journal: Mathematics of Computation
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "273"
     end: "308"
     type: article
@@ -682,7 +712,7 @@ references:
     year: 2010
     issue: "6"
     journal: Physical Review Letters
-    notes: arXiv:1004.0476
+    notes: "arXiv:1004.0476. Registry check: Crossref, 2026-12-21; fields match."
     start: "061602"
     type: article
     volume: "105"
@@ -698,6 +728,7 @@ references:
     year: 1925
     issue: "3"
     journal: Annales de Physique
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "22"
     end: "128"
     type: article
@@ -726,6 +757,7 @@ references:
     year: 2013
     issue: "6119"
     journal: Science
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "554"
     end: "557"
     type: article
@@ -742,6 +774,7 @@ references:
     year: 1996
     issue: "5"
     journal: General Relativity and Gravitation
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "581"
     end: "600"
     type: article
@@ -758,6 +791,7 @@ references:
     year: 2014
     issue: "5"
     journal: Foundations of Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "557"
     end: "575"
     type: article
@@ -780,7 +814,8 @@ references:
     date-published: 2021-01-01
     year: 2021
     journal: arXiv
-    notes: Preprint; Snowmass 2021 white paper; arXiv:2111.11392
+    notes: "Preprint; Snowmass 2021 white paper; arXiv:2111.11392. Registry check:
+      DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Pasterski
@@ -798,6 +833,7 @@ references:
     year: 2017
     issue: "6"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "065026"
     type: article
     volume: "96"
@@ -813,6 +849,7 @@ references:
     year: 1965
     issue: 2B
     journal: Physical Review
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: B516
     end: B524
     type: article
@@ -836,7 +873,8 @@ references:
     notes: "Bibitem venue Phys. Rev. Lett. 119 (2017) 261602 is the paper 'Color
       memory: a Yang–Mills analog of gravitational wave memory' (cited
       separately as PRS2017color); this title and these authors resolve to Phys.
-      Rev. D 100, 085017 (2019)."
+      Rev. D 100, 085017 (2019). Registry check: Crossref, 2026-12-21; fields
+      match."
     start: "085017"
     type: article
     volume: "100"
@@ -856,6 +894,7 @@ references:
     year: 2019
     issue: "05"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "121"
     type: article
     volume: "2019"
@@ -879,7 +918,8 @@ references:
     date-published: 2019-01-01
     year: 2019
     journal: arXiv
-    notes: Preprint; arXiv:1910.07424; cited for eqs. (15) and (29)
+    notes: "Preprint; arXiv:1910.07424; cited for eqs. (15) and (29). Registry
+      check: DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Pasterski
@@ -897,7 +937,7 @@ references:
     year: 2021
     issue: "11"
     journal: Journal of High Energy Physics
-    notes: arXiv:2105.03516
+    notes: "arXiv:2105.03516. Registry check: Crossref, 2026-12-21; fields match."
     start: "072"
     type: article
     volume: "2021"
@@ -917,7 +957,7 @@ references:
     year: 2021
     issue: "12"
     journal: Journal of High Energy Physics
-    notes: arXiv:2108.11422
+    notes: "arXiv:2108.11422. Registry check: Crossref, 2026-12-21; fields match."
     start: "166"
     type: article
     volume: "2021"
@@ -934,7 +974,8 @@ references:
     year: 2021
     issue: "22"
     journal: Physical Review Letters
-    notes: arXiv:2105.14346
+    notes: "arXiv:2105.14346. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "221601"
     type: article
     volume: "127"
@@ -953,7 +994,8 @@ references:
     date-published: 2022-01-01
     year: 2022
     journal: "Symmetry, Integrability and Geometry: Methods and Applications"
-    notes: arXiv:2110.06066
+    notes: "arXiv:2110.06066. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "016"
     type: article
     volume: "18"
@@ -971,7 +1013,8 @@ references:
     year: 2024
     issue: "22"
     journal: Physical Review Letters
-    notes: arXiv:2312.00876
+    notes: "arXiv:2312.00876. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "221602"
     type: article
     volume: "132"
@@ -997,6 +1040,7 @@ references:
     year: 2024
     issue: "07"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "010"
     type: article
     volume: "2024"
@@ -1012,7 +1056,8 @@ references:
     year: 2004
     issue: 1-3
     journal: Communications in Mathematical Physics
-    notes: arXiv:hep-th/0312171; §3
+    notes: "arXiv:hep-th/0312171; §3. Registry check: Crossref, 2026-12-21; fields
+      match."
     start: "189"
     end: "258"
     type: article
@@ -1033,6 +1078,7 @@ references:
     year: 2004
     issue: "2"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "026009"
     type: article
     volume: "70"
@@ -1049,7 +1095,7 @@ references:
     date-published: 2018-01-01
     year: 2018
     journal: Nuclear Physics B
-    notes: arXiv:1806.05688
+    notes: "arXiv:1806.05688. Registry check: Crossref, 2026-12-21; fields match."
     start: "388"
     end: "411"
     type: article
@@ -1068,6 +1114,7 @@ references:
     year: 2011
     issue: "12"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "105"
     type: article
     volume: "2011"
@@ -1087,6 +1134,7 @@ references:
     year: 1986
     issue: "1"
     journal: Nuclear Physics B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "1"
     end: "23"
     type: article
@@ -1105,7 +1153,7 @@ references:
     year: 2022
     issue: "3"
     journal: Annals of Mathematics
-    notes: arXiv:1905.08229
+    notes: "arXiv:1905.08229. Registry check: Crossref, 2026-12-21; fields match."
     start: "1135"
     end: "1275"
     type: article
@@ -1124,6 +1172,7 @@ references:
     year: 1996
     issue: "10"
     journal: Journal of Modern Optics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "2139"
     end: "2164"
     type: article
@@ -1143,6 +1192,7 @@ references:
     year: 1980
     issue: "3"
     journal: "Physica D: Nonlinear Phenomena"
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "267"
     end: "290"
     type: article
@@ -1171,7 +1221,8 @@ references:
     year: 2017
     issue: "21"
     journal: Physical Review Letters
-    notes: arXiv:1607.00901
+    notes: "arXiv:1607.00901. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "215304"
     type: article
     volume: "119"
@@ -1190,6 +1241,7 @@ references:
     year: 2021
     issue: "2"
     journal: Journal of Imaging
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "40"
     type: article
     volume: "7"
@@ -1200,7 +1252,9 @@ references:
       fünften Grade
     date-published: 1884-01-01
     year: 1884
-    notes: Original Teubner edition, Leipzig 1884; pre-DOI book, no DOI exists
+    notes: "Original Teubner edition, Leipzig 1884; pre-DOI book, no DOI exists.
+      Registry check: Crossref and DataCite, 2026-12-21; discrepancy reported
+      (CIT-003)."
     publisher:
       name: Teubner
     type: book
@@ -1215,7 +1269,7 @@ references:
     date-published: 2013-01-01
     year: 2013
     journal: Journal of High Energy Physics
-    notes: arXiv:0905.1473
+    notes: "arXiv:0905.1473. Registry check: Crossref, 2026-12-21; fields match."
     start: "135"
     type: article
     volume: "05"
@@ -1231,6 +1285,7 @@ references:
     year: 2006
     issue: "2"
     journal: Proceedings of the London Mathematical Society
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "345"
     end: "380"
     type: article
@@ -1249,6 +1304,7 @@ references:
     year: 2003
     issue: "1"
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "63"
     end: "121"
     type: article
@@ -1272,7 +1328,7 @@ references:
     date-published: 2014-01-01
     year: 2014
     journal: Journal of High Energy Physics
-    notes: arXiv:1305.1617
+    notes: "arXiv:1305.1617. Registry check: Crossref, 2026-12-21; fields match."
     start: "091"
     type: article
     volume: "01"
@@ -1290,6 +1346,7 @@ references:
     year: 1980
     issue: "2"
     journal: Indiana University Mathematics Journal
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "191"
     end: "204"
     type: article
@@ -1306,6 +1363,7 @@ references:
     year: 1981
     issue: "2"
     journal: Pacific Journal of Mathematics
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "415"
     end: "429"
     type: article
@@ -1327,6 +1385,7 @@ references:
     year: 1990
     issue: "5"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "1088"
     end: "1094"
     type: article
@@ -1344,7 +1403,7 @@ references:
     date-published: 2011-01-01
     year: 2011
     journal: Journal of High Energy Physics
-    notes: arXiv:1105.2565
+    notes: "arXiv:1105.2565. Registry check: Crossref, 2026-12-21; fields match."
     start: "007"
     type: article
     volume: "07"
@@ -1362,6 +1421,7 @@ references:
     year: 1980
     issue: "1"
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "23"
     end: "66"
     type: article
@@ -1378,6 +1438,7 @@ references:
     year: 1974
     issue: "8"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "2445"
     end: "2459"
     type: article
@@ -1398,7 +1459,7 @@ references:
     year: 2017
     issue: "26"
     journal: Physical Review Letters
-    notes: arXiv:1707.08016
+    notes: "arXiv:1707.08016. Registry check: Crossref, 2026-12-21; fields match."
     start: "261602"
     type: article
     volume: "119"
@@ -1416,6 +1477,7 @@ references:
     year: 1973
     issue: "2"
     journal: Communications in Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "83"
     end: "112"
     type: article
@@ -1434,6 +1496,7 @@ references:
     year: 1978
     issue: "3"
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "249"
     end: "251"
     type: article
@@ -1454,6 +1517,7 @@ references:
     year: 1998
     issue: 1-2
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "105"
     end: "114"
     type: article
@@ -1470,6 +1534,7 @@ references:
     year: 1998
     issue: "2"
     journal: Advances in Theoretical and Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "253"
     end: "291"
     type: article
@@ -1488,7 +1553,8 @@ references:
     journal: Journal of Mathematics and Mechanics
     notes: "Published in the Journal of Mathematics and Mechanics (zbMATH: J. Math.
       Mech. 6, 885-893, 1957); the DOI is registered by the Indiana University
-      Mathematics Journal, where the article is archived."
+      Mathematics Journal, where the article is archived. Registry check:
+      Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "885"
     end: "893"
     type: article
@@ -1506,6 +1572,7 @@ references:
     year: 1927
     issue: 3-4
     journal: Zeitschrift für Physik
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "172"
     end: "198"
     type: article
@@ -1516,8 +1583,9 @@ references:
     title: "Physics and Beyond: Encounters and Conversations"
     date-published: 1971-01-01
     year: 1971
-    notes: Translated by A. J. Pomerans from Der Teil und das Ganze (Piper, Munich,
-      1969).
+    notes: "Translated by A. J. Pomerans from Der Teil und das Ganze (Piper, Munich,
+      1969). Registry check: Crossref and DataCite, 2026-12-21; discrepancy
+      reported (CIT-003)."
     publisher:
       name: Harper & Row
     type: book
@@ -1527,11 +1595,12 @@ references:
     title: A Realist Theory of Science
     date-published: 1975-01-01
     year: 1975
-    notes: Also issued by Routledge, London (2008). No DOI exists for the cited 1975
-      Leeds Books printing (Crossref and DataCite searches); DOI
+    notes: "Also issued by Routledge, London (2008). No DOI exists for the cited
+      1975 Leeds Books printing (Crossref and DataCite searches); DOI
       10.4324/9780203090732 resolves to the Routledge e-book (eBook published 27
       January 2013) and is recorded here as the related edition, not as the
-      cited artefact.
+      cited artefact. Registry check: Crossref and DataCite, 2026-12-21; no DOI
+      record (negative title search)."
     publisher:
       name: Leeds Books
     type: book
@@ -1549,7 +1618,7 @@ references:
     year: 2009
     issue: "1"
     journal: Studies in Applied Mathematics
-    notes: arXiv:0902.4433
+    notes: "arXiv:0902.4433. Registry check: Crossref, 2026-12-21; fields match."
     start: "83"
     end: "151"
     type: article
@@ -1568,6 +1637,7 @@ references:
     year: 2012
     issue: "3"
     journal: Physical Review E
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "036305"
     type: article
     volume: "86"
@@ -1577,6 +1647,8 @@ references:
     title: "Cycles of Time: An Extraordinary New View of the Universe"
     date-published: 2010-01-01
     year: 2010
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: The Bodley Head
     type: book
@@ -1594,6 +1666,7 @@ references:
     year: 2014
     issue: "3"
     journal: Inventiones Mathematicae
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "637"
     end: "699"
     type: article
@@ -1610,6 +1683,7 @@ references:
     year: 2025
     issue: "6"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "066001"
     type: article
     volume: "111"
@@ -1628,6 +1702,7 @@ references:
     year: 1993
     issue: "9"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "1291"
     end: "1294"
     type: article
@@ -1652,6 +1727,7 @@ references:
     date-published: 2013-01-01
     year: 2013
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "062"
     type: article
     volume: "02"
@@ -1669,6 +1745,7 @@ references:
     year: 1997
     issue: "9"
     journal: Classical and Quantum Gravity
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: L163
     end: L168
     type: article
@@ -1687,6 +1764,7 @@ references:
     year: 1987
     issue: "2"
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "191"
     end: "194"
     type: article
@@ -1705,6 +1783,7 @@ references:
     year: 1987
     issue: "6118"
     journal: Nature
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "123"
     end: "125"
     type: article
@@ -1717,6 +1796,8 @@ references:
     year: 1958
     journal: Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös
       Nominatae, Sectio Mathematica
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     start: "127"
     end: "134"
     type: article
@@ -1733,6 +1814,7 @@ references:
     date-published: 1998-01-01
     year: 1998
     journal: Documenta Mathematica
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "163"
     end: "186"
     type: article
@@ -1747,6 +1829,7 @@ references:
     title: Trees
     date-published: 1980-01-01
     year: 1980
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     publisher:
       name: Springer
     type: book
@@ -1759,7 +1842,8 @@ references:
     journal: Salamfestschrift
     notes: "arXiv:gr-qc/9310026 (preprint, 1993); the cite key keeps the preprint
       year. Pages from INSPIRE: no Crossref or publisher record exists for the
-      chapter."
+      chapter. Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: World Scientific
     start: "284"
@@ -1777,6 +1861,7 @@ references:
     year: 1995
     issue: "11"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "6377"
     end: "6396"
     type: article
@@ -1789,8 +1874,9 @@ references:
     year: 1939
     issue: "1"
     journal: Electronics
-    notes: Pre-DOI trade journal (McGraw-Hill, January 1939); no record in Crossref
-      or OpenAlex, so no DOI could be added.
+    notes: "Pre-DOI trade journal (McGraw-Hill, January 1939); no record in Crossref
+      or OpenAlex, so no DOI could be added. Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     start: "29"
     end: "31"
     type: article
@@ -1813,9 +1899,10 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: The delivered bibitem cites version DOI 10.5281/zenodo.21731878 (1 August
-      2026); the record carries the concept DOI, as the family records of this
-      work do (02, 03, 07).
+    notes: "The delivered bibitem cites version DOI 10.5281/zenodo.21731878 (1
+      August 2026); the record carries the concept DOI, as the family records of
+      this work do (02, 03, 07). Registry check: DataCite, 2026-12-21;
+      discrepancy reported (CIT-003)."
     type: article
   - authors:
       - family-names: González García
@@ -1836,9 +1923,10 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: In preparation (2026), with the Spanish title and a single author, as
+    notes: "In preparation (2026), with the Spanish title and a single author, as
       cited in the manuscript; deposited on Zenodo on 2026-12-09 as a preprint
-      (the concept DOI of the 07-rep-wh deposit).
+      (the concept DOI of the 07-rep-wh deposit). Registry check: DataCite,
+      2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Costello
@@ -1854,7 +1942,7 @@ references:
     date-published: 2022-01-01
     year: 2022
     journal: Journal of High Energy Physics
-    notes: arXiv:2201.02595
+    notes: "arXiv:2201.02595. Registry check: Crossref, 2026-12-21; fields match."
     start: "193"
     type: article
     volume: "10"
@@ -1873,7 +1961,7 @@ references:
     date-published: 2023-01-01
     year: 2023
     journal: Journal of High Energy Physics
-    notes: arXiv:2305.09451
+    notes: "arXiv:2305.09451. Registry check: Crossref, 2026-12-21; fields match."
     start: "008"
     type: article
     volume: "09"
@@ -1891,6 +1979,7 @@ references:
     year: 1984
     issue: 4-5
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "357"
     end: "360"
     type: article
@@ -1909,6 +1998,7 @@ references:
     year: 1986
     issue: "3"
     journal: Progress of Theoretical Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "692"
     end: "705"
     type: article
@@ -1927,6 +2017,7 @@ references:
     year: 1977
     issue: "1"
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "117"
     end: "120"
     type: article
@@ -1943,7 +2034,7 @@ references:
     year: 1998
     issue: "2"
     journal: Advances in Theoretical and Mathematical Physics
-    notes: arXiv:hep-th/9711200
+    notes: "arXiv:hep-th/9711200. Registry check: Crossref, 2026-12-21; fields match."
     start: "231"
     end: "252"
     type: article
@@ -1959,7 +2050,7 @@ references:
     date-published: 2023-01-01
     year: 2023
     journal: arXiv
-    notes: arXiv:2310.04932
+    notes: "arXiv:2310.04932. Registry check: DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Bondi
@@ -1979,6 +2070,7 @@ references:
     issue: "1336"
     journal: Proceedings of the Royal Society of London. Series A. Mathematical and
       Physical Sciences
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "21"
     end: "52"
     type: article
@@ -1997,6 +2089,7 @@ references:
     issue: "1340"
     journal: Proceedings of the Royal Society of London. Series A. Mathematical and
       Physical Sciences
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "103"
     end: "126"
     type: article
@@ -2014,7 +2107,7 @@ references:
     date-published: 2003-01-01
     year: 2003
     journal: Nuclear Physics B
-    notes: arXiv:hep-th/0303006
+    notes: "arXiv:hep-th/0303006. Registry check: Crossref, 2026-12-21; fields match."
     start: "545"
     end: "593"
     type: article
@@ -2030,7 +2123,7 @@ references:
     date-published: 2014-01-01
     year: 2014
     journal: Journal of High Energy Physics
-    notes: arXiv:1312.2229
+    notes: "arXiv:1312.2229. Registry check: Crossref, 2026-12-21; fields match."
     start: "152"
     type: article
     volume: "07"
@@ -2051,7 +2144,7 @@ references:
     date-published: 2015-01-01
     year: 2015
     journal: Journal of High Energy Physics
-    notes: arXiv:1401.7026
+    notes: "arXiv:1401.7026. Registry check: Crossref, 2026-12-21; fields match."
     start: "151"
     type: article
     volume: "05"
@@ -2070,7 +2163,7 @@ references:
     date-published: 2016-01-01
     year: 2016
     journal: Journal of High Energy Physics
-    notes: arXiv:1502.06120
+    notes: "arXiv:1502.06120. Registry check: Crossref, 2026-12-21; fields match."
     start: "053"
     type: article
     volume: "12"
@@ -2092,7 +2185,7 @@ references:
     year: 2017
     issue: "12"
     journal: Physical Review Letters
-    notes: arXiv:1609.00282
+    notes: "arXiv:1609.00282. Registry check: Crossref, 2026-12-21; fields match."
     start: "121601"
     type: article
     volume: "119"
@@ -2105,7 +2198,8 @@ references:
     url: https://www.simonsfoundation.org/news/foundation-announces-the-simons-collaboration-on-celestial-holography
     date-published: 2023-01-01
     year: 2023
-    notes: 21 August 2023
+    notes: "21 August 2023. Registry check: Crossref and DataCite, 2026-12-21; no
+      DOI record (negative title search)."
     type: website
   - authors:
       - family-names: Scholze
@@ -2117,11 +2211,12 @@ references:
     url: https://math.bu.edu/people/jsweinst/Math274/ScholzeLectures.pdf
     date-published: 2014-01-01
     year: 2014
-    notes: Lecture notes, Berkeley, Fall 2014; notes by J. Weinstein, version of 29
+    notes: 'Lecture notes, Berkeley, Fall 2014; notes by J. Weinstein, version of 29
       January 2015; Figure 3 (the diamond with an incoming and an outgoing light
       beam). No register record; the URL is the draft hosted by J. Weinstein at
       Boston University, whose first page reads "Last updated on 29 Jan. 2015"
-      (fetched 2026-12-15).
+      (fetched 2026-12-15). Registry check: Crossref and DataCite, 2026-12-21;
+      no DOI record (negative title search).'
     type: generic
   - authors:
       - family-names: Scholze
@@ -2136,6 +2231,7 @@ references:
     collection-title: Annals of Mathematics Studies
     date-published: 2020-01-01
     year: 2020
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     publisher:
       name: Princeton University Press
     type: book
@@ -2155,7 +2251,8 @@ references:
     notes: "Deposited with the article: the v0.2.0 release minted the Zenodo record
       (version DOI 10.5281/zenodo.25304932, 2026-12-16). The concept DOI is
       recorded here — the stable one across versions, as the family records
-      them. Preprint, version 0.2.0"
+      them. Registry check: DataCite, 2026-12-21; discrepancy reported
+      (CIT-003). Preprint, version 0.2.0"
     type: generic
   - authors:
       - family-names: "'t Hooft"
@@ -2170,6 +2267,7 @@ references:
     year: 1981
     issue: "3"
     journal: Nuclear Physics B
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "455"
     end: "478"
     type: article
@@ -2186,6 +2284,7 @@ references:
     year: 1976
     issue: "3"
     journal: Physics Reports
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "245"
     end: "249"
     type: article
@@ -2202,6 +2301,7 @@ references:
     year: 1960
     issue: "6"
     journal: The American Mathematical Monthly
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "525"
     end: "532"
     type: article
@@ -2220,10 +2320,11 @@ references:
     year: 1992
     issue: "4"
     journal: Acta Arithmetica
-    notes: The publisher's article PDF and its running head print two authors,
+    notes: "The publisher's article PDF and its running head print two authors,
       Zhi-Hong Sun and Zhi-Wei Sun; the publisher's HTML metadata and the
       Crossref deposit record only Zhi-Wei Sun (the first author is missing from
-      the metadata). The delivered bibitem lists both.
+      the metadata). The delivered bibitem lists both. Registry check: Crossref,
+      2026-12-21; discrepancy reported (CIT-003)."
     start: "371"
     end: "388"
     type: article
@@ -2240,6 +2341,7 @@ references:
     title: "Aperiodic Order. Vol. 1: A Mathematical Invitation"
     date-published: 2013-01-01
     year: 2013
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     publisher:
       name: Cambridge University Press
     type: book
@@ -2254,7 +2356,7 @@ references:
     date-published: 2015-01-01
     year: 2015
     journal: Journal of High Energy Physics
-    notes: arXiv:1508.02554
+    notes: "arXiv:1508.02554. Registry check: Crossref, 2026-12-21; fields match."
     start: "098"
     type: article
     volume: "11"
@@ -2277,7 +2379,8 @@ references:
     year: 2010
     issue: 1-2
     journal: Nuclear Physics B
-    notes: arXiv:0712.1223; the cite key keeps the preprint year (venue year 2010).
+    notes: "arXiv:0712.1223; the cite key keeps the preprint year (venue year 2010).
+      Registry check: Crossref, 2026-12-21; fields match."
     start: "337"
     end: "364"
     type: article
@@ -2300,7 +2403,8 @@ references:
     year: 2009
     issue: 1-2
     journal: Nuclear Physics B
-    notes: arXiv:0803.1466; the cite key keeps the preprint year (venue year 2009).
+    notes: "arXiv:0803.1466; the cite key keeps the preprint year (venue year 2009).
+      Registry check: Crossref, 2026-12-21; fields match."
     start: "142"
     end: "173"
     type: article
@@ -2324,7 +2428,8 @@ references:
     year: 2018
     issue: "5"
     journal: JHEP
-    notes: arXiv:1711.09102
+    notes: "arXiv:1711.09102. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "096"
     type: article
     volume: "2018"
@@ -2345,7 +2450,7 @@ references:
     date-published: 2019-01-01
     year: 2019
     journal: arXiv
-    notes: arXiv:1912.11764
+    notes: "arXiv:1912.11764. Registry check: DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Loday
@@ -2359,6 +2464,7 @@ references:
     year: 2004
     issue: "3"
     journal: Arch. Math.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "267"
     end: "278"
     type: article
@@ -2369,6 +2475,8 @@ references:
     title: "Gödel, Escher, Bach: an Eternal Golden Braid"
     date-published: 1979-01-01
     year: 1979
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: Basic Books
     type: book
@@ -2384,6 +2492,7 @@ references:
     year: 2001
     issue: "8"
     journal: Amer. Math. Monthly
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "721"
     end: "728"
     type: article
@@ -2400,6 +2509,7 @@ references:
     year: 1991
     issue: "1"
     journal: Invent. Math.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "223"
     end: "243"
     type: article
@@ -2418,7 +2528,8 @@ references:
     year: 2001
     issue: "3"
     journal: Adv. Theor. Math. Phys.
-    notes: arXiv:hep-th/0201036
+    notes: "arXiv:hep-th/0201036. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "617"
     end: "650"
     type: article
@@ -2435,6 +2546,7 @@ references:
     year: 1989
     issue: "3"
     journal: Commun. Math. Phys.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "463"
     end: "483"
     type: article
@@ -2459,7 +2571,8 @@ references:
     year: 2017
     issue: "3"
     journal: Commun. Math. Phys.
-    notes: arXiv:1605.01061
+    notes: "arXiv:1605.01061. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "1019"
     end: "1059"
     type: article
@@ -2483,7 +2596,8 @@ references:
     year: 2018
     issue: "1"
     journal: Adv. Theor. Math. Phys.
-    notes: arXiv:1605.07639
+    notes: "arXiv:1605.07639. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "93"
     end: "176"
     type: article
@@ -2500,6 +2614,7 @@ references:
     year: 1963
     issue: "2"
     journal: Phys. Rev. Lett.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "66"
     end: "68"
     type: article
@@ -2515,6 +2630,7 @@ references:
     date-published: 1878-01-01
     year: 1878
     journal: J. reine angew. Math.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "1"
     end: "63"
     type: article
@@ -2531,6 +2647,7 @@ references:
     date-published: 1990-01-01
     year: 1990
     journal: Number Theory and Physics
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     publisher:
       name: Springer
     start: "276"
@@ -2551,6 +2668,7 @@ references:
     year: 2025
     issue: "7"
     journal: JHEP
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "281"
     type: article
     volume: "2025"
@@ -2569,6 +2687,7 @@ references:
     year: 2024
     issue: "12"
     journal: Axioms
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "862"
     type: article
     volume: "13"
@@ -2588,6 +2707,7 @@ references:
     year: 2017
     issue: "2"
     journal: Eur. Phys. J. C
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "123"
     type: article
     volume: "77"
@@ -2605,6 +2725,7 @@ references:
     year: 2015
     issue: "4"
     journal: Phys. Rev. D
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "044031"
     type: article
     volume: "91"
@@ -2623,7 +2744,7 @@ references:
     date-published: 2019-01-01
     year: 2019
     journal: arXiv
-    notes: arXiv:1903.11115
+    notes: "arXiv:1903.11115. Registry check: DataCite, 2026-12-21; fields match."
     type: article
   - authors:
       - family-names: Brown
@@ -2640,6 +2761,7 @@ references:
     year: 1986
     issue: "2"
     journal: Commun. Math. Phys.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "207"
     end: "226"
     type: article
@@ -2657,7 +2779,8 @@ references:
     journal: What's new
     notes: "Blog post of 19 March 2019 on Peter Scholze's distinguished lectures at
       UCLA. DOI: UNVERIFIABLE (blog post; no DOI is assigned to it, so no DOI
-      could be verified and none is recorded)."
+      could be verified and none is recorded). Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     type: website
   - authors:
       - family-names: Tarski
@@ -2670,9 +2793,9 @@ references:
     date-published: 1951-01-01
     year: 1951
     edition: 2nd
-    notes: Second edition (revised), prepared for publication with the assistance of
-      J. C. C. McKinsey; the DOI is the publisher's e-book deposit of the 1951
-      edition.
+    notes: "Second edition (revised), prepared for publication with the assistance
+      of J. C. C. McKinsey; the DOI is the publisher's e-book deposit of the
+      1951 edition. Registry check: Crossref, 2026-12-21; fields match."
     publisher:
       name: University of California Press
     type: book
@@ -2689,7 +2812,8 @@ references:
       programa de investigación sobre los problemas de la gravedad cuántica (The
       law of the instrument in theoretical physics: outline of a research
       programme on the problems of quantum gravity)"
-    notes: In preparation (2026).
+    notes: "In preparation (2026). Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     type: historical-work
   - authors:
       - family-names: Weil
@@ -2698,6 +2822,8 @@ references:
     collection-title: Actualités Scientifiques et Industrielles
     date-published: 1948-01-01
     year: 1948
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: Hermann
     type: book
@@ -2708,7 +2834,8 @@ references:
     date-published: 1957-01-01
     year: 1957
     journal: Colloque d'algèbre supérieure (Bruxelles, 1956)
-    notes: Also published by Gauthier-Villars, Paris.
+    notes: "Also published by Gauthier-Villars, Paris. Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     publisher:
       name: Établissements Ceuterick
     start: "261"
@@ -2730,6 +2857,7 @@ references:
     year: 1913
     issue: "10"
     journal: Ann. Phys.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "971"
     end: "988"
     type: article
@@ -2743,7 +2871,8 @@ references:
     journal: Proc. Cambridge Philos. Soc.
     notes: "No DOI: the 1913 original has no Crossref or OpenAlex deposit;
       10.1016/B978-0-08-011999-1.50015-8 is a 1966 reprint (X-ray and Neutron
-      Diffraction), not the cited article."
+      Diffraction), not the cited article. Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     start: "43"
     end: "57"
     type: article
@@ -2761,6 +2890,7 @@ references:
     date-published: 2012-01-01
     year: 2012
     journal: International Tables for Crystallography
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     publisher:
       name: International Union of Crystallography
     start: "211"
@@ -2779,6 +2909,7 @@ references:
     year: 1982
     issue: 1-3
     journal: Physica A
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "609"
     end: "613"
     type: article
@@ -2802,6 +2933,7 @@ references:
     year: 1984
     issue: "20"
     journal: Phys. Rev. Lett.
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "1951"
     end: "1953"
     type: article
@@ -2817,6 +2949,7 @@ references:
     year: 1992
     issue: "6"
     journal: Acta Cryst. A
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "922"
     end: "946"
     type: article
@@ -2839,6 +2972,7 @@ references:
     date-published: 1997-01-01
     year: 1997
     journal: Flavors of Geometry
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     publisher:
       name: Cambridge University Press
     start: "59"
@@ -2861,9 +2995,10 @@ references:
       - family-names: Maccarini
         given-names: A.
     journal: Engaging with the World
-    notes: Crossref's e-chapter deposit for this DOI gives pages 18-28; the print
+    notes: "Crossref's e-chapter deposit for this DOI gives pages 18-28; the print
       pages cited by the manuscript (and by independent reference lists) are
-      11-21, which the record follows.
+      11-21, which the record follows. Registry check: Crossref, 2026-12-21;
+      discrepancy reported (CIT-003)."
     publisher:
       name: Routledge
     start: "11"
@@ -2875,8 +3010,9 @@ references:
     title: Traité des propriétés projectives des figures
     date-published: 1822-01-01
     year: 1822
-    notes: First edition, Paris, 1822; pre-DOI work, details not yet verified
-      against a scan of the original.
+    notes: "First edition, Paris, 1822; pre-DOI work, details not yet verified
+      against a scan of the original. Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     publisher:
       name: Bachelier
     type: book
@@ -2892,10 +3028,11 @@ references:
     date-published: 1828-01-01
     year: 1828
     journal: Journal für die reine und angewandte Mathematik
-    notes: The printed heading continues after the colon with a quoted subtitle (a
+    notes: 'The printed heading continues after the colon with a quoted subtitle (a
       relation between the radii of two circles, one inscribed and one
       circumscribed about a polygon), which the bibitem omits; the Crossref/De
       Gruyter deposit reproduces it with OCR damage ("lieber" for "Über").
+      Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003).'
     start: "376"
     end: "389"
     type: article
@@ -2909,6 +3046,8 @@ references:
     date-published: 1978-01-01
     year: 1978
     journal: L'Enseignement Mathématique
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; discrepancy reported
+      (CIT-003)."
     start: "31"
     end: "40"
     type: article
@@ -2925,6 +3064,7 @@ references:
     year: 1998
     issue: "3"
     journal: Nuclear Physics B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "720"
     end: "738"
     type: article
@@ -2943,6 +3083,7 @@ references:
     date-published: 2000-01-01
     year: 2000
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "006"
     type: article
     volume: "06"
@@ -2964,6 +3105,7 @@ references:
     year: 2003
     issue: "4"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "046005"
     type: article
     volume: "68"
@@ -2974,6 +3116,8 @@ references:
       das den Menschen die gestohlene Zeit zurückbrachte
     date-published: 1973-01-01
     year: 1973
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: Thienemann
     type: book
@@ -2982,9 +3126,10 @@ references:
     title: De architectura
     date-published: 1914-01-01
     year: 1914
-    notes: Written in the first century BC; cited from M. H. Morgan's English
+    notes: "Written in the first century BC; cited from M. H. Morgan's English
       translation, The Ten Books on Architecture (Harvard University Press,
-      1914).
+      1914). Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: Harvard University Press
     type: book
@@ -2995,7 +3140,8 @@ references:
     notes: "Early sixth-century work; cited from book I, chapter 1. The work itself
       is undated, so no year is recorded. Earliest printed edition located: De
       Arithmetica, Augsburg, Erhard Ratdolt, 20 May 1488 (BnF catalogue,
-      ark:/12148/cb30118268v)."
+      ark:/12148/cb30118268v). Registry check: Crossref and DataCite,
+      2026-12-21; discrepancy reported (CIT-003)."
     type: book
   - authors:
       - family-names: Newton
@@ -3003,9 +3149,10 @@ references:
     title: Philosophiæ Naturalis Principia Mathematica
     date-published: 1687-01-01
     year: 1687
-    notes: First edition, 1687; the imprint runs "printed by order of the Royal
+    notes: 'First edition, 1687; the imprint runs "printed by order of the Royal
       Society by Joseph Streater, London", with the booksellers named in the
-      imprint.
+      imprint. Registry check: Crossref and DataCite, 2026-12-21; discrepancy
+      reported (CIT-003).'
     publisher:
       name: Royal Society
     type: book
@@ -3018,7 +3165,8 @@ references:
     notes: "Treatise written in 1435 (the composition date itself was not re-checked
       in this pass); no printed edition is cited. First printed edition located:
       Basel, 1540, ed. Thomas Venatorius (BnF catalogue,
-      ark:/12148/cb30007820w)."
+      ark:/12148/cb30007820w). Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     type: book
   - authors:
       - family-names: Alberti
@@ -3029,7 +3177,8 @@ references:
     notes: "Composed c. 1452 and first printed in Florence in 1485 (the cite key
       retains 1452); cited from book IX. First edition confirmed against the BnF
       catalogue record: Florentiae, opere N. Laurentii Alamanni, 1485
-      (ark:/12148/cb30007823x)."
+      (ark:/12148/cb30007823x). Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     type: book
   - authors:
       - family-names: Desargues
@@ -3038,15 +3187,17 @@ references:
       avec un plan
     date-published: 1639-01-01
     year: 1639
-    notes: Printed in Paris in 1639 (no printer is named in the citation); pre-DOI,
-      not yet verified against a scan.
+    notes: "Printed in Paris in 1639 (no printer is named in the citation); pre-DOI,
+      not yet verified against a scan. Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     type: book
   - authors:
       - family-names: Euclid
     title: Elements
-    notes: Book VI, definition 3 of the Elements; an ancient work with no
+    notes: "Book VI, definition 3 of the Elements; an ancient work with no
       publication date, so no year is recorded, and not yet verified against a
-      source edition.
+      source edition. Registry check: Crossref and DataCite, 2026-12-21; no DOI
+      record (negative title search)."
     type: book
   - authors:
       - family-names: Pacioli
@@ -3054,8 +3205,9 @@ references:
     title: De divina proportione
     date-published: 1509-01-01
     year: 1509
-    notes: With illustrations by Leonardo da Vinci; first edition, Venice, 1509;
-      pre-DOI, not yet verified against a scan.
+    notes: "With illustrations by Leonardo da Vinci; first edition, Venice, 1509;
+      pre-DOI, not yet verified against a scan. Registry check: Crossref and
+      DataCite, 2026-12-21; no DOI record (negative title search)."
     publisher:
       name: Paganini
     type: book
@@ -3068,7 +3220,8 @@ references:
     date-published: 1837-01-01
     year: 1837
     journal: Annales des sciences naturelles. Botanique
-    notes: Second series (série 2), tome 7 of the journal.
+    notes: "Second series (série 2), tome 7 of the journal. Registry check: Crossref
+      and DataCite, 2026-12-21; no DOI record (negative title search)."
     start: "42"
     end: "110"
     type: article
@@ -3085,6 +3238,7 @@ references:
     year: 1979
     issue: 3-4
     journal: Mathematical Biosciences
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "179"
     end: "189"
     type: article
@@ -3095,8 +3249,9 @@ references:
     title: Regola delli cinque ordini d'architettura
     date-published: 1562-01-01
     year: 1562
-    notes: Printed in Rome in 1562 (no printer is named in the citation); pre-DOI,
-      not yet verified against a scan.
+    notes: "Printed in Rome in 1562 (no printer is named in the citation); pre-DOI,
+      not yet verified against a scan. Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     type: book
   - authors:
       - family-names: Monge
@@ -3104,8 +3259,9 @@ references:
     title: Géométrie descriptive
     date-published: 1799-01-01
     year: 1799
-    notes: Published in year VII of the French Republic (1799); pre-DOI, not yet
-      verified against a scan.
+    notes: "Published in year VII of the French Republic (1799); pre-DOI, not yet
+      verified against a scan. Registry check: Crossref and DataCite,
+      2026-12-21; no DOI record (negative title search)."
     publisher:
       name: Baudouin
     type: book
@@ -3116,8 +3272,9 @@ references:
       demonstrationes geometricae
     date-published: 1673-01-01
     year: 1673
-    notes: First edition, Paris, 1673; pre-DOI, not yet verified against a scan of
-      the original.
+    notes: "First edition, Paris, 1673; pre-DOI, not yet verified against a scan of
+      the original. Registry check: Crossref and DataCite, 2026-12-21; no DOI
+      record (negative title search)."
     publisher:
       name: Muguet
     type: book
@@ -3127,8 +3284,9 @@ references:
     title: Traité de la lumière
     date-published: 1690-01-01
     year: 1690
-    notes: First edition, Leiden, 1690; pre-DOI, not yet verified against a scan of
-      the original.
+    notes: "First edition, Leiden, 1690; pre-DOI, not yet verified against a scan of
+      the original. Registry check: Crossref and DataCite, 2026-12-21; no DOI
+      record (negative title search)."
     publisher:
       name: Van der Aa
     type: book
@@ -3139,8 +3297,9 @@ references:
       constructions géométriques
     date-published: 1806-01-01
     year: 1806
-    notes: Printed in Paris in 1806 (no printer is named in the citation); pre-DOI,
-      not yet verified against a scan.
+    notes: "Printed in Paris in 1806 (no printer is named in the citation); pre-DOI,
+      not yet verified against a scan. Registry check: Crossref and DataCite,
+      2026-12-21; discrepancy reported (CIT-003)."
     type: book
   - authors:
       - family-names: Schubring
@@ -3155,6 +3314,8 @@ references:
         given-names: J.
     issue: "2"
     journal: Around Caspar Wessel and the Geometric Representation of Complex Numbers
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: Det Kongelige Danske Videnskabernes Selskab
     start: "125"
@@ -3172,8 +3333,9 @@ references:
     date-published: 1857-01-01
     year: 1857
     journal: Journal für die reine und angewandte Mathematik
-    notes: The bibitem gives pages 101-155; the Crossref deposit for this DOI and
+    notes: "The bibitem gives pages 101-155; the Crossref deposit for this DOI and
       the EuDML scan record both give 115-155, which the record follows.
+      Registry check: Crossref, 2026-12-21; fields match."
     start: "115"
     end: "155"
     type: article
@@ -3184,6 +3346,8 @@ references:
     title: "QED: The Strange Theory of Light and Matter"
     date-published: 1985-01-01
     year: 1985
+    notes: "Registry check: Crossref and DataCite, 2026-12-21; no DOI record
+      (negative title search)."
     publisher:
       name: Princeton University Press
     type: book
@@ -3198,11 +3362,12 @@ references:
     date-published: 1921-01-01
     year: 1921
     journal: Zeitschrift für Kristallographie
-    notes: Crossref titles the article "VII. Das „reziproke Gitter“ in der
-      Strukturtheorie" (the section number is kept) and gives pages 129-156,
+    notes: "Crossref titles the article \"VII. Das „reziproke Gitter“ in der
+      Strukturtheorie\" (the section number is kept) and gives pages 129-156,
       while the bibitem gives only the first page 129; the modern Crossref
-      container title is "Zeitschrift für Kristallographie - Crystalline
-      Materials", the journal's name in 1921 is used here.
+      container title is \"Zeitschrift für Kristallographie - Crystalline
+      Materials\", the journal's name in 1921 is used here. Registry check:
+      Crossref, 2026-12-21; fields match."
     start: "129"
     end: "156"
     type: article
@@ -3219,6 +3384,7 @@ references:
     year: 1966
     issue: "1"
     journal: Il Nuovo Cimento B
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "1"
     end: "14"
     type: article
@@ -3235,6 +3401,7 @@ references:
     year: 2025
     issue: "8"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "083515"
     type: article
     volume: "112"
@@ -3252,7 +3419,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: arXiv
-    notes: Preprint; arXiv:2607.27410.
+    notes: "Preprint; arXiv:2607.27410. Registry check: DataCite, 2026-12-21; fields
+      match."
     type: article
   - authors:
       - name: B. Popovic et al.
@@ -3267,7 +3435,8 @@ references:
     year: 2026
     issue: "4"
     journal: Monthly Notices of the Royal Astronomical Society
-    notes: DES Collaboration.
+    notes: "DES Collaboration. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     type: article
     volume: "548"
   - authors:
@@ -3282,7 +3451,8 @@ references:
     year: 2025
     issue: "11"
     journal: Journal of Cosmology and Astroparticle Physics
-    notes: ACT Collaboration.
+    notes: "ACT Collaboration. Registry check: Crossref, 2026-12-21; discrepancy
+      reported (CIT-003)."
     start: "062"
     type: article
     volume: "2025"
@@ -3298,6 +3468,7 @@ references:
     year: 1999
     issue: 5-6
     journal: Physics Letters A
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "273"
     end: "279"
     type: article
@@ -3318,6 +3489,7 @@ references:
     year: 2016
     issue: "20"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-21; fields match."
     start: "201101"
     type: article
     volume: "117"
@@ -3332,11 +3504,12 @@ references:
     date-published: 1979-01-01
     year: 1979
     journal: Œuvres scientifiques / Collected Papers
-    notes: Letter of 26 March 1940; the collected-papers volume was published in
+    notes: "Letter of 26 March 1940; the collected-papers volume was published in
       1979 (the cite key carries 1940), and the volume number I comes from the
       bibitem because the Crossref deposit carries no volume field. English
       transl. by M. Krieger, Notices Amer. Math. Soc. 52(3) (2005) 334-341, per
-      the bibitem (no Crossref record for that translation).
+      the bibitem (no Crossref record for that translation). Registry check:
+      Crossref, 2026-12-21; fields match."
     publisher:
       name: Springer
     start: "244"
@@ -3357,7 +3530,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: arXiv
-    notes: Preprint; arXiv:2602.06515.
+    notes: "Preprint; arXiv:2602.06515. Registry check: DataCite, 2026-12-21;
+      discrepancy reported (CIT-003)."
     type: article
   - authors:
       - family-names: Obied
@@ -3379,7 +3553,8 @@ references:
     date-published: 2018-01-01
     year: 2018
     journal: arXiv
-    notes: Preprint; arXiv:1806.08362.
+    notes: "Preprint; arXiv:1806.08362. Registry check: DataCite, 2026-12-21; fields
+      match."
     type: article
   - authors:
       - family-names: Bourjaily
@@ -3403,6 +3578,7 @@ references:
     year: 2011
     issue: "01"
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-21; discrepancy reported (CIT-003)."
     start: "038"
     type: article
     volume: "2011"
