@@ -157,7 +157,12 @@
       \ifx\relax#1\relax
         {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
       \else
-        {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+        \in@{\cite}{#1}\ifin@
+          \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}
+          {An external source is a \string\cite\space set next to the mark, never its key;}%
+        \else
+          {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+        \fi
       \fi}%
     \par\medskip
   \else
@@ -189,7 +194,14 @@
 \newcommand{\witnessblock}[3][]{\par\medskip\noindent\hfill
   \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
     \normalfont\footnotesize\bfseries\markcol{#2}#2%
-    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
+    \ifx\relax#1\relax\else
+      \in@{\cite}{#1}\ifin@
+        \PackageError{witness}{the optional argument of \string\witnessblock\space holds internal ids only}
+        {An external source is a \string\cite\space set next to the mark, never its key;}%
+      \else
+        \mdseries{\upshape\small\ttfamily[\tierids{#1}]}%
+      \fi
+    \fi
     \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
   \par\medskip}
 \makeatother

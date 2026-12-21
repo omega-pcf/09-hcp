@@ -32,8 +32,8 @@ Ids carried by `N` marks: **17 ids over 17 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 0 |
-| `\testref` | 211 |
-| `\witness` | 104 |
+| `\testref` | 219 |
+| `\witness` | 103 |
 | `\witnessblock` | 0 |
 
 ## Gates measured here
