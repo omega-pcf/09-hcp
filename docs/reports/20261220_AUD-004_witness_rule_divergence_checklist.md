@@ -1,0 +1,134 @@
+# AUD-004 — witness apparatus: mechanical divergence checklist against the documented best practices
+
+| Field | Value |
+|---|---|
+| id | `AUD-004` |
+| title | F1 — one row per rule of the witness apparatus, measured mechanically against `main.tex` |
+| status | complete — read-only audit; no file touched but this report; nothing committed |
+| date | 2026-12-20 |
+| version | 1.0 |
+| author | Hermes Agent (academic profile), for Victor, the operator and principal author |
+| scope | `main.tex` (post-W7, HEAD `77586cd`) and the rule sources listed below. Content, wording and placement decisions are out of scope except where a rule is measurable from the source or the built PDF |
+
+## 1. Sources of the rules
+
+| # | Source | Status used here |
+|---|---|---|
+| S1 | `docs/witness-contract.md` §6 (all subsections §6.0–§6.13) | normative |
+| S2 | `main.tex` lines 55–194 (the macro block comments: CVR-001 TYP-4, S2–S7, S10, the `cite`-en-tag error) | normative for this repository |
+| S3 | `05-kkgt/docs/specs/20261128_SPEC-005_witness_semantics_revision_draft.md` (SPEC-005) | **draft** — "proposed … not applied, not indexed, not committed", v0.1 (SPEC-005 §0). Rows sourced from it are annotated *(draft)* and are not judged as applied state |
+| S4 | `docs/reports/20261215_DEC-003_witness_migration_decisions.md` | ruled (rows 1 and 2 applied in `MRG-003`) |
+| S5 | the gloss itself, `main.tex:676–686` | the promise under test |
+| S6 | the census gates: `docs/generated/witness-inventory.md`, `scripts/tasks/witness-inventory.ts`, `tests/` | known results, re-measured where cheap |
+| S7 | `05-kkgt/docs/reports/20261120_CVR-001_build_standardization_coverage_review.md` §TYP-4 | family rule 13/15 |
+
+SPEC-005 lives in `05-kkgt/docs/specs/` (this repository carries no `docs/specs/`); the contract is byte-identical family-wide (`docs/shared-files.json` manifest), so §6 is cited from `09-hcp/docs/witness-contract.md`.
+
+## 2. Method
+
+* Comment-stripping of `main.tex` (unescaped `%` to end of line), then a balanced-bracket parser over every `\witness`/`\witnessblock`/`\wtag` call; definition lines and the macro's own body (lines 153–194) excluded, which leaves **103 body marks**.
+* Bracket purity: every optional argument split on commas outside brace groups; each part tested against the 194 ids of `citation.csl.json` and for a `\cite` token.
+* Placement: source position (`\leavevmode` count, head-of-line count) **and** the built PDF — `pdftotext -layout` and `pdftohtml -xml` over `build/main.pdf` (built 2026-12-20 17:43, after the last `main.tex` commit 16:52; working tree clean), which is the S9 "measurement, not eyeballing" test of sizes, colours and flush-right blocks.
+* Placement history: `git diff 68c0190..HEAD -- main.tex` (the W7 migration commit of `WIT-001` to HEAD).
+* Suite: `uv run pytest tests/ -q --collect-only -m 'not slow'` (1.17 s). The 30-minute suite was **not** run.
+
+## 3. The checklist
+
+| # | Rule | Source (file + section/line) | How it was measured | Result | Evidence (literal) |
+|---|---|---|---|---|---|
+| 1 | One body form `\witness[ids]{X}`, placement-driven; the former inline macro is abolished | `docs/witness-contract.md` §6.1 (425–437) | grep for any other body macro after `\makeatother` | OK | `0 \witnessinline`, `0 \tier{`, `0 \Lean{`, `0 \leanline`, `0 \code{`; 103 body calls, `0` uses of `\witnessblock`, `0` of `\wtag` |
+| 2 | The set of evidence marks is `P` and `N` with `\testref` — nothing else | contract §6.1 (446–449), §6.9 (729) | class argument parsed from all 103 calls | OK | `Counter({'P': 81, 'N': 22})`; `0` other class arguments; `0` occurrences of `P*` in the body |
+| 3 | One tag, its ids inside the same brackets, separated by `, `; the bracket never follows as a second group | contract §6.1 (439–444) | adjacency scan (same line and across lines) + separator scan over the 88 brackets | OK | `adjacent tags: []`; `comma not followed by space: 0`; `semicolon/period inside bracket: 0`; `leading/trailing space: 0` |
+| 4 | A mark with no id keeps the bracket class-pure (`[P]`); no id is invented | contract §6.1 (441–443) | count of bare marks + both no-id branches of the macro | OK | 15 bare marks (9 `P`, 6 `N`); `main.tex:158` and `:165` render `{\normalfont\footnotesize\bfseries\markcol{#2}[#2]}` — never `X[]` |
+| 5 | §6.2 bicondicional **iff** | contract §6.2 (451–516) | operator instruction | DEFERRED D4 | "deferred as D4 by the operator — marked `deferred D4`, not judged in F1" |
+| 6 | The optional argument holds ids only; a citation key is never written inside a tag | contract §6.5 (548–554); `main.tex:131–138` | all 88 brackets parsed, each part tested against `citation.csl.json` (194 ids) and for `\cite` | OK | `key/cite violations: []` (0 of 88); suite gate `citation-key lint (no key, no \cite inside a tag) \| **0 failures**` (`docs/generated/witness-inventory.md:43`) |
+| 7 | The argument is read as an arbitrary string; the macro does not judge its shape | contract §6.5 (556–565) | read `main.tex:97–105` (`\tierids`) and the tests inside `\witness` | OK | `\tl_replace_all` for `\_` and raw `_` at catcodes 8/11/12, "every other token passes through unchanged"; the only tests are `\in@{\cite}` and `\in@{\testref}` — no character-shape test |
+| 8 | The only run-time error is a literal `\cite` token inside the argument | contract §6.5 (563–565); `main.tex:137–138` | grep `\PackageError` in the macro | OK | `main.tex:168` `\PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}` |
+| 9 | …and that error is raised for a `\cite` token in **any** tag, in any branch | contract §6.5 (563–565); `main.tex:137–138` | inspect the three branches of `\witness` and `\witnessblock` | **DIVERGENCE (D1)** | `\in@{\cite}` occurs only at `main.tex:167`, inside the `\else` (`\ifhmode`) branch; the `\ifvmode` branch (`:154–162`) and `\witnessblock` (`:189–194`) contain no guard — a `\cite` token in a vertical-mode tag renders silently |
+| 10 | Rule 1 — one claim, one tag, no two tags adjacent | contract §6.5, writing rules (611–612) | adjacency scan on the stripped source | OK | `adjacent tags: []` (same line) and `adjacent across lines: 0` |
+| 11 | Rule 2 — never the key; no `\code` ever wraps a witness name | contract §6.5 (613–625) | key scan (row 6) + `\code` count + `\cite`-in-sentence over the 12 raw-name tags | OK | `0 \code{` in the body; 12 raw-name tags, 11 with a `\cite` in their sentence; the exception `main.tex:1401` names in-repo declarations ("the two counts part (test T92)") |
+| 12 | Rule 3 — a bare tag needs a witness in its sentence | contract §6.5 (626–631) | for each of the 15 bare marks: full sentence extracted, searched for `\testref`/`\eqref`/`\ref`/`\cite` | **DIVERGENCE (D2)** | 12 of 15 carry a witness; the 2 without are the gloss marks (`main.tex:677`), exempt by rule 6; **`main.tex:710`, second `\witness{N}`** — sentence "The three solids share symmetries … are recognised as forms of one object by the symmetries they share `\witness{N}`." — carries no `\testref`, `\eqref`, `\ref` or `\cite` |
+| 13 | Rule 4 — every `\witness{N}` carries a `\testref{}` when a test verifies it | contract §6.5 (632–637) | N marks with the anchor in the tag vs in the sentence | OK (conditional) | 22 `N`: 16 with `\testref` in the tag (`witnessTestrefN = 16`, inventory:21), 6 bare, 0 of the 6 with a `\testref` in the sentence; 1 is the gloss (rule 6) and the rest are the recorded no-id-possible set (`MRG-004` W7: "7 are no-id-possible with the motive, no id invented"); §6.1 forbids inventing an id, and "when a test verifies it" is not machine-decidable |
+| 14 | Rule 5 — the ids never precede the tag | contract §6.5 (583–584, 638–645) | regex over the whole file, same line and across lines | OK | `testref-then-tag anywhere: 0` |
+| 15 | Rule 6 — the gloss defines the two classes and nothing else, one sentence each, and never mentions `P*` | contract §6.5 (646–649) | gloss paragraph scanned for classes and decorations | OK | gloss `main.tex:676–686`; `P* in gloss: False`; `L`/`R` absent; it defines exactly `\witness{P}` and `\witness{N}` |
+| 16 | Rule 7 — `P*` is available in the preamble, the released text uses `P` | contract §6.5 (650–659) | body scan + preamble scan | OK | body `P*` occurrences: **0**; `main.tex:114` `\@namedef{markcol@P*}{\color{tierPs}}` (work tool, §6.1) |
+| 17 | Rule 8 — no marks in captions | contract §6.5 (660–664) | brace-scan of every `\caption{…}` in the file | OK | `captions scanned; marks inside captions: 0 \| total marks 103` |
+| 18 | Rule 9 — a tag never carries a script filename | contract §6.5 (666–670) | extension regex over the 88 brackets | OK | `bracket with .py/.lean/.ts/.sh/.json/.tex: []` |
+| 19 | §6.6 / §6.8 gate 2 — zero stars at release | contract §6.6 (672–681), §6.8 (721) | body scan + census gate | OK | `0 \LeanStar`, `0` body `P*`; inventory gate `stars (\LeanStar body uses) \| **0**` |
+| 20 | §6.7 / CVR-001 TYP-4 — 13 pt letter, 15 pt ids, 16 pt prose, identical for `P` and `N` | contract §6.7 (685–690); CVR-001 TYP-4 (`05-kkgt/docs/reports/20261120_CVR-001…:121`); `main.tex:147–149` | `pdftohtml -xml` over `build/main.pdf` | OK | letter: `size 13, FRQBRR+LMRoman9, <b>, #2659a5` (P) / `size 13 … #0c6633` (N); ids: `size 15, PEKOLC+LMMonoLt10, #2659a5/#0c6633`; prose `size 16` → **13/15/16** |
+| 21 | §6.7 — the underscore prints through the repository's `\brk@us` (T1 form, penalty 500) | contract §6.7 (692–714) | read `main.tex:86` | OK | `\DeclareRobustCommand{\brk@us}{\textunderscore\penalty500\hskip0pt\relax}` — byte-equal to the contract's 02/03/05 row |
+| 22 | The testref macro prints ids small, tt, upright | `main.tex:108–111` (comment "the suite requires every one of them to exist") + CVR-001 TYP-4 | read the definition + PDF measurement | OK | `main.tex:111` `\newcommand{\testref}[1]{{\upshape\small\ttfamily\tierids{#1}}}` → PDF `size 15, LMMonoLt10` upright |
+| 23 | The typography group of `\witness@inside`, `\witness@names` and the own-line branch: `\normalfont\footnotesize\bfseries` + ids `{\upshape\small\ttfamily…}` | `main.tex:147–152`, `:160` (CVR-001 TYP-4, fixed in `77586cd`) | read the three lines | OK | `:150` `\def\witness@inside…{…#2[{\upshape\small\ttfamily\tierids{#1}}]}`; `:152` `\witness@names` identical; `:160` the `\ifvmode` ids branch `{\mdseries\upshape\small\ttfamily[\tierids{#1}]}` |
+| 24 | Every mark selects its own font with `\normalfont`, so no `\itshape`/`\emph` leaks in | `main.tex:64–65` | check every rendering path | OK | all seven paths open `{\normalfont\footnotesize\bfseries…}` (`:150, :152, :158, :160, :165, :180, :191`) |
+| 25 | §6.12 S6 — ONE colour branch for the whole mark (letter *and* ids) | contract §6.12 (986–998); `main.tex:147–148` | count `\markcol` per path + PDF colours | OK | exactly one `\markcol{#2}` in each of the seven paths; PDF: letter **and** ids both `#2659a5` (P) / `#0c6633` (N) |
+| 26 | §6.12 S6 — the family palette | contract §6.12 (986–992) | read the four `\definecolor` lines | OK | `tierP 0.15,0.35,0.65` (`:67`), `tierN 0.05,0.40,0.20` (`:71`), `tierPs 0.70,0.45,0.05` (`:68`), `tierW 0.00,0.35,0.45` (`:72`) — the contract's values |
+| 27 | §6.12 S1 — one shape, one macro, same body byte-level identical, no hand-written block survives | contract §6.12 (920–929) | sha256 of the `\newcommand{\witness}` body vs `05-kkgt`; grep hand-written blocks | OK | body sha256 `652752aa73711002` in both repositories; `0` lines with `raggedright` + `\witness`; *note:* the helper `\def\witness@inside` differs from `05-kkgt` (`05` prints `#2[\tierids{#1}]`, i.e. testref ids not in small tt) — `09-hcp` is the TYP-4-compliant side after `77586cd`; family-wide byte-identity of that helper does not hold |
+| 28 | §6.12 S2 — `\medskip` above and below | contract §6.12 (931–950) | read the `\ifvmode` branch | OK | `main.tex:155` `\par\medskip\noindent\hfill` and `:162` `\par\medskip`; no `\parskip`, no `\bigskip` |
+| 29 | §6.12 S3 — indentation 0 for the block, no `\noindent` after it | contract §6.12 (952–968) | read the branch | OK | `\noindent` before the box (`:155`); after the box only `\par\medskip` (`:162`) |
+| 30 | §6.12 S4 — full measure, right edge on the margin | contract §6.12 (970–976) | read the branch | OK | `\hfill` + `\par\boxed{\dimexpr\linewidth-1em\relax}{\raggedleft` (`:155–156`); no `flushright` environment |
+| 31 | §6.12 S5 — no terminal punctuation on the block | contract §6.12 (978–984) | the 3 marks that render as blocks: source line end + `pdftotext -layout` line | OK | `main.tex:2005`, `:2821`, `:3155` all end `]{P}`; PDF lines 1959, 2770, 3119 carry no trailing `.`/`,`/`;`. The `.`/`;` after inline marks (`main.tex:1277`, `:2046`) is §6.5 prose, not the block branch |
+| 32 | §6.12 S7 — placement by `\ifvmode`/`\ifhmode`; `\normalfont` reset; no id → `[X]` in both branches | contract §6.12 (1000–1029) | read `main.tex:153–178` | OK | `\ifvmode` → block, `\else` → inline with no `\par`; both no-id branches print `[#2]`; the `\cite` guard sits in the inline branch only (row 9) |
+| 33 | §6.12 S8 — break priority `, ` first, `_` only as a fallback | contract §6.12 (1031–1055); `main.tex:73–84` | read the preamble comment and `\brk@us` | OK | "comma-first, `\"_\"` only as a fallback"; penalty 500 after `_`, natural break after `, `; "never `\allowbreak` (= penalty 0)" |
+| 34 | §6.12 S9 — measurement, not eyeballing | contract §6.12 (1057–1061) | this audit's PDF measurements | OK | sizes, colours, bold and flush-right placement read from `build/main.pdf` (`pdftohtml -xml`, `pdftotext -layout`), not from the source |
+| 35 | §6.12 S10 — `\witnessblock[ids]{X}{note}` with the note inside the same box | contract §6.12 (1063–1086) | read `main.tex:189–194`; count uses | OK | `\par\medskip\noindent\hfill` + `\par\boxed{\dimexpr\linewidth-1em\relax}{\raggedleft`, ids `\mdseries{\upshape\small\ttffamily[...]}`, note `\par\smallskip{\normalfont\small\…}`; `0` uses (form available, unused) |
+| 36 | §6.3 / §6.10 — placement is prose; the criterion is a readability aid, never a classifier | contract §6.3 (518–527), §6.10 (749–758) | the 21 sites `WIT-001` §9 left inline on purpose | OK (prose row) | since `68c0190` (the W7 commit `WIT-001` measured) the **only** changed line containing `\witness` is the preamble `\def\witness@inside` (`77586cd`); all 103 body marks are byte-identical → the 21 criterion-blocks sit mid-paragraph exactly where the author put them; moving them is a prose pass, not a divergence |
+| 37 | Placement census — `\leavevmode` (vertical-inline) vs own-line vs inline | contract §6.12 S7; `WIT-001` §7 | grep `\leavevmode`, head-of-line count, PDF flush-right count | OK | `\leavevmode` = **15** lines (`1176, 2444, 2547, 2606, 2633, 2667, 2850, 2879, 2898, 2934, 2969, 2998, 3026, 3182, 3215`); source head-of-line = 21 (15 `\leavevmode` + 6); **rendered blocks = 3**, inline = 100 — matching `WIT-001`'s 15 vertical-inline + 3 vertical-block + 85 horizontal |
+| 38 | §6.11 / census — the generated census's form taxonomy equals the S7 mode | contract §6.11 (899–910), §6.12 S7; `scripts/tasks/witness-inventory.ts:104–124` | compare `isOwnLine`'s verdict with the built PDF | **DIVERGENCE (D3)** | inventory reports `own-line \witness[ids]{P} \| 6` (`docs/generated/witness-inventory.md:13`); the PDF shows **3** flush-right blocks. `isOwnLine` treats "previous line contains `\end{`" as vertical, but after `\end{equation}` TeX is horizontal: `main.tex:866`, `:1277`, `:2046` print inline at the left margin (PDF lines 662–663 `…P[eps0_Mpcf_pi, …] in [72]. Seen along its diagonal…`, 1129 `P[T147, step_factorisation, det_FibM, winding_degree].`) |
+| 39 | §6.8 gate 1 — citation-key lint runs with the suite | contract §6.8 (718–720) | grep the lint in `scripts/tasks/witness-inventory.ts` + independent scan | OK | `:277–280` `if (keys.has(part) \|\| part.includes('\\cite')) keyLintFailures += 1`; gate row `**0 failures**`; my own scan: 0 |
+| 40 | §6.8 gate 3 — no column of classes in a ledger table; "a table carries no `P`, `N` or `P*` label" | contract §6.8 (721–723) | grep `\| Tier \|` + scan of every table environment for marks | **DIVERGENCE (D4)** | first clause OK — `Tier` column in a table: **0**; second clause, literal reading: **1** mark with class `P` inside a table cell — `main.tex:3525`, `tab:W`: `… the complementary projections of two bridged particles, \witness[complementary\_planes]{P}`. It is a witness mark in a criteria table, not a class column; the operator to rule on the clause's scope |
+| 41 | §6.8 gate 4 — render: tag before ids, `P`/`N` only, colour redundant with the letter | contract §6.8 (724–725) | macro structure + PDF colours | OK | every path renders `<letter>[<ids>]`; only `P`/`N`; colour present on both letter and ids but redundant with the letter (WCAG 1.4.1, §4.2) |
+| 42 | §6.9 — alphabet frozen at `P` and `N`; no `[o]` label; no `conjecture` environment; decorations `°`/`†` held | contract §6.9 (729–747) | class scan + environment scan | OK | `0` non-`P`/`N` class arguments; `0` `\begin{conjecture}`; `0` decoration macros in a tag |
+| 43 | §6.4 — S1 ids stay inside the mark and are written raw; S2 a witness name is never `\code`; S4 `Lean:` lines are not migrated in bulk; S5 open sites are recorded | contract §6.4 (529–544) | greps | OK | `0` ids beside a tag (row 14); `0 \code{`; `0` `Lean:` accounting lines (nothing to migrate); inventory `open sites ((open;) \| **0**` |
+| 44 | §6.13 — a status ledger is segmented by purpose | contract §6.13 (1135–1141) | grep for a status ledger in `main.tex` | OK (not applicable) | `Proved claims registry` / `Open problems`: **0** — the manuscript carries no status ledger; the two longtables are criteria tables (`tab:I`, `tab:W`) |
+| 45 | DEC-003 row 1 — the 67 `L`/`R` marks retired to prose; alphabet frozen at `P` and `N` | `docs/reports/20261215_DEC-003…md:34, 40–44` | grep for the retired classes and for `\tier` | OK | `0 \witness{L}`, `0 \witness{R}`, `0 \tier{`, `0 \Lean{` — "all 67 `L`/`R` marks retired to prose … 0 `\tier{` left" holds |
+| 46 | DEC-003 row 2 — the gloss rewritten to the two classes of the contract | DEC-003 (35, 45–47) | gloss scan (rows 15, 16) | OK | `main.tex:676–686` defines `P` and `N` only; the four-class delivered legend is retired (comment `main.tex:673–675`: "the delivered four-tier legend it supersedes is retired") |
+| 47 | DEC-003 row 3 — the meaning of `P` kept as the author's own words, incl. the idiom *proved in Lean* | DEC-003 (36, 48–55) | read the gloss | OK (prose) | `main.tex:677` "proved, in the article or in the cited source"; `:682–686` "*Proved in Lean* means exactly that: … the article claims that formal statement to be its own, exact" |
+| 48 | The gloss precedes the first mark of the body | contract §6.5 rule 6 (646–647); `main.tex:673–675` | locate the gloss, count marks before it | OK | gloss starts at `main.tex:676`; `marks before gloss: []`; the first mark in the file is `main.tex:677`, inside the gloss paragraph |
+| 49 | SPEC-005 §1.5 — the published alphabet is `{P, N}`; `P*` is not a class | `05-kkgt/docs/specs/20261128_SPEC-005…md:134–155` *(draft)* | class scan (row 2) | OK (draft) | measured state agrees: 81 `P` + 22 `N`, `0` `P*`; SPEC-005 itself is "proposed … not applied" (§0) |
+| 50 | SPEC-005 §1.6 — the bracket carries ids only: a declaration name, a `\testref` name, several separated by `, `; never a key, a printed number or a word of appraisal | SPEC-005 §1.6 (156–177) *(draft)* | bracket scan (row 6) + punctuation scan (row 3) | OK (draft) | `0` keys, `0` `\cite` tokens, `0` `;`/`.` inside a bracket, `0` appraise words; 15 class-pure bare marks |
+| 51 | SPEC-005 status itself | SPEC-005 §0 (16–37) | read the status block | OK (draft) | "**proposed** — for the principal author's review; **not applied**, **not indexed**, **not committed**", version "0.1 (draft for decision)". No rule of SPEC-005 is enforced here; rows 49–50 are annotated *(draft)* |
+| 52 | The census is MEASURED, never typed; its rows equal the body's uses | `scripts/tasks/witness-inventory.ts:12–16`; contract §6.11 (899–910) | compare the inventory's macro rows with the parsed body | **DIVERGENCE (D5)** | inventory `main.tex:104` `\witness` vs **103** body marks, and `main.tex:211` `\testref` vs **210** real uses (204 distinct). Cause: `countMacro` keeps two tokens that live inside the macro's own definition body — `main.tex:168` `\string\witness\space` and `main.tex:171` `\in@{\testref}{#1}` — which `defLine()` does not exclude. The mark census row itself (`main.tex:103`) is correct |
+| 53 | Suite gates of the round (census: tier, Lean, marks, testrefs, collected tests) | `WIT-001` §8, `MRG-004` W6/W7; `SCF-001` §5 | re-measured cheaply (greps, `--collect-only`) | OK | `356 tests collected in 1.17s`; `\witness` marks = **103** (81 P, 22 N); `\testref` = **210 occurrences / 204 distinct**; `0 \tier{`, `0 \Lean{`, inventory `stars 0`, `Tier` column `0`, `keyLintFailures 0`. The 30-minute suite was not re-run |
+
+## 4. Summary of counts
+
+* **Rows: 53**
+* **OK: 47** (of which 4 are annotated *(draft)* for SPEC-005, 1 "not applicable" for §6.13, 1 conditional on a prose precondition for §6.5 rule 4, and 2 are prose rows: §6.3/§6.10 placement and DEC-003 row 3)
+* **DIVERGENCE: 5** (D1–D5 below)
+* **DEFERRED: 1** (§6.2 bicondicional — `deferred D4` by the operator, not judged)
+
+Cross-checks that hold: 103 marks = 88 bracketed (72 P, 16 N) + 15 bare (9 P, 6 N); the parent's 101 "real" marks = these 103 minus the two class-pure gloss marks at `main.tex:677`.
+
+## 5. Divergences found
+
+**D1 — the `cite`-en-tag `PackageError` does not cover every branch.**
+Rule: contract §6.5 ("the only error the macro raises at run time is a literal `\cite` token inside the argument") and the macro comment `main.tex:137–138` ("a literal `\cite` token inside the optional argument raises `\PackageError`"), both unqualified.
+Where: `main.tex:167` — `\in@{\cite}{#1}\ifin@` sits inside the `\else` of `\ifvmode` (the inline branch, lines 163–177). The `\ifvmode` block branch (154–162) and `\witnessblock` (189–194) have no guard.
+Measured value: guards = 1 of 3 branches; a `\witness[\cite{key}]{P}` written in vertical mode renders without error. The same structure is in the canonical `05-kkgt` (`main.tex:141–165`), so it is family-wide; the suite's citation-key lint (0 failures) covers the corpus regardless.
+
+**D2 — §6.5 rule 3: one bare tag whose sentence carries no witness.**
+Rule: "A bare tag needs a witness in its sentence. If the sentence has none, add the most honest one … or an `\eqref`/`\ref`."
+Where: `main.tex:710`, the **second** `\witness{N}` of the line — "The three solids share symmetries without sharing a lattice: … and the cube, the dodecahedron and the icosahedron are recognised as forms of one object by the symmetries they share `\witness{N}`."
+Measured value: `\testref` = 0, `\eqref` = 0, `\ref` = 0, `\cite` = 0 in that sentence (the *preceding* sentence names `(Figure~\ref{fig:d-solids})`, and that figure's caption contains no `\testref` either — `caption fig:d-solids testref in caption: False`). The other 12 non-gloss bare marks satisfy the rule; the 2 gloss marks are exempt by rule 6.
+
+**D3 — the generated census's "own-line" row disagrees with the S7 mode.**
+Rule: contract §6.12 S7 (placement is `\ifvmode`/`\ifhmode`) and §6.11 (the applied state is what the generated census records); `witness-inventory.ts:104–124` claims "the call sits at the head of its source line → own line in the source → the block".
+Where: `isOwnLine` returns true when the previous line contains `\end{`, which is false for displays — after `\end{equation}` the mode is horizontal.
+Measured value: census `own-line \witness[ids]{P}` = **6** (`docs/generated/witness-inventory.md:13`); rendered flush-right blocks in `build/main.pdf` = **3** (source `main.tex:2005`, `:2821`, `:3155`; PDF lines 1959, 2770, 3119). The three over-counted sites are `main.tex:866`, `:1277`, `:2046`, each written after `\end{equation}` and printing inline (PDF 662–663, 1129, 1996–1997).
+
+**D4 — a `P` label inside a table cell (literal reading of §6.8 gate 3).**
+Rule: contract §6.8 gate 3 — "No column of classes in a ledger table (the retired header is `Tier`); a table carries no `P`, `N` or `P*` label."
+Where: `main.tex:3525`, table `tab:W` ("The criteria of the de~Sitter note…"), cell 4: `… the complementary projections of two bridged particles, \witness[complementary\_planes]{P}`.
+Measured value: `Tier` columns = **0** (first clause holds); marks inside table environments = **1**, carrying class `P` (second clause, read literally). It is a witness mark in a criteria table, not a class column — the clause's scope is the operator's to rule.
+
+**D5 — two census rows over-count by one token each.**
+Rule: `scripts/tasks/witness-inventory.ts` header ("is MEASURED, never typed"; "a stale census is loud instead of a report's footnote") and contract §6.11 (the census records the applied state).
+Where: `docs/generated/witness-inventory.md:35–36`.
+Measured value: `\witness` = **104** in the inventory vs **103** body marks; `\testref` = **211** vs **210** real uses (204 distinct). Cause: `countMacro`'s `defLine()` excludes the defining line but not the macro's own body, so `main.tex:168` (`\string\witness\space`) and `main.tex:171` (`\in@{\testref}{#1}`) are counted as uses. The mark row (`\witness` marks per file = 103) and every gate row are unaffected.
+
+## 6. Notes
+
+* Nothing outside this report was written: `main.tex`, the macro block, the inventory and the reports are untouched; no commit was made. The only files created were scratch artefacts under the profile scratch directory (`hcp_layout.txt`, `hcp.xml`, `main_68c0190.tex`, `main_dcb0c7b.tex`, `main_HEAD.tex`).
+* `build/main.pdf` was read, not rebuilt; it postdated the last `main.tex` commit (`77586cd`, 2026-12-20 16:52) when the measurements were taken. That PDF has since been removed by concurrent work in the working tree; `main.tex` itself is still at `77586cd` and unmodified, and the mark census was re-verified after the audit (103 marks). Other entries in `git status` at closing time (`CITATION.cff`, `citation.csl.json`, `docs/citations.md`, `docs/reports/README.md`, `package.json`, `scripts/shared-files.json`, `src/bibliography.bib`, plus `20261220_CIT-003…`, `20261220_WIT-002b…`, `scripts/tasks/verify-citations.ts`) belong to other sessions of the same day, not to this audit.
+* Rows sourced from SPEC-005 are marked *(draft)*: the document is a proposal and applies nothing, so those rows record agreement of the measured state with a draft, not compliance with an in-force rule.
+* Row 5 (`§6.2` iff) is `deferred D4` on the operator's instruction and was not judged.
