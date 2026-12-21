@@ -145,3 +145,45 @@ author rules on one — is a separate, explicit act.
   family-wide.
 - `08-sp-clock` `docs/reports/20261220_CIT-002_61_record_registry_verification.md`
   — the first application of the process.
+
+
+---
+
+## Addendum (2026-12-21) — MATERIAL fixes applied
+
+Applied on branch `wave/cit-material` under the operator's ruling on the
+triage `CIT_TRIAGE_20261221`: every MATERIAL row of that triage is applied,
+the `type` rows included at the triage's medium confidence, one rejection
+noted below. The rows of this report stay untouched as the snapshot of the
+pass; this section records the settlement.
+
+| key | field | before | after | authority |
+|---|---|---|---|---|
+| `Mersenne2026` | title | `Simultaneous identities of the golden ratio and Euler's identity, formally verified in Lean 4 over the known Mersenne prime exponents` | `Simultaneous identities of the golden ratio and Euler's identity over the known Mersenne prime exponents` | DataCite 10.5281/zenodo.21681394 + `04-mersenne-cr` `package.json` description |
+| `Bhaskar2013` | page | `11-21` | `18-28` | Crossref 10.4324/9780203066928-8 |
+
+`Bhaskar2013`'s `note` prose was rewritten in the same pass: it asserted that
+the record *follows* the print pages 11-21, which the applied fix makes false.
+The note now records that the record carries the register's 18-28 per this
+addendum, and the registry clause keeps its original form. The repository's
+pre-existing in-flight work (`main.tex`, `docs/counts.md`,
+`docs/generated/witness-inventory.md`, `tests/test_sprint148.py`, the shared
+`scripts/` pair and eight untracked figures) belongs to another session and was
+not staged or committed.
+
+Derived artifacts were regenerated with `pnpm run metadata`
+(`src/bibliography.bib` and `CITATION.cff` follow the records; `.zenodo.json`
+moves only in the reference and related-identifier lines these records drive
+and is byte-identical across regeneration runs). Gates after the edit, all
+exit 0: `selfcitations:check`, `parity`, `counts:check`, `inventory:check`,
+`manifest:check`, `csl:check`, `csl:verify`, `type-check`, `test:build` and
+`preprint-notes:check` — the `validate` chain ran green through `csl:verify`
+and into `verify`, where `verify:py` did not finish inside the 1500 s cap:
+it was killed inside `tests/test_estaciones.py::test_T333`, which renders the
+`hcp/consolidado.py` figure pipeline. That behaviour predates this wave —
+`test_T333` alone, run on a clean worktree at the pre-wave HEAD
+(`9d04cbd`) with none of this wave's edits and none of the checkout's
+in-flight work, was still running when the same 420 s cap killed it (exit
+137) — and no Python test in this repository reads `citation.csl.json`, so
+the records this wave changed are not an input to the suite. Nothing was
+pushed; the work is a local `--no-ff` merge of `wave/cit-material`.

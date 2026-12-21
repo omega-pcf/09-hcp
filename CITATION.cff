@@ -1894,8 +1894,8 @@ references:
     identifiers:
       - type: doi
         value: 10.5281/zenodo.21681394
-    title: Simultaneous identities of the golden ratio and Euler's identity,
-      formally verified in Lean 4 over the known Mersenne prime exponents
+    title: Simultaneous identities of the golden ratio and Euler's identity over the
+      known Mersenne prime exponents
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
@@ -2997,12 +2997,13 @@ references:
     journal: Engaging with the World
     notes: "Crossref's e-chapter deposit for this DOI gives pages 18-28; the print
       pages cited by the manuscript (and by independent reference lists) are
-      11-21, which the record follows. Registry check: Crossref, 2026-12-21;
+      11-21. The record carries the register's 18-28 per the CIT-003 addendum
+      (material fix applied 2026-12-21). Registry check: Crossref, 2026-12-21;
       discrepancy reported (CIT-003)."
     publisher:
       name: Routledge
-    start: "11"
-    end: "21"
+    start: "18"
+    end: "28"
     type: generic
   - authors:
       - family-names: Poncelet
