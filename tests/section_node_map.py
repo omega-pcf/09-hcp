@@ -100,7 +100,7 @@ def main() -> None:
     add("and the checks they cite come from `main.tex` under the delivered")
     add("script's own census rules (`hcp.consolidado.secciones_del_articulo`); the")
     add("node ids come from the `def test_TNNN` of the suite's modules —")
-    add("`uv run pytest tests/ --collect-only -q` collects 356 of them, T1–T348")
+    add("`uv run pytest tests/ --collect-only -q` collects 334 of them — 326 of T1–T348")
     add("and R1–R8, so **every id below is a test that runs in this repository**")
     add("and is a candidate for `\\witness[\\testref{id}]{N}`. Nothing is invented:")
     add("where no test runs, the row says `no-id-possible` and why.")
