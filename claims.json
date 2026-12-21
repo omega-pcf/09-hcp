@@ -1,0 +1,3039 @@
+{
+ "counts": {
+  "equations": 34,
+  "imported": 0,
+  "nodes": 91,
+  "own": 57,
+  "per_state": {
+   "abierto": 0,
+   "lean": 56,
+   "literatura": 0,
+   "numerico": 1,
+   "sin_declarar": 34
+  },
+  "sin_declarar": 34,
+  "sin_etiqueta": 0,
+  "statements": 57
+ },
+ "header": {
+  "generated_by": "scripts/generate/claims.py@1.0.0",
+  "inputs": {
+   "main.tex": "271af8889453d759e0f068b8e42d5f82f4ca44552e2fc8507bacaa6b97480151",
+   "package.json": "316c34809090778e2842d41e2841975b7b9258ec2d2bf59cf0a15e9f5ef6eda7"
+  },
+  "schema": "omega-pcf/claims@1"
+ },
+ "nodes": [
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-qtorus",
+   "extracto": "VU=e^{2\\pi i\\theta}\\,UV,\\qquad \\theta\\in\\R\\setminus\\mathbb Q ,",
+   "id": "09-hcp:eq:m-qtorus",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     854,
+     856
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-torus",
+   "extracto": "T^{2}_{\\mathrm{PCF}}=\\C/\\Mpcf\\,\\Z[i],\\qquad \\tau=i,\\qquad \\Mpcf=\\frac{6\\sqrt3\\,\\pi}{\\log\\golden}=\\frac{\\pi}{\\varepsilon_0},\\qquad \\varepsilon_0=\\frac{\\log\\golden}{6\\sqrt3},",
+   "id": "09-hcp:eq:m-torus",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     860,
+     863
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-modulus",
+   "extracto": "\\lvert\\Om\\rvert=\\tfrac12,",
+   "id": "09-hcp:eq:m-modulus",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     867,
+     869
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-dimchain",
+   "extracto": "\\R_{d=1}\\xrightarrow{\\;i^{2}=-1\\;}\\C_{d=2}\\xrightarrow{\\;\\golden^{2}=\\golden+1\\;}\\mathbb E^{3}_{d=3}.",
+   "id": "09-hcp:eq:m-dimchain",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     875,
+     877
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-tower",
+   "extracto": "z(\\sigma)=\\golden^{\\sigma},\\qquad S(\\sigma)=\\pi\\golden^{\\sigma},\\qquad \\varepsilon(\\sigma)=\\varepsilon_0\\golden^{\\sigma},\\qquad \\tau(\\sigma)=\\Mpcf\\golden^{-\\sigma},",
+   "id": "09-hcp:eq:m-tower",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     920,
+     923
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-throat",
+   "extracto": "ds^{2}=e^{2A}\\eta_{\\mu\\nu}dx^{\\mu}dx^{\\nu}+dw^{2},\\qquad w=\\sigma\\log\\golden,\\qquad A=-w,",
+   "id": "09-hcp:eq:m-throat",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     928,
+     930
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-lambda",
+   "extracto": "\\Lambda(\\sigma)=6\\golden^{-\\sigma}=3H(\\sigma)^{2},\\qquad \\Lambda(\\sigma)S(\\sigma)=6\\pi .",
+   "id": "09-hcp:eq:m-lambda",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     945,
+     947
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-radius",
+   "extracto": "\\varrho(\\sigma)=\\golden^{\\sigma/2}/\\sqrt2,\\qquad H(\\sigma)=\\sqrt2\\,\\golden^{-\\sigma/2} .",
+   "id": "09-hcp:eq:m-radius",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     971,
+     973
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-cyclotomic",
+   "extracto": "\\golden^{n}-1=\\prod_{d\\mid n}\\Phi_d(\\golden),",
+   "id": "09-hcp:eq:m-cyclotomic",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     979,
+     981
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-li",
+   "extracto": "\\ell(\\rho)=1-\\frac1\\rho=\\frac{z-1}{z+1}\\Big|_{z=2\\rho-1}",
+   "id": "09-hcp:eq:m-li",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     984,
+     986
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:aberration",
+   "extracto": "\\tan\\frac{\\theta'}{2}=e^{-\\eta}\\,\\tan\\frac{\\theta}{2}.",
+   "id": "09-hcp:eq:aberration",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     994,
+     996
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:mobius",
+   "extracto": "\\zeta\\longmapsto\\frac{a\\zeta+b}{c\\zeta+d},\\qquad ad-bc=1 .",
+   "id": "09-hcp:eq:mobius",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1001,
+     1003
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:hermitian-event",
+   "extracto": "X=\\begin{pmatrix} t+z & x-iy\\\\ x+iy & t-z\\end{pmatrix},\\qquad \\det X=t^{2}-x^{2}-y^{2}-z^{2},",
+   "id": "09-hcp:eq:hermitian-event",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1005,
+     1007
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-mellin",
+   "extracto": "\\tilde A(\\Delta,z)=\\int_{0}^{\\infty}d\\omega\\,\\omega^{\\Delta-1}A(\\omega,z),\\qquad \\Delta=1+i\\lambda,\\ \\lambda\\in\\R,",
+   "id": "09-hcp:eq:m-mellin",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1034,
+     1036
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T11",
+     "T15",
+     "T16",
+     "T45",
+     "T8",
+     "boost_is_translation",
+     "boost_level",
+     "log_eps",
+     "mellin_level",
+     "phase_never_closes",
+     "replica_period_value",
+     "weights_flow"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1096
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:mellin-level",
+   "extracto": "With $\\omega=\\varepsilon_0\\golden^{\\sigma}$, $d\\omega/\\omega=\\log\\golden\\,d\\sigma$, and the Mellin transform~\\eqref{eq:m-mellin} at $\\Delta=1+i\\lambda$ is the Fourier transform in $\\sigma$ at frequenc",
+   "id": "09-hcp:prop:mellin-level",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1080,
+     1097
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T1--T5",
+     "T110",
+     "T16",
+     "T87",
+     "T88",
+     "T9",
+     "cat_eigen",
+     "height_odd",
+     "height_of_level",
+     "level_zero_is_clifford",
+     "pisot"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1117
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-readings",
+   "extracto": "With the window tori of~\\cite{ART9}, the tori of the integer levels, on which the string closes into a ring of $F_{\\sigma+4}$ tiles, indexed by the level, $n=\\sigma$, one level is read with three expo",
+   "id": "09-hcp:prop:r2-readings",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1099,
+     1118
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T13",
+     "T234",
+     "T245",
+     "T246",
+     "T247",
+     "arity_three",
+     "cell_eigenvalues",
+     "dft3_unitary",
+     "dft_three",
+     "level_sum",
+     "level_sum_poles",
+     "replica_period"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1164
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-spectrum",
+   "extracto": "On the lattice of levels $\\omega=\\golden^{n}$, the Mellin transform is the Fourier series in $n$: it is periodic in $\\lambda$ with period $2\\pi/\\log\\golden=13.057$ and satisfies \\begin{equation}\\label",
+   "id": "09-hcp:prop:r2-spectrum",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1145,
+     1165
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T104",
+     "T108",
+     "T109",
+     "T272",
+     "T291",
+     "T292",
+     "T81--T86",
+     "arity_three",
+     "clock_eleven",
+     "clock_three",
+     "clock_two",
+     "lcm_clocks",
+     "pisano_eleven",
+     "pisano_five",
+     "pisano_minimal",
+     "pisano_three",
+     "pisano_two"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1188
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-padic",
+   "extracto": "\\begin{enumerate} \\item Drawing $x=\\sum_ka_kp^{k}\\in\\Z_p$ as $\\sum_kr^{k}\\zeta_p^{a_k}$, the planar distance of two points lies in the band $r^{k}$ with $k=v_p(x-y)$: the nested circles of that drawin",
+   "id": "09-hcp:prop:r3-padic",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1167,
+     1189
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-veneziano",
+   "extracto": "A(s,t)=\\frac{\\Gamma(-\\alpha's)\\,\\Gamma(-\\alpha't)}{\\Gamma(1-\\alpha's-\\alpha't)},",
+   "id": "09-hcp:eq:m-veneziano",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1196,
+     1198
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-zeta",
+   "extracto": "\\sum_{n\\ge1}n^{-s}=\\zeta(s)=\\prod_{p}\\bigl(1-p^{-s}\\bigr)^{-1},",
+   "id": "09-hcp:eq:m-zeta",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1200,
+     1202
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T121",
+     "T27",
+     "T37",
+     "cos_two_pi_div_five",
+     "eps_sum",
+     "height_odd",
+     "icosahedron_axes",
+     "icosahedron_height"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1274
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-faces",
+   "extracto": "The tori of the levels foliate $S^{3}\\subset\\C^{2}$ and project under Hopf onto the parallels of Proposition~\\ref{prop:r2-readings}, the Clifford torus of the level $0$, the square torus $\\tau=i$ of~\\",
+   "id": "09-hcp:prop:r4-faces",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1266,
+     1276
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T147",
+     "det_FibM",
+     "step_factorisation",
+     "winding_degree"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1289
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:one-string",
+   "extracto": "Let the closed string on the ring of a level have momentum $n$ and winding $w$. The step from one level to the next, a shift followed by a T-duality (\\S\\ref{ssec:m-tower}), acts on $(n,w)$ by \\begin{e",
+   "id": "09-hcp:prop:one-string",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1278,
+     1290
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T148",
+     "frobenius_compose",
+     "frobenius_lift"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1307
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:degree-frobenius",
+   "extracto": "A map of degree $d$ carries the level $n$ to the level $dn$: on the tower, \\begin{equation}\\label{eq:r1-frobenius} \\bigl(\\golden^{n}\\bigr)^{d}=\\golden^{dn},\\qquad \\Psi_d\\circ\\Psi_e=\\Psi_{de}, \\end{equ",
+   "id": "09-hcp:prop:degree-frobenius",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1300,
+     1308
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T149",
+     "T150",
+     "covers_coefficient",
+     "covers_dirichlet",
+     "covers_dirichlet_three",
+     "p3_recurrence",
+     "sublattices_count",
+     "sublattices_count_all"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1322
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:covers",
+   "extracto": "The covers of degree $d$ of the torus of a level are its sublattices of index $d$, and there are $\\sigma_1(d)=\\sum_{a\\mid d}a$ of them. Their sum is \\begin{equation}\\label{eq:r1-covers} \\sum_{d\\ge1}\\f",
+   "id": "09-hcp:prop:covers",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1310,
+     1323
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T93",
+     "T94",
+     "adelic_amplitude"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1344
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r1-adelic",
+   "extracto": "With $a+b+c=1$, the symmetrised four-point amplitude of the string satisfies \\begin{equation}\\label{eq:r1-adelic} B(a,b)+B(b,c)+B(c,a)=\\prod_{x\\in\\{a,b,c\\}}\\frac{\\zeta(1-x)}{\\zeta(x)}, \\end{equation} ",
+   "id": "09-hcp:prop:r1-adelic",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1337,
+     1345
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T38",
+     "functional_equation_fixed_at_half",
+     "functional_equation_fixed_line",
+     "shadow"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1356
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-shadow",
+   "extracto": "The shadow transform $\\Delta\\mapsto2-\\Delta$, which exchanges a conformal primary with its dual, fixes the line $\\Re\\Delta=1$ of the principal series; with $s=\\Delta/2$ it takes the form $s\\mapsto1-s$",
+   "id": "09-hcp:prop:r2-shadow",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1352,
+     1358
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T106",
+     "T271",
+     "T278",
+     "T308",
+     "T89--T92",
+     "T96",
+     "T97",
+     "critical_line_to_circle",
+     "fixed_points_Cat",
+     "fixed_points_Cat_all",
+     "golden_angle",
+     "li_cube",
+     "li_fixed",
+     "lucas_even_values",
+     "modes_eq",
+     "ring_norm_all",
+     "ring_norms",
+     "smith_chart",
+     "trace_Cat_pow",
+     "trace_Cat_pow_all"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1413
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-chart",
+   "extracto": "The diagonal subgroup of $SL(2,\\C)$, acting on the celestial coordinate $\\zeta$, consists of the rotations $\\zeta\\mapsto e^{i\\theta}\\zeta$, which fixes the equator, and the dilation $\\zeta\\mapsto e^{\\",
+   "id": "09-hcp:prop:r2-chart",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1386,
+     1414
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:null-vector",
+   "extracto": "p^{AA'}=\\pi^{A}\\bar\\pi^{A'},\\qquad \\det p=0,",
+   "id": "09-hcp:eq:null-vector",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1437,
+     1439
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:twistor",
+   "extracto": "Z^{\\alpha}=(\\omega^{A},\\pi_{A'}),\\qquad \\omega^{A}=i\\,x^{AA'}\\pi_{A'} .",
+   "id": "09-hcp:eq:twistor",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1454,
+     1456
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:twistor-norm",
+   "extracto": "\\Sigma(Z)=Z^{\\alpha}\\bar Z_{\\alpha}=\\omega^{A}\\bar\\pi_{A}+\\pi_{A'}\\bar\\omega^{A'},",
+   "id": "09-hcp:eq:twistor-norm",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1458,
+     1460
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:incidence",
+   "extracto": "(x-y)^{2}=0\\iff L_{x}\\cap L_{y}\\neq\\varnothing .",
+   "id": "09-hcp:eq:incidence",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1469,
+     1471
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:interval",
+   "extracto": "(x-y)^{2}\\;\\propto\\;\\frac{\\varepsilon_{\\alpha\\beta\\gamma\\delta}X^{\\alpha\\beta}Y^{\\gamma\\delta}} {(I_{\\alpha\\beta}X^{\\alpha\\beta})(I_{\\gamma\\delta}Y^{\\gamma\\delta})} .",
+   "id": "09-hcp:eq:interval",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1478,
+     1481
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:penrose-transform",
+   "extracto": "\\phi_{A'\\cdots B'}(x)=\\frac{1}{2\\pi i}\\oint \\pi_{A'}\\cdots\\pi_{B'}\\;f(ix\\pi,\\pi)\\;\\pi_{C'}d\\pi^{C'} ,",
+   "id": "09-hcp:eq:penrose-transform",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1491,
+     1493
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:helicity-degree",
+   "extracto": "f(tZ)=t^{\\,n}f(Z),\\qquad n=-2s-2 ;",
+   "id": "09-hcp:eq:helicity-degree",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1496,
+     1498
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:bpst",
+   "extracto": "A^{a}_{\\mu}=\\frac{2\\,\\eta^{a}_{\\mu\\nu}(x-x_0)_{\\nu}}{(x-x_0)^{2}+\\rho^{2}},\\qquad \\frac14\\int F^{a}_{\\mu\\nu}F^{a}_{\\mu\\nu}\\,d^{4}x=8\\pi^{2}.",
+   "id": "09-hcp:eq:bpst",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1526,
+     1529
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:palatial",
+   "extracto": "[Z^{\\alpha},Z^{\\beta}]=0,\\qquad [\\bar Z_{\\alpha},\\bar Z_{\\beta}]=0,\\qquad [Z^{\\alpha},\\bar Z_{\\beta}]=\\hbar\\,\\delta^{\\alpha}_{\\beta},",
+   "id": "09-hcp:eq:palatial",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1537,
+     1540
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T10",
+     "T154",
+     "T155",
+     "T18",
+     "T194",
+     "T195",
+     "T293",
+     "T7",
+     "bratteli_trace",
+     "cell_of_ring",
+     "clock_shift_N",
+     "clock_shift_three",
+     "dft_shift",
+     "hbar_limit",
+     "morita_fixed",
+     "morita_step",
+     "theta_coprime"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1620
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-palace",
+   "extracto": "The relation~\\eqref{eq:m-qtorus} is the exponential form of~\\eqref{eq:palatial} for one conjugate pair: with $U=e^{ix}$, $V=e^{ip}$ and $[x,p]=i\\hbar$, $VU=e^{i\\hbar}UV$, so $\\theta=\\hbar/2\\pi$. Then:",
+   "id": "09-hcp:prop:r5-palace",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1590,
+     1621
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-phase",
+   "extracto": "\\Psi=\\Xi\\,\\psi,\\qquad \\Xi=\\exp\\Bigl[\\frac{im}{\\hbar}\\Bigl(\\frac{g^{2}t^{3}}{6}-gtz\\Bigr)\\Bigr],",
+   "id": "09-hcp:eq:m-phase",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1695,
+     1697
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-floor",
+   "extracto": "2\\pi T_a=\\sqrt{H^{2}+a^{2}}\\ \\ge\\ H ,",
+   "id": "09-hcp:eq:m-floor",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1702,
+     1704
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Lam_eq_three_Hub_sq",
+     "Lam_mul_S",
+     "T209",
+     "T210",
+     "T211",
+     "T212",
+     "T213",
+     "T214",
+     "T225",
+     "T312",
+     "T313",
+     "pf_Iinf",
+     "pf_congr",
+     "stabiliser_algebra",
+     "stabiliser_det_one"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1768
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-metric",
+   "extracto": "With the infinity twistor with blocks $(\\Lambda/6)\\varepsilon$ and $\\varepsilon$, the interval~\\eqref{eq:interval} between the lines of $x$ and $y$ is, up to a constant, with $x^{2}=\\det x=t^{2}-\\lver",
+   "id": "09-hcp:prop:r5-metric",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1746,
+     1774
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Iinf_nondegenerate",
+     "Lam_zero",
+     "T193",
+     "T257--T259",
+     "T277",
+     "T314",
+     "area_law",
+     "dilation_raises_level",
+     "ell_sq",
+     "flat_limit",
+     "kms_period",
+     "level_step_changes_pf",
+     "pf_Iinf",
+     "rhoI_sq",
+     "stereographic_equator",
+     "stereographic_factor",
+     "stereographic_sphere"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1805
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r6-area",
+   "extracto": "The metric $\\delta/(1+\\Lambda u^{2}/12)^{2}$ of Proposition~\\ref{prop:r5-metric} is the sphere $S^{4}$ of radius $\\varrho$, $\\varrho^{2}=3/\\Lambda$, of stereographic size $\\rho_I=2\\varrho$. With $\\Lam",
+   "id": "09-hcp:prop:r6-area",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1776,
+     1806
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T127",
+     "T223",
+     "T224",
+     "T253",
+     "T254",
+     "inversion_conformal",
+     "inversion_isometry",
+     "throat_point"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1830
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r6-point",
+   "extracto": "The transformations of $\\C^{4}$ that commute with the quaternionic structure and have vanishing real trace form $\\mathfrak{sl}(2,\\mathbb H)\\cong\\mathfrak{so}(5,1)$, of dimension $15$, the conformal al",
+   "id": "09-hcp:prop:r6-point",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1808,
+     1831
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T111",
+     "T19--T21",
+     "five_slits",
+     "grating",
+     "grating_maximum",
+     "grating_tree"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1900
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-grating",
+   "extracto": "The far-field amplitude of $N$ equal slits of spacing $d$ at transverse wavenumber $k$ is, with $q=e^{ikd}$, \\begin{equation}\\label{eq:r3-grating} \\sum_{n=0}^{N-1}q^{n}=[N]_q=\\frac{q^{N}-1}{q-1}=\\prod",
+   "id": "09-hcp:prop:r3-grating",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1886,
+     1901
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T26",
+     "T28",
+     "T98",
+     "T99",
+     "cyclotomic_at_phi",
+     "cyclotomic_norms",
+     "depth_digits",
+     "depth_exact",
+     "grating_golden",
+     "nrm_units"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1917
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-prism",
+   "extracto": "The amplitude~\\eqref{eq:r3-grating} evaluated at $q=\\golden$ instead of $q=e^{ikd}$, a formal substitution since $\\golden$ is not a phase, is the clock~\\eqref{eq:m-cyclotomic}: $[n]_\\golden=(\\golden^{",
+   "id": "09-hcp:prop:r3-prism",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1903,
+     1918
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T112--T114",
+     "T123",
+     "T132",
+     "T22",
+     "T23",
+     "window_amplitudes",
+     "window_crosses_half",
+     "window_half",
+     "window_half_iff"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1941
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-ring",
+   "extracto": "Let the ring of the level $\\sigma$ carry its $F_{\\sigma+4}=F_{\\sigma+3}+F_{\\sigma+2}$ tiles, of lengths $1$ and $\\golden^{-1}$, in the order of the substitution $A\\mapsto AB$, $B\\mapsto A$, and let $I",
+   "id": "09-hcp:prop:r3-ring",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1920,
+     1942
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T115",
+     "T133",
+     "T136",
+     "T137",
+     "li_orbit",
+     "phi_inv_sq",
+     "self_dual",
+     "sigma_star_value"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1962
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-talbot",
+   "extracto": "Behind a grating of period $a$ lit at wavelength $\\lambda$, at the distance $(p/q)\\,z_T$, $z_T=a^{2}/\\lambda$, $q$ odd, the field is the sum of $q$ displaced copies of the grating with the Gauss-sum c",
+   "id": "09-hcp:prop:r3-talbot",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1949,
+     1964
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Cat_commutator",
+     "Cat_eq_TL",
+     "S_sq",
+     "T101--T103",
+     "T107",
+     "T116--T119",
+     "T122",
+     "T124--T126",
+     "T298",
+     "bits_per_level",
+     "cat_eigen",
+     "cat_mod_two",
+     "golden_words",
+     "golden_words_all",
+     "lens_prop_lens",
+     "li_S3",
+     "optical_fixed_points",
+     "order_six",
+     "tau_fixed",
+     "two_f_system"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1995
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-abcd",
+   "extracto": "In paraxial optics a system acts on the beam parameter by its ray matrix, $q\\mapsto(Aq+B)/(Cq+D)$. With $T=\\bigl(\\begin{smallmatrix}1&1\\\\0&1\\end{smallmatrix}\\bigr)$ the propagation by one unit, $L_\\pm",
+   "id": "09-hcp:prop:r3-abcd",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1966,
+     1996
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T134",
+     "T135",
+     "T177",
+     "T204",
+     "T205",
+     "dareau_ratio"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2017
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-experiment",
+   "extracto": "Dareau et al.~\\cite{Dareau2017} diffract light on Fibonacci chains of $89$ sites, $F_{10}$ in their indexing and $F_{11}$ in that of this article, the number of tiles of the ring $\\sigma=7$, written a",
+   "id": "09-hcp:prop:r3-experiment",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2002,
+     2023
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:r3-gue",
+   "extracto": "I_0(q)=\\frac{\\sin^{2}(\\pi q/\\golden)}{(\\pi q)^{2}}=\\frac{1-R_2(q/\\golden)}{\\golden^{2}},",
+   "id": "09-hcp:eq:r3-gue",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2030,
+     2032
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-rho",
+   "extracto": "P=C^{\\mathsf T}(CC^{\\mathsf T})^{-1}C,\\qquad \\rho=\\frac Pk,",
+   "id": "09-hcp:eq:m-rho",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2038,
+     2040
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T120",
+     "T25",
+     "bits_per_level",
+     "height_of_level",
+     "hopf_map",
+     "hopf_phase"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2058
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r3-colour",
+   "extracto": "The state $\\rho=P/2$ of~\\eqref{eq:m-rho}, reduced to its two dimensions, is $\\tfrac12\\mathbf1$: its Stokes vector vanishes and its entropy is $\\log2$. It is unpolarised light, the centre of the Poinca",
+   "id": "09-hcp:prop:r3-colour",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2046,
+     2059
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T12",
+     "klein_relation",
+     "pf_simple",
+     "pf_zero_simple",
+     "plucker_frame",
+     "projector_frame",
+     "state_of_projector"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2082
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-point",
+   "extracto": "Let $C\\in\\C^{2\\times4}$ be a full-rank frame of a plane of $\\C^{4}$, that is, two twistors spanning a line $L_x\\subset\\PT$. Its Pl\\\"ucker coordinates $p_{ij}=\\det C_{[ij]}$ satisfy the Klein relation ",
+   "id": "09-hcp:prop:r4-point",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2068,
+     2083
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T24",
+     "T29",
+     "T30",
+     "dof_per_mass",
+     "mass_angle",
+     "mass_dilation",
+     "mass_lagrange",
+     "mass_sq_nonneg",
+     "mass_two_rays",
+     "stokes_dot"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2102
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-mass",
+   "extracto": "Let the plane of Proposition~\\ref{prop:r4-point} be spanned by $Z_i=(\\omega_i^{A},\\pi_{iA'})$, $i=1,2$, and let $p_{AA'}=\\sum_i\\bar\\pi_{iA}\\pi_{iA'}$. Each term is null, and \\begin{equation}\\label{eq:",
+   "id": "09-hcp:prop:r4-mass",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2085,
+     2103
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T129",
+     "T192",
+     "T279",
+     "height_complement",
+     "height_odd",
+     "height_of_level"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2121
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-height",
+   "extracto": "In a basis in which $\\Sigma=\\lvert a\\rvert^{2}-\\lvert b\\rvert^{2}$, $a,b\\in\\C^{2}$, a normalised twistor lies on $S^{7}$, and the null twistors of $\\PN$ are those with $\\lvert a\\rvert^{2}=\\lvert b\\rve",
+   "id": "09-hcp:prop:r4-height",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2105,
+     2122
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T131",
+     "lie_dimensions"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2129
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-optics",
+   "extracto": "The ray-matrix optics of Proposition~\\ref{prop:r3-abcd}, with one transverse dimension, is $\\mathfrak{sl}(2,\\R)\\cong\\mathfrak{so}(2,1)$; with two transverse dimensions it is $\\mathfrak{sp}(4,\\R)\\cong\\",
+   "id": "09-hcp:prop:r4-optics",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2124,
+     2130
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-ope",
+   "extracto": "O^{+a}_{\\Delta_1}(z_1)\\,O^{+b}_{\\Delta_2}(z_2)\\sim\\frac{-i f^{ab}{}_{c}}{z_{12}}\\,B(\\Delta_1-1,\\Delta_2-1)\\, O^{+c}_{\\Delta_1+\\Delta_2-1}(z_2),\\qquad B(x,y)=\\frac{\\Gamma(x)\\Gamma(y)}{\\Gamma(x+y)} .",
+   "id": "09-hcp:eq:m-ope",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2153,
+     2156
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-w",
+   "extracto": "\\bigl[w^{p}_{m},w^{q}_{n}\\bigr]=\\bigl[m(q-1)-n(p-1)\\bigr]\\,w^{p+q-2}_{m+n},",
+   "id": "09-hcp:eq:m-w",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2158,
+     2160
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-wLambda",
+   "extracto": "\\bigl\\{w^{p}_{m,a},w^{q}_{n,b}\\bigr\\}_{\\Lambda}=\\bigl[m(q-1)-n(p-1)\\bigr]\\,w^{p+q-2}_{m+n,a+b} -\\Lambda\\bigl[a(q-2)-b(p-2)\\bigr]\\,w^{p+q-1}_{m+n,a+b} .",
+   "id": "09-hcp:eq:m-wLambda",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2167,
+     2170
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T41",
+     "T63--T67",
+     "T78--T80",
+     "pisot",
+     "poisson_tower",
+     "regge_gap",
+     "replica_period"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2218
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-amplitude",
+   "extracto": "For the amplitude~\\eqref{eq:m-veneziano} in the Euclidean region, $\\alpha's=-\\omega^{2}a$, $\\alpha'u=-\\omega^{2}b$, the Mellin transform $\\tilde A(\\beta)=\\int_0^\\infty d\\omega\\,\\omega^{\\beta-1}A$ conv",
+   "id": "09-hcp:prop:r2-amplitude",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2203,
+     2219
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T235",
+     "T46--T49",
+     "T56",
+     "soft_energy",
+     "soft_floor",
+     "soft_quanta_per_level",
+     "temperature_value"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2234
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:r2-soft",
+   "extracto": "Let a process emit soft quanta with the leading spectrum $dN=A\\,d\\omega/\\omega$~\\cite{Weinberg1965}. Then: \\begin{enumerate} \\item between two consecutive levels it emits $A\\log\\golden$ quanta, the sa",
+   "id": "09-hcp:prop:r2-soft",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2221,
+     2239
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T175",
+     "T176",
+     "T51",
+     "T52",
+     "T55",
+     "T76",
+     "T77",
+     "bms_coefficient",
+     "klt_double_copy",
+     "witt_coefficient"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2256
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-bms",
+   "extracto": "The superrotations $l_m=-z^{m+1}\\partial_z-\\tfrac12(m+1)z^{m}u\\,\\partial_u$ satisfy the Witt algebra, and on a function of the level, with $\\lvert z\\rvert=\\golden^{-2\\sigma}$ in the coordinate $z=1/\\z",
+   "id": "09-hcp:prop:r2-bms",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2241,
+     2257
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T151--T153",
+     "T167",
+     "T168",
+     "collinear_cut",
+     "ope_split_int"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2273
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-ope",
+   "extracto": "The Mellin transform of a collinear factor gives the Euler beta function, \\begin{equation}\\label{eq:r2-beta} \\iint d\\omega_1d\\omega_2\\,\\omega_1^{\\Delta_1-2}\\omega_2^{\\Delta_2-2}f(\\omega_1+\\omega_2) =B",
+   "id": "09-hcp:prop:r2-ope",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2259,
+     2274
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "FibM_sq",
+     "T260",
+     "T53",
+     "T54",
+     "cat_eigen",
+     "wC_jacobi",
+     "w_bracket_coefficient",
+     "w_sl2"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2286
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r2-w",
+   "extracto": "Write the twistor as $Z=(\\mu,\\lambda)$, as in~\\cite{AMS2022}, with $\\mu=\\omega$ and $\\lambda=\\pi$. With $\\Lambda=0$ the infinity twistor is degenerate and its bracket acts only on $\\mu$, $\\{\\mu^{0},\\m",
+   "id": "09-hcp:prop:r2-w",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2276,
+     2287
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-hodges",
+   "extracto": "\\tfrac12\\,(x_i-x_j)^{2}=\\frac{\\langle i\\;i{+}1\\;j\\;j{+}1\\rangle}{\\langle i\\;i{+}1\\rangle_I\\,\\langle j\\;j{+}1\\rangle_I},",
+   "id": "09-hcp:eq:m-hodges",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2300,
+     2302
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T164",
+     "T165",
+     "T166",
+     "mhv_brackets",
+     "state_of_projector",
+     "tower_points_strictMono",
+     "vandermonde_pos"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2401
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:degree-rule",
+   "extracto": "In Witten's twistor string the amplitude with $q$ negative-helicity gluons at $l$ loops is supported on holomorphic curves of degree $d=q-1+l$ and genus at most $l$~\\cite{Witten2004}; at tree level a ",
+   "id": "09-hcp:prop:degree-rule",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2384,
+     2402
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T198",
+     "complementary_planes",
+     "parity_complement"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2414
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "cor:parity",
+   "extracto": "Parity in the twistor string relates the integral over curves of degree $d$ to the integral over curves of degree $n-d-2$~\\cite{RSV2004}. On the object it is the complement of the projector: $\\mathbf1",
+   "id": "09-hcp:cor:parity",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2410,
+     2415
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T237",
+     "root_ladder"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2431
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-ladder",
+   "extracto": "A particle of two twistors is a point of $\\mathrm{Gr}(2,4)$. The kinematics of $n$ massless particles in momentum twistors is $\\mathrm{Gr}(4,n)$~\\cite{Hodges2013}, and $\\mathrm{Gr}(k,n)\\cong\\mathrm{Gr",
+   "id": "09-hcp:prop:r4-ladder",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2417,
+     2432
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T285",
+     "T286",
+     "associahedron_K5",
+     "u_centre",
+     "u_centre_radii"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2456
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-dof",
+   "extracto": "\\begin{enumerate} \\item The positive geometry of the kinematic space of $n$ particles~\\cite{ABHY2018} has dimension $n-3$: for $n=4$ a segment, whose two ends are the poles of the amplitude~\\eqref{eq:",
+   "id": "09-hcp:prop:r4-dof",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2441,
+     2457
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T190",
+     "T191",
+     "T196",
+     "T197",
+     "cross_product_level",
+     "euler_fourier",
+     "fourier_commutator",
+     "gluings_trace",
+     "helicity_degree",
+     "helicity_symmetrised",
+     "sum_pderiv_X_mul"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2502
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-gluing",
+   "extracto": "With $\\bar Z_\\alpha=-\\partial/\\partial Z^{\\alpha}$, the symmetrised helicity $s=\\tfrac14(Z\\cdot\\bar Z+\\bar Z\\cdot Z)$ equals $-(n+2)/2$ on functions of degree $n$, which is~\\eqref{eq:helicity-degree};",
+   "id": "09-hcp:prop:r5-gluing",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2481,
+     2503
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T206--T208",
+     "det_herm"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2516
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-points",
+   "extracto": "The linear functions of the Heisenberg algebra~\\eqref{eq:palatial} span an $8$-dimensional symplectic space. For a point $x$, $L_x=\\{\\omega-ix\\pi,\\ \\mu+ix\\lambda\\}$ commutes, is invariant under $\\Upsi",
+   "id": "09-hcp:prop:r5-points",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2505,
+     2517
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Jw_commutator",
+     "Jw_mul",
+     "T159--T161",
+     "cross_product",
+     "cross_product_level",
+     "sine_classical_limit",
+     "sine_structure_constant"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2533
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-sine",
+   "extracto": "On the ring of $N=F_{\\sigma+4}$ tiles the elements $J_m=e^{i\\pi\\theta_\\sigma m_1m_2}U^{m_1}V^{m_2}$, $m\\ne0$, form a basis of $\\mathfrak{sl}(N)$ with \\begin{equation}\\label{eq:r5-sine} [J_m,J_n]=-2i\\s",
+   "id": "09-hcp:prop:r5-sine",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2519,
+     2534
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T162",
+     "T163",
+     "T238",
+     "T248--T252",
+     "entropy_response",
+     "helicity_degree"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2559
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-googly",
+   "extracto": "\\begin{enumerate} \\item The graviton of~\\S\\ref{ssec:m-amplitude} is Yang--Mills$^{2}$: $\\varepsilon^{\\pm}\\otimes\\varepsilon^{\\pm}$ has helicity $\\pm2=(\\pm1)+(\\pm1)$, is transverse and traceless, and p",
+   "id": "09-hcp:prop:r5-googly",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2536,
+     2561
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T255",
+     "T256"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2586
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r6-detN",
+   "extracto": "The five directions of $H^{5}$ at $(x_0,z)$ are independent. Four move the celestial line by $\\delta\\omega=i\\,\\delta x\\,\\pi$, the sections of the normal bundle $N=\\mathcal O(1)\\oplus\\mathcal O(1)$. Th",
+   "id": "09-hcp:prop:r6-detN",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2573,
+     2587
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T260--T262",
+     "T264",
+     "T265",
+     "rescaling",
+     "ten_quadratics",
+     "wLambda_flat",
+     "wLambda_jacobi"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2606
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r6-bracket",
+   "extracto": "On the level $n$ the bracket of $I_n$, normalised as in~\\eqref{eq:m-w}, is exactly~\\eqref{eq:m-wLambda} with $\\Lambda=\\Lambda(n)$ on the Hamiltonians \\[ w^{p}_{m,a}=\\mu_0^{\\,p-1+m}\\mu_1^{\\,p-1-m}\\lamb",
+   "id": "09-hcp:prop:r6-bracket",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2589,
+     2607
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T273",
+     "hbar_limit",
+     "one_number"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2618
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "cor:r6-one",
+   "extracto": "The block $\\Lambda(\\sigma)/6=\\golden^{-\\sigma}$ of the infinity twistor of a level is at once \\begin{enumerate} \\item the parameter that deforms the celestial $w_{1+\\infty}$ into~\\eqref{eq:m-wLambda} ",
+   "id": "09-hcp:cor:r6-one",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2609,
+     2622
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T281",
+     "T282",
+     "T283",
+     "T284",
+     "chord_sq",
+     "level_free_coordinates",
+     "reading_is_chord",
+     "reading_monotone"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2645
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r6-reading",
+   "extracto": "Let $Z_1,\\dots,Z_m$ be momentum twistors, and read their dual distances~\\eqref{eq:m-hodges} with the infinity twistor $I_n$ of the level~\\eqref{eq:r6-In}. Then: \\begin{enumerate} \\item the reading is ",
+   "id": "09-hcp:prop:r6-reading",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2630,
+     2646
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T39",
+     "T40",
+     "T43",
+     "T44",
+     "T6",
+     "energy_per_bit",
+     "flat_limit",
+     "tau_fixed",
+     "translation_shift"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2679
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-flat",
+   "extracto": "\\begin{enumerate} \\item A translation multiplies by the energy and shifts $\\Delta$ by one, $\\int d\\omega\\,\\omega^{\\Delta-1}\\,\\omega f=\\tilde f(\\Delta+1)$; on the tower $\\omega=\\varepsilon(\\sigma)=S(\\s",
+   "id": "09-hcp:prop:r7-flat",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2664,
+     2680
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T173",
+     "T58--T62",
+     "T68--T71",
+     "T95",
+     "g2_hexagonal_zero",
+     "g3_square_zero",
+     "global_conformal",
+     "mu4_inter_mu6",
+     "narain_counts",
+     "p3_recurrence",
+     "self_dual",
+     "sigmaSat_bounds",
+     "sigma_eisenstein_value",
+     "sigma_star_value",
+     "states_level_three",
+     "sugawara"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2833
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r1-currents",
+   "extracto": "\\begin{enumerate} \\item The chiral factor $1/\\eta^{3}$ of $Z_{\\mathrm{PCF}}$ is the partition function of three free bosons, central charge $c=3$, whose coefficients count the partitions in three colo",
+   "id": "09-hcp:prop:r1-currents",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2808,
+     2834
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "B_fixed",
+     "B_half_phase",
+     "T172",
+     "T174",
+     "T203",
+     "T235",
+     "T236",
+     "T244",
+     "T57",
+     "T72--T75",
+     "alpha3_per_level",
+     "bridge_groupoid",
+     "casimir",
+     "colour_kicks",
+     "dimensional_transmutation",
+     "fk_antisymm",
+     "fk_cartan",
+     "fk_jacobi",
+     "killing_nondegenerate",
+     "plaquette_gauge",
+     "running_per_level",
+     "su3_centre",
+     "sugawara"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2862
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-colour",
+   "extracto": "\\begin{enumerate} \\item The hexagonal face of the object asks for $B=\\Re T=-\\tfrac12$: then $e^{2\\pi iB}=-1=e^{i\\varepsilon_0\\Mpcf}$, the half-turn of the fibre of~\\eqref{eq:m-torus}, and $B\\mapsto-B\\",
+   "id": "09-hcp:prop:r5-colour",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2836,
+     2864
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Lam_eq_three_Hub_sq",
+     "T239--T241",
+     "T315",
+     "T316",
+     "anomaly_SU2",
+     "anomaly_SU3",
+     "anomaly_cubic",
+     "anomaly_grav",
+     "beta_SM",
+     "beta_partners",
+     "lambda_S_exponent",
+     "modes_ratio",
+     "potential_response",
+     "profiles_conjugate",
+     "tension_mul_S",
+     "tension_prop_Lam",
+     "weinberg_angle"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2891
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-tension",
+   "extracto": "\\begin{enumerate} \\item The condensate of~\\cite{CW6}, $D(\\sigma)-1=\\varepsilon_0\\golden^{\\sigma}$, and its potential, $V(\\sigma)=\\varepsilon_0\\golden^{-\\sigma}$ with $\\lvert\\partial_\\sigma V\\rvert/V=\\",
+   "id": "09-hcp:prop:r7-tension",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2866,
+     2893
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T290",
+     "profiles_are_radii",
+     "t_duality",
+     "winding_energy",
+     "winding_fibonacci",
+     "winding_self_dual"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2910
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-winding",
+   "extracto": "\\begin{enumerate} \\item The two profiles of the level are the two radii of its ring, those of the closed string of Proposition~\\ref{prop:one-string}: $D(\\sigma)-1=\\varepsilon_0\\,z(\\sigma)$ and $V(\\sig",
+   "id": "09-hcp:prop:r7-winding",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2895,
+     2913
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T267--T270",
+     "alpha3_per_level",
+     "capacity_iff",
+     "count_thresholds",
+     "gap_saturation",
+     "modes_below_zero",
+     "modes_eq",
+     "potential_response",
+     "profiles_conjugate",
+     "saturation",
+     "sigmaSat_bounds",
+     "sigma_sat_value",
+     "tension_saturation"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2946
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-confinement",
+   "extracto": "\\begin{enumerate} \\item With the conjugate profiles of Proposition~\\ref{prop:r7-tension}, the condensate of bridges $D-1$, which is the energy of the level, grows as the level rises, and the potential",
+   "id": "09-hcp:prop:r7-confinement",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2924,
+     2949
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T169--T171",
+     "T178",
+     "T231",
+     "T34",
+     "T35",
+     "catalan_patterns",
+     "dim_Gr2",
+     "gleason_dimension",
+     "kp_tau_pos",
+     "log_floor",
+     "mode_is_cell",
+     "modulus_half",
+     "saturation"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 2981
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-fluid",
+   "extracto": "\\begin{enumerate} \\item With $m_0=\\Mpcf$, $S(\\sigma)/(m(\\sigma)/m_0)=\\pi\\golden^{\\sigma}/\\golden^{\\sigma}=\\pi=\\varepsilon_0\\Mpcf$ at every level: each unit of mass carries the entropy $\\pi$, and by~\\e",
+   "id": "09-hcp:prop:r7-fluid",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2951,
+     2983
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T14",
+     "T275",
+     "T31--T33",
+     "T42",
+     "T50",
+     "bridge_groupoid",
+     "clock_ratio",
+     "complementary_planes",
+     "fragments",
+     "modulus_half",
+     "page_value"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3010
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-bridges",
+   "extracto": "\\begin{enumerate} \\item The reduced state of a pure state of $\\C^{2}\\otimes\\C^{m}$ and the proper mixture with the same eigenvectors and weights are the same matrix; what distinguishes them is from wh",
+   "id": "09-hcp:prop:r7-bridges",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     2985,
+     3012
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T179",
+     "T199--T202",
+     "T229",
+     "T230",
+     "accelerated_level",
+     "acceleration_lowers_level",
+     "earth_level_value",
+     "entropy_period",
+     "floor_of_fall",
+     "transport_groupoid"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3038
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-observers",
+   "extracto": "\\begin{enumerate} \\item Let two observers have diamonds that overlap, and let both evolve with one generator, the flow of the levels, from one global state, the microstate. Then, as for any two reduct",
+   "id": "09-hcp:prop:r7-observers",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3014,
+     3039
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:m-history",
+   "extracto": "3H^{2}=\\frac{6\\pi}{S_H}\\ \\longrightarrow\\ \\Lambda_{\\mathrm{obs}}=\\frac{6\\pi}{S_{\\mathrm{obs}}},",
+   "id": "09-hcp:eq:m-history",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3062,
+     3064
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T128",
+     "T130",
+     "T138",
+     "pf_simple",
+     "pf_sphereBivector",
+     "ray_dimensions",
+     "sphereBivector_J_sq",
+     "sphereBivector_quaternionic"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3149
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r4-hopf",
+   "extracto": "The space of light rays of a spacetime of dimension $d$ has dimension $2d-3$, that is $3,5,7$ for $d=3,4,5$, the dimensions of the total spaces of the complex Hopf fibrations \\begin{equation}\\label{eq",
+   "id": "09-hcp:prop:r4-hopf",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3136,
+     3150
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T156--T158",
+     "T232",
+     "T233",
+     "cat_totally_positive",
+     "pf_signature",
+     "reflection_positivity",
+     "total_positivity",
+     "transfer_gap"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3167
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r5-positivity",
+   "extracto": "\\begin{enumerate} \\item The Pfaffian on the real bivectors of $\\R^{4}$ has signature $(3,3)$: the real Klein quadric, on which $\\mathrm{Gr}_{\\ge0}(2,4)$ lies, is the third real form of the $\\C^{6}$ of",
+   "id": "09-hcp:prop:r5-positivity",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3152,
+     3168
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T105",
+     "T242",
+     "kernel_laplacian",
+     "kernel_mass",
+     "twisted_vacuum"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3180
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-gkpw",
+   "extracto": "On the Euclidean throat $H^{5}$, with the height $z=e^{w}$ of Proposition~\\ref{prop:r6-point}, the kernel \\begin{equation}\\label{eq:r7-kernel} K_\\Delta(z,x)=\\Bigl(\\frac{z}{z^{2}+x^{2}}\\Bigr)^{\\Delta},",
+   "id": "09-hcp:prop:r7-gkpw",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3170,
+     3181
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "T326--T328",
+     "clausius_horizon",
+     "critical_mass",
+     "heat_sign",
+     "horizon_growth",
+     "levels_per_hubble_time",
+     "omega_lambda"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3194
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-capacity",
+   "extracto": "In a spatially flat universe of Hubble rate $H$, let $S_H=2\\pi/H^{2}$ be the entropy of the apparent horizon, with $G_N=\\tfrac12$, and $T_{\\mathrm{GH}}=H/2\\pi$ its temperature. \\begin{enumerate} \\item",
+   "id": "09-hcp:prop:r7-capacity",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3183,
+     3196
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Lam_zero",
+     "T317--T323",
+     "T324--T325",
+     "burst_if_anchored_beyond",
+     "curvature_levels_value",
+     "israel_jump",
+     "kink_eq",
+     "local_constants",
+     "slopes_after_shells",
+     "two_readings"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 3227
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:r7-shells",
+   "extracto": "\\begin{enumerate} \\item For a warp $e^{2A(w)}$, $G_{ww}=6A'^{2}$ and $G_{\\mu\\nu}=3(A''+2A'^{2})g_{\\mu\\nu}$: between shells the local constant is $-6A'^{2}$, and a shell of tension $\\lambda$ gives $[A'",
+   "id": "09-hcp:prop:r7-shells",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     3209,
+     3228
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  }
+ ],
+ "repository": "09-hcp",
+ "root": "main.tex",
+ "sin_etiqueta": []
+}
