@@ -1,7 +1,7 @@
 # WIT-003 — Fase F3: propuestas de conciliación de brackets (para ruling del autor principal)
 
 - Date: 2026-12-20
-- Status: **proposals only — nothing below has been applied; each row waits for an explicit GO**
+- Status: **application log below — A1, A2 and B1–B6 were applied on 2026-12-20 with the full `validate` green (356, EXIT=0); B7–B9 were applied as additions of the resolving candidates with the author's names kept (the swap variant is surfaced, not applied); A3, A4, B10, B11, C1–C4 and D4 remain pending an explicit GO**
 - Sources: `20261220_AUD-004_witness_rule_divergence_checklist.md` (F1, 53 rows: 47 OK, 5 divergences, 1 deferred), `20261220_WIT-002a_mark_audit_lines_1_2100.md` (58 rows: 42 OK, 8 divergencias, 6 needs-author), `20261220_WIT-002b_mark_audit_lines_2101_end.md` (45 rows: 42 OK, 2 divergencias, 1 needs-author). Arithmetic: 58 + 45 = 103 = 101 real marks + 2 gloss marks; 88 bracketed (72 P, 16 N), 13 bare.
 
 The three kinds of row never blur: **mechanical** (a documented rule is broken and the fix carries no editorial choice), **content** (the bracket's meaning changes — the author's ruling), and **needs-author** (the audit could not settle it from the workspace).
@@ -45,3 +45,21 @@ The three kinds of row never blur: **mechanical** (a documented rule is broken a
 - F1's DEFERRED row: contract §6.2 bicondicional — **D4**, ruled deferred by the operator until after the round merge; the panel is ready to present.
 - The 21 inline-vs-block placements (WIT-001 open row): prose decision, author's pass.
 - F2b's arithmetic and F2a's agree: 101 real marks + 2 gloss = 103, matching the inventory's mark row.
+
+## E. Application log (2026-12-20)
+
+Applied by the operator's GO («adelante con A1 A2 y B1-B6, las B7-B9 tambien revisar…»), gates green before landing: targeted `pytest test_sprint148 + test_estaciones` 36/36, `tsc` 0, `manifest:check` 53 shared files, `csl:check`/`csl:verify` 194 items 0 problems, `verify` 356/356, and the full `validate` **356 passed, VALIDATE_EXIT=0**.
+
+| row | what landed |
+|---|---|
+| A1 | the cite-in-tag `\PackageError` now guards all three branches (`\ifvmode`, the `\else` arm, `\witnessblock`); `\if`/`\fi`/`\else` verified 9/9/9 balanced |
+| A2 | `definitionSpans` in `scripts/tasks/witness-inventory.ts` excludes every counted macro's whole definition body — census regenerated: `\witness` 104→**103**, `\testref` 211→219 after the B edits; the file is a FAMILY file, so the fix was **ported to all nine repositories** with each `scripts/shared-files.json` refreshed (1-line diff each) |
+| B1 | 872: the CW6 half of the attribution dropped (grep 0 in CW6, 6 hits in ART9) |
+| B2 | 1401: the ten in-line checks now sit in the bracket as `\testref{T89--T92}, T96, T97, T106, T271, T278, T308` before the 13 names |
+| B3 | 1714: `in~\cite{LT}` → `in~\cite{CW6}` (CW6:5659, CW6:5133) |
+| B4 | 2046: `T22` removed (it checks prop:r3-ring); `T25`, `T120` were already there |
+| B5 | 2318: `\testref{T248--T250}, \testref{T252}, \testref{T255--T256}` — the twistor O(−4), the googly and the det-N gap; `T251` (Fourier) excluded as out of claim |
+| B6 | 3215: split by scope — P-mark `[\testref{T317--T323}, …names]` «for items 1--3 and the identities of item~4», N-mark `[\testref{T324--T325}]` «for its count». Mechanical consequence, disclosed: the four `assert "T317--T325"` in `tests/test_sprint148.py` (and its docstring) now assert the new citation `T317--T323`; T324/T325 never asserted the range. `docs/counts.md` regenerated (210→219 occurrences, 204→213 distinct) |
+| B7–B9 | **reviewed**: the deposit carries no Lean code (all three zips: `.tex`/`.py` only), so the author's names (`shadow`, `window_amplitudes`, `height_of_level` …) are unverifiable in any workspace — that is the confusing half. The candidate↔claim correspondence, in contrast, is literal and was verified against the corpus: **applied as additions** — 1344 `+ functional_equation_fixed_line, functional_equation_fixed_at_half`; 1929 `+ window_crosses_half, window_half_iff`; 1105 `+ level_zero_is_clifford`. The author's names were kept. **Surfaced**: the swap variant (delete the unverifiable names) remains the author's option |
+
+Still pending an explicit GO: **A3** (leavevmode at the three post-equation sites vs correcting `isOwnLine`), **A4** (scope of gate 3's table clause), **B10**, **B11**, **C1–C4**, and **D4** (the §6.2 iff panel).
