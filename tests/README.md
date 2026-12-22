@@ -1,7 +1,9 @@
 # Tests for the manuscript (package `hcp`)
 
-The verification suite of this repository: the **356 checks** of round
-261217-hcp — T1–T348 and R1–R8 — as pytest tests that assert **values**
+The verification suite of this repository: the **334 checks** of round
+261217-hcp — 326 of T1–T348 plus R1–R8 (the 22 checks whose numbers the
+article never cites were removed on the operator's ownership ruling; the
+delivered script still runs all 356) — as pytest tests that assert **values**
 (the boolean each delivered check computed, with the sprint's own
 tolerance inside it), never a printed line. The computation the tests
 assert on is the delivered script itself, moved into
@@ -91,23 +93,30 @@ consolidado: 347; citadas en el artículo: 317`; against the integrated
 ## Counts (read from a run, never typed)
 
 ```
-uv run pytest tests/ --collect-only -q            → 356 tests collected
-uv run pytest tests/ -q                           → 356 passed
-uv run pytest tests/ -q -m 'not slow'             → 356 passed
+uv run pytest tests/ --collect-only -q            → 334 tests collected
+uv run pytest tests/ -q                           → 334 passed
+uv run pytest tests/ -q -m 'not slow'             → 334 passed
 ```
 
-356 = 348 T-checks (T1–T348) + 8 R-checks (R1–R8), the number
+356 = 348 T-checks (T1–T348) + 8 R-checks (R1–R8) is the number
 `suite-total` states in `main.tex` and the number the delivered script
-printed. The suite adds no test of its own: a 357th would make the
-manuscript's `$356$ tests` false. The v1 fold's 319 are still there —
-T1–T311 and R1–R8 — and the +37 are the new modules above.
+printed, and the shipped log keeps them all. Since the operator's
+ownership ruling (AUD-005) the pytest suite carries **334** of them: the
+326 T-checks the article cites — 317 by the in-text patterns, 9 in prose
+(T215–T222, T266) — plus R1–R8 (cited as a group in the reproduction
+paragraph). The 22 checks whose numbers never appear in `main.tex`
+(T36, T139–T146, T180–T189, T299, T302, T303) were removed from the
+suite: a test the paper never cites is not a claim of the paper. The
+suite adds no test of its own — it asserts what the delivered run
+computed, for the claims that are in the text.
 
 **Known stale claim, not fixed here:** the `suite-not-slow` region of
 `main.tex` still says the repository's pytest suite collects `$319$
 tests`. That number belonged to the v1 round; round 261217-hcp grew the
-script to 356 checks and the suite follows it. `main.tex` is owned by
-the manuscript waves and was not edited in W6, so the region is
-recorded here as pending for the wave that re-states it.
+script to 356 checks, and the ownership ruling then sized the suite at
+the 334 the article cites. `main.tex` is owned by the manuscript waves
+and was not edited here, so the region is recorded as pending for the
+wave that re-states it.
 
 ## Rules of the suite
 

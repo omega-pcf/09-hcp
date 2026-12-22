@@ -4,20 +4,14 @@ Measured from the working tree, never typed. The sections, their bodies
 and the checks they cite come from `main.tex` under the delivered
 script's own census rules (`hcp.consolidado.secciones_del_articulo`); the
 node ids come from the `def test_TNNN` of the suite's modules —
-`uv run pytest tests/ --collect-only -q` collects 356 of them, T1–T348
+`uv run pytest tests/ --collect-only -q` collects 334 of them — 326 of T1–T348
 and R1–R8, so **every id below is a test that runs in this repository**
 and is a candidate for `\witness[\testref{id}]{N}`. Nothing is invented:
 where no test runs, the row says `no-id-possible` and why.
 
 Regenerate with `uv run python tests/section_node_map.py` — it re-reads
-`main.tex` (321833 bytes) and the 356 test nodes, so the
+`main.tex` (324525 bytes) and the 334 test nodes, so the
 map cannot drift from the tree that produced it.
-
-## Front matter (before §1)
-
-The legend that defines the marks, not a claim — so it carries no check:
-
-- `\tier{N}` → **no-id-possible** (line 308): this is the mark's own definition, not a checked statement (`\tier{P}, \tier{N}, \tier{L}, \tier{R} & proved; checked numerically; from the literature; a reading \\`)
 
 ## §1 Introduction
 
@@ -58,42 +52,33 @@ that explains it.
 
 2 figure(s): 1 `ciclotomia_poligonos.png`, 2 `cubo_dodecaedro_icosaedro.png`
 
-1 `\tier{N}` mark(s):
-- `\tier{N}` → **no-id-possible** (line 696): the sentence cites no check (`(Figure~\ref{fig:d-solids}) \tier{N}. The three solids share symmetries without sharing a lattice: the rotations of the dodecahedron that keep one …`)
-- `\tier{N}` → **no-id-possible** (line 696): the sentence cites no check (`(Figure~\ref{fig:d-solids}) \tier{N}. The three solids share symmetries without sharing a lattice: the rotations of the dodecahedron that keep one …`)
-
 ## §2.2 Units and tiers
 
-**no-id-possible** — definitions and criteria, no numbered check cited:
-its `\tier{P}` / `\tier{L}` / `\Lean{…}` marks name a proof or a source,
-not a test of this suite.
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → **no-id-possible** (line 731): the sentence cites no check (`\tier{P} proved, in the article or in the cited source; \tier{N} checked numerically; \tier{L} taken from`)
+**no-id-possible** — the section cites no check.
 
 ## §2.3 Verification
 
 37 check(s) cited here; each has an in-repo test:
 
-- T36 → `tests/test_sprint59.py::test_T36` — **in-repo**
-- T139 → `tests/test_sprint70.py::test_T139` — **in-repo**
-- T140 → `tests/test_sprint70.py::test_T140` — **in-repo**
-- T141 → `tests/test_sprint70.py::test_T141` — **in-repo**
-- T142 → `tests/test_sprint70.py::test_T142` — **in-repo**
-- T143 → `tests/test_sprint70.py::test_T143` — **in-repo**
-- T144 → `tests/test_sprint70.py::test_T144` — **in-repo**
-- T145 → `tests/test_sprint70.py::test_T145` — **in-repo**
-- T146 → `tests/test_sprint70.py::test_T146` — **in-repo**
-- T180 → `tests/test_sprint73.py::test_T180` — **in-repo**
-- T181 → `tests/test_sprint73.py::test_T181` — **in-repo**
-- T182 → `tests/test_sprint73.py::test_T182` — **in-repo**
-- T183 → `tests/test_sprint73.py::test_T183` — **in-repo**
-- T184 → `tests/test_sprint73.py::test_T184` — **in-repo**
-- T185 → `tests/test_sprint73.py::test_T185` — **in-repo**
-- T186 → `tests/test_sprint73.py::test_T186` — **in-repo**
-- T187 → `tests/test_sprint73.py::test_T187` — **in-repo**
-- T188 → `tests/test_sprint73.py::test_T188` — **in-repo**
-- T189 → `tests/test_sprint73.py::test_T189` — **in-repo**
+- T36 → **no-id-possible**: no `def test_T36` runs in the suite
+- T139 → **no-id-possible**: no `def test_T139` runs in the suite
+- T140 → **no-id-possible**: no `def test_T140` runs in the suite
+- T141 → **no-id-possible**: no `def test_T141` runs in the suite
+- T142 → **no-id-possible**: no `def test_T142` runs in the suite
+- T143 → **no-id-possible**: no `def test_T143` runs in the suite
+- T144 → **no-id-possible**: no `def test_T144` runs in the suite
+- T145 → **no-id-possible**: no `def test_T145` runs in the suite
+- T146 → **no-id-possible**: no `def test_T146` runs in the suite
+- T180 → **no-id-possible**: no `def test_T180` runs in the suite
+- T181 → **no-id-possible**: no `def test_T181` runs in the suite
+- T182 → **no-id-possible**: no `def test_T182` runs in the suite
+- T183 → **no-id-possible**: no `def test_T183` runs in the suite
+- T184 → **no-id-possible**: no `def test_T184` runs in the suite
+- T185 → **no-id-possible**: no `def test_T185` runs in the suite
+- T186 → **no-id-possible**: no `def test_T186` runs in the suite
+- T187 → **no-id-possible**: no `def test_T187` runs in the suite
+- T188 → **no-id-possible**: no `def test_T188` runs in the suite
+- T189 → **no-id-possible**: no `def test_T189` runs in the suite
 - T215 → `tests/test_sprint77.py::test_T215` — **in-repo**
 - T216 → `tests/test_sprint77.py::test_T216` — **in-repo**
 - T217 → `tests/test_sprint77.py::test_T217` — **in-repo**
@@ -105,16 +90,13 @@ not a test of this suite.
 - T266 → `tests/test_sprint85.py::test_T266` — **in-repo**
 - T288 → `tests/test_sprint92.py::test_T288` — **in-repo**
 - T289 → `tests/test_sprint92.py::test_T289` — **in-repo**
-- T299 → `tests/test_sprint113.py::test_T299` — **in-repo**
-- T302 → `tests/test_sprint124.py::test_T302` — **in-repo**
-- T303 → `tests/test_sprint124.py::test_T303` — **in-repo**
+- T299 → **no-id-possible**: no `def test_T299` runs in the suite
+- T302 → **no-id-possible**: no `def test_T302` runs in the suite
+- T303 → **no-id-possible**: no `def test_T303` runs in the suite
 - T310 → `tests/test_sprint131.py::test_T310` — **in-repo**
 - T311 → `tests/test_sprint131.py::test_T311` — **in-repo**
 - T330 → `tests/test_sprint148.py::test_T330` — **in-repo**
 - T331 → `tests/test_sprint148.py::test_T331` — **in-repo**
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → **no-id-possible** (line 756): the sentence cites no check (`Every statement of Sections~\ref{sec:methods} and~\ref{sec:results} tagged \tier{P} or \tier{N} is checked by a numbered test of the`)
 
 ## §3 The topological demonstration
 
@@ -131,9 +113,6 @@ checks belong to its subsections.
 - T333 → `tests/test_estaciones.py::test_T333` — **in-repo**
 
 2 figure(s): 1 `fig_plate1_h_marco.png`, 2 `farish_tres.png`
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T333}]{N}` — **in-repo** (line 881)
 
 ## §3.2 The number and the cell
 
@@ -177,9 +156,6 @@ checks belong to its subsections.
 
 1 figure(s): 1 `v3_celda.png`
 
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T334}]{N}` — **in-repo** (line 1047)
-
 ## §3.3 The torus and the string
 
 30 check(s) cited here; each has an in-repo test:
@@ -217,11 +193,6 @@ checks belong to its subsections.
 
 4 figure(s): 1 `v3_toro.png`, 2 `v3_cuerda_k.png`, 3 `diamante_celeste.png`, 4 `fig_levels_torus_marco.png`
 
-3 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T337}]{N}` — **in-repo** (line 1215)
-- `\tier{N}` → `\witness[\testref{T335}]{N}` — **in-repo** (line 1217)
-- `\tier{N}` → `\witness[\testref{T336}]{N}` — **in-repo** (line 1222)
-
 ## §3.4 The ring
 
 9 check(s) cited here; each has an in-repo test:
@@ -235,9 +206,6 @@ checks belong to its subsections.
 - T195 → `tests/test_sprint74.py::test_T195` — **in-repo**
 - T293 → `tests/test_sprint103.py::test_T293` — **in-repo**
 - T338 → `tests/test_estaciones.py::test_T338` — **in-repo**
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T338}]{N}` — **in-repo** (line 1530)
 
 ## §3.5 The throat
 
@@ -254,10 +222,6 @@ that explains it.
 - T340 → `tests/test_estaciones.py::test_T340` — **in-repo**
 
 2 figure(s): 1 `garganta_pentagono_triangulo.png`, 2 `garganta_icosaedro_densifica.png`
-
-2 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T339}]{N}` — **in-repo** (line 1640)
-- `\tier{N}` → `\witness[\testref{T340}]{N}` — **in-repo** (line 1659)
 
 ## §4 Results
 
@@ -290,9 +254,6 @@ checks belong to its subsections.
 - T341 → `tests/test_estaciones.py::test_T341` — **in-repo**
 
 1 figure(s): 1 `monge_esfera.png`
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T341}]{N}` — **in-repo** (line 1720)
 
 ## §4.2 The vacuum as the light shows it
 
@@ -350,9 +311,6 @@ checks belong to its subsections.
 - T342 → `tests/test_estaciones.py::test_T342` — **in-repo**
 - T347 → `tests/test_estaciones.py::test_T347` — **in-repo**
 
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T342}]{N}` — **in-repo** (line 1830)
-
 ## §4.3 The sphere and its charts
 
 31 check(s) cited here; each has an in-repo test:
@@ -390,11 +348,6 @@ checks belong to its subsections.
 - T343 → `tests/test_estaciones.py::test_T343` — **in-repo**
 
 1 figure(s): 1 `esfera_fase_fibonacci_K.png`
-
-3 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T343}]{N}` — **in-repo** (line 2171)
-- `\tier{N}` → **no-id-possible** (line 2174): the sentence cites no check (`drawing \tier{N}: off the real meridian the wavenumber is complex and is given no physical reading here, and the figure shows only`)
-- `\tier{N}` → **no-id-possible** (line 2223): the sentence cites no check (`As a numerical example \tier{N}, for a body at rest that splits into two masses of $1\,M_\odot$ leaving at $\pm0.1c$ along an axis, seen from`)
 
 ## §4.4 The rays: twistors, the googly and the infinity twistor
 
@@ -446,9 +399,6 @@ checks belong to its subsections.
 - T344 → `tests/test_estaciones.py::test_T344` — **in-repo**
 
 4 figure(s): 1 `k_teclado_grados.png`, 2 `v3_esfera_lineas.png`, 3 `fig_dof_marco.png`, 4 `fig_reading_marco.png`
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T305,T344}]{N}` — **in-repo** (line 2333)
 
 ## §4.5 The particles and the fluid: light diffracted with gravity
 
@@ -515,11 +465,6 @@ checks belong to its subsections.
 
 4 figure(s): 1 `capa_varillas.png`, 2 `particulas_haces_masa.png`, 3 `v3_fluido.png`, 4 `fig_plate4_marco.png`
 
-3 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T345}]{N}` — **in-repo** (line 2697)
-- `\tier{N}` → `\witness[\testref{T346}]{N}` — **in-repo** (line 2716)
-- `\tier{N}` → `\witness[\testref{T35}]{N}` — **in-repo** (line 2741)
-
 ## §4.6 The fifth dimension: what this closes of the de Sitter note
 
 25 check(s) cited here; each has an in-repo test:
@@ -549,9 +494,6 @@ checks belong to its subsections.
 - T327 → `tests/test_sprint148.py::test_T327` — **in-repo**
 - T328 → `tests/test_sprint148.py::test_T328` — **in-repo**
 - T329 → `tests/test_sprint148.py::test_T329` — **in-repo**
-
-1 `\tier{N}` mark(s):
-- `\tier{N}` → `\witness[\testref{T317,T318,T319,T320,T321,T322,T323,T324,T325}]{N}` — **in-repo** (line 3227)
 
 ## §5 Discussion
 
@@ -600,9 +542,7 @@ checks belong to its subsections.
 
 ## §A.5 De Sitter holography (W1–W12)
 
-**no-id-possible** — definitions and criteria, no numbered check cited:
-its `\tier{P}` / `\tier{L}` / `\Lean{…}` marks name a proof or a source,
-not a test of this suite.
+**no-id-possible** — the section cites no check.
 
 ## §A.6 State reduction: Penrose's criteria (K1–K8)
 
@@ -631,5 +571,5 @@ that explains it.
 - sections of `main.tex`: 34; sections owning at least one check: 14
 - T-checks mapped to a node id: 348 of 348 (T1–T348, each with a test that runs)
 - R-checks mapped: 8 of 8
-- `\tier{N}` marks: 23 total — 16 resolved to an in-repo id, 7 no-id-possible, motive on their row
+- `\tier{N}` marks: 0 total — 0 resolved to an in-repo id, 0 no-id-possible, motive on their row
 

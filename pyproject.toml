@@ -8,19 +8,23 @@ dependencies = [
     "mpmath>=1.3.0",
     "matplotlib>=3.8.0",
     "numpy>=1.26.0",
+    "pillow>=10.0.0",
     "scipy>=1.11.0",
+    "sympy>=1.14.0",
 ]
 
-# sympy and cairocffi were supplied ephemerally at the scaffold
-# (`uv run --with sympy --with cairocffi`, SCF-001 §5) because the round's
-# checks need them: sympy for the symbolic sprints, cairocffi for the
-# palace plate of T310. Declared here beside pytest, in the group `uv run`
-# installs by default, so `uv run pytest tests/ -q` needs no --with.
+# sympy is imported at module level by the check suite and by the delivered
+# script the manuscript quotes by name (`python3 reproduce_hcp_v1.py`,
+# main.tex:786-788), so it is a runtime dependency and not a dev extra.
+# pillow is what the engraved plates need (main.tex:793) — it used to arrive
+# only as matplotlib's transitive dependency. cairocffi stays in the figure
+# toolchain, in the group `uv run` installs by default (11-ledger's
+# precedent): only the plate functions call it, so `uv run pytest tests/ -q`
+# still needs no --with.
 [dependency-groups]
 dev = [
     "pytest>=8.0",
     "cairocffi>=1.6.0",
-    "sympy>=1.14.0",
 ]
 
 [tool.pytest.ini_options]

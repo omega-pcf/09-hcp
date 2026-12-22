@@ -7,7 +7,7 @@ Two facts about this sprint shape the cross-checks below, and both are delivered
 * `sprint148` returns `{k.split()[0]: v}`, so `RESULTADOS` holds these twenty checks under the bare token — `statement("T312")` is `"T312"`. The enunciado exists only in the printed line, which is why each test also reads it from the shipped run, `data/reproduce_salida_16dic.log` (the author's own 16-dic corrida, byte for byte);
 * the sprint prints no numeric line of its own: its printed value *is* the enunciado, so every number in it is cross-checked against `main.tex`, where the Discussion states it, and — where a closed form exists — recomputed here from first principles rather than taken from the script.
 
-The token in the test name is the id the manuscript cites (`\tier{N} (tests T317--T325)`, `(test T327)`) and the id T266's coverage check reads.
+The token in the test name is the id the manuscript cites (`\witness[\testref{T317--T323}]{P}`, `\witness[\testref{T324--T325}]{N}`, `(test T327)`) and the id T266's coverage check reads.
 """
 from __future__ import annotations
 
@@ -66,7 +66,7 @@ def _T318():
     assert abs(k0 - 0.185) < 5e-4, k0
     # the manuscript does not restate this one; the shipped run does
     assert "0.185" in _enunciado("T318")
-    assert "T317--T325" in _tex()
+    assert "T317--T323" in _tex()
 
 
 def _T319():
@@ -78,7 +78,7 @@ def _T319():
     assert round(6 * burst ** 2) == 351, 6 * burst ** 2
     tex = _tex()
     assert "the constant at the burst would be $351$" in tex
-    assert "T317--T325" in tex
+    assert "T317--T323" in tex
 
 
 def _T320():
@@ -212,7 +212,7 @@ def test_T316():
 def test_T317():
     """T317 — sprint148 (salto de Israel [A′] = −(4π/3)λ)."""
     assert value("T317"), statement("T317")
-    assert "T317--T325" in _tex()
+    assert "T317--T323" in _tex()
     # [A′] = −(8πG₅/3)λ with G₅ = ½ is −(4π/3)λ
     assert abs((-8 * math.pi * (1 / 2) / 3) - (-4 * math.pi / 3)) < 1e-15
 
@@ -235,7 +235,7 @@ def test_T321():
     """T321 — sprint148 (G_N = ½ por tres vías)."""
     assert value("T321"), statement("T321")
     assert 3 * 1 / (2 * 3) == 0.5 and (2 * math.pi * 7.3) / (4 * math.pi * 7.3) == 0.5
-    assert "T317--T325" in _tex()
+    assert "T317--T323" in _tex()
 
 def test_T322():
     """T322 — sprint148 (n_Pl = 93.737; las dos lecturas difieren en 203.56)."""

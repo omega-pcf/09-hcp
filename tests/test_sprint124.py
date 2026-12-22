@@ -9,14 +9,6 @@ def test_T301():
     """T301 — sprint124."""
     assert value("T301"), statement("T301")
 
-def test_T302():
-    """T302 — sprint124."""
-    assert value("T302"), statement("T302")
-
-def test_T303():
-    """T303 — sprint124."""
-    assert value("T303"), statement("T303")
-
 def test_T304():
     """T304 — sprint124."""
     assert value("T304"), statement("T304")
